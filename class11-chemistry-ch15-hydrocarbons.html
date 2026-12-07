@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Class 11 Chemistry Ch 15 — Hydrocarbons | Visions Classes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;}
+.hero{background:linear-gradient(135deg,#1a0a00,#7c2d12,#c2410c);padding:24px 16px 16px;text-align:center;border-bottom:3px solid #f59e0b;}
+.chip{display:inline-block;background:#f59e0b;color:#1a0a00;font-size:.68rem;font-weight:900;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.hero h1{font-size:1.4rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.hero p{font-size:.82rem;color:#fdba74;margin-bottom:10px;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#fdba74;padding:7px 14px;border-radius:8px;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:10px;}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.hero-meta span{background:rgba(255,255,255,.12);color:#e2e8f0;font-size:.72rem;font-weight:800;padding:4px 12px;border-radius:12px;}
+
+.tabs{display:flex;overflow-x:auto;background:#1c0a00;border-bottom:2px solid #c2410c;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex-shrink:0;padding:11px 18px;font-size:.8rem;font-weight:800;color:#fdba74;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;}
+.tab.active{color:#f59e0b;border-bottom-color:#f59e0b;background:rgba(245,158,11,.08);}
+
+.panel{display:none;max-width:900px;margin:0 auto;padding:16px 14px 60px;}
+.panel.active{display:block;}
+
+.sec{background:#1e293b;border-radius:14px;margin-bottom:16px;overflow:hidden;border:1px solid #334155;}
+.sec-head{background:linear-gradient(135deg,#7c2d12,#c2410c);padding:13px 18px;display:flex;align-items:center;gap:10px;}
+.sec-head h2{font-size:.98rem;font-weight:900;color:#fff;}
+.sec-icon{font-size:1.3rem;}
+.sec-body{padding:15px 18px;}
+
+.defn{background:#1c0f00;border-left:4px solid #f59e0b;border-radius:0 10px 10px 0;padding:11px 14px;margin:8px 0;font-size:.87rem;line-height:1.65;color:#fde68a;}
+.defn strong{color:#fb923c;}
+.formula-box{background:linear-gradient(135deg,#1c0f00,#1e1b4b);border:1px solid #c2410c;border-radius:10px;padding:11px 16px;margin:10px 0;text-align:center;}
+.formula{font-family:monospace;font-size:1rem;color:#fbbf24;font-weight:900;}
+.formula-label{font-size:.72rem;color:#94a3b8;margin-top:4px;}
+.key-point{background:#1a2e00;border-left:4px solid #22c55e;padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0;font-size:.86rem;line-height:1.6;color:#bbf7d0;}
+.key-point strong{color:#fff;}
+.note{background:#1a2e1a;border-left:4px solid #22c55e;padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0;font-size:.84rem;color:#bbf7d0;}
+.warn{background:#2d1515;border-left:4px solid #ef4444;padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0;font-size:.84rem;color:#fca5a5;}
+.rxn{background:#0d1b2e;border-left:3px solid #3b82f6;border-radius:0 8px 8px 0;padding:9px 14px;margin:7px 0;font-family:monospace;font-size:.85rem;color:#93c5fd;line-height:2;}
+.rxn strong{color:#fbbf24;}
+
+ul.pts{padding-left:18px;margin:7px 0;}
+ul.pts li{margin-bottom:5px;font-size:.86rem;line-height:1.6;color:#cbd5e1;}
+ul.pts li strong{color:#fb923c;}
+
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.83rem;}
+.tbl th{background:#7c2d12;color:#fff;padding:9px 12px;text-align:left;}
+.tbl td{padding:8px 12px;border-bottom:1px solid #334155;vertical-align:top;}
+.tbl tr:nth-child(even) td{background:#1a2240;}
+
+.diag-wrap{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px;margin:12px 0;text-align:center;}
+.diag-title{font-size:.74rem;font-weight:800;color:#fdba74;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+
+.qa-item{background:#0f172a;border-radius:10px;margin-bottom:9px;overflow:hidden;border:1px solid #334155;}
+.qa-q{padding:12px 14px;cursor:pointer;font-size:.88rem;font-weight:700;color:#e2e8f0;display:flex;justify-content:space-between;gap:8px;}
+.qa-q:hover{background:#1e293b;}
+.qa-a{display:none;padding:12px 14px;background:#0d1b2e;border-top:1px solid #334155;font-size:.85rem;line-height:1.7;color:#cbd5e1;}
+.qa-a.open{display:block;}
+.qa-a strong{color:#fbbf24;}
+.qa-a ul{padding-left:16px;margin:4px 0;}
+.qa-a li{margin-bottom:4px;}
+
+.ex-card{background:#1c0f00;border-radius:10px;margin-bottom:12px;overflow:hidden;border:1px solid #c2410c;}
+.ex-head{background:linear-gradient(135deg,#7c2d12,#c2410c);padding:11px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+.ex-head h3{font-size:.88rem;font-weight:900;color:#fff;}
+.ex-body{display:none;padding:13px 15px;font-size:.85rem;line-height:1.7;color:#cbd5e1;}
+.ex-body.open{display:block;}
+.ex-body strong{color:#fbbf24;}
+.ans-badge{display:inline-block;background:#f59e0b;color:#1a0a00;border-radius:6px;padding:3px 12px;font-size:.8rem;font-weight:900;margin:6px 0;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <a href="notes-class11.html" class="back-btn">← Class 11 Notes</a>
+  <div class="chip">Class 11 · Chemistry · Chapter 15</div>
+  <h1>🧪 Hydrocarbons</h1>
+  <p>Maharashtra Board | Alkanes · Alkenes · Alkynes · Benzene · Full Notes</p>
+  <div class="hero-meta">
+    <span>📖 All Concepts</span>
+    <span>📊 Diagrams</span>
+    <span>❓ Q&amp;A</span>
+    <span>📝 Exercise</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('notes',this)">📖 Notes</div>
+  <div class="tab" onclick="showTab('diagrams',this)">📊 Diagrams</div>
+  <div class="tab" onclick="showTab('qa',this)">❓ Q&amp;A</div>
+  <div class="tab" onclick="showTab('exercise',this)">📝 Exercise</div>
+</div>
+
+<!-- ==================== NOTES ==================== -->
+<div class="panel active" id="tab-notes">
+
+  <!-- Introduction -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">🔬</span><h2>Introduction — What are Hydrocarbons?</h2></div>
+    <div class="sec-body">
+      <div class="defn"><strong>Hydrocarbons:</strong> Compounds which contain <strong>carbon and hydrogen as the only elements</strong> are called hydrocarbons.</div>
+      <div class="key-point"><strong>Classification:</strong>
+        <ul class="pts">
+          <li><strong>Open chain (Aliphatic):</strong> Saturated (Alkanes) | Unsaturated (Alkenes, Alkynes)</li>
+          <li><strong>Cyclic:</strong> Saturated (Alicyclic) | Unsaturated — Aromatic &amp; Nonaromatic</li>
+        </ul>
+      </div>
+      <div class="note">Saturated = only single bonds (C–C) | Unsaturated = double (C=C) or triple (C≡C) bonds</div>
+    </div>
+  </div>
+
+  <!-- 15.1 Alkanes -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">⛽</span><h2>15.1 Alkanes — Saturated Hydrocarbons</h2></div>
+    <div class="sec-body">
+      <div class="defn"><strong>Alkanes:</strong> Aliphatic saturated hydrocarbons containing only <strong>C–C and C–H single covalent bonds</strong>.</div>
+      <div class="formula-box">
+        <div class="formula">General formula: CₙH₂ₙ₊₂</div>
+        <div class="formula-label">n = number of carbon atoms | Methane CH₄, Ethane C₂H₆, Propane C₃H₈ ...</div>
+      </div>
+      <div class="defn"><strong>Why called Paraffins?</strong> (Latin: parum = little, affinis = affinity)<br/>
+      Alkanes have only C–C and C–H bonds. They are <strong>chemically less reactive</strong> and do not have much affinity for other chemicals. Hence called paraffins.</div>
+
+      <div class="key-point"><strong>Isomerism in Alkanes (Chain Isomerism):</strong> Alkanes with more than 3 carbons show chain isomerism.</div>
+      <table class="tbl">
+        <tr><th>Carbon atoms</th><th>Alkane</th><th>Number of Structural Isomers</th></tr>
+        <tr><td>1</td><td>Methane</td><td>No structural isomer</td></tr>
+        <tr><td>2</td><td>Ethane</td><td>No structural isomer</td></tr>
+        <tr><td>3</td><td>Propane</td><td>No structural isomer</td></tr>
+        <tr><td>4</td><td>Butane</td><td>Two (n-butane, isobutane)</td></tr>
+        <tr><td>5</td><td>Pentane</td><td>Three</td></tr>
+        <tr><td>6</td><td>Hexane</td><td>Five</td></tr>
+      </table>
+
+      <div class="key-point"><strong>Physical Properties of Alkanes:</strong>
+        <ul class="pts">
+          <li>CH₄ to C₄H₁₀ — <strong>gases</strong> at room temperature</li>
+          <li>C₅H₁₂ to C₁₇H₃₆ — <strong>liquids</strong></li>
+          <li>C₁₈H₃₈ and above — <strong>solids</strong> (waxes)</li>
+          <li>Non-polar → <strong>insoluble in water</strong>, soluble in organic solvents</li>
+          <li>Boiling point increases with molecular mass</li>
+        </ul>
+      </div>
+
+      <div class="key-point"><strong>Chemical Properties of Alkanes:</strong></div>
+      <div class="defn"><strong>1. Combustion (Complete):</strong></div>
+      <div class="rxn">CH₄ + 2O₂ → CO₂ + 2H₂O + heat &nbsp;&nbsp;(complete combustion — blue flame)</div>
+      <div class="defn"><strong>2. Combustion (Incomplete):</strong></div>
+      <div class="rxn">2CH₄ + 3O₂ → 2CO + 4H₂O &nbsp;&nbsp;(limited O₂ — CO formed)</div>
+
+      <div class="defn"><strong>3. Halogenation (Free Radical Mechanism):</strong></div>
+      <div class="rxn">CH₄ + Cl₂ →<strong>(hν/heat)</strong>→ CH₃Cl + HCl &nbsp;&nbsp;(chloromethane)</div>
+      <div class="note"><strong>Free radical chain mechanism:</strong>
+        <ul class="pts">
+          <li><strong>Initiation:</strong> Cl₂ →(hν)→ 2Cl• (homolytic cleavage)</li>
+          <li><strong>Propagation:</strong> Cl• + CH₄ → CH₃• + HCl; &nbsp; CH₃• + Cl₂ → CH₃Cl + Cl•</li>
+          <li><strong>Termination:</strong> Cl• + Cl• → Cl₂; &nbsp; CH₃• + Cl• → CH₃Cl</li>
+        </ul>
+      </div>
+
+      <div class="defn"><strong>4. Cracking:</strong> Breaking of higher alkanes into smaller alkanes + alkenes at high temp.</div>
+      <div class="rxn">C₁₆H₃₄ →<strong>(∆, catalyst)</strong>→ C₈H₁₈ + C₈H₁₆</div>
+    </div>
+  </div>
+
+  <!-- 15.2 Alkenes -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">🔗</span><h2>15.2 Alkenes — Unsaturated (C=C)</h2></div>
+    <div class="sec-body">
+      <div class="defn"><strong>Alkenes:</strong> Hydrocarbons with one or more <strong>C=C double bonds</strong>. Also called olefins.</div>
+      <div class="formula-box">
+        <div class="formula">General formula: CₙH₂ₙ</div>
+        <div class="formula-label">Ethene C₂H₄, Propene C₃H₆, Butene C₄H₈ ...</div>
+      </div>
+      <div class="key-point"><strong>Structure:</strong> sp² hybridized carbon. Bond angle = <strong>120°</strong>. Planar geometry. Double bond = 1σ + 1π bond.</div>
+
+      <div class="defn"><strong>Chemical Properties — Addition Reactions:</strong></div>
+
+      <div class="defn"><strong>1. Addition of H₂ (Hydrogenation):</strong></div>
+      <div class="rxn">CH₂=CH₂ + H₂ →<strong>(Ni/Pd, ∆)</strong>→ CH₃–CH₃</div>
+
+      <div class="defn"><strong>2. Addition of HX (Hydrohalogenation) — Markovnikov's Rule:</strong></div>
+      <div class="rxn">CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ &nbsp;&nbsp;(major product)</div>
+      <div class="defn"><strong>Markovnikov's Rule:</strong> When HX adds to an unsymmetrical alkene, the <strong>H atom adds to the carbon bearing more hydrogen atoms</strong> (carbon with more H) and the X (halogen) adds to the carbon with fewer H atoms (or more substituted carbon).</div>
+
+      <div class="defn"><strong>3. Anti-Markovnikov / Peroxide Effect (Kharasch Effect):</strong></div>
+      <div class="rxn">CH₃–CH=CH₂ + HBr →<strong>(benzoyl peroxide)</strong>→ CH₃–CH₂–CH₂Br &nbsp;&nbsp;(anti-Markovnikov)</div>
+      <div class="note">Only HBr shows peroxide effect. HCl and HI do NOT show it. This is a <strong>free radical addition</strong> (not ionic).</div>
+
+      <div class="defn"><strong>4. Addition of X₂ (Halogenation):</strong></div>
+      <div class="rxn">CH₂=CH₂ + Br₂/CCl₄ → CH₂Br–CH₂Br &nbsp;&nbsp;(1,2-dibromoethane — decolourises bromine water)</div>
+      <div class="note">Bromine water test: Alkenes <strong>decolourise orange bromine water</strong> → confirms C=C presence.</div>
+
+      <div class="defn"><strong>5. Oxidation:</strong></div>
+      <div class="rxn">CH₂=CH₂ + dil. KMnO₄(alk.) → CH₂OH–CH₂OH &nbsp;&nbsp;(ethane-1,2-diol / glycol)</div>
+      <div class="rxn">CH₃–CH=CH–CH₃ + acidic KMnO₄ → 2CH₃COOH &nbsp;&nbsp;(cleavage — carboxylic acids)</div>
+      <div class="note">Dil. alk. KMnO₄ (cold) → <strong>cis-diol</strong> (oxidative syn-addition). Acidic KMnO₄ (hot) → <strong>cleavage</strong> of C=C bond.</div>
+
+      <div class="defn"><strong>6. Ozonolysis:</strong></div>
+      <div class="rxn">R–CH=CH–R' + O₃ → ozonide →<strong>(Zn/H₂O)</strong>→ RCHO + R'CHO &nbsp;&nbsp;(aldehydes)</div>
+      <div class="note">Used to determine position of C=C double bond in an unknown compound.</div>
+    </div>
+  </div>
+
+  <!-- 15.3 Alkynes -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">⚡</span><h2>15.3 Alkynes — Unsaturated (C≡C)</h2></div>
+    <div class="sec-body">
+      <div class="defn"><strong>Alkynes:</strong> Hydrocarbons with one or more <strong>C≡C triple bonds</strong>. First member: Ethyne (acetylene) HC≡CH.</div>
+      <div class="formula-box">
+        <div class="formula">General formula: CₙH₂ₙ₋₂</div>
+        <div class="formula-label">Ethyne C₂H₂, Propyne C₃H₄, Butyne C₄H₆ ...</div>
+      </div>
+      <div class="key-point"><strong>Structure:</strong> sp hybridized carbon. Bond angle = <strong>180°</strong>. Linear geometry. Triple bond = 1σ + 2π bonds.</div>
+
+      <div class="defn"><strong>Acidic Nature of Terminal Alkynes:</strong></div>
+      <div class="note">Terminal alkynes (R–C≡C–<strong>H</strong>) have weakly acidic H on sp-carbon. The sp carbon has more s-character (50%) → pulls electrons closer → weaker C–H bond → acidic.<br/>
+      Acidity order: HC≡CH &gt; H₂C=CH₂ &gt; CH₃–CH₃</div>
+      <div class="rxn">HC≡CH + NaNH₂ → HC≡CNa + NH₃ &nbsp;&nbsp;(sodium acetylide)</div>
+      <div class="rxn">HC≡CH + Na → HC≡CNa + ½H₂</div>
+
+      <div class="defn"><strong>Chemical Properties:</strong></div>
+      <div class="defn"><strong>1. Addition of H₂:</strong></div>
+      <div class="rxn">HC≡CH + H₂ →<strong>(Lindlar's catalyst)</strong>→ cis-CH₂=CH₂ &nbsp;&nbsp;(cis-alkene)</div>
+      <div class="rxn">HC≡CH + H₂ →<strong>(Na/liq. NH₃)</strong>→ trans-CH₂=CH₂ &nbsp;&nbsp;(trans-alkene)</div>
+      <div class="note"><strong>Lindlar's catalyst:</strong> Pd deposited on CaCO₃ poisoned with quinoline or lead acetate. Gives <strong>cis-alkene</strong>. Na/liq. NH₃ gives <strong>trans-alkene</strong>.</div>
+
+      <div class="defn"><strong>2. Addition of HX (Markovnikov):</strong></div>
+      <div class="rxn">HC≡CH + HCl → CH₂=CHCl &nbsp;&nbsp;(vinyl chloride)</div>
+      <div class="rxn">CH₃–C≡CH + HBr → CH₃–CBr=CH₂ &nbsp;&nbsp;(1st addition, Markovnikov)</div>
+
+      <div class="defn"><strong>3. Addition of H₂O (Hydration — Markovnikov):</strong></div>
+      <div class="rxn">HC≡CH + H₂O →<strong>(H₂SO₄/HgSO₄, 338K)</strong>→ CH₃CHO &nbsp;&nbsp;(acetaldehyde — exception)</div>
+      <div class="rxn">RC≡CH + H₂O →<strong>(H₂SO₄/HgSO₄)</strong>→ R–CO–CH₃ &nbsp;&nbsp;(ketone — Markovnikov)</div>
+      <div class="note">Exception: Ethyne gives acetaldehyde (not ketone). All other terminal alkynes give ketone (Markovnikov product).</div>
+    </div>
+  </div>
+
+  <!-- 15.4 Benzene -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">⬡</span><h2>15.4 Aromatic Hydrocarbons — Benzene</h2></div>
+    <div class="sec-body">
+      <div class="defn"><strong>Aromatic compounds:</strong> Cyclic, planar conjugated systems obeying Hückel's rule.</div>
+      <div class="formula-box">
+        <div class="formula">Hückel's Rule: (4n + 2) π electrons (n = 0, 1, 2, 3...)</div>
+        <div class="formula-label">Benzene: 6 π electrons (n=1) → aromatic ✓ | Cyclobutadiene: 4 π electrons → NOT aromatic</div>
+      </div>
+      <div class="key-point"><strong>Conditions for Aromaticity:</strong>
+        <ul class="pts">
+          <li>Must be <strong>cyclic and planar</strong></li>
+          <li>Must have <strong>conjugated π system</strong></li>
+          <li>Must follow <strong>Hückel's rule: (4n+2) π electrons</strong></li>
+        </ul>
+      </div>
+
+      <div class="defn"><strong>Structure of Benzene (C₆H₆):</strong>
+        <ul class="pts">
+          <li>Hexagonal planar structure, all C–C bond length = <strong>139 pm</strong> (between single 154pm and double 134pm)</li>
+          <li>All bond angles = 120°, sp² hybridized carbons</li>
+          <li>Resonance hybrid of two Kekulé structures</li>
+        </ul>
+      </div>
+
+      <div class="key-point"><strong>Electrophilic Substitution Reactions (EAS) of Benzene:</strong></div>
+
+      <div class="defn"><strong>1. Halogenation:</strong></div>
+      <div class="rxn">C₆H₆ + Cl₂ →<strong>(anhydrous AlCl₃)</strong>→ C₆H₅Cl + HCl &nbsp;&nbsp;(chlorobenzene)</div>
+      <div class="rxn">C₆H₆ + Br₂ →<strong>(FeBr₃/Fe)</strong>→ C₆H₅Br + HBr &nbsp;&nbsp;(bromobenzene)</div>
+
+      <div class="defn"><strong>2. Nitration:</strong></div>
+      <div class="rxn">C₆H₆ + HNO₃ →<strong>(conc. H₂SO₄, 330K)</strong>→ C₆H₅NO₂ + H₂O &nbsp;&nbsp;(nitrobenzene)</div>
+      <div class="note">Electrophile = NO₂⁺ (nitronium ion) generated by: HNO₃ + H₂SO₄ → NO₂⁺ + HSO₄⁻ + H₂O</div>
+
+      <div class="defn"><strong>3. Sulfonation:</strong></div>
+      <div class="rxn">C₆H₆ + H₂SO₄ →<strong>(fuming H₂SO₄/SO₃, ∆)</strong>→ C₆H₅SO₃H &nbsp;&nbsp;(benzene sulphonic acid)</div>
+
+      <div class="defn"><strong>4. Friedel-Crafts Alkylation:</strong></div>
+      <div class="rxn">C₆H₆ + RCl →<strong>(anhydrous AlCl₃)</strong>→ C₆H₅R + HCl &nbsp;&nbsp;(alkylbenzene)</div>
+      <div class="rxn">C₆H₆ + CH₃Cl →<strong>(anhydrous AlCl₃)</strong>→ C₆H₅CH₃ + HCl &nbsp;&nbsp;(toluene)</div>
+      <div class="note">Electrophile = R⁺ (carbocation): RCl + AlCl₃ → R⁺ + AlCl₄⁻</div>
+
+      <div class="defn"><strong>5. Friedel-Crafts Acylation:</strong></div>
+      <div class="rxn">C₆H₆ + CH₃COCl →<strong>(anhydrous AlCl₃)</strong>→ C₆H₅COCH₃ + HCl &nbsp;&nbsp;(acetophenone)</div>
+      <div class="note">Two reagents for acylation: (1) <strong>Acyl chloride (RCOCl)</strong> (2) <strong>Acid anhydride (R-CO-O-CO-R)</strong> — both with anhydrous AlCl₃</div>
+
+      <div class="key-point"><strong>Directive Influence:</strong>
+        <table class="tbl">
+          <tr><th>Type</th><th>Effect</th><th>Examples</th></tr>
+          <tr><td><strong>Ortho-para directors</strong></td><td>Activate ring, direct to o &amp; p positions</td><td>–OH, –NH₂, –CH₃, –X (halogens)</td></tr>
+          <tr><td><strong>Meta directors</strong></td><td>Deactivate ring, direct to meta position</td><td>–NO₂, –COOH, –SO₃H, –CHO, –COR</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formula Summary -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">⚡</span><h2>Quick Revision — All Formulas &amp; Key Facts</h2></div>
+    <div class="sec-body">
+      <table class="tbl">
+        <tr><th>Class</th><th>Formula</th><th>Hybridization</th><th>Bond angle</th><th>Example</th></tr>
+        <tr><td>Alkane</td><td>CₙH₂ₙ₊₂</td><td>sp³</td><td>109.5°</td><td>CH₄, C₂H₆</td></tr>
+        <tr><td>Alkene</td><td>CₙH₂ₙ</td><td>sp²</td><td>120°</td><td>C₂H₄, C₃H₆</td></tr>
+        <tr><td>Alkyne</td><td>CₙH₂ₙ₋₂</td><td>sp</td><td>180°</td><td>C₂H₂, C₃H₄</td></tr>
+        <tr><td>Benzene</td><td>C₆H₆</td><td>sp²</td><td>120°</td><td>C₆H₅X</td></tr>
+      </table>
+    </div>
+  </div>
+
+</div><!-- end notes -->
+
+<!-- ==================== DIAGRAMS ==================== -->
+<div class="panel" id="tab-diagrams">
+
+  <!-- Classification Tree -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">📊</span><h2>Diagram 1 — Classification of Hydrocarbons</h2></div>
+    <div class="sec-body">
+      <div class="diag-wrap">
+        <div class="diag-title">Fig 15.1 — Classification of Hydrocarbons</div>
+        <svg viewBox="0 0 560 280" style="width:100%;max-width:560px;">
+          <rect x="0" y="0" width="560" height="280" fill="#0f172a" rx="8"/>
+          <!-- Root -->
+          <rect x="195" y="10" width="170" height="30" rx="6" fill="#c2410c"/>
+          <text x="280" y="30" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">HYDROCARBON</text>
+          <!-- Level 1 lines -->
+          <line x1="280" y1="40" x2="280" y2="55" stroke="#f59e0b" stroke-width="1.5"/>
+          <line x1="140" y1="55" x2="420" y2="55" stroke="#f59e0b" stroke-width="1.5"/>
+          <line x1="140" y1="55" x2="140" y2="70" stroke="#f59e0b" stroke-width="1.5"/>
+          <line x1="420" y1="55" x2="420" y2="70" stroke="#f59e0b" stroke-width="1.5"/>
+          <!-- Level 1 boxes -->
+          <rect x="60" y="70" width="160" height="28" rx="5" fill="#1e3a5f"/>
+          <text x="140" y="88" fill="#93c5fd" font-size="11" text-anchor="middle" font-weight="bold">Open Chain (Aliphatic)</text>
+          <rect x="340" y="70" width="160" height="28" rx="5" fill="#1e3a5f"/>
+          <text x="420" y="88" fill="#93c5fd" font-size="11" text-anchor="middle" font-weight="bold">Cyclic</text>
+          <!-- Level 2 lines from Open Chain -->
+          <line x1="140" y1="98" x2="140" y2="113" stroke="#f59e0b" stroke-width="1.2"/>
+          <line x1="80" y1="113" x2="200" y2="113" stroke="#f59e0b" stroke-width="1.2"/>
+          <line x1="80" y1="113" x2="80" y2="128" stroke="#f59e0b" stroke-width="1.2"/>
+          <line x1="200" y1="113" x2="200" y2="128" stroke="#f59e0b" stroke-width="1.2"/>
+          <!-- Open Chain sub-boxes -->
+          <rect x="20" y="128" width="120" height="28" rx="4" fill="#14532d"/>
+          <text x="80" y="146" fill="#86efac" font-size="10" text-anchor="middle">Saturated (Alkane)</text>
+          <rect x="150" y="128" width="120" height="28" rx="4" fill="#14532d"/>
+          <text x="210" y="140" fill="#86efac" font-size="9" text-anchor="middle">Unsaturated</text>
+          <text x="210" y="152" fill="#86efac" font-size="9" text-anchor="middle">(Alkene, Alkyne)</text>
+          <!-- Level 3 from Saturated -->
+          <line x1="80" y1="156" x2="80" y2="171" stroke="#f59e0b" stroke-width="1"/>
+          <line x1="45" y1="171" x2="115" y2="171" stroke="#f59e0b" stroke-width="1"/>
+          <line x1="45" y1="171" x2="45" y2="186" stroke="#f59e0b" stroke-width="1"/>
+          <line x1="115" y1="171" x2="115" y2="186" stroke="#f59e0b" stroke-width="1"/>
+          <rect x="10" y="186" width="70" height="24" rx="3" fill="#1a2240"/>
+          <text x="45" y="202" fill="#c4b5fd" font-size="9" text-anchor="middle">Straight chain</text>
+          <rect x="85" y="186" width="70" height="24" rx="3" fill="#1a2240"/>
+          <text x="120" y="202" fill="#c4b5fd" font-size="9" text-anchor="middle">Branched chain</text>
+          <!-- Level 2 lines from Cyclic -->
+          <line x1="420" y1="98" x2="420" y2="113" stroke="#f59e0b" stroke-width="1.2"/>
+          <line x1="360" y1="113" x2="480" y2="113" stroke="#f59e0b" stroke-width="1.2"/>
+          <line x1="360" y1="113" x2="360" y2="128" stroke="#f59e0b" stroke-width="1.2"/>
+          <line x1="480" y1="113" x2="480" y2="128" stroke="#f59e0b" stroke-width="1.2"/>
+          <rect x="300" y="128" width="120" height="28" rx="4" fill="#14532d"/>
+          <text x="360" y="146" fill="#86efac" font-size="10" text-anchor="middle">Saturated (Alicyclic)</text>
+          <rect x="430" y="128" width="100" height="28" rx="4" fill="#14532d"/>
+          <text x="480" y="146" fill="#86efac" font-size="10" text-anchor="middle">Unsaturated</text>
+          <!-- Aromatic/Nonaromatic -->
+          <line x1="480" y1="156" x2="480" y2="171" stroke="#f59e0b" stroke-width="1"/>
+          <line x1="445" y1="171" x2="515" y2="171" stroke="#f59e0b" stroke-width="1"/>
+          <line x1="445" y1="171" x2="445" y2="186" stroke="#f59e0b" stroke-width="1"/>
+          <line x1="515" y1="171" x2="515" y2="186" stroke="#f59e0b" stroke-width="1"/>
+          <rect x="405" y="186" width="80" height="24" rx="3" fill="#7c2d12"/>
+          <text x="445" y="202" fill="#fde68a" font-size="9" text-anchor="middle">Aromatic</text>
+          <rect x="490" y="186" width="80" height="24" rx="3" fill="#1a2240"/>
+          <text x="530" y="202" fill="#c4b5fd" font-size="9" text-anchor="middle">Nonaromatic</text>
+          <!-- Examples -->
+          <text x="445" y="225" fill="#fbbf24" font-size="8" text-anchor="middle">Benzene, Toluene</text>
+          <text x="140" y="225" fill="#fbbf24" font-size="8" text-anchor="middle">CH₄, C₂H₆ (Alkanes)</text>
+          <text x="210" y="225" fill="#fbbf24" font-size="8" text-anchor="middle">C₂H₄, C₂H₂</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hybridization Diagrams -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">📊</span><h2>Diagram 2 — Hybridization of Carbon in Hydrocarbons</h2></div>
+    <div class="sec-body">
+      <div class="diag-wrap">
+        <div class="diag-title">sp³ (Methane) · sp² (Ethene) · sp (Ethyne)</div>
+        <svg viewBox="0 0 540 220" style="width:100%;max-width:540px;">
+          <rect x="0" y="0" width="540" height="220" fill="#0f172a" rx="8"/>
+          <!-- sp3 Methane -->
+          <text x="90" y="20" fill="#f59e0b" font-size="11" text-anchor="middle" font-weight="bold">sp³ — Methane (CH₄)</text>
+          <circle cx="90" cy="100" r="12" fill="#c2410c"/>
+          <text x="90" y="104" fill="#fff" font-size="10" text-anchor="middle">C</text>
+          <!-- 4 bonds tetrahedral -->
+          <line x1="90" y1="88" x2="90" y2="55" stroke="#60a5fa" stroke-width="2"/>
+          <text x="90" y="50" fill="#93c5fd" font-size="9" text-anchor="middle">H</text>
+          <line x1="90" y1="112" x2="90" y2="145" stroke="#60a5fa" stroke-width="2"/>
+          <text x="90" y="155" fill="#93c5fd" font-size="9" text-anchor="middle">H</text>
+          <line x1="78" y1="100" x2="45" y2="100" stroke="#60a5fa" stroke-width="2"/>
+          <text x="38" y="104" fill="#93c5fd" font-size="9" text-anchor="middle">H</text>
+          <line x1="102" y1="100" x2="135" y2="100" stroke="#60a5fa" stroke-width="2"/>
+          <text x="142" y="104" fill="#93c5fd" font-size="9" text-anchor="middle">H</text>
+          <text x="90" y="175" fill="#86efac" font-size="9" text-anchor="middle">Bond angle: 109.5°</text>
+          <text x="90" y="188" fill="#86efac" font-size="9" text-anchor="middle">Tetrahedral</text>
+
+          <!-- sp2 Ethene -->
+          <text x="285" y="20" fill="#f59e0b" font-size="11" text-anchor="middle" font-weight="bold">sp² — Ethene (C₂H₄)</text>
+          <circle cx="255" cy="100" r="12" fill="#c2410c"/>
+          <text x="255" y="104" fill="#fff" font-size="9" text-anchor="middle">C</text>
+          <circle cx="315" cy="100" r="12" fill="#c2410c"/>
+          <text x="315" y="104" fill="#fff" font-size="9" text-anchor="middle">C</text>
+          <!-- Double bond -->
+          <line x1="267" y1="97" x2="303" y2="97" stroke="#60a5fa" stroke-width="2"/>
+          <line x1="267" y1="103" x2="303" y2="103" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3"/>
+          <!-- H atoms -->
+          <line x1="246" y1="90" x2="228" y2="68" stroke="#60a5fa" stroke-width="1.5"/>
+          <text x="222" y="64" fill="#93c5fd" font-size="9">H</text>
+          <line x1="246" y1="110" x2="228" y2="132" stroke="#60a5fa" stroke-width="1.5"/>
+          <text x="222" y="142" fill="#93c5fd" font-size="9">H</text>
+          <line x1="324" y1="90" x2="342" y2="68" stroke="#60a5fa" stroke-width="1.5"/>
+          <text x="346" y="64" fill="#93c5fd" font-size="9">H</text>
+          <line x1="324" y1="110" x2="342" y2="132" stroke="#60a5fa" stroke-width="1.5"/>
+          <text x="346" y="142" fill="#93c5fd" font-size="9">H</text>
+          <text x="285" y="175" fill="#86efac" font-size="9" text-anchor="middle">Bond angle: 120° | Planar</text>
+          <text x="285" y="188" fill="#fbbf24" font-size="8" text-anchor="middle">Solid line = σ bond | Dashed = π bond</text>
+
+          <!-- sp Ethyne -->
+          <text x="460" y="20" fill="#f59e0b" font-size="11" text-anchor="middle" font-weight="bold">sp — Ethyne (C₂H₂)</text>
+          <text x="410" y="104" fill="#93c5fd" font-size="10" text-anchor="middle">H</text>
+          <line x1="420" y1="100" x2="440" y2="100" stroke="#60a5fa" stroke-width="2"/>
+          <circle cx="450" cy="100" r="12" fill="#c2410c"/>
+          <text x="450" y="104" fill="#fff" font-size="9" text-anchor="middle">C</text>
+          <!-- Triple bond -->
+          <line x1="462" y1="96" x2="488" y2="96" stroke="#60a5fa" stroke-width="2"/>
+          <line x1="462" y1="100" x2="488" y2="100" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3"/>
+          <line x1="462" y1="104" x2="488" y2="104" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3"/>
+          <circle cx="500" cy="100" r="12" fill="#c2410c"/>
+          <text x="500" y="104" fill="#fff" font-size="9" text-anchor="middle">C</text>
+          <line x1="512" y1="100" x2="530" y2="100" stroke="#60a5fa" stroke-width="2"/>
+          <text x="537" y="104" fill="#93c5fd" font-size="10">H</text>
+          <text x="460" y="175" fill="#86efac" font-size="9" text-anchor="middle">Bond angle: 180° | Linear</text>
+          <text x="460" y="188" fill="#fbbf24" font-size="8" text-anchor="middle">1σ + 2π bonds</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Benzene Structure -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">📊</span><h2>Diagram 3 — Structure of Benzene (Resonance)</h2></div>
+    <div class="sec-body">
+      <div class="diag-wrap">
+        <div class="diag-title">Benzene — Kekulé Structure and Resonance Hybrid</div>
+        <svg viewBox="0 0 500 200" style="width:100%;max-width:500px;">
+          <rect x="0" y="0" width="500" height="200" fill="#0f172a" rx="8"/>
+          <!-- Structure 1 -->
+          <text x="80" y="20" fill="#f59e0b" font-size="10" text-anchor="middle">Kekulé Structure 1</text>
+          <polygon points="80,35 110,52 110,86 80,103 50,86 50,52" fill="none" stroke="#3b82f6" stroke-width="2"/>
+          <!-- Alternating double bonds -->
+          <line x1="80" y1="37" x2="108" y2="54" stroke="#f59e0b" stroke-width="2.5"/>
+          <line x1="108" y1="84" x2="80" y2="101" stroke="#f59e0b" stroke-width="2.5"/>
+          <line x1="52" y1="54" x2="52" y2="84" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="80" y="120" fill="#93c5fd" font-size="9" text-anchor="middle">Alternating single</text>
+          <text x="80" y="132" fill="#93c5fd" font-size="9" text-anchor="middle">and double bonds</text>
+
+          <!-- Resonance arrow -->
+          <text x="175" y="72" fill="#f59e0b" font-size="20" text-anchor="middle">⇌</text>
+
+          <!-- Structure 2 -->
+          <text x="265" y="20" fill="#f59e0b" font-size="10" text-anchor="middle">Kekulé Structure 2</text>
+          <polygon points="265,35 295,52 295,86 265,103 235,86 235,52" fill="none" stroke="#3b82f6" stroke-width="2"/>
+          <line x1="295" y1="52" x2="295" y2="86" stroke="#f59e0b" stroke-width="2.5"/>
+          <line x1="265" y1="101" x2="237" y2="84" stroke="#f59e0b" stroke-width="2.5"/>
+          <line x1="237" y1="54" x2="265" y2="37" stroke="#f59e0b" stroke-width="2.5"/>
+
+          <!-- Arrow to hybrid -->
+          <text x="355" y="72" fill="#f59e0b" font-size="14" text-anchor="middle">→</text>
+          <text x="355" y="88" fill="#94a3b8" font-size="8" text-anchor="middle">Resonance</text>
+          <text x="355" y="98" fill="#94a3b8" font-size="8" text-anchor="middle">Hybrid</text>
+
+          <!-- Resonance Hybrid (circle inside hexagon) -->
+          <text x="440" y="20" fill="#22c55e" font-size="10" text-anchor="middle">Resonance Hybrid</text>
+          <polygon points="440,35 470,52 470,86 440,103 410,86 410,52" fill="none" stroke="#22c55e" stroke-width="2"/>
+          <circle cx="440" cy="69" r="18" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="4"/>
+          <text x="440" y="120" fill="#86efac" font-size="8" text-anchor="middle">All C–C bonds equal</text>
+          <text x="440" y="132" fill="#86efac" font-size="8" text-anchor="middle">Bond length = 139 pm</text>
+          <text x="440" y="144" fill="#86efac" font-size="8" text-anchor="middle">6 π electrons (aromatic)</text>
+
+          <!-- H labels for Structure 1 -->
+          <text x="80" y="31" fill="#94a3b8" font-size="8" text-anchor="middle">H</text>
+          <text x="118" y="52" fill="#94a3b8" font-size="8">H</text>
+          <text x="118" y="88" fill="#94a3b8" font-size="8">H</text>
+          <text x="80" y="112" fill="#94a3b8" font-size="8" text-anchor="middle">H</text>
+          <text x="34" y="88" fill="#94a3b8" font-size="8">H</text>
+          <text x="34" y="52" fill="#94a3b8" font-size="8">H</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- EAS Mechanism -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">📊</span><h2>Diagram 4 — Electrophilic Substitution (EAS) Mechanism</h2></div>
+    <div class="sec-body">
+      <div class="diag-wrap">
+        <div class="diag-title">General EAS Mechanism for Benzene</div>
+        <svg viewBox="0 0 500 160" style="width:100%;max-width:500px;">
+          <rect x="0" y="0" width="500" height="160" fill="#0f172a" rx="8"/>
+          <!-- Step 1 -->
+          <text x="10" y="20" fill="#f59e0b" font-size="10" font-weight="bold">Step 1: Generation of Electrophile (E⁺)</text>
+          <text x="10" y="38" fill="#93c5fd" font-size="9">Cl₂ + AlCl₃  →  Cl⁺(AlCl₄⁻)   i.e. E⁺ = Cl⁺</text>
+          <text x="10" y="52" fill="#93c5fd" font-size="9">HNO₃ + H₂SO₄  →  NO₂⁺ + HSO₄⁻ + H₂O   i.e. E⁺ = NO₂⁺</text>
+          <!-- Step 2 -->
+          <text x="10" y="72" fill="#f59e0b" font-size="10" font-weight="bold">Step 2: Attack of E⁺ on benzene ring (slow, rate determining)</text>
+          <text x="10" y="88" fill="#93c5fd" font-size="9">C₆H₆ + E⁺  →  [C₆H₆E]⁺  (arenium ion / sigma complex)</text>
+          <text x="10" y="102" fill="#94a3b8" font-size="8">Ring loses aromaticity temporarily — this is why substitution is preferred over addition</text>
+          <!-- Step 3 -->
+          <text x="10" y="118" fill="#f59e0b" font-size="10" font-weight="bold">Step 3: Loss of H⁺ (fast) — restores aromaticity</text>
+          <text x="10" y="134" fill="#93c5fd" font-size="9">[C₆H₆E]⁺  →  C₆H₅E + H⁺</text>
+          <text x="10" y="148" fill="#86efac" font-size="8">∴ Net result: H replaced by E⁺ → SUBSTITUTION (not addition — ring stays aromatic)</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end diagrams -->
+
+<!-- ==================== Q&A ==================== -->
+<div class="panel" id="tab-qa">
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">❓</span><h2>Important Questions &amp; Answers</h2></div>
+    <div class="sec-body">
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">1. What are hydrocarbons? Classify them with examples. <span>▼</span></div>
+        <div class="qa-a"><strong>Hydrocarbons:</strong> Compounds containing only carbon and hydrogen as elements.<br/><strong>Classification:</strong>
+          <ul><li><strong>Open chain (Aliphatic):</strong> Saturated (Alkanes — CH₄), Unsaturated (Alkenes — C₂H₄, Alkynes — C₂H₂)</li>
+          <li><strong>Cyclic:</strong> Alicyclic (cyclopentane), Aromatic (benzene), Nonaromatic (cyclobutadiene)</li></ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">2. Why are alkanes called paraffins? <span>▼</span></div>
+        <div class="qa-a">Alkanes contain only C–C and C–H single bonds. They are <strong>chemically less reactive</strong> and do not have much affinity for other chemicals. The word paraffin comes from Latin: <strong>parum = little, affinis = affinity</strong>. Hence they are called paraffins.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">3. State Markovnikov's rule. Give an example. <span>▼</span></div>
+        <div class="qa-a"><strong>Markovnikov's Rule:</strong> When an unsymmetrical reagent HX adds to an unsymmetrical alkene, the <strong>H atom adds to the carbon bearing more hydrogen atoms</strong> (less substituted carbon) and the X adds to the carbon with fewer H atoms (more substituted carbon).<br/><strong>Example:</strong> CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ (2-bromopropane — major product)</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">4. What is the peroxide effect (Anti-Markovnikov)? <span>▼</span></div>
+        <div class="qa-a"><strong>Peroxide effect (Kharasch effect / Anti-Markovnikov):</strong> In the presence of peroxides (like benzoyl peroxide), HBr adds to unsymmetrical alkenes in a manner <strong>opposite to Markovnikov's rule</strong>.<br/>
+        <strong>Example:</strong> CH₃–CH=CH₂ + HBr →(benzoyl peroxide)→ CH₃–CH₂–CH₂Br (1-bromopropane)<br/>
+        <strong>Mechanism:</strong> Free radical addition (not ionic). <strong>Only HBr</strong> shows peroxide effect. HCl and HI do not.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">5. Explain Hückel's rule. Which compounds are aromatic? <span>▼</span></div>
+        <div class="qa-a"><strong>Hückel's Rule:</strong> A compound is aromatic if it is:<br/>
+        (i) Cyclic and planar (ii) Completely conjugated π system (iii) Contains <strong>(4n + 2) π electrons</strong> (n = 0, 1, 2, 3...)<br/>
+        <strong>Examples:</strong><br/>
+        • Benzene: 6 π electrons (n=1) → aromatic ✓<br/>
+        • Naphthalene: 10 π electrons (n=2) → aromatic ✓<br/>
+        • Cyclobutadiene: 4 π electrons → NOT aromatic (4n, n=1) ✗<br/>
+        • Pyridine: 6 π electrons → aromatic ✓</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">6. Distinguish between alkanes, alkenes and alkynes. <span>▼</span></div>
+        <div class="qa-a">
+          <table style="width:100%;border-collapse:collapse;font-size:.82rem;">
+            <tr style="background:#7c2d12;"><th style="padding:6px 8px;color:#fff;">Property</th><th style="padding:6px 8px;color:#fff;">Alkane</th><th style="padding:6px 8px;color:#fff;">Alkene</th><th style="padding:6px 8px;color:#fff;">Alkyne</th></tr>
+            <tr style="border-bottom:1px solid #334155;"><td style="padding:5px 8px;">Formula</td><td style="padding:5px 8px;">CₙH₂ₙ₊₂</td><td style="padding:5px 8px;">CₙH₂ₙ</td><td style="padding:5px 8px;">CₙH₂ₙ₋₂</td></tr>
+            <tr style="background:#1a2240;border-bottom:1px solid #334155;"><td style="padding:5px 8px;">Bond</td><td style="padding:5px 8px;">C–C (single)</td><td style="padding:5px 8px;">C=C (double)</td><td style="padding:5px 8px;">C≡C (triple)</td></tr>
+            <tr style="border-bottom:1px solid #334155;"><td style="padding:5px 8px;">Hybridization</td><td style="padding:5px 8px;">sp³</td><td style="padding:5px 8px;">sp²</td><td style="padding:5px 8px;">sp</td></tr>
+            <tr style="background:#1a2240;"><td style="padding:5px 8px;">Bond angle</td><td style="padding:5px 8px;">109.5°</td><td style="padding:5px 8px;">120°</td><td style="padding:5px 8px;">180°</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">7. What is Lindlar's catalyst? What is its use? <span>▼</span></div>
+        <div class="qa-a"><strong>Lindlar's catalyst:</strong> Palladium (Pd) deposited on calcium carbonate (CaCO₃) poisoned with quinoline or lead acetate. It is a <strong>partially deactivated catalyst</strong>.<br/><strong>Use:</strong> Used for partial hydrogenation of alkynes to give <strong>cis-alkenes</strong>.<br/>HC≡CH + H₂ →(Lindlar's)→ cis-CH₂=CH₂<br/>Na/liquid NH₃ gives trans-alkene.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">8. Explain the acidic nature of terminal alkynes. <span>▼</span></div>
+        <div class="qa-a">Terminal alkynes (R–C≡C–H) have an <strong>acidic C–H bond</strong> on the sp-carbon.<br/>
+        <strong>Reason:</strong> sp carbon has <strong>50% s-character</strong> (more than sp² = 33% and sp³ = 25%). Greater s-character → electrons held closer to nucleus → weaker C–H bond → more acidic.<br/>
+        <strong>Acidity order:</strong> HC≡CH > H₂C=CH₂ > CH₃–CH₃<br/>
+        HC≡CH + NaNH₂ → HC≡CNa⁻ + NH₃<br/>
+        HC≡CH + Na → HC≡CNa + ½H₂</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">9. What are ortho-para and meta directors? Give examples. <span>▼</span></div>
+        <div class="qa-a"><strong>Ortho-para directors:</strong> Groups that activate the benzene ring and direct incoming electrophile to <em>ortho</em> and <em>para</em> positions.<br/>Examples: –OH, –NH₂, –CH₃, –OCH₃, –X (halogens)<br/><br/>
+        <strong>Meta directors:</strong> Groups that deactivate the ring and direct to <em>meta</em> position.<br/>Examples: –NO₂, –COOH, –SO₃H, –CHO, –COR, –CN</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">10. What is Friedel-Crafts reaction? Give two types. <span>▼</span></div>
+        <div class="qa-a"><strong>Friedel-Crafts reaction:</strong> Introduction of an alkyl or acyl group into benzene ring using Lewis acid catalyst (anhydrous AlCl₃).<br/><br/>
+        <strong>Alkylation:</strong> C₆H₆ + RCl →(AlCl₃)→ C₆H₅R + HCl<br/>
+        C₆H₆ + CH₃Cl →(AlCl₃)→ C₆H₅CH₃ + HCl (Toluene)<br/><br/>
+        <strong>Acylation:</strong> C₆H₆ + RCOCl →(AlCl₃)→ C₆H₅COR + HCl<br/>
+        Electrophile in both = R⁺ (carbocation) or RCO⁺ (acylium ion)</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">11. Explain ozonolysis of alkenes. <span>▼</span></div>
+        <div class="qa-a"><strong>Ozonolysis:</strong> Reaction of alkenes with ozone (O₃) followed by workup to cleave the C=C double bond.<br/>
+        R–CH=CH–R' + O₃ → ozonide →(Zn/H₂O)→ RCHO + R'CHO (aldehydes)<br/>
+        R–CR'=CHR'' + O₃ →(Zn/H₂O)→ R–CO–R' + R''CHO<br/>
+        <strong>Use:</strong> To determine the position of double bond in an unknown alkene.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">12. What is the action of cold dil. KMnO₄ and hot acidic KMnO₄ on alkenes? <span>▼</span></div>
+        <div class="qa-a"><strong>Cold dil. alkaline KMnO₄ (Baeyer's reagent):</strong> Gives syn-dihydroxylation. C=C → diol (glycol).<br/>
+        CH₂=CH₂ + KMnO₄(cold,alk.) → CH₂OH–CH₂OH (ethylene glycol)<br/>
+        KMnO₄ turns from <strong>purple to brown</strong> → tests for C=C.<br/><br/>
+        <strong>Hot acidic KMnO₄:</strong> Causes oxidative cleavage of C=C bond.<br/>
+        R–CH= → RCOOH (carboxylic acid)<br/>
+        R–CR'= → R–CO–R' (ketone)<br/>
+        –CH₂– → CO₂ + H₂O</div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- end qa -->
+
+<!-- ==================== EXERCISE ==================== -->
+<div class="panel" id="tab-exercise">
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">📝</span><h2>Exercise Questions — All Answers</h2></div>
+    <div class="sec-body">
+
+      <div class="ex-card">
+        <div class="ex-head" onclick="toggleEx(this)">
+          <h3>Q. O — Action of KMnO₄ on But-2-ene</h3>
+          <span style="color:#fde68a;font-size:.8rem;">▼ Answer</span>
+        </div>
+        <div class="ex-body">
+          <strong>Reaction: CH₃–CH=CH–CH₃ (but-2-ene)</strong><br/><br/>
+          <strong>(a) Dil. alkaline KMnO₄ (cold) — Baeyer's reagent:</strong>
+          <div class="rxn">CH₃–CH=CH–CH₃ + KMnO₄(aq,cold,alk.) → CH₃–CH(OH)–CH(OH)–CH₃<br/>(butane-2,3-diol / meso-2,3-butanediol)</div>
+          Syn-dihydroxylation. KMnO₄ decolourises (purple → colourless/brown).<br/><br/>
+          <strong>(b) Acidic KMnO₄ (hot, conc.) — Oxidative cleavage:</strong>
+          <div class="rxn">CH₃–CH=CH–CH₃ + KMnO₄(acidic,hot) → 2CH₃COOH (acetic acid)</div>
+          <div class="ans-badge">Products: (a) Butane-2,3-diol | (b) Acetic acid (CH₃COOH) × 2</div>
+        </div>
+      </div>
+
+      <div class="ex-card">
+        <div class="ex-head" onclick="toggleEx(this)">
+          <h3>Q. P — Complete Reaction Sequence: HC≡CH → A → B → C</h3>
+          <span style="color:#fde68a;font-size:.8rem;">▼ Answer</span>
+        </div>
+        <div class="ex-body">
+          <div class="rxn">HC≡CH →<strong>(LiNH₂)</strong>→ A →<strong>(CH₃CH₂Cl)</strong>→ B →<strong>(HBr)</strong>→ C</div>
+          <strong>Step 1:</strong> HC≡CH + LiNH₂ → HC≡C⁻Li⁺ + NH₃ &nbsp;&nbsp;<strong>A = HC≡CLi (lithium acetylide)</strong><br/><br/>
+          <strong>Step 2:</strong> HC≡CLi + CH₃CH₂Cl → HC≡C–CH₂CH₃ + LiCl &nbsp;&nbsp;<strong>B = but-1-yne (CH₃CH₂C≡CH)</strong><br/><br/>
+          <strong>Step 3:</strong> CH₃CH₂C≡CH + HBr → CH₃CH₂CBr=CH₂ &nbsp;&nbsp;<strong>C = 2-bromobut-1-ene</strong> (Markovnikov)<br/><br/>
+          <strong>Acidic nature of B (but-1-yne = terminal alkyne):</strong><br/>
+          B is a <strong>terminal alkyne</strong> (C≡C–H). The sp carbon has 50% s-character → C–H bond is acidic. It reacts with strong bases (NaNH₂, Na) to form acetylide ions. Its pKa ≈ 25.
+          <div class="ans-badge">A = HC≡CLi | B = HC≡C–C₂H₅ | C = CH₃CH₂CBr=CH₂</div>
+        </div>
+      </div>
+
+      <div class="ex-card">
+        <div class="ex-head" onclick="toggleEx(this)">
+          <h3>Q. Q — Get Benzene from (a) Sodium benzoate (b) Phenol</h3>
+          <span style="color:#fde68a;font-size:.8rem;">▼ Answer</span>
+        </div>
+        <div class="ex-body">
+          <strong>(a) Benzene from Sodium benzoate:</strong>
+          <div class="rxn">C₆H₅COONa + NaOH →<strong>(CaO, ∆)</strong>→ C₆H₆ + Na₂CO₃<br/>(Sodium benzoate + NaOH → Benzene + Sodium carbonate)</div>
+          This is <strong>decarboxylation</strong> reaction (soda lime fusion).<br/><br/>
+          <strong>(b) Benzene from Phenol:</strong>
+          <div class="rxn">C₆H₅OH + Zn →<strong>(∆)</strong>→ C₆H₆ + ZnO<br/>(Phenol + Zinc → Benzene + Zinc oxide)</div>
+          <div class="ans-badge">Both reactions give benzene (C₆H₆)</div>
+        </div>
+      </div>
+
+      <div class="ex-card">
+        <div class="ex-head" onclick="toggleEx(this)">
+          <h3>Q. R — Products of EAS Reactions</h3>
+          <span style="color:#fde68a;font-size:.8rem;">▼ Answer</span>
+        </div>
+        <div class="ex-body">
+          <strong>(a) Chlorination of nitrobenzene:</strong>
+          <div class="rxn">C₆H₅NO₂ + Cl₂ →<strong>(AlCl₃)</strong>→ m-ClC₆H₄NO₂ + HCl<br/>(meta-chloronitrobenzene — meta director since –NO₂ is meta director)</div>
+          <strong>(b) Sulfonation of chlorobenzene:</strong>
+          <div class="rxn">C₆H₅Cl + H₂SO₄(fuming) → o-ClC₆H₄SO₃H + p-ClC₆H₄SO₃H + H₂O<br/>(ortho + para products — –Cl is ortho-para director)</div>
+          <strong>(c) Bromination of phenol:</strong>
+          <div class="rxn">C₆H₅OH + Br₂(aq) → 2,4,6-tribromophenol + 3HBr<br/>(–OH is strong ortho-para director → all three positions brominated)</div>
+          <strong>(d) Nitration of toluene:</strong>
+          <div class="rxn">C₆H₅CH₃ + HNO₃ →<strong>(H₂SO₄)</strong>→ o-CH₃C₆H₄NO₂ + p-CH₃C₆H₄NO₂ + HO<br/>(ortho-nitrotoluene + para-nitrotoluene — –CH₃ is ortho-para director)</div>
+          <div class="ans-badge">(a) meta | (b) ortho+para | (c) 2,4,6-tribromo | (d) ortho+para</div>
+        </div>
+      </div>
+
+      <div class="ex-card">
+        <div class="ex-head" onclick="toggleEx(this)">
+          <h3>Q. 3 — Main Products of Given Reactions</h3>
+          <span style="color:#fde68a;font-size:.8rem;">▼ Answer</span>
+        </div>
+        <div class="ex-body">
+          <strong>(a) CH₃–CH₂–CH₃ + O₂ →(∆)→</strong>
+          <div class="rxn">2C₃H₈ + 7O₂ → 6CO₂ + 8H₂O &nbsp;&nbsp;(complete combustion of propane)</div>
+          <strong>(b) CH₃–CH(OH)–CH₃ →(60% H₂SO₄, 373K)→</strong>
+          <div class="rxn">CH₃–CH(OH)–CH₃ →(H₂SO₄, 373K)→ CH₃–CH=CH₂ + H₂O &nbsp;&nbsp;(propene — dehydration, Zaitsev rule)</div>
+          <strong>(c) HC≡C–CH₃ + H₂ →(Pd-C/quinoline)→</strong>
+          <div class="rxn">HC≡C–CH₃ + H₂ →(Lindlar's)→ cis-CH₂=CH–CH₃ &nbsp;&nbsp;(cis-propene)</div>
+          <strong>(d) H–C–H + H₂O →(40% H₂SO₄, 1% HgSO₄)→</strong>
+          <div class="rxn">HCHO (formaldehyde) + H₂O →(H⁺)→ HCHO·H₂O (methanediol/formaldehyde hydrate)</div>
+          <div class="ans-badge">(a) CO₂+H₂O | (b) Propene | (c) cis-Propene | (d) Methanediol</div>
+        </div>
+      </div>
+
+      <div class="ex-card">
+        <div class="ex-head" onclick="toggleEx(this)">
+          <h3>Q. 4 — HBr + 2-methylpropene with benzoyl peroxide</h3>
+          <span style="color:#fde68a;font-size:.8rem;">▼ Answer</span>
+        </div>
+        <div class="ex-body">
+          <div class="rxn">CH₃–C(CH₃)=CH₂ + HBr →<strong>(benzoyl peroxide)</strong>→ CH₃–CH(CH₃)–CH₂Br</div>
+          <strong>(a) IUPAC name of product:</strong><br/>
+          Product: CH₃–CH(CH₃)–CH₂Br = <strong>1-bromo-2-methylpropane</strong><br/><br/>
+          <strong>(b) Rule governing this product:</strong><br/>
+          <strong>Anti-Markovnikov rule (Peroxide effect / Kharasch effect):</strong> In the presence of peroxides, HBr adds to alkene in anti-Markovnikov manner. The Br adds to the <strong>less substituted carbon</strong> (terminal carbon) via free radical mechanism. Free radical intermediate forms at more stable (more substituted) carbon.
+          <div class="ans-badge">Product: 1-bromo-2-methylpropane | Rule: Anti-Markovnikov (Peroxide effect)</div>
+        </div>
+      </div>
+
+      <div class="ex-card">
+        <div class="ex-head" onclick="toggleEx(this)">
+          <h3>Q. 5 — Identify A, B, C: CH₃–CH=CH₂ → Br₂/CCl₄ → A → Zn → B → dil.alk.KMnO₄ → C</h3>
+          <span style="color:#fde68a;font-size:.8rem;">▼ Answer</span>
+        </div>
+        <div class="ex-body">
+          <div class="rxn">CH₃–CH=CH₂ →<strong>(Br₂/CCl₄, room temp)</strong>→ A →<strong>(Zn)</strong>→ B →<strong>(dil.alk.KMnO₄)</strong>→ C</div>
+          <strong>A:</strong> CH₃–CH=CH₂ + Br₂ → CH₃–CHBr–CH₂Br &nbsp;&nbsp;<strong>A = 1,2-dibromopropane</strong><br/><br/>
+          <strong>B:</strong> CH₃–CHBr–CH₂Br + Zn → CH₃–CH=CH₂ + ZnBr₂ &nbsp;&nbsp;<strong>B = propene (CH₃CH=CH₂)</strong><br/>
+          (Dehalogenation — Zn removes vicinal dibromide)<br/><br/>
+          <strong>C:</strong> CH₃–CH=CH₂ + dil.alk.KMnO₄ → CH₃–CH(OH)–CH₂OH &nbsp;&nbsp;<strong>C = propane-1,2-diol</strong><br/>
+          (syn-dihydroxylation)
+          <div class="ans-badge">A = 1,2-dibromopropane | B = Propene | C = Propane-1,2-diol</div>
+        </div>
+      </div>
+
+      <div class="ex-card">
+        <div class="ex-head" onclick="toggleEx(this)">
+          <h3>Q. 6 — Identify whether Aromatic or Not (4 compounds)</h3>
+          <span style="color:#fde68a;font-size:.8rem;">▼ Answer</span>
+        </div>
+        <div class="ex-body">
+          Using Hückel's rule: Aromatic = cyclic, planar, conjugated, (4n+2) π electrons<br/><br/>
+          <strong>A. Cyclobutadiene (4-membered ring, 2 double bonds):</strong><br/>
+          π electrons = 4 → 4n (n=1) → <strong>NOT aromatic (antiaromatic)</strong><br/><br/>
+          <strong>B. Butadiene (CH₂=CH–CH=CH₂, open chain):</strong><br/>
+          Not cyclic → <strong>NOT aromatic</strong><br/><br/>
+          <strong>C. Cyclopentadiene (5-membered ring, 2 double bonds):</strong><br/>
+          π electrons = 4 → 4n → <strong>NOT aromatic</strong>. BUT cyclopentadienyl anion (C₅H₅⁻) has 6 π electrons → aromatic.<br/><br/>
+          <strong>D. Pyridine (6-membered ring with N, 3 double bonds):</strong><br/>
+          π electrons = 6 → (4n+2, n=1) → cyclic, planar, conjugated → <strong>AROMATIC ✓</strong>
+          <div class="ans-badge">A: Not aromatic | B: Not aromatic | C: Not aromatic | D: Aromatic (Pyridine)</div>
+        </div>
+      </div>
+
+      <div class="ex-card">
+        <div class="ex-head" onclick="toggleEx(this)">
+          <h3>Q. 7 — Two Reagents for Acylation of Benzene</h3>
+          <span style="color:#fde68a;font-size:.8rem;">▼ Answer</span>
+        </div>
+        <div class="ex-body">
+          Acylation = introduction of acyl group (R–CO–) into benzene ring (Friedel-Crafts acylation).<br/><br/>
+          <strong>Two reagents used:</strong>
+          <ul style="padding-left:16px;margin-top:6px;">
+            <li><strong>(1) Acyl chloride (RCOCl)</strong> — e.g., CH₃COCl (acetyl chloride)</li>
+            <li><strong>(2) Acid anhydride (R–CO–O–CO–R)</strong> — e.g., (CH₃CO)₂O (acetic anhydride)</li>
+          </ul>
+          Both reactions require <strong>anhydrous AlCl₃</strong> as Lewis acid catalyst.
+          <div class="ans-badge">Acyl chloride (RCOCl) and Acid anhydride (RCOOCOR) — both with AlCl₃</div>
+        </div>
+      </div>
+
+      <div class="ex-card">
+        <div class="ex-head" onclick="toggleEx(this)">
+          <h3>Q. 8 — Friedel-Crafts Alkylation: Benzene + CH₃Cl / AlCl₃</h3>
+          <span style="color:#fde68a;font-size:.8rem;">▼ Answer</span>
+        </div>
+        <div class="ex-body">
+          <div class="rxn">C₆H₆ + CH₃Cl →<strong>(anhydrous AlCl₃)</strong>→ C₆H₅CH₃ + HCl<br/>(benzene + chloromethane → toluene + hydrogen chloride)</div>
+          <strong>A. Name of reaction:</strong><br/>
+          <strong>Friedel-Crafts Alkylation</strong><br/><br/>
+          <strong>B. Electrophile in the reaction:</strong><br/>
+          The electrophile is <strong>CH₃⁺ (methyl carbocation)</strong><br/><br/>
+          <strong>C. How is electrophile generated:</strong><br/>
+          CH₃Cl + AlCl₃ → CH₃⁺ + AlCl₄⁻<br/>
+          AlCl₃ (Lewis acid) accepts a lone pair from Cl of CH₃Cl → forms CH₃⁺ carbocation (electrophile) and AlCl₄⁻.
+          <div class="ans-badge">Reaction: Friedel-Crafts Alkylation | Electrophile: CH₃⁺ | Generated by: CH₃Cl + AlCl₃ → CH₃⁺ + AlCl₄⁻</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- end exercise -->
+
+<script>
+function showTab(id,el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  el.classList.add('active');
+}
+function toggleQA(el){
+  const ans=el.nextElementSibling;
+  const ic=el.querySelector('span');
+  const isOpen=ans.classList.contains('open');
+  ans.classList.toggle('open',!isOpen);
+  ic.textContent=isOpen?'▼':'▲';
+}
+function toggleEx(el){
+  const body=el.nextElementSibling;
+  const ic=el.querySelector('span');
+  const isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  ic.textContent=isOpen?'▼ Answer':'▲ Hide';
+}
+</script>
+</body>
+</html>
