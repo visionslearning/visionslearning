@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Class 11 Chemistry Ch 7 — Modern Periodic Table | Visions Classes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;}
+.hero{background:linear-gradient(135deg,#1a0533,#4a148c,#1565c0);padding:22px 16px 16px;text-align:center;border-bottom:3px solid #f59e0b;}
+.chip{display:inline-block;background:#f59e0b;color:#1a0a00;font-size:.68rem;font-weight:900;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.hero h1{font-size:1.4rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.hero p{font-size:.82rem;color:#c4b5fd;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#c4b5fd;padding:7px 14px;border-radius:8px;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:10px;}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px;}
+.hero-meta span{background:rgba(255,255,255,.12);color:#e2e8f0;font-size:.72rem;font-weight:800;padding:4px 12px;border-radius:12px;}
+
+.tabs{display:flex;overflow-x:auto;background:#1e1b4b;border-bottom:2px solid #4c1d95;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex-shrink:0;padding:11px 18px;font-size:.8rem;font-weight:800;color:#a5b4fc;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;}
+.tab.active{color:#f59e0b;border-bottom-color:#f59e0b;background:rgba(245,158,11,.08);}
+
+.panel{display:none;max-width:900px;margin:0 auto;padding:16px 14px 60px;}
+.panel.active{display:block;}
+
+.sec{background:#1e293b;border-radius:14px;margin-bottom:16px;overflow:hidden;border:1px solid #334155;}
+.sec-head{background:linear-gradient(135deg,#4a148c,#1565c0);padding:13px 18px;display:flex;align-items:center;gap:10px;}
+.sec-head h2{font-size:.98rem;font-weight:900;color:#fff;}
+.sec-icon{font-size:1.3rem;}
+.sec-body{padding:15px 18px;}
+
+.defn{background:#0d1b2e;border-left:4px solid #7c3aed;border-radius:0 10px 10px 0;padding:11px 14px;margin:8px 0;font-size:.87rem;line-height:1.65;color:#c4b5fd;}
+.defn strong{color:#f59e0b;}
+.formula-box{background:linear-gradient(135deg,#1e1b4b,#1e3a5f);border:1px solid #4c1d95;border-radius:10px;padding:11px 16px;margin:10px 0;text-align:center;}
+.formula{font-family:monospace;font-size:1rem;color:#7dd3fc;font-weight:900;}
+.formula-label{font-size:.72rem;color:#94a3b8;margin-top:4px;}
+.key-point{background:#1a2744;border-left:4px solid #f59e0b;padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0;font-size:.86rem;line-height:1.6;color:#fde68a;}
+.key-point strong{color:#fff;}
+.note{background:#1a2e1a;border-left:4px solid #22c55e;padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0;font-size:.84rem;color:#bbf7d0;}
+.warn{background:#2d1515;border-left:4px solid #ef4444;padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0;font-size:.84rem;color:#fca5a5;}
+
+ul.pts{padding-left:18px;margin:7px 0;}
+ul.pts li{margin-bottom:5px;font-size:.86rem;line-height:1.6;color:#cbd5e1;}
+ul.pts li strong{color:#a78bfa;}
+
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.83rem;}
+.tbl th{background:#4a148c;color:#fff;padding:9px 12px;text-align:left;}
+.tbl td{padding:8px 12px;border-bottom:1px solid #334155;vertical-align:top;}
+.tbl tr:nth-child(even) td{background:#1a2240;}
+.tbl td.hi{background:#14532d;color:#86efac;font-weight:700;}
+.tbl td.imp{color:#fbbf24;font-weight:700;}
+
+.qa-item{background:#0f172a;border-radius:10px;margin-bottom:9px;overflow:hidden;border:1px solid #334155;}
+.qa-q{padding:12px 14px;cursor:pointer;font-size:.88rem;font-weight:700;color:#e2e8f0;display:flex;justify-content:space-between;gap:8px;}
+.qa-q:hover{background:#1e293b;}
+.qa-a{display:none;padding:12px 14px;background:#0d1b2e;border-top:1px solid #334155;font-size:.85rem;line-height:1.7;color:#cbd5e1;}
+.qa-a.open{display:block;}
+.qa-a strong{color:#a78bfa;}
+.qa-a ul{padding-left:16px;margin:4px 0;}
+.qa-a li{margin-bottom:4px;}
+
+.mcq-card{background:#0f172a;border-radius:10px;margin-bottom:9px;overflow:hidden;border:1px solid #334155;}
+.mcq-head{padding:11px 14px;cursor:pointer;font-size:.87rem;font-weight:700;color:#e2e8f0;display:flex;justify-content:space-between;gap:8px;}
+.mcq-head:hover{background:#1e293b;}
+.mcq-body{display:none;padding:11px 14px;background:#0d1b2e;border-top:1px solid #334155;font-size:.84rem;}
+.mcq-body.open{display:block;}
+.mcq-opts{list-style:none;padding:0;margin:6px 0;}
+.mcq-opts li{padding:5px 10px;border-radius:6px;margin-bottom:3px;border:1px solid #334155;font-size:.83rem;}
+.mcq-opts li.ok{background:#14532d;color:#86efac;font-weight:700;border-color:#22c55e;}
+.mcq-opts li.ok::before{content:"✓ ";}
+.ans-badge{display:inline-block;background:#f59e0b;color:#1a0a00;border-radius:6px;padding:3px 12px;font-size:.8rem;font-weight:900;margin-top:6px;}
+
+.diag-wrap{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px;margin:12px 0;text-align:center;}
+.diag-title{font-size:.74rem;font-weight:800;color:#a5b4fc;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <a href="notes-class11.html" class="back-btn">← Class 11 Notes</a>
+  <div class="chip">Class 11 · Chemistry · Chapter 7</div>
+  <h1>⚛️ Modern Periodic Table</h1>
+  <p>Maharashtra Board | Complete Notes · Diagrams · Q&amp;A · Exercise Answers</p>
+  <div class="hero-meta">
+    <span>📖 Notes</span><span>📊 Diagrams</span><span>❓ Q&amp;A</span><span>📝 Exercise</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('notes',this)">📖 Notes</div>
+  <div class="tab" onclick="showTab('diagrams',this)">📊 Diagrams</div>
+  <div class="tab" onclick="showTab('qa',this)">❓ Q&amp;A</div>
+  <div class="tab" onclick="showTab('exercise',this)">📝 Exercise</div>
+</div>
+
+<!-- ==================== NOTES ==================== -->
+<div class="panel active" id="tab-notes">
+
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">📜</span><h2>7.1 Introduction &amp; History</h2></div>
+    <div class="sec-body">
+      <div class="key-point"><strong>Early Classification (early 19th century):</strong> ~30 elements classified as metals, nonmetals and metalloids based on physical properties.</div>
+      <div class="key-point"><strong>Dobereiner's Triads:</strong> Groups of 3 elements with similar properties. Atomic mass of middle element ≈ average of first and third.<br/>Example: Li (7), Na (23), K (39) → Na ≈ (7+39)/2 = 23 ✓</div>
+      <div class="key-point"><strong>Newlands' Law of Octaves:</strong> When elements arranged in increasing atomic mass, every 8th element has similar properties to the first (like musical octaves). Valid only up to Ca.</div>
+      <div class="defn"><strong>Mendeleev's Periodic Law (1869):</strong> "The physical and chemical properties of elements are a periodic function of their <strong>atomic masses</strong>."</div>
+      <div class="key-point">
+        <ul class="pts">
+          <li>Mendeleev arranged <strong>63 elements</strong> in increasing order of atomic mass</li>
+          <li>Left <strong>gaps</strong> for undiscovered elements — predicted their properties</li>
+          <li>Elements in same group had <strong>similar properties</strong></li>
+          <li>Inert gases added later in a <strong>separate group</strong></li>
+        </ul>
+      </div>
+      <div class="defn"><strong>Henry Moseley's Work (1913):</strong> X-ray spectroscopic study showed frequency of X-rays ∝ <strong>atomic number Z</strong>, not atomic mass. So atomic number (Z = proton number) is more fundamental.</div>
+      <div class="defn"><strong>Modern Periodic Law:</strong> "The physical and chemical properties of elements are a periodic function of their <strong>atomic numbers</strong>."</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">📋</span><h2>7.2 Structure of Modern Periodic Table</h2></div>
+    <div class="sec-body">
+      <div class="formula-box">
+        <div class="formula">118 elements · 7 Periods (horizontal rows) · 18 Groups (vertical columns)</div>
+        <div class="formula-label">Periods = rows | Groups = columns</div>
+      </div>
+      <table class="tbl">
+        <tr><th>Period</th><th>Elements</th><th>Shells filled</th></tr>
+        <tr><td>1</td><td>2</td><td>n=1 (K shell)</td></tr>
+        <tr><td>2</td><td>8</td><td>n=2 (L shell)</td></tr>
+        <tr><td>3</td><td>8</td><td>n=3 (M shell)</td></tr>
+        <tr><td>4</td><td>18</td><td>n=4 (N shell)</td></tr>
+        <tr><td>5</td><td>18</td><td>n=5 (O shell)</td></tr>
+        <tr><td>6</td><td>32</td><td>n=6 (P shell) + lanthanides</td></tr>
+        <tr><td>7</td><td>32</td><td>n=7 (Q shell) + actinides</td></tr>
+      </table>
+      <div class="key-point"><strong>Periods:</strong> New period starts when new shell begins filling. Period number = number of electron shells.</div>
+      <div class="key-point"><strong>Groups:</strong> Elements in same group have same valence shell electronic configuration → similar chemical properties.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">🧱</span><h2>7.3 Blocks of the Periodic Table</h2></div>
+    <div class="sec-body">
+      <table class="tbl">
+        <tr><th>Block</th><th>Subshell being filled</th><th>Groups</th><th>Examples</th></tr>
+        <tr><td class="imp">s-block</td><td>s subshell (1–2 electrons)</td><td>1, 2</td><td>Li, Na, K (Group 1); Mg, Ca (Group 2)</td></tr>
+        <tr><td class="imp">p-block</td><td>p subshell (1–6 electrons)</td><td>13 to 18</td><td>B, C, N, O, F, Ne</td></tr>
+        <tr><td class="imp">d-block</td><td>d subshell (1–10 electrons)</td><td>3 to 12</td><td>Fe, Cu, Zn (Transition elements)</td></tr>
+        <tr><td class="imp">f-block</td><td>f subshell (1–14 electrons)</td><td>Placed at bottom</td><td>Lanthanides (58–71), Actinides (90–103)</td></tr>
+      </table>
+      <div class="note">Lanthanides and Actinides are placed at the <strong>bottom</strong> of the periodic table (not right/left/middle).</div>
+      <div class="key-point"><strong>s-block elements:</strong> Group 1 (Alkali metals — ns¹) and Group 2 (Alkaline earth metals — ns²). Highly reactive metals.</div>
+      <div class="key-point"><strong>p-block elements:</strong> Groups 13–18. Includes metals, nonmetals, metalloids. Group 17 = Halogens (ns²np⁵). Group 18 = Noble gases (ns²np⁶).</div>
+      <div class="key-point"><strong>d-block = Transition metals:</strong> Groups 3–12. Variable valency, colored compounds, catalytic properties.</div>
+      <div class="key-point"><strong>f-block = Inner transition metals:</strong> Lanthanides (Ce to Lu) and Actinides (Th to Lr). Placed at bottom.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">📏</span><h2>7.4 Atomic Size (Atomic Radius)</h2></div>
+    <div class="sec-body">
+      <div class="defn"><strong>Atomic Radius:</strong> Half the distance between nuclei of two adjacent atoms of the same element.</div>
+      <div class="formula-box">
+        <div class="formula">Down a Group → Atomic size INCREASES</div>
+        <div class="formula-label">New shell added → more electron shells → larger size<br/>Example: Li &lt; Na &lt; K &lt; Rb &lt; Cs</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula">Across a Period (left → right) → Atomic size DECREASES</div>
+        <div class="formula-label">Same shell, increasing nuclear charge (Z) → more attraction → smaller size<br/>Example: Na &gt; Mg &gt; Al &gt; Si &gt; P &gt; S &gt; Cl &gt; Ar</div>
+      </div>
+      <div class="defn"><strong>Ionic Radius:</strong> Size of an ion. Cations (positive ions) are <strong>smaller</strong> than parent atom. Anions (negative ions) are <strong>larger</strong> than parent atom.</div>
+      <div class="key-point">
+        <ul class="pts">
+          <li>Fe²⁺ &gt; Fe³⁺ (losing more electrons → smaller)</li>
+          <li>Ca²⁺ &gt; Mg²⁺ (Ca is below Mg in group)</li>
+          <li>Li⁺ &lt; K⁺ (K has more shells)</li>
+          <li>N³⁻ &gt; F⁻ (N has fewer protons, more electrons)</li>
+        </ul>
+      </div>
+      <div class="defn"><strong>Isoelectronic species:</strong> Ions/atoms with same number of electrons. Size decreases as nuclear charge increases.<br/>Example: Na⁺, Mg²⁺, Al³⁺, Ne — all have 10 electrons but Na⁺ largest (least Z), Al³⁺ smallest (most Z)</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">⚡</span><h2>7.5 Ionization Enthalpy (IE)</h2></div>
+    <div class="sec-body">
+      <div class="defn"><strong>Ionization Enthalpy:</strong> Energy required to remove the most loosely bound electron from an isolated gaseous atom in ground state.<br/>M(g) → M⁺(g) + e⁻ &nbsp;&nbsp; ΔH = IE₁ (1st ionization enthalpy)</div>
+      <div class="key-point"><strong>Factors affecting IE:</strong>
+        <ul class="pts">
+          <li><strong>Nuclear charge (Z):</strong> More Z → more IE (stronger hold on electrons)</li>
+          <li><strong>Atomic size:</strong> Larger atom → less IE (electrons farther from nucleus)</li>
+          <li><strong>Shielding effect:</strong> More inner shells → more shielding → less IE</li>
+          <li><strong>Penetration:</strong> s &gt; p &gt; d &gt; f (more penetration → more IE)</li>
+          <li><strong>Electronic configuration:</strong> Half-filled and completely filled orbitals have extra stability → higher IE</li>
+        </ul>
+      </div>
+      <div class="formula-box">
+        <div class="formula">Down a Group → IE DECREASES</div>
+        <div class="formula-label">Atomic size increases + more shielding → easier to remove electron</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula">Across a Period (left → right) → IE generally INCREASES</div>
+        <div class="formula-label">Atomic size decreases + more nuclear charge → harder to remove electron</div>
+      </div>
+      <div class="key-point">
+        <strong>Exceptions across period:</strong>
+        <ul class="pts">
+          <li>IE(Be) &gt; IE(B) — Be has stable filled 2s² subshell</li>
+          <li>IE(N) &gt; IE(O) — N has stable half-filled 2p³ configuration</li>
+          <li><strong>Alkali metals</strong> have lowest IE (Group 1 — large size, one outer electron)</li>
+          <li><strong>Noble gases</strong> have highest IE (completely filled shells — extremely stable)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">🔋</span><h2>7.6 Electron Affinity (Electron Gain Enthalpy)</h2></div>
+    <div class="sec-body">
+      <div class="defn"><strong>Electron Affinity:</strong> Energy released (or absorbed) when an electron is added to an isolated gaseous atom.<br/>X(g) + e⁻ → X⁻(g) + Energy</div>
+      <div class="formula-box">
+        <div class="formula">Across Period → EA generally INCREASES (more negative)</div>
+        <div class="formula-label">Smaller atoms attract electrons more strongly</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula">Down Group → EA DECREASES</div>
+        <div class="formula-label">Larger atoms — less attraction for extra electron</div>
+      </div>
+      <div class="key-point"><strong>Important exceptions:</strong>
+        <ul class="pts">
+          <li><strong>Cl has higher EA than F</strong> — F is very small, 2p orbitals crowded → added electron faces more repulsion. Cl has larger 3p orbitals → less repulsion.</li>
+          <li><strong>Noble gases</strong> have zero or positive electron affinity (fully filled — no tendency to gain electrons)</li>
+          <li>N, Be, Mg have low/zero EA due to stable configurations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">🔗</span><h2>7.7 Electronegativity</h2></div>
+    <div class="sec-body">
+      <div class="defn"><strong>Electronegativity:</strong> The ability of a bonded atom to attract the shared pair of electrons towards itself.</div>
+      <div class="formula-box">
+        <div class="formula">Across Period (left→right) → Electronegativity INCREASES</div>
+        <div class="formula-label">F is the most electronegative element (EN = 4.0 on Pauling scale)</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula">Down Group → Electronegativity DECREASES</div>
+        <div class="formula-label">Atomic size increases → less pull on shared electrons</div>
+      </div>
+      <div class="key-point"><strong>Order: F &gt; O &gt; N &gt; Cl &gt; Br &gt; I &gt; S &gt; C &gt; H</strong></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">🏗️</span><h2>7.8 Metallic Character &amp; Oxides</h2></div>
+    <div class="sec-body">
+      <div class="key-point"><strong>Metallic character:</strong>
+        <ul class="pts">
+          <li>Down group → <strong>increases</strong> (easier to lose electrons)</li>
+          <li>Across period → <strong>decreases</strong> (harder to lose electrons)</li>
+        </ul>
+      </div>
+      <table class="tbl">
+        <tr><th>Oxide type</th><th>Nature</th><th>Examples</th></tr>
+        <tr><td><strong>Basic oxide</strong></td><td>Formed by metals. Reacts with acid.</td><td>Li₂O, Na₂O, MgO (most basic = Li₂O)</td></tr>
+        <tr><td><strong>Acidic oxide</strong></td><td>Formed by nonmetals. Reacts with base.</td><td>CO₂, SO₃, P₄O₁₀ (most acidic = CO₂ among given)</td></tr>
+        <tr><td><strong>Amphoteric oxide</strong></td><td>Reacts with both acid and base.</td><td>Al₂O₃, ZnO, SnO</td></tr>
+        <tr><td><strong>Neutral oxide</strong></td><td>Reacts with neither acid nor base.</td><td>NO, CO, N₂O</td></tr>
+      </table>
+      <div class="note">Among Li₂O, CO₂, B₂O₃: Most basic = <strong>Li₂O</strong> | Most acidic = <strong>CO₂</strong> | Amphoteric = <strong>Al₂O₃ or ZnO</strong></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">📋</span><h2>Quick Revision — Trends Summary</h2></div>
+    <div class="sec-body">
+      <table class="tbl">
+        <tr><th>Property</th><th>Down the Group</th><th>Across Period (→)</th></tr>
+        <tr><td><strong>Atomic size</strong></td><td class="hi">Increases ↑</td><td class="warn" style="color:#fca5a5;">Decreases ↓</td></tr>
+        <tr><td><strong>Ionization enthalpy</strong></td><td class="warn" style="color:#fca5a5;">Decreases ↓</td><td class="hi">Increases ↑ (generally)</td></tr>
+        <tr><td><strong>Electron affinity</strong></td><td class="warn" style="color:#fca5a5;">Decreases ↓</td><td class="hi">Increases ↑ (generally)</td></tr>
+        <tr><td><strong>Electronegativity</strong></td><td class="warn" style="color:#fca5a5;">Decreases ↓</td><td class="hi">Increases ↑</td></tr>
+        <tr><td><strong>Metallic character</strong></td><td class="hi">Increases ↑</td><td class="warn" style="color:#fca5a5;">Decreases ↓</td></tr>
+        <tr><td><strong>Non-metallic character</strong></td><td class="warn" style="color:#fca5a5;">Decreases ↓</td><td class="hi">Increases ↑</td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== DIAGRAMS ==================== -->
+<div class="panel" id="tab-diagrams">
+
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">📊</span><h2>Diagram 1 — Blocks of the Periodic Table</h2></div>
+    <div class="sec-body">
+      <div class="diag-wrap">
+        <div class="diag-title">s, p, d, f Blocks in the Modern Periodic Table</div>
+        <svg viewBox="0 0 540 220" style="width:100%;max-width:540px;">
+          <rect x="0" y="0" width="540" height="220" fill="#0f172a" rx="8"/>
+          <!-- s-block -->
+          <rect x="10" y="30" width="60" height="140" rx="4" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="40" y="98" fill="#7dd3fc" font-size="13" text-anchor="middle" font-weight="bold">s</text>
+          <text x="40" y="112" fill="#7dd3fc" font-size="11" text-anchor="middle">block</text>
+          <text x="40" y="128" fill="#93c5fd" font-size="9" text-anchor="middle">Groups</text>
+          <text x="40" y="140" fill="#93c5fd" font-size="9" text-anchor="middle">1 &amp; 2</text>
+          <!-- p-block -->
+          <rect x="420" y="30" width="110" height="140" rx="4" fill="#1a2e00" stroke="#22c55e" stroke-width="1.5"/>
+          <text x="475" y="98" fill="#86efac" font-size="13" text-anchor="middle" font-weight="bold">p</text>
+          <text x="475" y="112" fill="#86efac" font-size="11" text-anchor="middle">block</text>
+          <text x="475" y="128" fill="#86efac" font-size="9" text-anchor="middle">Groups</text>
+          <text x="475" y="140" fill="#86efac" font-size="9" text-anchor="middle">13 to 18</text>
+          <!-- d-block -->
+          <rect x="80" y="60" width="330" height="110" rx="4" fill="#2d1515" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="245" y="112" fill="#fbbf24" font-size="13" text-anchor="middle" font-weight="bold">d block</text>
+          <text x="245" y="128" fill="#fde68a" font-size="10" text-anchor="middle">Groups 3 to 12 (Transition metals)</text>
+          <!-- f-block -->
+          <rect x="80" y="185" width="440" height="28" rx="4" fill="#1a0a00" stroke="#c2410c" stroke-width="1.5"/>
+          <text x="300" y="202" fill="#fb923c" font-size="11" text-anchor="middle" font-weight="bold">f block — Lanthanides &amp; Actinides (placed at bottom)</text>
+          <!-- Period label -->
+          <text x="10" y="22" fill="#94a3b8" font-size="9">P</text>
+          <text x="10" y="32" fill="#94a3b8" font-size="9">e</text>
+          <text x="10" y="42" fill="#94a3b8" font-size="9">r</text>
+          <text x="10" y="52" fill="#94a3b8" font-size="9">i</text>
+          <text x="10" y="62" fill="#94a3b8" font-size="9">o</text>
+          <text x="10" y="72" fill="#94a3b8" font-size="9">d</text>
+          <text x="10" y="82" fill="#94a3b8" font-size="9">s</text>
+          <!-- Group arrow -->
+          <text x="80" y="20" fill="#94a3b8" font-size="9">Groups →</text>
+          <line x1="80" y1="22" x2="530" y2="22" stroke="#94a3b8" stroke-width="1" marker-end="url(#arr)"/>
+          <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#94a3b8"/></marker></defs>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">📊</span><h2>Diagram 2 — Periodic Trends</h2></div>
+    <div class="sec-body">
+      <div class="diag-wrap">
+        <div class="diag-title">Trends in Atomic Size, IE and EN across Period and down Group</div>
+        <svg viewBox="0 0 500 260" style="width:100%;max-width:500px;">
+          <rect x="0" y="0" width="500" height="260" fill="#0f172a" rx="8"/>
+          <!-- Period (across row) -->
+          <text x="250" y="20" fill="#f59e0b" font-size="11" text-anchor="middle" font-weight="bold">ACROSS A PERIOD (left → right)</text>
+          <rect x="30" y="30" width="440" height="50" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <!-- Atomic size arrow across -->
+          <text x="40" y="50" fill="#60a5fa" font-size="10">Atomic size</text>
+          <line x1="140" y1="48" x2="460" y2="48" stroke="#ef4444" stroke-width="2"/>
+          <text x="460" y="45" fill="#ef4444" font-size="11">↓</text>
+          <text x="410" y="62" fill="#ef4444" font-size="9">Decreases</text>
+          <!-- IE arrow across -->
+          <text x="40" y="72" fill="#a78bfa" font-size="10">IE / EN</text>
+          <line x1="140" y1="70" x2="460" y2="70" stroke="#22c55e" stroke-width="2"/>
+          <text x="455" y="67" fill="#22c55e" font-size="11">↑</text>
+          <text x="400" y="82" fill="#22c55e" font-size="9">Increases →</text>
+
+          <!-- Group (down column) -->
+          <text x="250" y="110" fill="#f59e0b" font-size="11" text-anchor="middle" font-weight="bold">DOWN A GROUP (top → bottom)</text>
+          <rect x="30" y="120" width="440" height="80" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <!-- Atomic size down -->
+          <text x="50" y="145" fill="#60a5fa" font-size="10">Atomic size</text>
+          <line x1="150" y1="143" x2="150" y2="190" stroke="#22c55e" stroke-width="2"/>
+          <text x="145" y="200" fill="#22c55e" font-size="11">↓</text>
+          <text x="130" y="215" fill="#22c55e" font-size="9">Increases</text>
+          <!-- IE down -->
+          <text x="240" y="145" fill="#a78bfa" font-size="10">IE / EA / EN</text>
+          <line x1="280" y1="143" x2="280" y2="190" stroke="#ef4444" stroke-width="2"/>
+          <text x="275" y="200" fill="#ef4444" font-size="11">↓</text>
+          <text x="260" y="215" fill="#ef4444" font-size="9">Decreases</text>
+          <!-- Metallic char down -->
+          <text x="360" y="145" fill="#fbbf24" font-size="10">Metallic char.</text>
+          <line x1="390" y1="143" x2="390" y2="190" stroke="#22c55e" stroke-width="2"/>
+          <text x="385" y="200" fill="#22c55e" font-size="11">↓</text>
+          <text x="370" y="215" fill="#22c55e" font-size="9">Increases</text>
+
+          <!-- Summary boxes -->
+          <rect x="30" y="232" width="130" height="22" rx="4" fill="#14532d"/>
+          <text x="95" y="247" fill="#86efac" font-size="9" text-anchor="middle">F = most electronegative</text>
+          <rect x="175" y="232" width="130" height="22" rx="4" fill="#1e3a5f"/>
+          <text x="240" y="247" fill="#7dd3fc" font-size="9" text-anchor="middle">Cs = largest atom</text>
+          <rect x="320" y="232" width="150" height="22" rx="4" fill="#2d1515"/>
+          <text x="395" y="247" fill="#fca5a5" font-size="9" text-anchor="middle">Noble gases — highest IE</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== Q&A ==================== -->
+<div class="panel" id="tab-qa">
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">❓</span><h2>Important Questions &amp; Answers</h2></div>
+    <div class="sec-body">
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">1. State Modern Periodic Law. How is it different from Mendeleev's law? <span>▼</span></div>
+        <div class="qa-a"><strong>Modern Periodic Law:</strong> "The physical and chemical properties of elements are a periodic function of their <strong>atomic numbers</strong>."<br/><br/>
+        <strong>Mendeleev's law:</strong> Used atomic mass as the basis.<br/>
+        <strong>Modern law:</strong> Uses atomic number (Z = proton number) as the basis. Henry Moseley (1913) proved atomic number is more fundamental than atomic mass.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">2. What are s, p, d and f blocks? Give examples of each. <span>▼</span></div>
+        <div class="qa-a">
+          <ul>
+            <li><strong>s-block:</strong> Groups 1 &amp; 2. Last electron enters s-subshell. Alkali metals (ns¹) and Alkaline earth metals (ns²). Ex: Na, Ca</li>
+            <li><strong>p-block:</strong> Groups 13–18. Last electron enters p-subshell. Ex: B, C, N, O, F, Ne. Halogens (ns²np⁵) in Group 17.</li>
+            <li><strong>d-block:</strong> Groups 3–12. Transition metals. Ex: Fe, Cu, Zn</li>
+            <li><strong>f-block:</strong> Lanthanides and Actinides. Placed at bottom of periodic table.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">3. How does atomic size vary in a group and across a period? Give examples. <span>▼</span></div>
+        <div class="qa-a">
+          <strong>Down a group:</strong> Atomic size <strong>increases</strong> because new electron shells are added with each period, increasing the distance from nucleus.<br/>
+          Example: Li &lt; Na &lt; K &lt; Rb &lt; Cs<br/><br/>
+          <strong>Across a period (left to right):</strong> Atomic size <strong>decreases</strong> because nuclear charge (Z) increases while electrons are added in the same shell → greater attraction pulls electrons closer.<br/>
+          Example: Na &gt; Mg &gt; Al &gt; Si &gt; P &gt; S &gt; Cl &gt; Ar
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">4. Define ionization enthalpy. What are the factors affecting it? <span>▼</span></div>
+        <div class="qa-a">
+          <strong>Ionization enthalpy (IE):</strong> Energy required to remove the most loosely bound electron from an isolated gaseous atom in its ground state.<br/><br/>
+          <strong>Factors affecting IE:</strong>
+          <ul>
+            <li><strong>Nuclear charge:</strong> More Z → more IE</li>
+            <li><strong>Atomic size:</strong> Larger atom → less IE</li>
+            <li><strong>Shielding effect:</strong> More inner electrons → more shielding → less IE</li>
+            <li><strong>Penetration of orbitals:</strong> s > p > d > f</li>
+            <li><strong>Electronic configuration:</strong> Half-filled (N) and completely filled (Be) orbitals are extra stable → higher IE than expected</li>
+          </ul>
+          <strong>Trend:</strong> Decreases down group | Generally increases across period
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">5. Why do alkali metals have low ionization enthalpies? <span>▼</span></div>
+        <div class="qa-a">Alkali metals (Group 1) have low ionization enthalpies because:
+          <ul>
+            <li>They have only <strong>one valence electron</strong> in outermost shell</li>
+            <li>They have <strong>large atomic size</strong> — outermost electron is far from nucleus</li>
+            <li>High <strong>shielding effect</strong> from inner electrons reduces effective nuclear charge</li>
+            <li>Therefore the outermost electron is loosely held and easily removed</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">6. Why do noble gases have exceptionally high ionization enthalpies? <span>▼</span></div>
+        <div class="qa-a">Noble gases (Group 18) have the highest ionization enthalpies because:
+          <ul>
+            <li>They have <strong>completely filled</strong> outermost shells (ns²np⁶)</li>
+            <li>This is an extremely stable configuration</li>
+            <li>High nuclear charge and small size in each period</li>
+            <li>Electrons are very tightly held → very difficult to remove</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">7. Why does fluorine have less electron affinity than chlorine? <span>▼</span></div>
+        <div class="qa-a">Although F is more electronegative, its electron affinity is <strong>less than Cl</strong> because:
+          <ul>
+            <li>F has a very <strong>small atomic size</strong></li>
+            <li>The 2p orbitals of F are very compact and crowded</li>
+            <li>When an extra electron is added, it faces <strong>greater electron-electron repulsion</strong> in the small 2p orbital</li>
+            <li>Cl has larger 3p orbitals with <strong>less repulsion</strong>, so it accommodates the extra electron more easily</li>
+            <li>Therefore Cl has higher electron affinity than F</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">8. Why do noble gases possess relatively large atomic size? <span>▼</span></div>
+        <div class="qa-a">Noble gases have relatively large atomic size compared to the preceding halogen in the same period because:
+          <ul>
+            <li>Noble gases have <strong>van der Waals radius</strong> (non-bonded radius), which is larger than the covalent radius used for other elements</li>
+            <li>Noble gases don't form bonds, so their atomic radius is measured differently</li>
+            <li>The comparison with other elements in same period is not exactly fair due to different methods of measurement</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">9. What are valence electrons? Show that group number = valence electrons for s and p block. <span>▼</span></div>
+        <div class="qa-a">
+          <strong>Valence electrons:</strong> Electrons present in the outermost (valence) shell of an atom.<br/><br/>
+          <strong>s-block:</strong> Group 1 → ns¹ → 1 valence electron = Group 1 ✓<br/>
+          Group 2 → ns² → 2 valence electrons = Group 2 ✓<br/><br/>
+          <strong>p-block:</strong> Group 13 → ns²np¹ → 3 valence electrons = Group 13 ✓<br/>
+          Group 14 → ns²np² → 4 valence electrons = Group 14 ✓<br/>
+          Group 17 → ns²np⁵ → 7 valence electrons = Group 17 ✓<br/><br/>
+          ∴ For s and p block elements: <strong>No. of valence electrons = Group number</strong>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">10. Compare chemical properties of metals and non-metals. <span>▼</span></div>
+        <div class="qa-a">
+          <table style="width:100%;border-collapse:collapse;font-size:.82rem;">
+            <tr style="background:#4a148c;"><th style="padding:6px 8px;color:#fff;">Property</th><th style="padding:6px 8px;color:#fff;">Metals</th><th style="padding:6px 8px;color:#fff;">Non-metals</th></tr>
+            <tr style="border-bottom:1px solid #334155;"><td style="padding:5px 8px;">Ion formed</td><td style="padding:5px 8px;">Lose electrons → cations (M⁺)</td><td style="padding:5px 8px;">Gain electrons → anions (X⁻)</td></tr>
+            <tr style="background:#1a2240;border-bottom:1px solid #334155;"><td style="padding:5px 8px;">Oxide type</td><td style="padding:5px 8px;">Basic oxides</td><td style="padding:5px 8px;">Acidic oxides</td></tr>
+            <tr style="border-bottom:1px solid #334155;"><td style="padding:5px 8px;">Electronegativity</td><td style="padding:5px 8px;">Low</td><td style="padding:5px 8px;">High</td></tr>
+            <tr style="background:#1a2240;"><td style="padding:5px 8px;">IE</td><td style="padding:5px 8px;">Low (easy to lose e⁻)</td><td style="padding:5px 8px;">High (hard to lose e⁻)</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EXERCISE ==================== -->
+<div class="panel" id="tab-exercise">
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">📝</span><h2>Exercise Q4 — MCQs (from Textbook)</h2></div>
+    <div class="sec-body">
+
+      <div class="mcq-card">
+        <div class="mcq-head" onclick="toggleMCQ(this)">C. The lanthanides are placed in the periodic table at: <span style="color:#a78bfa;font-size:.78rem;">▼ Answer</span></div>
+        <div class="mcq-body">
+          <ul class="mcq-opts">
+            <li>a. left hand side</li><li>b. right hand side</li><li>c. middle</li><li class="ok">d. bottom</li>
+          </ul>
+          Lanthanides (Ce to Lu) and actinides are placed at the <strong>bottom</strong> of the periodic table as f-block elements.
+        </div>
+      </div>
+
+      <div class="mcq-card">
+        <div class="mcq-head" onclick="toggleMCQ(this)">D. If valence shell electronic configuration is ns²np⁵, element belongs to: <span style="color:#a78bfa;font-size:.78rem;">▼ Answer</span></div>
+        <div class="mcq-body">
+          <ul class="mcq-opts">
+            <li>a. alkali metals</li><li class="ok">b. halogens</li><li>c. alkaline earth metals</li><li>d. actinides</li>
+          </ul>
+          ns²np⁵ = 7 valence electrons = Group 17 = <strong>Halogens</strong> (F, Cl, Br, I, At)
+        </div>
+      </div>
+
+      <div class="mcq-card">
+        <div class="mcq-head" onclick="toggleMCQ(this)">E. In which group are halogens placed? <span style="color:#a78bfa;font-size:.78rem;">▼ Answer</span></div>
+        <div class="mcq-body">
+          <ul class="mcq-opts">
+            <li class="ok">a. 17</li><li>b. 6</li><li>c. 4</li><li>d. 2</li>
+          </ul>
+          Halogens are in <strong>Group 17</strong>. Configuration ns²np⁵, 7 valence electrons.
+        </div>
+      </div>
+
+      <div class="mcq-card">
+        <div class="mcq-head" onclick="toggleMCQ(this)">F. Which atomic numbers represent s-block elements? <span style="color:#a78bfa;font-size:.78rem;">▼ Answer</span></div>
+        <div class="mcq-body">
+          <ul class="mcq-opts">
+            <li>a. 7, 15</li><li class="ok">b. 3, 12</li><li>c. 6, 14</li><li>d. 9, 17</li>
+          </ul>
+          Z=3 is Li (Group 1, s-block) | Z=12 is Mg (Group 2, s-block). s-block = Groups 1 and 2.
+        </div>
+      </div>
+
+      <div class="mcq-card">
+        <div class="mcq-head" onclick="toggleMCQ(this)">G. Which of the following pairs is NOT isoelectronic? <span style="color:#a78bfa;font-size:.78rem;">▼ Answer</span></div>
+        <div class="mcq-body">
+          <ul class="mcq-opts">
+            <li class="ok">a. Na⁺ and Na</li><li>b. Mg²⁺ and Ne</li><li>c. Al³⁺ and B³⁺ (wrong — should be N³⁻)</li><li>d. P³⁻ and N³⁻</li>
+          </ul>
+          Na⁺ has 10 electrons, Na has 11 electrons — NOT isoelectronic. Mg²⁺ and Ne both have 10 e⁻ → isoelectronic ✓
+        </div>
+      </div>
+
+      <div class="mcq-card">
+        <div class="mcq-head" onclick="toggleMCQ(this)">H. Which pair of elements has similar properties? <span style="color:#a78bfa;font-size:.78rem;">▼ Answer</span></div>
+        <div class="mcq-body">
+          <ul class="mcq-opts">
+            <li class="ok">a. 13, 31</li><li>b. 11, 20</li><li>c. 12, 10</li><li>d. 21, 33</li>
+          </ul>
+          Z=13 is Al (Group 13, p-block) | Z=31 is Ga (Group 13, p-block) → <strong>same group → similar properties</strong>.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="sec-icon">📝</span><h2>Exercise Q5 — Answer the Following</h2></div>
+    <div class="sec-body">
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">A. Electronic configs 1s² and 1s²2s²2p⁶ — Group and Period? <span>▼</span></div>
+        <div class="qa-a">
+          <strong>1s² (Z=2, Helium):</strong> Last electron in s-subshell → s-block. Period 1 (n=1 shell only). Group 18 (noble gas).<br/><br/>
+          <strong>1s²2s²2p⁶ (Z=10, Neon):</strong> Last electron in 2p → p-block. Period 2 (outermost shell n=2). 8 valence electrons → Group 18 (noble gas).
+          <div class="ans-badge">He: Group 18, Period 1 | Ne: Group 18, Period 2</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">B. Which is of larger size: Fe²⁺ or Fe³⁺ ? Mg²⁺ or Ca²⁺ ? <span>▼</span></div>
+        <div class="qa-a">
+          <strong>Fe²⁺ vs Fe³⁺:</strong> <strong>Fe²⁺ is larger.</strong> Both come from same Fe atom. Fe³⁺ has lost one more electron → more protons per electron → greater attraction → smaller size.<br/><br/>
+          <strong>Mg²⁺ vs Ca²⁺:</strong> <strong>Ca²⁺ is larger.</strong> Ca is below Mg in Group 2. Ca²⁺ has more electron shells → larger ionic radius.
+          <div class="ans-badge">Fe²⁺ &gt; Fe³⁺ | Ca²⁺ &gt; Mg²⁺</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">C. Select smaller ion: K⁺ or Li⁺ ? N³⁻ or F⁻ ? <span>▼</span></div>
+        <div class="qa-a">
+          <strong>K⁺ vs Li⁺:</strong> <strong>Li⁺ is smaller.</strong> Li is above K in Group 1 → fewer shells → smaller.<br/><br/>
+          <strong>N³⁻ vs F⁻:</strong> <strong>F⁻ is smaller.</strong> F has Z=9, N has Z=7. Both have similar electrons in 2nd shell but F has more protons → stronger pull → smaller size.
+          <div class="ans-badge">Li⁺ is smaller | F⁻ is smaller</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">D. (a) Smaller ionization enthalpy — Oxygen or Sulfur? (b) Li forms +1, Be forms +2 ions — why? <span>▼</span></div>
+        <div class="qa-a">
+          <strong>(a) Sulfur (S) has smaller ionization enthalpy than Oxygen (O).</strong><br/>
+          S is below O in Group 16. Going down the group, atomic size increases and shielding increases → IE decreases. Therefore S has lower IE than O.<br/><br/>
+          <strong>(b) Li forms +1 ions:</strong> Li has 1 valence electron (2s¹). Losing 1 electron gives Li⁺ with stable 2-electron He configuration.<br/>
+          <strong>Be forms +2 ions:</strong> Be has 2 valence electrons (2s²). Losing both gives Be²⁺ with stable 2-electron configuration. Second IE is achievable. 3rd IE would require removing from inner shell → too high.
+          <div class="ans-badge">(a) S has smaller IE than O | (b) Li → 1 valence e⁻; Be → 2 valence e⁻</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">E. Define: (a) Ionic radius (b) Electronegativity <span>▼</span></div>
+        <div class="qa-a">
+          <strong>(a) Ionic radius:</strong> The radius of an ion. For cations: smaller than the parent atom (electrons removed → more nuclear charge per electron). For anions: larger than parent atom (electrons added → more repulsion).<br/><br/>
+          <strong>(b) Electronegativity:</strong> The ability of a bonded atom to attract the shared pair of electrons towards itself. F has the highest electronegativity (4.0 on Pauling scale). Increases across period, decreases down group.
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">J. Give reasons: (c) F has less electron affinity than Cl (d) Noble gases have large atomic size <span>▼</span></div>
+        <div class="qa-a">
+          <strong>(c) F has less EA than Cl:</strong> F has very small atomic size. Its 2p orbitals are compact and crowded. When an extra electron is added to F, it faces greater electron-electron repulsion → less energy released. Cl has larger 3p orbitals with less crowding → added electron experiences less repulsion → greater EA.<br/><br/>
+          <strong>(d) Noble gases have large atomic size:</strong> Noble gases have only van der Waals radius (non-bonded), which is larger than covalent radii used for other elements. Since noble gases don't form bonds, their atomic radius is measured as half the distance between non-bonded atoms in the solid state → appears larger than halogens.
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">K. Consider oxides Li₂O, CO₂, B₂O₃: (a) Most basic? (b) Most acidic? (c) Amphoteric oxide formula? <span>▼</span></div>
+        <div class="qa-a">
+          <strong>(a) Most basic oxide: Li₂O</strong><br/>
+          Li is a metal (Group 1 — very electropositive). Metal oxides are basic. Li₂O + H₂O → 2LiOH (strong base).<br/><br/>
+          <strong>(b) Most acidic oxide: CO₂</strong><br/>
+          C is a nonmetal. Nonmetal oxides are acidic. CO₂ + H₂O → H₂CO₃ (carbonic acid).<br/>
+          Note: B₂O₃ is a weakly acidic/amphoteric oxide.<br/><br/>
+          <strong>(c) Amphoteric oxide: Al₂O₃ or ZnO</strong><br/>
+          Reacts with both acids and bases.<br/>
+          Al₂O₃ + H₂SO₄ → Al₂(SO₄)₃ + H₂O (with acid)<br/>
+          Al₂O₃ + NaOH → NaAlO₂ + H₂O (with base)
+          <div class="ans-badge">(a) Li₂O — most basic | (b) CO₂ — most acidic | (c) Al₂O₃ or ZnO — amphoteric</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(id,el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  el.classList.add('active');
+}
+function toggleQA(el){
+  const a=el.nextElementSibling;const ic=el.querySelector('span');
+  const o=a.classList.contains('open');a.classList.toggle('open',!o);ic.textContent=o?'▼':'▲';
+}
+function toggleMCQ(el){
+  const b=el.nextElementSibling;const ic=el.querySelector('span');
+  const o=b.classList.contains('open');b.classList.toggle('open',!o);
+  ic.textContent=o?'▼ Answer':'▲ Hide';
+}
+</script>
+</body>
+</html>
