@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Class 12 Physics — All Derivations Step by Step | Visions Classes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;}
+.hero{background:linear-gradient(135deg,#0a1628,#0d47a1,#1565c0);padding:22px 16px 16px;text-align:center;border-bottom:3px solid #f59e0b;}
+.chip{display:inline-block;background:#f59e0b;color:#1a0a00;font-size:.68rem;font-weight:900;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.hero h1{font-size:1.4rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.hero p{font-size:.82rem;color:#90caf9;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#90caf9;padding:7px 14px;border-radius:8px;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:10px;}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px;}
+.hero-meta span{background:rgba(255,255,255,.12);color:#e2e8f0;font-size:.72rem;font-weight:800;padding:4px 12px;border-radius:12px;}
+
+/* FILTER */
+.filter-bar{display:flex;overflow-x:auto;gap:8px;padding:12px 14px;background:#1e3a5f;scrollbar-width:none;}
+.filter-bar::-webkit-scrollbar{display:none;}
+.fbtn{flex-shrink:0;padding:7px 16px;border:2px solid #334155;border-radius:20px;background:transparent;color:#94a3b8;font-size:.78rem;font-weight:700;cursor:pointer;}
+.fbtn.active,.fbtn:hover{background:#1565c0;border-color:#1565c0;color:#fff;}
+
+.wrap{max-width:900px;margin:0 auto;padding:14px 14px 60px;}
+
+/* DERIVATION CARD */
+.dcard{background:#1e293b;border-radius:14px;margin-bottom:16px;overflow:hidden;border:1px solid #334155;}
+.dcard-head{padding:15px 18px;cursor:pointer;display:flex;align-items:flex-start;gap:12px;}
+.dcard-head:hover{background:#263447;}
+.dnum{background:#1565c0;color:#fff;font-size:.75rem;font-weight:900;padding:4px 10px;border-radius:8px;white-space:nowrap;flex-shrink:0;margin-top:2px;}
+.dchip{font-size:.65rem;font-weight:800;padding:2px 8px;border-radius:6px;background:#4a148c;color:#e9d5ff;margin-left:6px;white-space:nowrap;}
+.dtitle{font-size:.92rem;font-weight:800;color:#e2e8f0;line-height:1.5;flex:1;}
+.darrow{font-size:.8rem;color:#60a5fa;margin-left:auto;padding-left:8px;white-space:nowrap;flex-shrink:0;}
+
+.dbody{display:none;border-top:2px solid #1565c0;}
+.dbody.open{display:block;}
+
+/* STEPS */
+.step-wrap{padding:16px 18px;}
+.given-box{background:#0d1b2e;border-left:4px solid #f59e0b;border-radius:0 8px 8px 0;padding:10px 14px;margin:8px 0;font-size:.85rem;color:#fde68a;line-height:1.65;}
+.given-box strong{color:#fff;}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:#1565c0;color:#fff;border-radius:50%;font-size:.75rem;font-weight:900;flex-shrink:0;margin-right:8px;}
+.step-row{display:flex;align-items:flex-start;gap:0;margin:10px 0;}
+.step-content{flex:1;font-size:.86rem;line-height:1.65;color:#cbd5e1;}
+.step-content strong{color:#93c5fd;}
+.eq{background:#0d1b2e;border-left:3px solid #7c3aed;border-radius:0 7px 7px 0;padding:8px 12px;font-family:monospace;font-size:.87rem;color:#c4b5fd;margin:5px 0;line-height:1.9;}
+.eq.final{background:linear-gradient(135deg,#1e1b4b,#1e3a5f);border-left:4px solid #f59e0b;color:#fde68a;font-size:.92rem;font-weight:700;}
+.note-box{background:#1a2e1a;border-left:3px solid #22c55e;border-radius:0 7px 7px 0;padding:8px 12px;margin:7px 0;font-size:.83rem;color:#bbf7d0;}
+.note-box strong{color:#fff;}
+.diagram-box{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px;margin:12px 0;text-align:center;}
+.diagram-label{font-size:.72rem;font-weight:800;color:#60a5fa;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.marks-badge{display:inline-block;background:#0d47a1;color:#fff;border-radius:6px;padding:3px 10px;font-size:.72rem;font-weight:800;margin-left:8px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <a href="class12-physics-board-qbank.html" class="back-btn">← Board Q&A Bank</a>
+  <a href="notes-class12.html" class="back-btn">← Class 12 Notes</a>
+  <div class="chip">Class 12 · Physics · HSC Board</div>
+  <h1>⚡ All Important Derivations</h1>
+  <p>Step-by-step with diagrams · Maharashtra Board HSC · Most asked in exams</p>
+  <div class="hero-meta">
+    <span>📐 15 Derivations</span>
+    <span>🔢 Every Step Explained</span>
+    <span>⭐ HSC Board Level</span>
+  </div>
+</div>
+
+<!-- FILTER -->
+<div class="filter-bar">
+  <button class="fbtn active" onclick="filter('all',this)">All</button>
+  <button class="fbtn" onclick="filter('mechanics',this)">⚙️ Mechanics</button>
+  <button class="fbtn" onclick="filter('optics',this)">🌈 Optics</button>
+  <button class="fbtn" onclick="filter('thermo',this)">🌡️ Thermodynamics</button>
+  <button class="fbtn" onclick="filter('modern',this)">⚛️ Modern Physics</button>
+  <button class="fbtn" onclick="filter('em',this)">⚡ Electricity</button>
+</div>
+
+<div class="wrap">
+
+<!-- ═══════ 1. Conservation of Angular Momentum ═══════ -->
+<div class="dcard" data-topic="mechanics">
+  <div class="dcard-head" onclick="tog(this)">
+    <span class="dnum">D1</span>
+    <div style="flex:1">
+      <div class="dtitle">State and Prove the Principle of Conservation of Angular Momentum <span class="dchip">Ch 1 · Rotational Dynamics</span><span class="marks-badge">3–4M</span></div>
+    </div>
+    <span class="darrow">▼ Show</span>
+  </div>
+  <div class="dbody">
+    <div class="step-wrap">
+      <div class="given-box"><strong>Statement:</strong> If the net external torque acting on a system is zero, the total angular momentum of the system remains constant (conserved).</div>
+
+      <div class="step-row"><span class="step-num">1</span><div class="step-content">We know that torque is the rate of change of angular momentum:</div></div>
+      <div class="eq">τ = dL/dt</div>
+
+      <div class="step-row"><span class="step-num">2</span><div class="step-content">If net external torque τ = 0:</div></div>
+      <div class="eq">dL/dt = 0</div>
+
+      <div class="step-row"><span class="step-num">3</span><div class="step-content">If dL/dt = 0, it means L is <strong>not changing with time</strong>, i.e., L is constant:</div></div>
+      <div class="eq final">∴ L = Iω = constant &nbsp;&nbsp; (when τ_ext = 0)</div>
+
+      <div class="step-row"><span class="step-num">4</span><div class="step-content">If moment of inertia changes from I₁ to I₂, then:</div></div>
+      <div class="eq final">I₁ω₁ = I₂ω₂</div>
+
+      <div class="note-box"><strong>Examples:</strong><br/>
+      🩰 Ballet dancer pulls arms in → I decreases → ω increases (spins faster)<br/>
+      🤿 Diver tucks body → I decreases → rotates faster in air<br/>
+      🌍 Earth — angular momentum conserved as it orbits sun</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 2. Parallel Axis Theorem ═══════ -->
+<div class="dcard" data-topic="mechanics">
+  <div class="dcard-head" onclick="tog(this)">
+    <span class="dnum">D2</span>
+    <div style="flex:1">
+      <div class="dtitle">State and Prove the Theorem of Parallel Axes <span class="dchip">Ch 1 · Rotational Dynamics</span><span class="marks-badge">3M</span></div>
+    </div>
+    <span class="darrow">▼ Show</span>
+  </div>
+  <div class="dbody">
+    <div class="step-wrap">
+      <div class="given-box"><strong>Statement:</strong> The moment of inertia of a body about any axis = MOI about a parallel axis through the centre of mass + M × d², where d = perpendicular distance between the two axes.</div>
+      <div class="eq final">I = I_cm + Md²</div>
+
+      <div class="step-row"><span class="step-num">1</span><div class="step-content">Consider a body with centre of mass C. Let axis Z pass through C (I_cm). Let axis Z' be parallel to Z at distance d.</div></div>
+
+      <div class="step-row"><span class="step-num">2</span><div class="step-content">Consider a particle of mass mᵢ at position rᵢ from Z' and r'ᵢ from Z (through C).</div></div>
+
+      <div class="step-row"><span class="step-num">3</span><div class="step-content">MOI about Z':</div></div>
+      <div class="eq">I = Σmᵢrᵢ²</div>
+
+      <div class="step-row"><span class="step-num">4</span><div class="step-content">By geometry: rᵢ² = r'ᵢ² + d² + 2r'ᵢd·cosθᵢ. Substituting:</div></div>
+      <div class="eq">I = Σmᵢ(r'ᵢ² + d² + 2r'ᵢd·cosθᵢ)</div>
+      <div class="eq">I = Σmᵢr'ᵢ² + d²Σmᵢ + 2d·Σmᵢr'ᵢcosθᵢ</div>
+
+      <div class="step-row"><span class="step-num">5</span><div class="step-content">Since Z passes through centre of mass C, by definition: Σmᵢr'ᵢcosθᵢ = 0 (CM condition).<br/>Also Σmᵢr'ᵢ² = I_cm and Σmᵢ = M:</div></div>
+      <div class="eq final">∴ I = I_cm + Md²</div>
+
+      <div class="note-box"><strong>Example:</strong> MOI of disc about diameter = MR²/4 (through CM).<br/>MOI about tangent parallel to diameter = I_cm + Md² = MR²/4 + MR² = <strong>5MR²/4</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 3. G and g relation ═══════ -->
+<div class="dcard" data-topic="mechanics">
+  <div class="dcard-head" onclick="tog(this)">
+    <span class="dnum">D3</span>
+    <div style="flex:1">
+      <div class="dtitle">Obtain Relation Between Universal Gravitational Constant G and g <span class="dchip">Ch 5 · Gravitation</span><span class="marks-badge">3M</span></div>
+    </div>
+    <span class="darrow">▼ Show</span>
+  </div>
+  <div class="dbody">
+    <div class="step-wrap">
+      <div class="given-box"><strong>Given:</strong> Mass of Earth = M, Radius of Earth = R, mass of object = m, g = acceleration due to gravity.</div>
+
+      <div class="step-row"><span class="step-num">1</span><div class="step-content">By Newton's law of gravitation, force on object at Earth's surface:</div></div>
+      <div class="eq">F = GMm/R²</div>
+
+      <div class="step-row"><span class="step-num">2</span><div class="step-content">By Newton's second law, weight of object = mg:</div></div>
+      <div class="eq">F = mg</div>
+
+      <div class="step-row"><span class="step-num">3</span><div class="step-content">Equating both expressions for force:</div></div>
+      <div class="eq">mg = GMm/R²</div>
+
+      <div class="step-row"><span class="step-num">4</span><div class="step-content">Dividing both sides by m:</div></div>
+      <div class="eq final">g = GM/R² &nbsp;&nbsp; OR &nbsp;&nbsp; G = gR²/M</div>
+
+      <div class="note-box"><strong>Values:</strong> g = 9.8 m/s² | G = 6.67 × 10⁻¹¹ N·m²/kg² | R_earth = 6.4 × 10⁶ m<br/>
+      As we go <strong>above earth</strong>: g decreases (R increases). As we go <strong>inside earth</strong>: g decreases (effective M decreases).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 4. SHM Differential Equation ═══════ -->
+<div class="dcard" data-topic="mechanics">
+  <div class="dcard-head" onclick="tog(this)">
+    <span class="dnum">D4</span>
+    <div style="flex:1">
+      <div class="dtitle">Define Linear SHM. Obtain Differential Equation of SHM <span class="dchip">Ch 5 · Oscillations</span><span class="marks-badge">3M</span></div>
+    </div>
+    <span class="darrow">▼ Show</span>
+  </div>
+  <div class="dbody">
+    <div class="step-wrap">
+      <div class="given-box"><strong>Definition:</strong> SHM is a periodic motion in which the restoring force is directly proportional to displacement and directed towards the mean position.</div>
+
+      <div class="step-row"><span class="step-num">1</span><div class="step-content">The restoring force (F) acting on a particle displaced by x from mean position:</div></div>
+      <div class="eq">F = −kx &nbsp;&nbsp; (k = force constant, negative sign = towards mean position)</div>
+
+      <div class="step-row"><span class="step-num">2</span><div class="step-content">By Newton's 2nd law, F = ma = m(d²x/dt²):</div></div>
+      <div class="eq">m(d²x/dt²) = −kx</div>
+
+      <div class="step-row"><span class="step-num">3</span><div class="step-content">Dividing by m and letting ω² = k/m:</div></div>
+      <div class="eq">d²x/dt² = −(k/m)x = −ω²x</div>
+
+      <div class="step-row"><span class="step-num">4</span><div class="step-content">Rearranging:</div></div>
+      <div class="eq final">d²x/dt² + ω²x = 0</div>
+
+      <div class="step-row"><span class="step-num">5</span><div class="step-content">The solution of this differential equation is:</div></div>
+      <div class="eq final">x = A sin(ωt + φ) &nbsp;&nbsp; where ω = √(k/m), T = 2π/ω = 2π√(m/k)</div>
+
+      <div class="note-box"><strong>Key relations:</strong> ω = 2π/T = 2πn | v_max = Aω (at mean position) | a_max = Aω² (at extreme)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 5. Terminal Velocity ═══════ -->
+<div class="dcard" data-topic="mechanics">
+  <div class="dcard-head" onclick="tog(this)">
+    <span class="dnum">D5</span>
+    <div style="flex:1">
+      <div class="dtitle">Derive Expression for Terminal Velocity of a Sphere in Viscous Medium <span class="dchip">Ch 2 · Fluids</span><span class="marks-badge">3M</span></div>
+    </div>
+    <span class="darrow">▼ Show</span>
+  </div>
+  <div class="dbody">
+    <div class="step-wrap">
+      <div class="given-box"><strong>Given:</strong> Sphere of radius r, density ρ falling through fluid of density σ and viscosity η.</div>
+
+      <div class="step-row"><span class="step-num">1</span><div class="step-content">Three forces act on the falling sphere:<br/>
+      (i) Weight W = mg = (4/3)πr³ρg (downward)<br/>
+      (ii) Buoyancy F_b = (4/3)πr³σg (upward)<br/>
+      (iii) Viscous drag F_v = 6πηrv (upward) — Stokes' law</div></div>
+
+      <div class="step-row"><span class="step-num">2</span><div class="step-content">At terminal velocity v_t, acceleration = 0, so net force = 0:</div></div>
+      <div class="eq">W = F_b + F_v</div>
+      <div class="eq">(4/3)πr³ρg = (4/3)πr³σg + 6πηrv_t</div>
+
+      <div class="step-row"><span class="step-num">3</span><div class="step-content">Simplifying:</div></div>
+      <div class="eq">(4/3)πr³(ρ − σ)g = 6πηrv_t</div>
+
+      <div class="step-row"><span class="step-num">4</span><div class="step-content">Solving for v_t:</div></div>
+      <div class="eq final">v_t = 2r²(ρ − σ)g / (9η)</div>
+
+      <div class="note-box"><strong>Key points:</strong> v_t ∝ r² (larger sphere → faster) | v_t ∝ 1/η (more viscous → slower) | If ρ < σ → sphere floats up</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 6. Rotational KE ═══════ -->
+<div class="dcard" data-topic="mechanics">
+  <div class="dcard-head" onclick="tog(this)">
+    <span class="dnum">D6</span>
+    <div style="flex:1">
+      <div class="dtitle">Derive Expression for Kinetic Energy of a Rotating Body <span class="dchip">Ch 1 · Rotational Dynamics</span><span class="marks-badge">2–3M</span></div>
+    </div>
+    <span class="darrow">▼ Show</span>
+  </div>
+  <div class="dbody">
+    <div class="step-wrap">
+      <div class="given-box"><strong>Consider:</strong> A rigid body rotating with angular velocity ω about an axis. It consists of n particles of masses m₁, m₂, ... at distances r₁, r₂, ... from the axis.</div>
+
+      <div class="step-row"><span class="step-num">1</span><div class="step-content">Linear velocity of each particle: vᵢ = ωrᵢ</div></div>
+
+      <div class="step-row"><span class="step-num">2</span><div class="step-content">KE of each particle:</div></div>
+      <div class="eq">KE_i = ½mᵢvᵢ² = ½mᵢω²rᵢ²</div>
+
+      <div class="step-row"><span class="step-num">3</span><div class="step-content">Total KE of the body = sum of KE of all particles:</div></div>
+      <div class="eq">KE = Σ½mᵢω²rᵢ² = ½ω²(Σmᵢrᵢ²)</div>
+
+      <div class="step-row"><span class="step-num">4</span><div class="step-content">Since I = Σmᵢrᵢ² (moment of inertia):</div></div>
+      <div class="eq final">KE_rot = ½Iω²</div>
+
+      <div class="note-box"><strong>Analogy:</strong> KE_trans = ½mv² | KE_rot = ½Iω² (I replaces m, ω replaces v)<br/>
+      For rolling body: KE_total = ½mv² + ½Iω² = ½mv²(1 + K²/R²)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 7. Pressure by Kinetic Theory ═══════ -->
+<div class="dcard" data-topic="thermo">
+  <div class="dcard-head" onclick="tog(this)">
+    <span class="dnum">D7</span>
+    <div style="flex:1">
+      <div class="dtitle">Derive Expression for Pressure of a Gas — Kinetic Theory <span class="dchip">Ch 3 · Kinetic Theory</span><span class="marks-badge">4M</span></div>
+    </div>
+    <span class="darrow">▼ Show</span>
+  </div>
+  <div class="dbody">
+    <div class="step-wrap">
+      <div class="given-box"><strong>Assumptions:</strong> N molecules of gas, mass m each, in a cubic container of side L. Molecules move randomly, elastic collisions.</div>
+
+      <div class="step-row"><span class="step-num">1</span><div class="step-content">Consider one molecule with velocity component vₓ in x-direction. When it hits the wall and bounces back:</div></div>
+      <div class="eq">Change in momentum = mvₓ − (−mvₓ) = 2mvₓ</div>
+
+      <div class="step-row"><span class="step-num">2</span><div class="step-content">Time between successive collisions with same wall = 2L/vₓ. Force by one molecule:</div></div>
+      <div class="eq">F₁ = change in momentum / time = 2mvₓ/(2L/vₓ) = mvₓ²/L</div>
+
+      <div class="step-row"><span class="step-num">3</span><div class="step-content">Total force by N molecules on one wall:</div></div>
+      <div class="eq">F = m(v₁ₓ² + v₂ₓ² + ... + vₙₓ²)/L = mN⟨vₓ²⟩/L</div>
+
+      <div class="step-row"><span class="step-num">4</span><div class="step-content">By symmetry (3D): ⟨vₓ²⟩ = ⟨vy²⟩ = ⟨vz²⟩ = ⟨v²⟩/3. Pressure = F/A = F/L²:</div></div>
+      <div class="eq">P = mN⟨v²⟩/(3L³) = mN⟨v²⟩/(3V)</div>
+
+      <div class="step-row"><span class="step-num">5</span><div class="step-content">Since ρ = mN/V (density of gas):</div></div>
+      <div class="eq final">P = ρ⟨v²⟩/3 &nbsp;&nbsp; OR &nbsp;&nbsp; PV = (1/3)Nm⟨v²⟩ = (1/3)Mvrms²</div>
+
+      <div class="note-box"><strong>From this:</strong> v_rms = √(3P/ρ) = √(3RT/M) | Average KE = (3/2)kT per molecule</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 8. Isothermal Work Done ═══════ -->
+<div class="dcard" data-topic="thermo">
+  <div class="dcard-head" onclick="tog(this)">
+    <span class="dnum">D8</span>
+    <div style="flex:1">
+      <div class="dtitle">Obtain Expression for Work Done in Isothermal Process <span class="dchip">Ch 4 · Thermodynamics</span><span class="marks-badge">3M</span></div>
+    </div>
+    <span class="darrow">▼ Show</span>
+  </div>
+  <div class="dbody">
+    <div class="step-wrap">
+      <div class="given-box"><strong>Isothermal process:</strong> Temperature T = constant. For ideal gas: PV = nRT = constant → P = nRT/V</div>
+
+      <div class="step-row"><span class="step-num">1</span><div class="step-content">Small work done by gas in infinitesimal expansion dV:</div></div>
+      <div class="eq">dW = P·dV</div>
+
+      <div class="step-row"><span class="step-num">2</span><div class="step-content">Total work done from V₁ to V₂:</div></div>
+      <div class="eq">W = ∫P dV = ∫(nRT/V) dV &nbsp;&nbsp; (from V₁ to V₂)</div>
+
+      <div class="step-row"><span class="step-num">3</span><div class="step-content">Since T is constant (isothermal), nRT comes out of integral:</div></div>
+      <div class="eq">W = nRT ∫(1/V) dV = nRT [ln V] from V₁ to V₂</div>
+
+      <div class="step-row"><span class="step-num">4</span><div class="step-content">Applying limits:</div></div>
+      <div class="eq final">W = nRT ln(V₂/V₁) = 2.303 nRT log(V₂/V₁)</div>
+
+      <div class="note-box"><strong>Also:</strong> Since PV = const, P₁V₁ = P₂V₂ → V₂/V₁ = P₁/P₂<br/>
+      W = 2.303 nRT log(P₁/P₂)<br/>
+      If V₂ > V₁ (expansion): W > 0 (gas does work) | ΔU = 0 (T constant) → Q = W</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 9. Huygens — Laws of Reflection ═══════ -->
+<div class="dcard" data-topic="optics">
+  <div class="dcard-head" onclick="tog(this)">
+    <span class="dnum">D9</span>
+    <div style="flex:1">
+      <div class="dtitle">Derive Laws of Reflection Using Huygens' Principle <span class="dchip">Ch 7 · Wave Optics</span><span class="marks-badge">3M</span></div>
+    </div>
+    <span class="darrow">▼ Show</span>
+  </div>
+  <div class="dbody">
+    <div class="step-wrap">
+      <div class="given-box"><strong>Huygens' Principle:</strong> Every point on a wavefront is a source of secondary wavelets. The new wavefront is the common tangent (envelope) to all secondary wavelets.</div>
+
+      <div class="diagram-box">
+        <div class="diagram-label">Reflection of Wavefront at Plane Mirror</div>
+        <svg viewBox="0 0 400 180" style="width:100%;max-width:400px;">
+          <rect x="0" y="0" width="400" height="180" fill="#0f172a" rx="6"/>
+          <!-- Mirror -->
+          <line x1="0" y1="150" x2="400" y2="150" stroke="#475569" stroke-width="3"/>
+          <text x="200" y="168" fill="#94a3b8" font-size="10" text-anchor="middle">Mirror (reflecting surface)</text>
+          <!-- Incident wavefront AB -->
+          <line x1="40" y1="30" x2="200" y2="150" stroke="#3b82f6" stroke-width="2"/>
+          <text x="30" y="25" fill="#3b82f6" font-size="11" font-weight="bold">A</text>
+          <text x="195" y="145" fill="#3b82f6" font-size="11" font-weight="bold">B</text>
+          <text x="80" y="80" fill="#93c5fd" font-size="9">Incident</text>
+          <text x="80" y="92" fill="#93c5fd" font-size="9">wavefront</text>
+          <!-- Reflected wavefront -->
+          <line x1="200" y1="150" x2="360" y2="30" stroke="#22c55e" stroke-width="2"/>
+          <text x="362" y="25" fill="#22c55e" font-size="11" font-weight="bold">C</text>
+          <text x="300" y="80" fill="#86efac" font-size="9">Reflected</text>
+          <text x="300" y="92" fill="#86efac" font-size="9">wavefront</text>
+          <!-- Normal -->
+          <line x1="200" y1="40" x2="200" y2="150" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5"/>
+          <text x="205" y="90" fill="#f59e0b" font-size="9">Normal</text>
+          <!-- Angles -->
+          <text x="165" y="142" fill="#fbbf24" font-size="10">∠i</text>
+          <text x="210" y="142" fill="#86efac" font-size="10">∠r</text>
+          <!-- Distances -->
+          <text x="90" y="155" fill="#60a5fa" font-size="9">AC = BD = vt</text>
+        </svg>
+      </div>
+
+      <div class="step-row"><span class="step-num">1</span><div class="step-content">Let AB be an incident plane wavefront. A hits mirror first at B, then wavefront travels to C. Time = t, speed = v. So BC = vt.</div></div>
+
+      <div class="step-row"><span class="step-num">2</span><div class="step-content">In time t, secondary wavelet from B travels distance vt. Let D be the point where secondary wavelet from B reaches: BD = vt = BC.</div></div>
+
+      <div class="step-row"><span class="step-num">3</span><div class="step-content">In triangles ABC and DBC: BC is common, BD = AC = vt, angle ABC = angle DCB = 90°.<br/>By RHS congruence: △ABC ≅ △DBC</div></div>
+
+      <div class="step-row"><span class="step-num">4</span><div class="step-content">Therefore: ∠ABC = ∠DCB → angle of incidence = angle of reflection:</div></div>
+      <div class="eq final">∠i = ∠r ✓</div>
+
+      <div class="note-box">Also proved: Incident ray, normal, and reflected ray are coplanar ✓<br/>Both laws of reflection are proved using Huygens' principle.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 10. Brewster's Law ═══════ -->
+<div class="dcard" data-topic="optics">
+  <div class="dcard-head" onclick="tog(this)">
+    <span class="dnum">D10</span>
+    <div style="flex:1">
+      <div class="dtitle">What is Brewster's Law? Derive Formula for Brewster's Angle <span class="dchip">Ch 7 · Wave Optics</span><span class="marks-badge">3M</span></div>
+    </div>
+    <span class="darrow">▼ Show</span>
+  </div>
+  <div class="dbody">
+    <div class="step-wrap">
+      <div class="given-box"><strong>Brewster's Law:</strong> When unpolarised light is incident at a specific angle (Brewster's angle iB) on a surface, the reflected light is completely plane polarised. At this angle, the reflected and refracted rays are perpendicular to each other.</div>
+
+      <div class="step-row"><span class="step-num">1</span><div class="step-content">At Brewster's angle iB, reflected ray ⊥ refracted ray:</div></div>
+      <div class="eq">i_B + r = 90° &nbsp;&nbsp; → &nbsp;&nbsp; r = (90° − i_B)</div>
+
+      <div class="step-row"><span class="step-num">2</span><div class="step-content">Applying Snell's law at the surface:</div></div>
+      <div class="eq">n = sin(i_B) / sin(r)</div>
+
+      <div class="step-row"><span class="step-num">3</span><div class="step-content">Substituting r = (90° − i_B):</div></div>
+      <div class="eq">n = sin(i_B) / sin(90° − i_B) = sin(i_B) / cos(i_B)</div>
+
+      <div class="step-row"><span class="step-num">4</span><div class="step-content">Therefore:</div></div>
+      <div class="eq final">n = tan(i_B) &nbsp;&nbsp; → &nbsp;&nbsp; i_B = tan⁻¹(n)</div>
+
+      <div class="note-box"><strong>Example:</strong> For glass n = 1.5: i_B = tan⁻¹(1.5) ≈ 56.3°<br/>
+      At Brewster's angle: Reflected ray = completely polarised (vibrations ⊥ to plane of incidence only)<br/>
+      Refracted ray = partially polarised</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 11. Fringe Width — YDSE ═══════ -->
+<div class="dcard" data-topic="optics">
+  <div class="dcard-head" onclick="tog(this)">
+    <span class="dnum">D11</span>
+    <div style="flex:1">
+      <div class="dtitle">Derive Expression for Fringe Width in Young's Double Slit Experiment <span class="dchip">Ch 7 · Wave Optics</span><span class="marks-badge">4M</span></div>
+    </div>
+    <span class="darrow">▼ Show</span>
+  </div>
+  <div class="dbody">
+    <div class="step-wrap">
+      <div class="given-box"><strong>Setup:</strong> Two slits S₁ and S₂, separation d, screen at distance D. Monochromatic light of wavelength λ. Point P at height y from centre O.</div>
+
+      <div class="diagram-box">
+        <div class="diagram-label">YDSE Setup</div>
+        <svg viewBox="0 0 420 160" style="width:100%;max-width:420px;">
+          <rect x="0" y="0" width="420" height="160" fill="#0f172a" rx="6"/>
+          <!-- Slits -->
+          <line x1="80" y1="20" x2="80" y2="68" stroke="#475569" stroke-width="4"/>
+          <line x1="80" y1="80" x2="80" y2="92" stroke="#f59e0b" stroke-width="2"/>
+          <line x1="80" y1="100" x2="80" y2="148" stroke="#475569" stroke-width="4"/>
+          <text x="70" y="76" fill="#f59e0b" font-size="9">S₁</text>
+          <text x="70" y="98" fill="#f59e0b" font-size="9">S₂</text>
+          <!-- Screen -->
+          <line x1="340" y1="20" x2="340" y2="148" stroke="#475569" stroke-width="3"/>
+          <text x="345" y="88" fill="#94a3b8" font-size="9">Screen</text>
+          <!-- Point P -->
+          <circle cx="340" cy="55" r="4" fill="#22c55e"/>
+          <text x="348" y="58" fill="#22c55e" font-size="9">P(y)</text>
+          <!-- Centre O -->
+          <circle cx="340" cy="84" r="3" fill="#f59e0b"/>
+          <text x="348" y="88" fill="#f59e0b" font-size="9">O</text>
+          <!-- Rays -->
+          <line x1="80" y1="76" x2="340" y2="55" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4"/>
+          <line x1="80" y1="96" x2="340" y2="55" stroke="#22c55e" stroke-width="1" stroke-dasharray="4"/>
+          <!-- y arrow -->
+          <line x1="355" y1="55" x2="355" y2="84" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="362" y="72" fill="#f59e0b" font-size="9">y</text>
+          <!-- D arrow -->
+          <line x1="80" y1="152" x2="340" y2="152" stroke="#60a5fa" stroke-width="1.5"/>
+          <text x="210" y="162" fill="#60a5fa" font-size="9" text-anchor="middle">D</text>
+          <!-- d arrow -->
+          <line x1="45" y1="76" x2="45" y2="96" stroke="#fbbf24" stroke-width="1.5"/>
+          <text x="30" y="88" fill="#fbbf24" font-size="9">d</text>
+        </svg>
+      </div>
+
+      <div class="step-row"><span class="step-num">1</span><div class="step-content">Path difference (Δ) for point P at height y (for D >> d):</div></div>
+      <div class="eq">Δ = S₂P − S₁P = yd/D</div>
+
+      <div class="step-row"><span class="step-num">2</span><div class="step-content">For <strong>bright fringe</strong> (constructive interference): Δ = nλ</div></div>
+      <div class="eq">yd/D = nλ &nbsp;&nbsp; → &nbsp;&nbsp; y_n = nλD/d &nbsp;&nbsp; (n = 0, ±1, ±2 ...)</div>
+
+      <div class="step-row"><span class="step-num">3</span><div class="step-content">Position of (n+1)th bright fringe:</div></div>
+      <div class="eq">y_{n+1} = (n+1)λD/d</div>
+
+      <div class="step-row"><span class="step-num">4</span><div class="step-content">Fringe width β = distance between consecutive bright fringes:</div></div>
+      <div class="eq">β = y_{n+1} − y_n = (n+1)λD/d − nλD/d</div>
+      <div class="eq final">β = λD/d</div>
+
+      <div class="note-box"><strong>Key results:</strong><br/>
+      β ∝ λ (increases with wavelength) | β ∝ D (increases with screen distance) | β ∝ 1/d (decreases with slit separation)<br/>
+      In denser medium (water): λ → λ/n → β decreases by factor n</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 12. Radioactive Decay Law ═══════ -->
+<div class="dcard" data-topic="modern">
+  <div class="dcard-head" onclick="tog(this)">
+    <span class="dnum">D12</span>
+    <div style="flex:1">
+      <div class="dtitle">Derive Expression for Law of Radioactive Decay <span class="dchip">Ch 15 · Modern Physics</span><span class="marks-badge">3M</span></div>
+    </div>
+    <span class="darrow">▼ Show</span>
+  </div>
+  <div class="dbody">
+    <div class="step-wrap">
+      <div class="given-box"><strong>Radioactive decay:</strong> The rate of disintegration of radioactive nuclei is proportional to the number of undecayed nuclei present at that instant.</div>
+
+      <div class="step-row"><span class="step-num">1</span><div class="step-content">Let N = number of undecayed nuclei at time t. Rate of decay ∝ N:</div></div>
+      <div class="eq">dN/dt = −λN &nbsp;&nbsp; (λ = decay constant, −ve sign = N is decreasing)</div>
+
+      <div class="step-row"><span class="step-num">2</span><div class="step-content">Separating variables and integrating:</div></div>
+      <div class="eq">dN/N = −λ dt</div>
+      <div class="eq">∫dN/N = −λ∫dt</div>
+      <div class="eq">ln N = −λt + C</div>
+
+      <div class="step-row"><span class="step-num">3</span><div class="step-content">At t = 0, N = N₀. So C = ln N₀:</div></div>
+      <div class="eq">ln N − ln N₀ = −λt</div>
+      <div class="eq">ln(N/N₀) = −λt</div>
+
+      <div class="step-row"><span class="step-num">4</span><div class="step-content">Taking antilog (e^both sides):</div></div>
+      <div class="eq final">N = N₀ e^(−λt)</div>
+
+      <div class="note-box"><strong>Half-life:</strong> T₁/₂ = ln2/λ = 0.693/λ<br/>
+      <strong>Activity:</strong> A = λN = λN₀e^(−λt) = A₀e^(−λt)<br/>
+      <strong>1 Becquerel (Bq):</strong> 1 disintegration per second | 1 Curie = 3.7 × 10¹⁰ Bq</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 13. Transformer Equation ═══════ -->
+<div class="dcard" data-topic="em">
+  <div class="dcard-head" onclick="tog(this)">
+    <span class="dnum">D13</span>
+    <div style="flex:1">
+      <div class="dtitle">Explain Transformer and Derive its Equation <span class="dchip">Ch 13 · AC Circuits</span><span class="marks-badge">4M</span></div>
+    </div>
+    <span class="darrow">▼ Show</span>
+  </div>
+  <div class="dbody">
+    <div class="step-wrap">
+      <div class="given-box"><strong>Transformer:</strong> A device that changes AC voltage from one value to another without change in frequency, based on mutual induction.</div>
+
+      <div class="step-row"><span class="step-num">1</span><div class="step-content">AC input is given to primary coil (Np turns). This creates a changing magnetic flux φ in the iron core.</div></div>
+
+      <div class="step-row"><span class="step-num">2</span><div class="step-content">EMF induced in primary (Faraday's law):</div></div>
+      <div class="eq">εₚ = −Np(dφ/dt)</div>
+
+      <div class="step-row"><span class="step-num">3</span><div class="step-content">Same flux links secondary coil (Ns turns). EMF induced in secondary:</div></div>
+      <div class="eq">εₛ = −Ns(dφ/dt)</div>
+
+      <div class="step-row"><span class="step-num">4</span><div class="step-content">Dividing secondary EMF by primary EMF:</div></div>
+      <div class="eq">εₛ/εₚ = Ns/Np = k (turns ratio)</div>
+      <div class="eq final">Vₛ/Vₚ = Ns/Np</div>
+
+      <div class="step-row"><span class="step-num">5</span><div class="step-content">For ideal transformer (100% efficiency): Input power = Output power:</div></div>
+      <div class="eq">VₚIₚ = VₛIₛ</div>
+      <div class="eq final">Iₛ/Iₚ = Vₚ/Vₛ = Np/Ns</div>
+
+      <div class="note-box"><strong>Step-up transformer:</strong> Ns > Np → Vs > Vp → Is < Ip (voltage ↑, current ↓)<br/>
+      <strong>Step-down transformer:</strong> Ns < Np → Vs < Vp → Is > Ip (voltage ↓, current ↑)<br/>
+      Losses: Copper loss (I²R), Eddy current loss, Hysteresis loss, Flux leakage</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 14. Vertical Circle Velocities ═══════ -->
+<div class="dcard" data-topic="mechanics">
+  <div class="dcard-head" onclick="tog(this)">
+    <span class="dnum">D14</span>
+    <div style="flex:1">
+      <div class="dtitle">Derive Expressions for Velocities at Lowest, Mid &amp; Top Position in Vertical Circle <span class="dchip">Ch 1 · Circular Motion</span><span class="marks-badge">4M</span></div>
+    </div>
+    <span class="darrow">▼ Show</span>
+  </div>
+  <div class="dbody">
+    <div class="step-wrap">
+      <div class="given-box"><strong>Condition:</strong> String must not slack at top (T ≥ 0). At top (point A), minimum condition: T_A = 0, so gravity provides centripetal force.</div>
+
+      <div class="step-row"><span class="step-num">1</span><div class="step-content"><strong>At topmost point A</strong> (minimum speed condition, T_A = 0):</div></div>
+      <div class="eq">mg = mv_A²/r &nbsp;&nbsp; → &nbsp;&nbsp; v_A² = gr</div>
+      <div class="eq final">v_A(min) = √(gr)</div>
+
+      <div class="step-row"><span class="step-num">2</span><div class="step-content"><strong>At mid-way point M</strong> (horizontal, height r above bottom): Using energy conservation from A to M (height difference = r downward from A to M is 0 — wait, A is top, M is horizontal = height r above B):</div></div>
+      <div class="eq">Height of A above B = 2r | Height of M above B = r | Height difference (A to M) = r (falling down)</div>
+      <div class="eq">½mv_M² = ½mv_A² + mgr</div>
+      <div class="eq">v_M² = v_A² + 2gr = gr + 2gr = 3gr</div>
+      <div class="eq final">v_M = √(3gr)</div>
+
+      <div class="step-row"><span class="step-num">3</span><div class="step-content"><strong>At lowest point B</strong>: Height difference from A to B = 2r:</div></div>
+      <div class="eq">½mv_B² = ½mv_A² + mg(2r)</div>
+      <div class="eq">v_B² = v_A² + 4gr = gr + 4gr = 5gr</div>
+      <div class="eq final">v_B(min) = √(5gr)</div>
+
+      <div class="note-box"><strong>Summary:</strong> v_A = √(gr) | v_M = √(3gr) | v_B = √(5gr)<br/>
+      T_B − T_A = 6mg (always, independent of speed and radius)<br/>
+      At B: T_B = mg + mv_B²/r | At A: T_A = mv_A²/r − mg</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 15. Conical Pendulum ═══════ -->
+<div class="dcard" data-topic="mechanics">
+  <div class="dcard-head" onclick="tog(this)">
+    <span class="dnum">D15</span>
+    <div style="flex:1">
+      <div class="dtitle">Derive Time Period and Frequency of a Conical Pendulum <span class="dchip">Ch 1 · Circular Motion</span><span class="marks-badge">4M</span></div>
+    </div>
+    <span class="darrow">▼ Show</span>
+  </div>
+  <div class="dbody">
+    <div class="step-wrap">
+      <div class="given-box"><strong>Conical pendulum:</strong> A bob of mass m revolves in a horizontal circle. String of length L makes angle θ with vertical. Radius of circle r = L sinθ.</div>
+
+      <div class="diagram-box">
+        <div class="diagram-label">Conical Pendulum Forces</div>
+        <svg viewBox="0 0 300 200" style="width:100%;max-width:300px;">
+          <rect x="0" y="0" width="300" height="200" fill="#0f172a" rx="6"/>
+          <!-- String -->
+          <line x1="150" y1="20" x2="210" y2="130" stroke="#f59e0b" stroke-width="2"/>
+          <!-- Bob -->
+          <circle cx="210" cy="135" r="10" fill="#1565c0"/>
+          <text x="224" y="139" fill="#93c5fd" font-size="10">m</text>
+          <!-- Vertical dashed -->
+          <line x1="150" y1="20" x2="150" y2="140" stroke="#475569" stroke-width="1.5" stroke-dasharray="5"/>
+          <!-- Angle θ -->
+          <text x="158" y="52" fill="#fbbf24" font-size="11">θ</text>
+          <!-- T arrow (along string upward) -->
+          <line x1="210" y1="135" x2="168" y2="62" stroke="#22c55e" stroke-width="2"/>
+          <text x="172" y="58" fill="#22c55e" font-size="10">T</text>
+          <!-- mg arrow (down) -->
+          <line x1="210" y1="135" x2="210" y2="175" stroke="#ef4444" stroke-width="2"/>
+          <text x="215" y="168" fill="#ef4444" font-size="10">mg</text>
+          <!-- Horizontal plane -->
+          <ellipse cx="150" cy="140" rx="80" ry="12" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="4"/>
+          <!-- r -->
+          <line x1="150" y1="140" x2="210" y2="140" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="3"/>
+          <text x="176" y="155" fill="#60a5fa" font-size="9">r = L sinθ</text>
+        </svg>
+      </div>
+
+      <div class="step-row"><span class="step-num">1</span><div class="step-content">Two forces on bob: Tension T (along string) and Weight mg (downward). Resolving T:</div></div>
+      <div class="eq">Vertical: T cosθ = mg &nbsp;&nbsp; ...(1)</div>
+      <div class="eq">Horizontal (centripetal): T sinθ = mω²r &nbsp;&nbsp; ...(2)</div>
+
+      <div class="step-row"><span class="step-num">2</span><div class="step-content">Dividing (2) by (1):</div></div>
+      <div class="eq">tanθ = ω²r/g</div>
+
+      <div class="step-row"><span class="step-num">3</span><div class="step-content">Since r = L sinθ:</div></div>
+      <div class="eq">tanθ = ω²L sinθ/g &nbsp;&nbsp; → &nbsp;&nbsp; cosθ = g/(ω²L) &nbsp;&nbsp; → &nbsp;&nbsp; ω² = g/(L cosθ)</div>
+
+      <div class="step-row"><span class="step-num">4</span><div class="step-content">Time period T = 2π/ω:</div></div>
+      <div class="eq final">T = 2π√(L cosθ/g)</div>
+
+      <div class="step-row"><span class="step-num">5</span><div class="step-content">Frequency n = 1/T:</div></div>
+      <div class="eq final">n = (1/2π)√(g/L cosθ)</div>
+
+      <div class="step-row"><span class="step-num">6</span><div class="step-content">Tension from equation (1):</div></div>
+      <div class="eq final">T_string = mg/cosθ</div>
+
+      <div class="note-box"><strong>Key point:</strong> As θ increases → cosθ decreases → period T decreases (rotates faster). T_string always > mg.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end wrap -->
+
+<div id="no-results" style="display:none;text-align:center;padding:40px;color:#64748b;">No derivations found for this filter.</div>
+
+<script>
+function tog(head){
+  const body=head.nextElementSibling;
+  const ic=head.querySelector('.darrow');
+  const isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  ic.textContent=isOpen?'▼ Show':'▲ Hide';
+}
+function filter(topic,btn){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards=document.querySelectorAll('.dcard');
+  let visible=0;
+  cards.forEach(c=>{
+    const t=c.dataset.topic;
+    const show=topic==='all'||t===topic;
+    c.style.display=show?'':'none';
+    if(show)visible++;
+  });
+  document.getElementById('no-results').style.display=visible===0?'block':'none';
+}
+</script>
+</body>
+</html>
