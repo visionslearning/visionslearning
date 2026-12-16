@@ -113,6 +113,8 @@ body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-heig
 @keyframes moveDown{0%{transform:translateY(0);}100%{transform:translateY(80px);}}
 @keyframes bounceX{0%,100%{transform:translateX(0);}50%{transform:translateX(50px);}}
 </style>
+<!-- ResponsiveVoice — natural human Hindi TTS -->
+<script src="https://code.responsivevoice.org/responsivevoice.js?key=FREE"></script>
 </head>
 <body>
 
@@ -127,7 +129,7 @@ body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-heig
 <div class="voice-bar">
  <button id="voice-toggle" onclick="toggleVoice()">🔊 Voice ON</button>
  <label>Speed: <input type="range" id="voice-speed" min="0.5" max="1.8" step="0.1" value="0.9"/></label>
- <span id="voice-status">Loading voice…</span>
+ <span id="voice-status">Loading...</span>
 </div>
 
 <div class="tnav-bar">
@@ -1352,135 +1354,74 @@ for (let i = 0; i < 10; i++) updateUI(i);
 // HINDI VOICE SYSTEM (Web Speech API)
 // ═══════════════════════════════════════════
 let voiceEnabled = true;
-let synth = window.speechSynthesis;
-let hindiVoice = null;
-
-const hindiSpeech = {
-  0: [
-    "Angular momentum yaani koniya sangveg, ghoomte hue pind ka ek khaas gun hai. Yeh moment of inertia aur angular velocity ka gunafal hota hai. L barabar I omega.",
-    "Torque yaani balaghurna, angular momentum mein parivartan ki dar ke barabar hota hai. Tau barabar dL upon dt.",
-    "Jab baahri torque shunya ho, yaani koi baahri twist na lage, to angular momentum mein koi badlaav nahi hota. dL upon dt barabar shunya.",
-    "Isliye jab tau equal zero ho, to L yaani I omega niyat rehta hai. Yahi conservation of angular momentum hai!",
-    "Agar moment of inertia I1 se badlkar I2 ho jaye, to I1 omega1 barabar I2 omega2 hoga.",
-    "Example dekho — ballet dancer jab baahein andar kheenche to I ghata, omega badhta hai, isliye tez ghumti hai! Yahi niyam hai.",
-    "Ab number solve karte hain. I1 barabar 4, omega1 barabar 3. I2 barabar 1.5. I1 omega1 barabar I2 omega2 lagate hain. omega2 barabar 8 rad per second aata hai."
-  ],
-  1: [
-    "Samantar aksh prameya kehta hai — kisi bhi aksh ke baare mein MOI barabar hai CM se wale MOI aur M d squared ke yog ke.",
-    "Z CM aksh hai. Z dash nayi aksh hai, d doori par. Hum Z dash ke baare mein I nikalte hain.",
-    "Maan lijiye ek particle mass mi, CM aksh se r dash ki distance par hai. Cosine rule se ri squared barabar r dash i squared plus d squared plus cross term.",
-    "CM ki definition se, sum of mi ri cos theta i barabar shunya hota hai. Isliye teesra term hat jaata hai. Sirf I cm plus Md squared bachta hai!",
-    "Example mein — disc ke diameter ke baare mein MOI barabar MR squared upon 2. Tangent ke baare mein d barabar R, isliye 3 MR squared upon 2 aata hai.",
-    "Rod ka ek sire ke baare mein MOI nikaalte hain. M barabar 2, L barabar 1. I cm barabar 1 upon 6. d barabar 0.5. I end barabar 0.667 kg m squared."
-  ],
-  2: [
-    "Jab koi gola viscous drav mein girta hai, teen balayen lagte hain — neeche bhar, upar utplaviti bal, aur upar Stokes ka viscous drag.",
-    "Terminal velocity par acceleration shunya hota hai, isliye net force bhi shunya hota hai. Matlab W barabar Fb plus Fv.",
-    "Teeno forces ke expressions daalo — 4 upon 3 pi r cube rho g barabar 4 upon 3 pi r cube sigma g plus 6 pi eta r vt.",
-    "Dono taraf se buoyancy ghatao — 4 upon 3 pi r cube rho minus sigma g barabar 6 pi eta r vt.",
-    "6 pi eta r se divide karo — terminal velocity vt barabar 2r squared rho minus sigma g divided by 9 eta. Yahi final formula hai!",
-    "Example — steel ball in glycerin. r barabar 0.001, rho barabar 8000, sigma barabar 1300, eta barabar 1.5. vt barabar lagbhag 9.7 millimeter per second aata hai."
-  ],
-  3: [
-    "Young's Double Slit mein do slits S1 aur S2 hain jo d doori par hain. Screen D doori par hai. Monochromatic light se fringes banti hain.",
-    "P point par path difference delta barabar yd upon D hota hai, jab D bahut bada ho d se.",
-    "Ray S1 P aur ray S2 P screen par pahunchti hain. Inke beech path antar hi interference decide karta hai.",
-    "Bright fringe ke liye constructive interference chahiye — delta barabar n lambda. Isliye yn barabar n lambda D upon d. Fringes screen par dikhti hain.",
-    "Fringe width beta barabar consecutive bright fringes ki doori. Beta barabar lambda D upon d. Yahi final formula hai!",
-    "Example — lambda 600 nanometer, d 0.5 mm, D 1.5 meter. Beta barabar 1.8 mm. Teen bright fringe 5.4 mm. Doosri dark fringe 2.7 mm."
-  ],
-  4: [
-    "Radioactive decay ki dar N ke samanupati hoti hai — dN upon dt barabar minus lambda N. Minus sign isliye ki N ghatta hai.",
-    "Variables alag karo — dN upon N barabar minus lambda dt.",
-    "Dono sides ka integration karo — ln N minus ln N0 barabar minus lambda t. Phir ln N upon N0 barabar minus lambda t.",
-    "Dono sides par e raise karo — N barabar N0 e ki power minus lambda t. Yahi radioactive decay ka formula hai!",
-    "Half life par N barabar N0 upon 2. Isliye T half barabar 0.693 upon lambda. Har ardh aayu mein atoms ki sankhya aadhi ho jaati hai.",
-    "Example — N0 barabar 800, T half barabar 5 din. 15 din mein teen ardh aayu hoti hain. 800 se 400, 400 se 200, 200 se 100. N barabar 100 atoms bachte hain."
-  ],
-  5: [
-    "Transformer Faraday ke mutual induction ke niyam par kaam karta hai. Primary coil mein AC current se iron core mein badlta hua magnetic flux banta hai.",
-    "Primary coil Np turns mein Faraday ke niyam se induced EMF — epsilon p barabar minus Np d phi upon dt.",
-    "Wahi flux secondary coil Ns turns se bhi gujarta hai — epsilon s barabar minus Ns d phi upon dt.",
-    "Equation S ko P se divide karo — Vs upon Vp barabar Ns upon Np. Yahi transformer ka main formula hai!",
-    "Ideal transformer mein power conserve hoti hai — Vp Ip barabar Vs Is. Isliye Is upon Ip barabar Np upon Ns. Voltage badhe to current ghate!",
-    "Example — Vp 220 volt, Np 500, Ns 2000. Vs barabar 880 volt. Is 2 ampere to Ip barabar 8 ampere. Power 1760 watt dono taraf equal."
-  ],
-  6: [
-    "Assumptions — N anukiran, har ek ka mass m, L cube volume ke ghane mein. Random movement, elastic collisions.",
-    "Ek anukiran vx velocity se diwar se takrata hai. Momentum mein badlaav 2mvx hota hai.",
-    "Do successive collisions ke beech time 2L upon vx. Force barabar 2mvx divided by 2L upon vx — mvx squared upon L.",
-    "N anukirano ka total force — F barabar mN angle vx squared angle upon L.",
-    "Isotropy se angle vx squared angle barabar angle v squared angle upon 3. Daab P barabar F upon L squared — P barabar mN angle v squared angle upon 3V.",
-    "rho barabar mN upon V, angle v squared angle barabar v rms squared — P barabar rho v rms squared upon 3. Final formula yahi hai!",
-    "Example — oxygen ka pressure 1.013 into 10 to 5 pascal, density 1.43. v rms barabar square root of 3P upon rho — lagbhag 461 meter per second."
-  ],
-  7: [
-    "Jab unpolarised prakash Brewster's angle iB par surface par incident hota hai, reflected light completely polarised ho jaati hai. iB plus r barabar 90 degree.",
-    "Snell ka niyam lagate hain — n barabar sin iB upon sin r.",
-    "r barabar 90 minus iB rakhte hain — n barabar sin iB upon sin 90 minus iB.",
-    "sin 90 minus iB barabar cos iB hota hai. Isliye n barabar sin iB upon cos iB barabar tan iB. Yahi Brewster ka niyam hai!",
-    "Example — glass ke liye n 1.5. iB barabar tan inverse 1.5 — lagbhag 56.3 degree. Paani ke liye n 1.33 — iB barabar 53.1 degree."
-  ],
-  8: [
-    "Mass m ka bob horizontal circle mein ghoom raha hai. String length L, angle theta. Do baalayen — Tension T aur Weight mg.",
-    "T ko resolve karo — vertical mein T cos theta barabar mg. Horizontal mein T sin theta barabar m omega squared r.",
-    "Equation 2 ko 1 se divide karo — T hat jaata hai. tan theta barabar omega squared r upon g.",
-    "r barabar L sin theta rakhte hain — omega squared barabar g upon L cos theta.",
-    "T barabar 2 pi upon omega — isliye T barabar 2 pi root L cos theta upon g. Aur n barabar 1 upon 2 pi root g upon L cos theta.",
-    "Example — L 1 meter, theta 30 degree. T barabar 1.87 second. n barabar 0.535 hertz. String tension 5.66 newton."
-  ],
-  9: [
-    "Rigid body omega angular velocity se ghoom rahi hai. Particles m1 m2 etc r1 r2 par hain. Har particle ki linear velocity vi barabar omega ri.",
-    "Har particle ki kinetik urja KE i barabar half mi vi squared barabar half mi omega squared ri squared.",
-    "Sabhi particles ki KE ka yog — KE barabar sigma half mi omega squared ri squared barabar half omega squared sigma mi ri squared.",
-    "Moment of inertia I barabar sigma mi ri squared rakhte hain — KE rot barabar half I omega squared. Yahi final formula hai!",
-    "Example — disc M 5 kg R 0.4 meter omega 10 rad per second. I barabar 0.4. KE barabar half into 0.4 into 100 barabar 20 joule."
-  ]
-};
+// ══════════════════════════════════
+// RESPONSIVEVOICE — Natural Hindi TTS
+// ══════════════════════════════════
+let voiceEnabled = true;
+let isSpeaking = false;
 
 function speak(text) {
   if (!voiceEnabled || !text) return;
-  synth.cancel();
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = 'hi-IN';
-  utter.rate = parseFloat(document.getElementById('voice-speed').value);
-  utter.pitch = 1.1;
-  utter.volume = 1;
-  if (hindiVoice) utter.voice = hindiVoice;
-  document.getElementById('voice-status').textContent = '🔊 Speaking...';
-  utter.onend = () => { document.getElementById('voice-status').textContent = 'Ready ✓'; };
-  utter.onerror = () => { document.getElementById('voice-status').textContent = 'Voice error'; };
-  synth.speak(utter);
+  // Cancel any current speech
+  if (typeof responsiveVoice !== 'undefined') {
+    responsiveVoice.cancel();
+    isSpeaking = true;
+    document.getElementById('voice-status').textContent = '🔊 Speaking...';
+    responsiveVoice.speak(text, 'Hindi Female', {
+      rate: parseFloat(document.getElementById('voice-speed').value),
+      pitch: 1.1,
+      volume: 1,
+      onend: () => {
+        isSpeaking = false;
+        document.getElementById('voice-status').textContent = 'Ready ✓';
+      },
+      onerror: () => {
+        isSpeaking = false;
+        document.getElementById('voice-status').textContent = '⚠ Error';
+      }
+    });
+  } else {
+    // Fallback to Web Speech API if ResponsiveVoice not loaded
+    const synth = window.speechSynthesis;
+    synth.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'hi-IN';
+    utter.rate = parseFloat(document.getElementById('voice-speed').value);
+    utter.pitch = 1.1;
+    document.getElementById('voice-status').textContent = '🔊 Speaking...';
+    utter.onend = () => { document.getElementById('voice-status').textContent = 'Ready ✓'; };
+    synth.speak(utter);
+  }
 }
-function speakStep(id, step) {
-  if (hindiSpeech[id] && hindiSpeech[id][step]) speak(hindiSpeech[id][step]);
-}
+
 function toggleVoice() {
   voiceEnabled = !voiceEnabled;
   const btn = document.getElementById('voice-toggle');
-  if (voiceEnabled) {
-    btn.textContent = '🔊 Voice ON';
-    btn.style.background = '#22c55e';
-    btn.style.color = '#0a0a00';
-  } else {
-    synth.cancel();
+  if (!voiceEnabled) {
+    if (typeof responsiveVoice !== 'undefined') responsiveVoice.cancel();
+    else window.speechSynthesis.cancel();
     btn.textContent = '🔇 Voice OFF';
     btn.style.background = '#374151';
     btn.style.color = '#9ca3af';
     document.getElementById('voice-status').textContent = 'Voice off';
-  }
-}
-function loadHindiVoice() {
-  const voices = synth.getVoices();
-  hindiVoice = voices.find(v => v.lang === 'hi-IN' || v.lang.startsWith('hi')) || null;
-  if (hindiVoice) {
-    document.getElementById('voice-status').textContent = '✓ ' + hindiVoice.name.substring(0, 22);
   } else {
-    document.getElementById('voice-status').textContent = '⚠️ No Hindi voice — using default';
+    btn.textContent = '🔊 Voice ON';
+    btn.style.background = '#22c55e';
+    btn.style.color = '#0a0a00';
+    document.getElementById('voice-status').textContent = 'Ready ✓';
   }
 }
-if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = loadHindiVoice;
-setTimeout(loadHindiVoice, 500);
+
+// Set voice status on load
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    if (typeof responsiveVoice !== 'undefined' && responsiveVoice.voiceSupport()) {
+      document.getElementById('voice-status').textContent = '✓ Hindi Female (Natural)';
+    } else {
+      document.getElementById('voice-status').textContent = '⚠ Using system voice';
+    }
+  }, 1000);
+});
 </script>
 </body>
 </html>
