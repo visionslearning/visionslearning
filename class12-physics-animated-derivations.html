@@ -55,7 +55,7 @@ body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-heig
 .stage svg{max-width:100%;display:block;}
 
 /* PROGRESSIVE DIAGRAM REVEAL */
-.delem{transition:opacity 0.6s cubic-bezier(0.34,1.56,0.64,1),transform 0.6s cubic-bezier(0.34,1.56,0.64,1);}
+.delem{transition:opacity 0.5s ease,transform 0.5s cubic-bezier(0.34,1.56,0.64,1);}.no-anim .delem{transition:none!important;}
 .diagram-hidden{opacity:0;transform:scale(0.3);}
 .diagram-visible{opacity:1;transform:scale(1);}
 
@@ -1346,7 +1346,35 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') prev(id);
 });
 // Initialise all cards
-for (let i = 0; i < 10; i++) updateUI(i);
+// Init all cards
+for (let i = 0; i < 10; i++) {
+  updateUI(i, false);
+}
+
+// Force show diagrams after DOM is fully ready
+function initDiagrams() {
+  for (let i = 0; i < 10; i++) {
+    const svg = document.getElementById('svg-' + i);
+    if (!svg) continue;
+    // Temporarily disable transitions
+    svg.style.transition = 'none';
+    svg.querySelectorAll('.delem').forEach(el => {
+      const from = parseInt(el.dataset.fromStep || 0);
+      if (cur[i] >= from) {
+        el.classList.add('diagram-visible');
+        el.classList.remove('diagram-hidden');
+      }
+    });
+    // Re-enable transitions after a tick
+    requestAnimationFrame(() => {
+      svg.style.transition = '';
+    });
+  }
+}
+// Run immediately and again after a short delay
+document.addEventListener('DOMContentLoaded', initDiagrams);
+setTimeout(initDiagrams, 50);
+setTimeout(initDiagrams, 300);
 
 // ═══════════════════════════════════════════
 // HINDI VOICE SYSTEM (Web Speech API)
