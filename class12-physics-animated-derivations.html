@@ -1260,182 +1260,105 @@ body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-heig
 </div><!-- end wrap -->
 
 <script>
-// ═══════════════════════════════════════════
-// CORE STEP MANAGEMENT
-// ═══════════════════════════════════════════
+// ═══ STATE ═══
 const TOTAL = [7,6,6,6,6,6,7,5,6,5];
 const cur = new Array(10).fill(0);
 const timers = new Array(10).fill(null);
-
-// Progressive diagram reveal — shows all elements with data-from-step <= step
-function showDiagStep(id, step) {
-  const svg = document.getElementById('svg-' + id);
-  if (!svg) return;
-  svg.querySelectorAll('.delem').forEach(el => {
-    const from = parseInt(el.dataset.fromStep || 0);
-    if (step >= from) {
-      el.classList.add('diagram-visible');
-      el.classList.remove('diagram-hidden');
-    } else {
-      el.classList.remove('diagram-visible');
-      el.classList.add('diagram-hidden');
-    }
-  });
-}
-
-function updateUI(id, speak=false) {
-  const s = cur[id], tot = TOTAL[id];
-  document.getElementById('p' + id).style.width = ((s + 1) / tot * 100) + '%';
-  document.getElementById('si' + id).textContent = 'Step ' + (s + 1) + '/' + tot;
-  for (let i = 0; i < tot; i++) {
-    const el = document.getElementById('s' + id + '-' + i);
-    if (el) el.classList.toggle('on', i === s);
-  }
-  const done = document.getElementById('done-' + id);
-  if (done) done.classList.toggle('show', s === tot - 1);
-  showDiagStep(id, s);
-  if (speak) speakStep(id, s);
-}
-
-function next(id) {
-  if (cur[id] < TOTAL[id] - 1) { cur[id]++; updateUI(id, true); }
-  else {
-    const d = document.getElementById('done-' + id);
-    if (d) { d.classList.remove('show'); void d.offsetWidth; d.classList.add('show'); }
-  }
-}
-function prev(id) {
-  if (cur[id] > 0) { cur[id]--; updateUI(id, true); }
-}
-function rst(id) {
-  stopAuto(id);
-  cur[id] = 0;
-  updateUI(id);
-  const d = document.getElementById('done-' + id);
-  if (d) d.classList.remove('show');
-}
-function autoPlay(id) {
-  if (timers[id]) { stopAuto(id); return; }
-  const btn = document.getElementById('ab' + id);
-  btn.textContent = '⏸ Pause'; btn.classList.add('on');
-  timers[id] = setInterval(() => {
-    if (cur[id] < TOTAL[id] - 1) { cur[id]++; updateUI(id, true); }
-    else { stopAuto(id); }
-  }, 2800);
-}
-function stopAuto(id) {
-  if (timers[id]) { clearInterval(timers[id]); timers[id] = null; }
-  const btn = document.getElementById('ab' + id);
-  if (btn) { btn.textContent = '▶ Auto Play'; btn.classList.remove('on'); }
-  synth.cancel();
-}
-function show(id, btn) {
-  for (let i = 0; i < 10; i++) stopAuto(i);
-  document.querySelectorAll('.lcard').forEach(c => c.classList.remove('active'));
-  document.getElementById('lcard-' + id).classList.add('active');
-  document.querySelectorAll('.tnav').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('lcard-' + id).scrollIntoView({ behavior: 'smooth', block: 'start' });
-  setTimeout(() => speakStep(id, cur[id]), 400);
-}
-document.addEventListener('keydown', e => {
-  const a = document.querySelector('.lcard.active');
-  if (!a) return;
-  const id = parseInt(a.id.replace('lcard-', ''));
-  if (e.key === 'ArrowRight') next(id);
-  if (e.key === 'ArrowLeft') prev(id);
-});
-// Initialise all cards
-// Init all cards
-for (let i = 0; i < 10; i++) {
-  updateUI(i, false);
-}
-
-// Force show diagrams after DOM is fully ready
-function initDiagrams() {
-  for (let i = 0; i < 10; i++) {
-    const svg = document.getElementById('svg-' + i);
-    if (!svg) continue;
-    // Temporarily disable transitions
-    svg.style.transition = 'none';
-    svg.querySelectorAll('.delem').forEach(el => {
-      const from = parseInt(el.dataset.fromStep || 0);
-      if (cur[i] >= from) {
-        el.classList.add('diagram-visible');
-        el.classList.remove('diagram-hidden');
-      }
-    });
-    // Re-enable transitions after a tick
-    requestAnimationFrame(() => {
-      svg.style.transition = '';
-    });
-  }
-}
-// Run immediately and again after a short delay
-document.addEventListener('DOMContentLoaded', initDiagrams);
-setTimeout(initDiagrams, 50);
-setTimeout(initDiagrams, 300);
-
-// ═══════════════════════════════════════════
-// HINDI VOICE SYSTEM (Web Speech API)
-// ═══════════════════════════════════════════
-let voiceEnabled = true;
-// ══════════════════════════════════
-// GOOGLE TTS MP3 — Natural Hindi Voice
-// ══════════════════════════════════
 let voiceEnabled = true;
 let currentAudio = null;
 
-// Map: derivation index → step index → mp3 filename
+// ═══ AUDIO MAP ═══
 const audioMap = {};
-const totalDerivs = [7,6,6,6,6,6,7,5,6,5];
 for(let d=0;d<10;d++){
-  audioMap[d] = {};
-  for(let s=0;s<totalDerivs[d];s++){
-    audioMap[d][s] = `audio/d${d}_s${s}.mp3`;
+  audioMap[d]={};
+  for(let s=0;s<TOTAL[d];s++) audioMap[d][s]='audio/d'+d+'_s'+s+'.mp3';
+}
+
+// ═══ VOICE ═══
+function speak(file){
+  if(!voiceEnabled||!file) return;
+  if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;}
+  currentAudio=new Audio(file);
+  currentAudio.playbackRate=parseFloat(document.getElementById('voice-speed').value);
+  document.getElementById('voice-status').textContent='🔊 Playing...';
+  currentAudio.play().catch(()=>document.getElementById('voice-status').textContent='Tap screen first');
+  currentAudio.onended=()=>document.getElementById('voice-status').textContent='Ready ✓';
+}
+function speakStep(id,s){ if(audioMap[id]&&audioMap[id][s]) speak(audioMap[id][s]); }
+function toggleVoice(){
+  voiceEnabled=!voiceEnabled;
+  if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;}
+  const btn=document.getElementById('voice-toggle');
+  if(voiceEnabled){btn.textContent='🔊 Voice ON';btn.style.background='#22c55e';btn.style.color='#0a0a00';}
+  else{btn.textContent='🔇 Voice OFF';btn.style.background='#374151';btn.style.color='#9ca3af';}
+}
+
+// ═══ UI UPDATE ═══
+function updateUI(id,doSpeak){
+  const s=cur[id],tot=TOTAL[id];
+  const pb=document.getElementById('p'+id);
+  if(pb) pb.style.width=((s+1)/tot*100)+'%';
+  const si=document.getElementById('si'+id);
+  if(si) si.textContent='Step '+(s+1)+'/'+tot;
+  for(let i=0;i<tot;i++){
+    const el=document.getElementById('s'+id+'-'+i);
+    if(el) el.classList.toggle('on',i===s);
+  }
+  const done=document.getElementById('done-'+id);
+  if(done) done.classList.toggle('show',s===tot-1);
+  if(doSpeak) speakStep(id,s);
+}
+
+// ═══ NAVIGATION ═══
+function next(id){
+  if(cur[id]<TOTAL[id]-1){cur[id]++;updateUI(id,true);}
+  else{
+    const d=document.getElementById('done-'+id);
+    if(d){d.classList.remove('show');void d.offsetWidth;d.classList.add('show');}
   }
 }
-
-function speak(audioFile) {
-  if (!voiceEnabled || !audioFile) return;
-  // Stop current
-  if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; }
-  currentAudio = new Audio(audioFile);
-  currentAudio.playbackRate = parseFloat(document.getElementById('voice-speed').value);
-  document.getElementById('voice-status').textContent = '🔊 Playing...';
-  currentAudio.play().catch(e => {
-    document.getElementById('voice-status').textContent = '▶ Tap to hear audio';
-  });
-  currentAudio.onended = () => {
-    document.getElementById('voice-status').textContent = 'Ready ✓';
-  };
+function prev(id){ if(cur[id]>0){cur[id]--;updateUI(id,true);} }
+function rst(id){
+  stopAuto(id);cur[id]=0;updateUI(id,false);
+  const d=document.getElementById('done-'+id);if(d)d.classList.remove('show');
+}
+function autoPlay(id){
+  if(timers[id]){stopAuto(id);return;}
+  const btn=document.getElementById('ab'+id);
+  if(btn){btn.textContent='⏸ Pause';btn.classList.add('on');}
+  timers[id]=setInterval(()=>{
+    if(cur[id]<TOTAL[id]-1){cur[id]++;updateUI(id,true);}
+    else stopAuto(id);
+  },2800);
+}
+function stopAuto(id){
+  if(timers[id]){clearInterval(timers[id]);timers[id]=null;}
+  if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;}
+  const btn=document.getElementById('ab'+id);
+  if(btn){btn.textContent='▶ Auto Play';btn.classList.remove('on');}
+}
+function show(id,btn){
+  for(let i=0;i<10;i++) stopAuto(i);
+  document.querySelectorAll('.lcard').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.tnav').forEach(b=>b.classList.remove('active'));
+  document.getElementById('lcard-'+id).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('lcard-'+id).scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(()=>speakStep(id,cur[id]),400);
 }
 
-function speakStep(id, step) {
-  if (audioMap[id] && audioMap[id][step]) {
-    speak(audioMap[id][step]);
-  }
-}
+// ═══ KEYBOARD ═══
+document.addEventListener('keydown',e=>{
+  const a=document.querySelector('.lcard.active');if(!a)return;
+  const id=parseInt(a.id.replace('lcard-',''));
+  if(e.key==='ArrowRight')next(id);
+  if(e.key==='ArrowLeft')prev(id);
+});
 
-function toggleVoice() {
-  voiceEnabled = !voiceEnabled;
-  const btn = document.getElementById('voice-toggle');
-  if (!voiceEnabled) {
-    if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; }
-    btn.textContent = '🔇 Voice OFF';
-    btn.style.background = '#374151';
-    btn.style.color = '#9ca3af';
-    document.getElementById('voice-status').textContent = 'Voice off';
-  } else {
-    btn.textContent = '🔊 Voice ON';
-    btn.style.background = '#22c55e';
-    btn.style.color = '#0a0a00';
-    document.getElementById('voice-status').textContent = 'Ready ✓';
-  }
-}
-
-window.addEventListener('load', () => {
-  document.getElementById('voice-status').textContent = '✓ Google Hindi Voice';
+// ═══ INIT ═══
+for(let i=0;i<10;i++) updateUI(i,false);
+window.addEventListener('load',()=>{
+  document.getElementById('voice-status').textContent='✓ Google Hindi Voice';
 });
 </script>
 </body>
