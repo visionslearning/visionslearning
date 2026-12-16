@@ -113,8 +113,6 @@ body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-heig
 @keyframes moveDown{0%{transform:translateY(0);}100%{transform:translateY(80px);}}
 @keyframes bounceX{0%,100%{transform:translateX(0);}50%{transform:translateX(50px);}}
 </style>
-<!-- ResponsiveVoice — natural human Hindi TTS -->
-<script src="https://code.responsivevoice.org/responsivevoice.js?key=FREE"></script>
 </head>
 <body>
 
@@ -1355,42 +1353,39 @@ for (let i = 0; i < 10; i++) updateUI(i);
 // ═══════════════════════════════════════════
 let voiceEnabled = true;
 // ══════════════════════════════════
-// RESPONSIVEVOICE — Natural Hindi TTS
+// GOOGLE TTS MP3 — Natural Hindi Voice
 // ══════════════════════════════════
 let voiceEnabled = true;
-let isSpeaking = false;
+let currentAudio = null;
 
-function speak(text) {
-  if (!voiceEnabled || !text) return;
-  // Cancel any current speech
-  if (typeof responsiveVoice !== 'undefined') {
-    responsiveVoice.cancel();
-    isSpeaking = true;
-    document.getElementById('voice-status').textContent = '🔊 Speaking...';
-    responsiveVoice.speak(text, 'Hindi Female', {
-      rate: parseFloat(document.getElementById('voice-speed').value),
-      pitch: 1.1,
-      volume: 1,
-      onend: () => {
-        isSpeaking = false;
-        document.getElementById('voice-status').textContent = 'Ready ✓';
-      },
-      onerror: () => {
-        isSpeaking = false;
-        document.getElementById('voice-status').textContent = '⚠ Error';
-      }
-    });
-  } else {
-    // Fallback to Web Speech API if ResponsiveVoice not loaded
-    const synth = window.speechSynthesis;
-    synth.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'hi-IN';
-    utter.rate = parseFloat(document.getElementById('voice-speed').value);
-    utter.pitch = 1.1;
-    document.getElementById('voice-status').textContent = '🔊 Speaking...';
-    utter.onend = () => { document.getElementById('voice-status').textContent = 'Ready ✓'; };
-    synth.speak(utter);
+// Map: derivation index → step index → mp3 filename
+const audioMap = {};
+const totalDerivs = [7,6,6,6,6,6,7,5,6,5];
+for(let d=0;d<10;d++){
+  audioMap[d] = {};
+  for(let s=0;s<totalDerivs[d];s++){
+    audioMap[d][s] = `audio/d${d}_s${s}.mp3`;
+  }
+}
+
+function speak(audioFile) {
+  if (!voiceEnabled || !audioFile) return;
+  // Stop current
+  if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; }
+  currentAudio = new Audio(audioFile);
+  currentAudio.playbackRate = parseFloat(document.getElementById('voice-speed').value);
+  document.getElementById('voice-status').textContent = '🔊 Playing...';
+  currentAudio.play().catch(e => {
+    document.getElementById('voice-status').textContent = '▶ Tap to hear audio';
+  });
+  currentAudio.onended = () => {
+    document.getElementById('voice-status').textContent = 'Ready ✓';
+  };
+}
+
+function speakStep(id, step) {
+  if (audioMap[id] && audioMap[id][step]) {
+    speak(audioMap[id][step]);
   }
 }
 
@@ -1398,8 +1393,7 @@ function toggleVoice() {
   voiceEnabled = !voiceEnabled;
   const btn = document.getElementById('voice-toggle');
   if (!voiceEnabled) {
-    if (typeof responsiveVoice !== 'undefined') responsiveVoice.cancel();
-    else window.speechSynthesis.cancel();
+    if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; }
     btn.textContent = '🔇 Voice OFF';
     btn.style.background = '#374151';
     btn.style.color = '#9ca3af';
@@ -1412,15 +1406,8 @@ function toggleVoice() {
   }
 }
 
-// Set voice status on load
 window.addEventListener('load', () => {
-  setTimeout(() => {
-    if (typeof responsiveVoice !== 'undefined' && responsiveVoice.voiceSupport()) {
-      document.getElementById('voice-status').textContent = '✓ Hindi Female (Natural)';
-    } else {
-      document.getElementById('voice-status').textContent = '⚠ Using system voice';
-    }
-  }, 1000);
+  document.getElementById('voice-status').textContent = '✓ Google Hindi Voice';
 });
 </script>
 </body>
