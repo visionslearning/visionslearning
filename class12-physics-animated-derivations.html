@@ -1,1244 +1,1161 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Class 12 Physics — Animated Derivation Lectures | Visions Classes</title>
+<title>Class 12 Physics — Animated Lectures Hindi | Visions Classes</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-:root{
-  --bg:#0f172a;--card:#1e293b;--blue:#1565c0;--purple:#7c3aed;
-  --yellow:#f59e0b;--green:#22c55e;--red:#ef4444;--text:#e2e8f0;
-}
-body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;}
 
-/* ── HERO ── */
-.hero{background:linear-gradient(135deg,#0a1628,#0d47a1,#4a148c);padding:24px 16px 18px;text-align:center;position:relative;overflow:hidden;}
-.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
-.chip{display:inline-block;background:var(--yellow);color:#1a0a00;font-size:.68rem;font-weight:900;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;animation:chipPop .5s ease;}
-@keyframes chipPop{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
-.hero h1{font-size:1.5rem;font-weight:900;color:#fff;margin-bottom:6px;animation:slideDown .6s ease;}
-@keyframes slideDown{from{transform:translateY(-20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
-.hero p{font-size:.85rem;color:#c4b5fd;margin-bottom:12px;}
+/* HERO */
+.hero{background:linear-gradient(135deg,#0a1628,#0d47a1,#4a148c);padding:22px 16px 16px;text-align:center;border-bottom:3px solid #f59e0b;}
+.chip{display:inline-block;background:#f59e0b;color:#1a0a00;font-size:.68rem;font-weight:900;padding:4px 14px;border-radius:20px;letter-spacing:1px;margin-bottom:8px;}
+.hero h1{font-size:1.4rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.hero p{font-size:.82rem;color:#c4b5fd;}
 .back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#c4b5fd;padding:7px 14px;border-radius:8px;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:10px;margin-right:6px;}
 
-/* ── TOPIC CHIPS ── */
-.topic-nav{display:flex;overflow-x:auto;gap:8px;padding:12px 14px;background:#1e1b4b;border-bottom:2px solid #4c1d95;scrollbar-width:none;}
-.topic-nav::-webkit-scrollbar{display:none;}
-.tnav{flex-shrink:0;padding:8px 16px;border:2px solid #334155;border-radius:20px;background:transparent;color:#a5b4fc;font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s;}
-.tnav.active,.tnav:hover{background:var(--blue);border-color:var(--blue);color:#fff;}
+/* NAV */
+.tnav-bar{display:flex;overflow-x:auto;gap:8px;padding:12px 14px;background:#1e1b4b;border-bottom:2px solid #4c1d95;scrollbar-width:none;}
+.tnav-bar::-webkit-scrollbar{display:none;}
+.tnav{flex-shrink:0;padding:8px 16px;border:2px solid #334155;border-radius:20px;background:transparent;color:#a5b4fc;font-size:.76rem;font-weight:700;cursor:pointer;transition:.2s;}
+.tnav.active,.tnav:hover{background:#1565c0;border-color:#1565c0;color:#fff;}
 
-/* ── WRAP ── */
+/* WRAP */
 .wrap{max-width:900px;margin:0 auto;padding:14px 14px 80px;}
 
-/* ── LECTURE CARD ── */
-.lcard{display:none;background:var(--card);border-radius:16px;overflow:hidden;border:1px solid #334155;box-shadow:0 8px 32px rgba(0,0,0,.4);}
-.lcard.active{display:block;animation:cardIn .4s ease;}
-@keyframes cardIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+/* LECTURE CARD */
+.lcard{display:none;background:#1e293b;border-radius:16px;overflow:hidden;border:1px solid #334155;box-shadow:0 8px 32px rgba(0,0,0,.5);}
+.lcard.active{display:block;animation:fadeIn .4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
 
-/* ── CARD HEADER ── */
-.lcard-title{background:linear-gradient(135deg,var(--blue),var(--purple));padding:16px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
-.lcard-title h2{font-size:1rem;font-weight:900;color:#fff;flex:1;}
-.topic-badge{background:rgba(255,255,255,.2);color:#fff;font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:12px;}
-.marks-badge{background:var(--yellow);color:#1a0a00;font-size:.7rem;font-weight:900;padding:3px 10px;border-radius:12px;}
+/* HEADER */
+.lcard-hd{background:linear-gradient(135deg,#0d47a1,#4a148c);padding:14px 18px;}
+.lcard-hd h2{font-size:1rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.lcard-hd p{font-size:.8rem;color:#c4b5fd;}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
+.badge{font-size:.68rem;font-weight:800;padding:3px 10px;border-radius:12px;}
+.badge.topic{background:rgba(255,255,255,.18);color:#fff;}
+.badge.marks{background:#f59e0b;color:#1a0a00;}
+.badge.hindi{background:#22c55e;color:#0a0a00;}
 
-/* ── PROGRESS BAR ── */
-.prog-wrap{background:#0f172a;height:6px;}
-.prog-bar{height:6px;background:linear-gradient(90deg,var(--yellow),var(--green));border-radius:0 3px 3px 0;transition:width .4s ease;}
+/* PROGRESS */
+.prog-wrap{background:#0f172a;height:5px;}
+.prog-bar{height:5px;background:linear-gradient(90deg,#f59e0b,#22c55e);transition:width .4s ease;}
 
-/* ── STEP COUNTER ── */
-.step-counter{padding:10px 20px;background:#0d1b2e;display:flex;align-items:center;justify-content:space-between;font-size:.82rem;color:#94a3b8;}
-.step-counter span{font-weight:800;color:var(--yellow);}
+/* ANIMATION STAGE */
+.stage{background:#060f1a;min-height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-bottom:1px solid #334155;}
+.stage svg{max-width:100%;display:block;}
 
-/* ── DIAGRAM AREA ── */
-.diagram-area{background:#060f1a;padding:14px;border-bottom:1px solid #334155;min-height:200px;display:flex;align-items:center;justify-content:center;}
-.diagram-area svg{max-width:100%;}
+/* STEP AREA */
+.step-area{padding:16px 18px;}
+.step-slide{display:none;}
+.step-slide.on{display:block;animation:stepIn .35s ease;}
+@keyframes stepIn{from{opacity:0;transform:translateX(-18px);}to{opacity:1;transform:translateX(0);}}
 
-/* ── STEP CONTENT ── */
-.steps-area{padding:16px 20px;}
-.step-item{display:none;animation:stepIn .4s ease;}
-.step-item.visible{display:block;}
-@keyframes stepIn{from{opacity:0;transform:translateX(-16px);}to{opacity:1;transform:translateX(0);}}
+.step-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.snum{width:28px;height:28px;border-radius:50%;background:#1565c0;color:#fff;font-size:.75rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;animation:spin .4s ease;}
+@keyframes spin{from{transform:rotate(-90deg)scale(.5);}to{transform:rotate(0)scale(1);}}
+.stitle{font-size:.92rem;font-weight:800;color:#e2e8f0;}
+.hindi-title{font-size:.8rem;color:#a78bfa;font-weight:600;margin-left:4px;}
 
-.step-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
-.step-badge{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--blue);color:#fff;border-radius:50%;font-size:.78rem;font-weight:900;flex-shrink:0;animation:badgePop .3s .1s both ease;}
-@keyframes badgePop{from{transform:scale(0)rotate(-90deg);}to{transform:scale(1)rotate(0deg);}}
-.step-title{font-size:.9rem;font-weight:800;color:#e2e8f0;}
+.stext{font-size:.86rem;line-height:1.75;color:#cbd5e1;padding-left:38px;margin-bottom:8px;}
+.stext strong{color:#93c5fd;}
+.hindi-text{font-size:.84rem;line-height:1.75;color:#fde68a;padding-left:38px;margin-bottom:10px;padding:8px 14px 8px 38px;background:#1a2240;border-radius:0 8px 8px 0;border-left:3px solid #a78bfa;}
 
-.step-body{font-size:.86rem;line-height:1.7;color:#cbd5e1;margin-bottom:10px;padding-left:38px;}
-.step-body strong{color:#93c5fd;}
+.eq{background:#0d1b2e;border-left:4px solid #7c3aed;border-radius:0 8px 8px 0;padding:9px 14px;font-family:monospace;font-size:.88rem;color:#c4b5fd;margin:5px 0 5px 38px;line-height:1.9;animation:eqPop .4s .15s both ease;}
+@keyframes eqPop{from{opacity:0;transform:scaleX(.7);transform-origin:left;}to{opacity:1;transform:scaleX(1);}}
+.eq.final{background:linear-gradient(135deg,#1e1b4b,#1e3a5f);border-color:#f59e0b;color:#fde68a;font-size:.92rem;font-weight:700;box-shadow:0 0 16px rgba(245,158,11,.25);}
 
-.eq-box{background:#0d1b2e;border-left:4px solid var(--purple);border-radius:0 8px 8px 0;padding:10px 14px;font-family:monospace;font-size:.9rem;color:#c4b5fd;margin:8px 0 8px 38px;line-height:1.9;animation:eqSlide .4s .2s both ease;}
-@keyframes eqSlide{from{opacity:0;transform:scaleX(.8);transform-origin:left;}to{opacity:1;transform:scaleX(1);}}
-.eq-box.final{background:linear-gradient(135deg,#1e1b4b,#1e3a5f);border-left:4px solid var(--yellow);color:#fde68a;font-size:.95rem;font-weight:700;box-shadow:0 0 20px rgba(245,158,11,.2);}
+/* EXAMPLE */
+.ex-box{background:linear-gradient(135deg,#0a2600,#14532d);border:1px solid #22c55e;border-radius:12px;padding:14px;margin:10px 0;animation:exIn .4s ease;}
+@keyframes exIn{from{opacity:0;transform:scale(.96);}to{opacity:1;transform:scale(1);}}
+.ex-box h4{color:#22c55e;font-size:.84rem;font-weight:900;margin-bottom:8px;}
+.ex-step{font-size:.84rem;color:#bbf7d0;margin-bottom:6px;}
+.ex-eq{font-family:monospace;font-size:.82rem;color:#86efac;background:#0d1b0d;padding:5px 10px;border-radius:6px;margin:3px 0;}
+.ex-ans{display:inline-block;background:#f59e0b;color:#1a0a00;border-radius:8px;padding:6px 16px;font-size:.88rem;font-weight:900;margin-top:6px;}
 
-/* ── EXAMPLE BOX ── */
-.example-box{background:linear-gradient(135deg,#0a2600,#14532d);border:1px solid var(--green);border-radius:12px;padding:16px;margin:12px 0;animation:exampleIn .5s ease;}
-@keyframes exampleIn{from{opacity:0;transform:scale(.95);}to{opacity:1;transform:scale(1);}}
-.example-box h4{color:var(--green);font-size:.85rem;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
-.example-step{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;font-size:.84rem;color:#bbf7d0;}
-.ex-num{background:var(--green);color:#0a0a00;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;flex-shrink:0;margin-top:1px;}
-.ex-eq{font-family:monospace;background:#0d1b0d;border-radius:6px;padding:5px 10px;margin:3px 0 3px 28px;font-size:.83rem;color:#86efac;}
-.ex-answer{display:inline-block;background:var(--yellow);color:#1a0a00;border-radius:8px;padding:6px 16px;font-size:.88rem;font-weight:900;margin-top:6px;}
+/* DONE BADGE */
+.done-badge{display:none;background:linear-gradient(135deg,#14532d,#15803d);border:2px solid #22c55e;border-radius:12px;padding:14px 18px;margin:10px 18px;text-align:center;}
+.done-badge.show{display:block;animation:donePop .5s ease;}
+@keyframes donePop{0%{transform:scale(0);}70%{transform:scale(1.04);}100%{transform:scale(1);}}
+.done-badge h3{color:#22c55e;font-size:1rem;margin-bottom:6px;}
+.final-formula{font-family:monospace;font-size:.95rem;color:#fde68a;background:#0d1b2e;padding:10px 16px;border-radius:8px;margin-top:6px;border:1px solid #f59e0b;}
 
-/* ── CONTROLS ── */
-.controls{padding:14px 20px;background:#0d1b2e;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #334155;}
-.btn{padding:9px 18px;border:none;border-radius:10px;font-size:.82rem;font-weight:800;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:6px;}
+/* CONTROLS */
+.ctrl{padding:12px 18px;background:#0d1b2e;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px solid #334155;}
+.btn{padding:9px 18px;border:none;border-radius:10px;font-size:.82rem;font-weight:800;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:6px;}
 .btn:active{transform:scale(.95);}
-.btn-prev{background:#1e293b;color:#94a3b8;border:1px solid #334155;}
-.btn-prev:hover{background:#334155;color:#fff;}
-.btn-next{background:var(--blue);color:#fff;}
-.btn-next:hover{background:#1976d2;}
-.btn-auto{background:linear-gradient(135deg,var(--yellow),#f97316);color:#1a0a00;}
-.btn-auto:hover{filter:brightness(1.1);}
-.btn-auto.playing{background:linear-gradient(135deg,var(--red),#dc2626);}
-.btn-restart{background:#1e293b;color:#94a3b8;border:1px solid #334155;}
-.step-info{margin-left:auto;font-size:.8rem;color:#64748b;font-weight:700;}
+.b-prev{background:#1e293b;color:#94a3b8;border:1px solid #334155;}
+.b-next{background:#1565c0;color:#fff;}
+.b-auto{background:linear-gradient(135deg,#f59e0b,#f97316);color:#1a0a00;}
+.b-auto.on{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;}
+.b-rst{background:#1e293b;color:#94a3b8;border:1px solid #334155;}
+.sinfo{margin-left:auto;font-size:.78rem;color:#64748b;font-weight:700;}
 
-/* ── COMPLETE BADGE ── */
-.complete-badge{display:none;background:linear-gradient(135deg,#14532d,#15803d);border:2px solid var(--green);border-radius:12px;padding:14px 20px;margin:12px 20px;text-align:center;animation:completePop .5s ease;}
-.complete-badge.show{display:block;}
-@keyframes completePop{0%{transform:scale(0);opacity:0;}70%{transform:scale(1.05);}100%{transform:scale(1);opacity:1;}}
-.complete-badge h3{color:var(--green);font-size:1rem;margin-bottom:6px;}
-.complete-badge .final-formula{font-family:monospace;font-size:1rem;color:#fde68a;background:#0d1b2e;padding:10px 16px;border-radius:8px;margin-top:8px;border:1px solid var(--yellow);}
-
-/* ── SVG ANIMATIONS ── */
-@keyframes dash{to{stroke-dashoffset:0;}}
-@keyframes fadeInSVG{from{opacity:0;}to{opacity:1;}}
-@keyframes moveBall{0%{cy:30px;}100%{cy:160px;}}
-@keyframes growArrow{from{opacity:0;transform:scaleY(0);}to{opacity:1;transform:scaleY(1);}}
-@keyframes spinDancer{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
-@keyframes drawGraph{from{stroke-dashoffset:300;}to{stroke-dashoffset:0;}}
-@keyframes flicker{0%,100%{opacity:1;}50%{opacity:.6;}}
-@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
-@keyframes wave{0%{d:path('M0,50 Q50,20 100,50 Q150,80 200,50');}50%{d:path('M0,50 Q50,80 100,50 Q150,20 200,50');}100%{d:path('M0,50 Q50,20 100,50 Q150,80 200,50');}}
+/* SVG ANIMATIONS */
+@keyframes moveDown{0%{transform:translateY(0);}100%{transform:translateY(120px);}}
+@keyframes moveUp{0%{transform:translateY(0);}100%{transform:translateY(-30px);}}
+@keyframes rotateSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes drawPath{from{stroke-dashoffset:500;}to{stroke-dashoffset:0;}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
+@keyframes swing{0%,100%{transform:rotate(-20deg);}50%{transform:rotate(20deg);}}
+@keyframes grow{from{transform:scaleY(0);transform-origin:bottom;}to{transform:scaleY(1);transform-origin:bottom;}}
+@keyframes fadeInSvg{from{opacity:0;}to{opacity:1;}}
+@keyframes moveRight{0%{transform:translateX(0);}50%{transform:translateX(60px);}100%{transform:translateX(0);}}
+@keyframes sineWave{0%{d:path('M0,50 Q40,20 80,50 Q120,80 160,50 Q200,20 240,50');}50%{d:path('M0,50 Q40,80 80,50 Q120,20 160,50 Q200,80 240,50');}100%{d:path('M0,50 Q40,20 80,50 Q120,80 160,50 Q200,20 240,50');}}
+@keyframes electricity{0%,100%{stroke-dashoffset:0;}50%{stroke-dashoffset:20;}}
 </style>
 </head>
 <body>
 
 <div class="hero">
-  <a href="class12-physics-derivations.html" class="back-btn">← All Derivations</a>
-  <a href="notes-class12.html" class="back-btn">← Class 12 Notes</a>
-  <div class="chip">Class 12 · Physics · Animated Lectures</div>
-  <h1>🎬 Animated Derivation Lectures</h1>
-  <p>Watch every step come alive · With real examples · Maharashtra Board HSC</p>
+  <a href="class12-physics-derivations.html" class="back-btn">← Derivations</a>
+  <a href="notes-class12.html" class="back-btn">← Class 12</a>
+  <div class="chip">Class 12 · Physics · हिंदी Animation</div>
+  <h1>🎬 Animated Derivation Lectures — हिंदी में</h1>
+  <p>हर step animated है · हिंदी explanation · Real examples with numbers</p>
 </div>
 
-<div class="topic-nav" id="topicNav">
-  <button class="tnav active" onclick="show(0,this)">D1 · Angular Momentum</button>
-  <button class="tnav" onclick="show(1,this)">D2 · Parallel Axis</button>
-  <button class="tnav" onclick="show(2,this)">D3 · Terminal Velocity</button>
-  <button class="tnav" onclick="show(3,this)">D4 · KE Rotation</button>
-  <button class="tnav" onclick="show(4,this)">D5 · Kinetic Theory P</button>
-  <button class="tnav" onclick="show(5,this)">D6 · YDSE Fringe Width</button>
-  <button class="tnav" onclick="show(6,this)">D7 · Radioactive Decay</button>
-  <button class="tnav" onclick="show(7,this)">D8 · Transformer</button>
-  <button class="tnav" onclick="show(8,this)">D9 · Brewster's Law</button>
-  <button class="tnav" onclick="show(9,this)">D10 · Conical Pendulum</button>
+<div class="tnav-bar">
+  <button class="tnav active" onclick="show(0,this)">⚙️ Angular Momentum</button>
+  <button class="tnav" onclick="show(1,this)">📐 Parallel Axis</button>
+  <button class="tnav" onclick="show(2,this)">💧 Terminal Velocity</button>
+  <button class="tnav" onclick="show(3,this)">🌈 YDSE Fringe Width</button>
+  <button class="tnav" onclick="show(4,this)">⚛️ Radioactive Decay</button>
+  <button class="tnav" onclick="show(5,this)">⚡ Transformer</button>
+  <button class="tnav" onclick="show(6,this)">🔬 Kinetic Theory P</button>
+  <button class="tnav" onclick="show(7,this)">🔮 Brewster's Law</button>
+  <button class="tnav" onclick="show(8,this)">🌀 Conical Pendulum</button>
+  <button class="tnav" onclick="show(9,this)">⚙️ Rotational KE</button>
 </div>
 
-<div class="wrap" id="lectureWrap">
+<div class="wrap">
 
-<!-- ══════════════════════════════════════════
-     D1 — CONSERVATION OF ANGULAR MOMENTUM
-══════════════════════════════════════════ -->
+<!-- ════════════════════════════════
+  D0 — CONSERVATION OF ANGULAR MOMENTUM
+════════════════════════════════ -->
 <div class="lcard active" id="lcard-0">
-  <div class="lcard-title">
-    <h2>⚙️ Conservation of Angular Momentum</h2>
-    <span class="topic-badge">Ch 1 · Rotational Dynamics</span>
-    <span class="marks-badge">3–4 Marks</span>
+  <div class="lcard-hd">
+    <h2>⚙️ Conservation of Angular Momentum (कोणीय संवेग का संरक्षण)</h2>
+    <p>जब बाहरी बलाघूर्ण शून्य हो तो कोणीय संवेग नियत रहता है</p>
+    <div class="badge-row">
+      <span class="badge topic">Ch 1 · Rotational Dynamics</span>
+      <span class="badge marks">3–4 Marks</span>
+      <span class="badge hindi">🇮🇳 हिंदी</span>
+    </div>
   </div>
-  <div class="prog-wrap"><div class="prog-bar" id="prog-0" style="width:14%"></div></div>
-  <div class="step-counter">Step <span id="scur-0">1</span> of <span id="stot-0">7</span></div>
+  <div class="prog-wrap"><div class="prog-bar" id="p0" style="width:14%"></div></div>
 
-  <div class="diagram-area">
-    <svg id="svg-0" viewBox="0 0 400 180" style="width:100%;max-width:400px;">
-      <rect x="0" y="0" width="400" height="180" fill="#060f1a" rx="8"/>
-      <!-- Dancer body -->
-      <circle id="d0-head" cx="200" cy="40" r="18" fill="#1565c0" opacity="0"/>
-      <line id="d0-body" x1="200" y1="58" x2="200" y2="120" stroke="#1565c0" stroke-width="4" opacity="0"/>
-      <!-- Arms extended -->
-      <g id="d0-arms-out" opacity="0">
-        <line x1="200" y1="80" x2="120" y2="90" stroke="#f59e0b" stroke-width="4"/>
-        <line x1="200" y1="80" x2="280" y2="90" stroke="#f59e0b" stroke-width="4"/>
-        <circle cx="115" cy="90" r="8" fill="#f59e0b"/>
-        <circle cx="285" cy="90" r="8" fill="#f59e0b"/>
+  <div class="stage" id="stage-0">
+    <svg viewBox="0 0 500 220" style="width:100%;max-width:500px;">
+      <!-- Background -->
+      <rect width="500" height="220" fill="#060f1a"/>
+      <!-- Dancer Left (arms out = big I) -->
+      <g id="dancer-out" style="animation:fadeInSvg 1s ease both;">
+        <circle cx="120" cy="45" r="18" fill="#1565c0"/>
+        <text x="120" y="50" fill="#fff" font-size="11" text-anchor="middle">🧍</text>
+        <line x1="120" y1="63" x2="120" y2="115" stroke="#1565c0" stroke-width="4"/>
+        <!-- Arms OUT -->
+        <line x1="120" y1="80" x2="55" y2="95" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+        <line x1="120" y1="80" x2="185" y2="95" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="50" cy="96" r="8" fill="#f59e0b" style="animation:pulse 1s infinite;"/>
+        <circle cx="190" cy="96" r="8" fill="#f59e0b" style="animation:pulse 1s infinite;"/>
+        <!-- Legs -->
+        <line x1="120" y1="115" x2="100" y2="150" stroke="#1565c0" stroke-width="3"/>
+        <line x1="120" y1="115" x2="140" y2="150" stroke="#1565c0" stroke-width="3"/>
+        <!-- Rotation circle (slow) -->
+        <circle cx="120" cy="90" r="55" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="8,4" style="animation:rotateSpin 4s linear infinite;transform-origin:120px 90px;transform-box:fill-box;"/>
+        <text x="120" y="175" fill="#f59e0b" font-size="11" text-anchor="middle" font-weight="bold">I बड़ा → ω छोटा (slow spin)</text>
+        <text x="120" y="190" fill="#93c5fd" font-size="10" text-anchor="middle">L = I₁ω₁</text>
       </g>
-      <!-- Arms in -->
-      <g id="d0-arms-in" opacity="0">
-        <line x1="200" y1="80" x2="168" y2="78" stroke="#22c55e" stroke-width="4"/>
-        <line x1="200" y1="80" x2="232" y2="78" stroke="#22c55e" stroke-width="4"/>
-        <circle cx="162" cy="78" r="8" fill="#22c55e"/>
-        <circle cx="238" cy="78" r="8" fill="#22c55e"/>
+
+      <!-- Arrow in middle -->
+      <text x="245" y="90" fill="#22c55e" font-size="22" text-anchor="middle">⟹</text>
+      <text x="245" y="108" fill="#22c55e" font-size="9" text-anchor="middle">Arms pull in</text>
+      <text x="245" y="120" fill="#22c55e" font-size="9" text-anchor="middle">बाहें अंदर</text>
+
+      <!-- Dancer Right (arms in = small I, faster) -->
+      <g id="dancer-in" style="animation:fadeInSvg 1.5s .5s ease both;">
+        <circle cx="380" cy="45" r="18" fill="#7c3aed"/>
+        <text x="380" y="50" fill="#fff" font-size="11" text-anchor="middle">🧍</text>
+        <line x1="380" y1="63" x2="380" y2="115" stroke="#7c3aed" stroke-width="4"/>
+        <!-- Arms IN -->
+        <line x1="380" y1="80" x2="348" y2="78" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+        <line x1="380" y1="80" x2="412" y2="78" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="342" cy="78" r="8" fill="#22c55e"/>
+        <circle cx="418" cy="78" r="8" fill="#22c55e"/>
+        <!-- Legs -->
+        <line x1="380" y1="115" x2="360" y2="150" stroke="#7c3aed" stroke-width="3"/>
+        <line x1="380" y1="115" x2="400" y2="150" stroke="#7c3aed" stroke-width="3"/>
+        <!-- Fast rotation circle -->
+        <circle cx="380" cy="90" r="38" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="6,3" style="animation:rotateSpin 1.2s linear infinite;transform-origin:380px 90px;transform-box:fill-box;"/>
+        <text x="380" y="175" fill="#22c55e" font-size="11" text-anchor="middle" font-weight="bold">I छोटा → ω बड़ा (fast!)</text>
+        <text x="380" y="190" fill="#86efac" font-size="10" text-anchor="middle">L = I₂ω₂</text>
       </g>
-      <!-- Legs -->
-      <g id="d0-legs" opacity="0">
-        <line x1="200" y1="120" x2="175" y2="155" stroke="#1565c0" stroke-width="3"/>
-        <line x1="200" y1="120" x2="225" y2="155" stroke="#1565c0" stroke-width="3"/>
-      </g>
-      <!-- Rotation arrows -->
-      <g id="d0-rot" opacity="0">
-        <path d="M200,90 m-55,0 a55,55 0 0,1 110,0" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="8,4"/>
-        <text x="140" y="155" fill="#f59e0b" font-size="10">I big, ω small</text>
-        <text x="230" y="155" fill="#22c55e" font-size="10">I small, ω big</text>
-      </g>
-      <!-- Formula -->
-      <g id="d0-formula" opacity="0">
-        <rect x="110" y="8" width="180" height="24" rx="6" fill="#1e1b4b"/>
-        <text x="200" y="24" fill="#fde68a" font-size="12" text-anchor="middle" font-weight="bold" font-family="monospace">L = Iω = constant</text>
-      </g>
+
+      <!-- L = constant label -->
+      <rect x="155" y="195" width="190" height="20" rx="8" fill="#1e1b4b"/>
+      <text x="250" y="209" fill="#fde68a" font-size="11" text-anchor="middle" font-weight="bold" font-family="monospace">∴ I₁ω₁ = I₂ω₂ = L (constant)</text>
     </svg>
   </div>
 
-  <div class="steps-area" id="steps-0">
-    <div class="step-item visible" id="s0-0">
-      <div class="step-header"><span class="step-badge">1</span><span class="step-title">What is Angular Momentum?</span></div>
-      <div class="step-body">Angular momentum <strong>L</strong> of a rotating body is the product of its moment of inertia <strong>I</strong> and angular velocity <strong>ω</strong>.</div>
-      <div class="eq-box">L = Iω &nbsp;&nbsp; (unit: kg·m²/s)</div>
+  <div class="step-area" id="sa-0">
+    <div class="step-slide on" id="s0-0">
+      <div class="step-hd"><span class="snum">1</span><span class="stitle">Angular Momentum क्या होता है?</span></div>
+      <div class="stext">किसी घूमती हुई वस्तु का <strong>कोणीय संवेग (L)</strong> उसके जड़त्व आघूर्ण और कोणीय वेग का गुणनफल होता है।</div>
+      <div class="hindi-text">जैसे घूमती कताई में धागा खींचने पर तेज घूमती है — यही Angular Momentum का उदाहरण है!</div>
+      <div class="eq">L = Iω &nbsp;&nbsp; (unit: kg·m²/s)</div>
     </div>
-    <div class="step-item" id="s0-1">
-      <div class="step-header"><span class="step-badge">2</span><span class="step-title">Torque and Angular Momentum Relation</span></div>
-      <div class="step-body">Torque <strong>τ</strong> is defined as the rate of change of angular momentum:</div>
-      <div class="eq-box">τ = dL/dt</div>
+    <div class="step-slide" id="s0-1">
+      <div class="step-hd"><span class="snum">2</span><span class="stitle">बलाघूर्ण और L का सम्बन्ध</span></div>
+      <div class="stext">Torque (τ) = Angular momentum का rate of change:</div>
+      <div class="hindi-text">बलाघूर्ण = कोणीय संवेग में परिवर्तन की दर। यह Newton's 2nd law का rotational version है।</div>
+      <div class="eq">τ = dL/dt</div>
     </div>
-    <div class="step-item" id="s0-2">
-      <div class="step-header"><span class="step-badge">3</span><span class="step-title">Apply Condition τ = 0</span></div>
-      <div class="step-body">If the net external torque acting on the system is <strong>zero (τ = 0)</strong>:</div>
-      <div class="eq-box">dL/dt = 0 &nbsp;&nbsp; → &nbsp;&nbsp; L does not change with time</div>
+    <div class="step-slide" id="s0-2">
+      <div class="step-hd"><span class="snum">3</span><span class="stitle">जब τ = 0 (zero torque)</span></div>
+      <div class="stext">यदि बाहरी बलाघूर्ण <strong>शून्य</strong> हो (τ = 0), तो:</div>
+      <div class="hindi-text">मतलब कोई बाहरी twist नहीं लग रहा — तो L नहीं बदलेगा!</div>
+      <div class="eq">dL/dt = 0 &nbsp;&nbsp; → &nbsp;&nbsp; L समय के साथ नहीं बदलता</div>
     </div>
-    <div class="step-item" id="s0-3">
-      <div class="step-header"><span class="step-badge">4</span><span class="step-title">Therefore L is Constant</span></div>
-      <div class="step-body">Since dL/dt = 0, the angular momentum <strong>L remains constant (conserved)</strong>:</div>
-      <div class="eq-box final">∴ L = Iω = constant &nbsp;&nbsp; (when τ_ext = 0)</div>
+    <div class="step-slide" id="s0-3">
+      <div class="step-hd"><span class="snum">4</span><span class="stitle">∴ L = Constant (नियत)</span></div>
+      <div class="hindi-text">जब balaghurna शून्य हो तो कोणीय संवेग का मान नियत (constant) रहता है — यही <strong>संरक्षण का नियम</strong> है!</div>
+      <div class="eq final">∴ L = Iω = Constant &nbsp;&nbsp; (जब τ_ext = 0)</div>
     </div>
-    <div class="step-item" id="s0-4">
-      <div class="step-header"><span class="step-badge">5</span><span class="step-title">Mathematical Form</span></div>
-      <div class="step-body">If moment of inertia changes from I₁ to I₂ while L remains constant:</div>
-      <div class="eq-box final">I₁ω₁ = I₂ω₂</div>
+    <div class="step-slide" id="s0-4">
+      <div class="step-hd"><span class="snum">5</span><span class="stitle">Mathematical Form (गणितीय रूप)</span></div>
+      <div class="stext">यदि moment of inertia I₁ से I₂ हो जाए:</div>
+      <div class="hindi-text">जड़त्व आघूर्ण (I) कम हो → कोणीय वेग (ω) बढ़े, ताकि L = Iω नियत रहे।</div>
+      <div class="eq final">I₁ω₁ = I₂ω₂</div>
     </div>
-    <div class="step-item" id="s0-5">
-      <div class="step-header"><span class="step-badge">6</span><span class="step-title">Real Life Examples</span></div>
-      <div class="step-body">
-        🩰 <strong>Ballet dancer</strong>: Pulls arms in → I decreases → ω increases (spins faster)<br/>
-        🤿 <strong>Diver</strong>: Tucks body → I decreases → rotates faster in air<br/>
-        🌍 <strong>Earth</strong>: Conserves angular momentum as it orbits the sun
+    <div class="step-slide" id="s0-5">
+      <div class="step-hd"><span class="snum">6</span><span class="stitle">Real Examples (वास्तविक उदाहरण)</span></div>
+      <div class="hindi-text">
+        🩰 <strong>Ballet Dancer:</strong> बाहें अंदर खींचे → I घटे → ω बढ़े (तेज घूमे)<br/>
+        🤿 <strong>Diver:</strong> हवा में शरीर सिकोड़े → I घटे → तेज पलटे<br/>
+        🌍 <strong>Earth:</strong> सूर्य के चारों ओर Angular momentum नियत रहता है
       </div>
     </div>
-    <div class="step-item" id="s0-6">
-      <div class="step-header"><span class="step-badge">7</span><span class="step-title">🔢 Worked Example</span></div>
-      <div class="example-box">
-        <h4>✅ Example — Ballet Dancer Calculation</h4>
-        <div class="example-step"><span class="ex-num">G</span><div>A dancer spins with I₁ = 4 kg·m² at ω₁ = 3 rad/s. She pulls arms in → I₂ = 1.5 kg·m². Find ω₂.</div></div>
-        <div class="example-step"><span class="ex-num">1</span><div>By conservation: I₁ω₁ = I₂ω₂</div></div>
-        <div class="ex-eq">4 × 3 = 1.5 × ω₂</div>
-        <div class="example-step"><span class="ex-num">2</span><div>Solving for ω₂:</div></div>
-        <div class="ex-eq">ω₂ = 12 / 1.5 = 8 rad/s</div>
-        <span class="ex-answer">ω₂ = 8 rad/s (spins 2.67× faster!)</span>
+    <div class="step-slide" id="s0-6">
+      <div class="step-hd"><span class="snum">7</span><span class="stitle">🔢 Solved Example (हल किया हुआ उदाहरण)</span></div>
+      <div class="ex-box">
+        <h4>✅ Dancer Calculation — नर्तकी का उदाहरण</h4>
+        <div class="ex-step">📌 दिया है: I₁ = 4 kg·m², ω₁ = 3 rad/s. बाहें खींचने पर I₂ = 1.5 kg·m². ω₂ = ?</div>
+        <div class="ex-step">Step 1: I₁ω₁ = I₂ω₂ (कोणीय संवेग नियत)</div>
+        <div class="ex-eq">4 × 3 = 1.5 × ω₂ &nbsp;&nbsp; → &nbsp;&nbsp; 12 = 1.5 × ω₂</div>
+        <div class="ex-step">Step 2: ω₂ = 12 / 1.5 = 8 rad/s</div>
+        <div class="ex-eq">नर्तकी 2.67 गुना तेज घूमेगी!</div>
+        <span class="ex-ans">ω₂ = 8 rad/s ✓</span>
       </div>
     </div>
   </div>
-  <div class="complete-badge" id="done-0">
-    <h3>✅ Derivation Complete!</h3>
-    <p style="color:#bbf7d0;font-size:.85rem;margin-bottom:6px;">Key Formula Proved:</p>
-    <div class="final-formula">If τ_ext = 0 &nbsp;→&nbsp; L = Iω = constant &nbsp;→&nbsp; I₁ω₁ = I₂ω₂</div>
+  <div class="done-badge" id="done-0">
+    <h3>✅ व्युत्पत्ति पूर्ण! (Derivation Complete!)</h3>
+    <p style="color:#bbf7d0;font-size:.85rem;margin-bottom:6px;">मुख्य सूत्र (Key Formula):</p>
+    <div class="final-formula">τ_ext = 0 → L = Iω = constant → I₁ω₁ = I₂ω₂</div>
   </div>
-  <div class="controls">
-    <button class="btn btn-prev" onclick="prevStep(0)">◀ Prev</button>
-    <button class="btn btn-next" onclick="nextStep(0)">Next ▶</button>
-    <button class="btn btn-auto" id="auto-0" onclick="toggleAuto(0)">▶ Auto Play</button>
-    <button class="btn btn-restart" onclick="restart(0)">↺ Restart</button>
-    <span class="step-info" id="sinfo-0">Step 1 / 7</span>
+  <div class="ctrl">
+    <button class="btn b-prev" onclick="prev(0)">◀ पिछला</button>
+    <button class="btn b-next" onclick="next(0)">अगला ▶</button>
+    <button class="btn b-auto" id="ab0" onclick="autoPlay(0)">▶ Auto Play</button>
+    <button class="btn b-rst" onclick="rst(0)">↺ Reset</button>
+    <span class="sinfo" id="si0">Step 1/7</span>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════
-     D2 — PARALLEL AXIS THEOREM
-══════════════════════════════════════════ -->
+<!-- D1 — PARALLEL AXIS THEOREM -->
 <div class="lcard" id="lcard-1">
-  <div class="lcard-title">
-    <h2>📐 Theorem of Parallel Axes</h2>
-    <span class="topic-badge">Ch 1 · Rotational Dynamics</span>
-    <span class="marks-badge">3 Marks</span>
+  <div class="lcard-hd">
+    <h2>📐 Parallel Axis Theorem (समांतर अक्ष प्रमेय)</h2>
+    <p>किसी भी समांतर अक्ष के बारे में MOI = CM के बारे में MOI + Md²</p>
+    <div class="badge-row"><span class="badge topic">Ch 1</span><span class="badge marks">3M</span><span class="badge hindi">🇮🇳 हिंदी</span></div>
   </div>
-  <div class="prog-wrap"><div class="prog-bar" id="prog-1" style="width:17%"></div></div>
-  <div class="step-counter">Step <span id="scur-1">1</span> of <span id="stot-1">6</span></div>
-  <div class="diagram-area">
-    <svg viewBox="0 0 400 180" style="width:100%;max-width:400px;">
-      <rect x="0" y="0" width="400" height="180" fill="#060f1a" rx="8"/>
-      <!-- Body (disc) -->
-      <ellipse cx="200" cy="100" rx="90" ry="40" fill="#1e3a5f" stroke="#1565c0" stroke-width="2" opacity="0.8"/>
-      <!-- CM axis -->
-      <line x1="200" y1="20" x2="200" y2="175" stroke="#22c55e" stroke-width="2" stroke-dasharray="6"/>
-      <text x="204" y="18" fill="#22c55e" font-size="10">Z (CM axis)</text>
-      <!-- Parallel axis -->
-      <line x1="300" y1="20" x2="300" y2="175" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6"/>
-      <text x="304" y="18" fill="#f59e0b" font-size="10">Z' (new axis)</text>
-      <!-- d arrow -->
-      <line x1="200" y1="150" x2="300" y2="150" stroke="#ef4444" stroke-width="2"/>
-      <line x1="200" y1="145" x2="200" y2="155" stroke="#ef4444" stroke-width="1.5"/>
-      <line x1="300" y1="145" x2="300" y2="155" stroke="#ef4444" stroke-width="1.5"/>
-      <text x="246" y="165" fill="#ef4444" font-size="11" text-anchor="middle" font-weight="bold">d</text>
-      <!-- CM dot -->
-      <circle cx="200" cy="100" r="5" fill="#22c55e"/>
-      <text x="207" y="104" fill="#22c55e" font-size="10">C (CM)</text>
+  <div class="prog-wrap"><div class="prog-bar" id="p1" style="width:17%"></div></div>
+  <div class="stage">
+    <svg viewBox="0 0 500 210" style="width:100%;max-width:500px;">
+      <rect width="500" height="210" fill="#060f1a"/>
+      <!-- Disc spinning -->
+      <ellipse cx="200" cy="110" rx="85" ry="35" fill="#1e3a5f" stroke="#1565c0" stroke-width="2" style="animation:pulse 2s infinite;"/>
+      <ellipse cx="200" cy="95" rx="85" ry="35" fill="#1e3a5f" stroke="#1565c0" stroke-width="2" opacity="0.6"/>
+      <!-- CM axis (green, animated) -->
+      <line x1="200" y1="20" x2="200" y2="185" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="8,4" style="animation:blink 1.5s infinite;"/>
+      <text x="204" y="18" fill="#22c55e" font-size="10" font-weight="bold">Z (CM axis)</text>
+      <!-- Parallel axis (yellow, bouncing) -->
+      <line x1="310" y1="20" x2="310" y2="185" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="8,4" style="animation:blink 1.5s .5s infinite;"/>
+      <text x="314" y="18" fill="#f59e0b" font-size="10" font-weight="bold">Z' (new axis)</text>
+      <!-- d arrow (animated) -->
+      <line x1="200" y1="160" x2="310" y2="160" stroke="#ef4444" stroke-width="2" style="animation:pulse 2s infinite;"/>
+      <line x1="200" y1="154" x2="200" y2="166" stroke="#ef4444" stroke-width="2"/>
+      <line x1="310" y1="154" x2="310" y2="166" stroke="#ef4444" stroke-width="2"/>
+      <text x="255" y="176" fill="#ef4444" font-size="13" text-anchor="middle" font-weight="bold">d</text>
+      <!-- CM dot pulsing -->
+      <circle cx="200" cy="103" r="6" fill="#22c55e" style="animation:pulse 1.5s infinite;"/>
+      <text x="208" y="107" fill="#22c55e" font-size="10">C (CM)</text>
       <!-- Particle -->
-      <circle cx="240" cy="85" r="5" fill="#c4b5fd"/>
-      <text x="246" y="82" fill="#c4b5fd" font-size="9">mᵢ</text>
+      <circle cx="258" cy="88" r="7" fill="#c4b5fd" style="animation:pulse 2s .3s infinite;"/>
+      <text x="267" y="85" fill="#c4b5fd" font-size="9">mᵢ</text>
       <!-- Formula box -->
-      <rect x="20" y="8" width="160" height="22" rx="5" fill="#1e1b4b"/>
-      <text x="100" y="23" fill="#fde68a" font-size="11" text-anchor="middle" font-family="monospace">I = I_cm + Md²</text>
+      <rect x="330" y="80" width="155" height="40" rx="8" fill="#1e1b4b" stroke="#f59e0b" stroke-width="1"/>
+      <text x="407" y="98" fill="#fde68a" font-size="12" text-anchor="middle" font-family="monospace" font-weight="bold">I = I_cm + Md²</text>
+      <text x="407" y="114" fill="#a5b4fc" font-size="9" text-anchor="middle">समांतर अक्ष प्रमेय</text>
     </svg>
   </div>
-  <div class="steps-area" id="steps-1">
-    <div class="step-item visible" id="s1-0">
-      <div class="step-header"><span class="step-badge">1</span><span class="step-title">Statement of the Theorem</span></div>
-      <div class="step-body">The MOI of a body about any axis = MOI about a <strong>parallel axis through CM</strong> + M × d² (where d = perpendicular distance between the two axes).</div>
-      <div class="eq-box final">I = I_cm + Md²</div>
+  <div class="step-area" id="sa-1">
+    <div class="step-slide on" id="s1-0">
+      <div class="step-hd"><span class="snum">1</span><span class="stitle">प्रमेय का कथन (Statement)</span></div>
+      <div class="hindi-text">किसी वस्तु का किसी भी अक्ष के बारे में MOI = उसके CM से जाने वाले समांतर अक्ष का MOI + M×d² होता है।</div>
+      <div class="eq final">I = I_cm + Md²</div>
     </div>
-    <div class="step-item" id="s1-1">
-      <div class="step-header"><span class="step-badge">2</span><span class="step-title">Setup — Define the Axes</span></div>
-      <div class="step-body">Consider a particle of mass mᵢ at distance <strong>rᵢ from axis Z'</strong> and <strong>r'ᵢ from CM axis Z</strong>. The two axes are parallel, separated by distance <strong>d</strong>.</div>
-      <div class="eq-box">I = Σmᵢrᵢ² &nbsp;&nbsp; (about Z')</div>
+    <div class="step-slide" id="s1-1">
+      <div class="step-hd"><span class="snum">2</span><span class="stitle">Setup — Axes Define करें</span></div>
+      <div class="hindi-text">मान लीजिए Z अक्ष CM से गुजरती है (I_cm)। Z' अक्ष Z के समांतर है और d दूरी पर है।</div>
+      <div class="eq">I = Σmᵢrᵢ² &nbsp;&nbsp; (Z' के बारे में)</div>
     </div>
-    <div class="step-item" id="s1-2">
-      <div class="step-header"><span class="step-badge">3</span><span class="step-title">Expand Using Geometry</span></div>
-      <div class="step-body">By the cosine rule for the geometry: rᵢ² = r'ᵢ² + d² + 2r'ᵢd·cosθᵢ. Substituting:</div>
-      <div class="eq-box">I = Σmᵢ(r'ᵢ² + d² + 2r'ᵢd·cosθᵢ)</div>
-      <div class="eq-box">I = Σmᵢr'ᵢ² + d²Σmᵢ + 2d·Σmᵢr'ᵢcosθᵢ</div>
+    <div class="step-slide" id="s1-2">
+      <div class="step-hd"><span class="snum">3</span><span class="stitle">Geometry से Expand करें</span></div>
+      <div class="hindi-text">Cosine rule से: rᵢ² = r'ᵢ² + d² + 2r'ᵢd·cosθᵢ. इसे substitute करें:</div>
+      <div class="eq">I = Σmᵢr'ᵢ² + d²Σmᵢ + 2d·Σmᵢr'ᵢcosθᵢ</div>
     </div>
-    <div class="step-item" id="s1-3">
-      <div class="step-header"><span class="step-badge">4</span><span class="step-title">Apply Centre of Mass Condition</span></div>
-      <div class="step-body">Since Z passes through the <strong>centre of mass</strong>: Σmᵢr'ᵢcosθᵢ = <strong>0</strong> (by definition of CM). Also Σmᵢ = M:</div>
-      <div class="eq-box">I = I_cm + Md² + 0</div>
-      <div class="eq-box final">∴ I = I_cm + Md²</div>
+    <div class="step-slide" id="s1-3">
+      <div class="step-hd"><span class="snum">4</span><span class="stitle">CM की Property Use करें</span></div>
+      <div class="hindi-text">CM की परिभाषा से: Σmᵢr'ᵢcosθᵢ = 0 (zero!)। इसलिए तीसरा term हट जाता है।</div>
+      <div class="eq">I = I_cm + Md² + 0</div>
+      <div class="eq final">∴ I = I_cm + Md²  ✓  सिद्ध!</div>
     </div>
-    <div class="step-item" id="s1-4">
-      <div class="step-header"><span class="step-badge">5</span><span class="step-title">Application — Disc about Tangent</span></div>
-      <div class="step-body">MOI of disc about <strong>diameter (CM axis)</strong> = MR²/4. Find MOI about a <strong>tangent parallel to diameter</strong>:</div>
-      <div class="eq-box">I_tangent = I_cm + Md² = MR²/4 + MR² = 5MR²/4</div>
+    <div class="step-slide" id="s1-4">
+      <div class="step-hd"><span class="snum">5</span><span class="stitle">Application — Disc की Tangent</span></div>
+      <div class="hindi-text">Disc का diameter के बारे में MOI = MR²/4। Tangent के बारे में MOI निकालें (d=R):</div>
+      <div class="eq">I_tangent = MR²/4 + MR² = 5MR²/4</div>
     </div>
-    <div class="step-item" id="s1-5">
-      <div class="step-header"><span class="step-badge">6</span><span class="step-title">🔢 Worked Example</span></div>
-      <div class="example-box">
-        <h4>✅ Example — Rod about one end</h4>
-        <div class="example-step"><span class="ex-num">G</span><div>Rod: mass M=2 kg, length L=1 m. I_cm about centre = ML²/12. Find I about one end.</div></div>
-        <div class="example-step"><span class="ex-num">1</span><div>d = L/2 = 0.5 m (distance from CM to end)</div></div>
-        <div class="ex-eq">I_cm = ML²/12 = 2×1²/12 = 1/6 kg·m²</div>
-        <div class="example-step"><span class="ex-num">2</span><div>I_end = I_cm + Md² = 1/6 + 2×(0.5)² = 1/6 + 0.5</div></div>
-        <div class="ex-eq">I_end = 0.167 + 0.5 = 0.667 kg·m² = ML²/3</div>
-        <span class="ex-answer">I_end = ML²/3 ✓</span>
+    <div class="step-slide" id="s1-5">
+      <div class="step-hd"><span class="snum">6</span><span class="stitle">🔢 Solved Example</span></div>
+      <div class="ex-box">
+        <h4>✅ Rod का एक सिरे के बारे में MOI</h4>
+        <div class="ex-step">📌 Rod: M=2 kg, L=1 m. CM के बारे में I_cm = ML²/12. एक सिरे के बारे में I = ?</div>
+        <div class="ex-step">d = L/2 = 0.5 m (CM से सिरे की दूरी)</div>
+        <div class="ex-eq">I_cm = 2×1²/12 = 1/6 = 0.167 kg·m²</div>
+        <div class="ex-step">I_end = I_cm + Md² = 0.167 + 2×(0.5)²</div>
+        <div class="ex-eq">= 0.167 + 0.5 = 0.667 kg·m² = ML²/3</div>
+        <span class="ex-ans">I_end = ML²/3 = 0.667 kg·m² ✓</span>
       </div>
     </div>
   </div>
-  <div class="complete-badge" id="done-1">
-    <h3>✅ Derivation Complete!</h3>
-    <div class="final-formula">I = I_cm + Md² &nbsp;&nbsp; (Parallel Axis Theorem)</div>
-  </div>
-  <div class="controls">
-    <button class="btn btn-prev" onclick="prevStep(1)">◀ Prev</button>
-    <button class="btn btn-next" onclick="nextStep(1)">Next ▶</button>
-    <button class="btn btn-auto" id="auto-1" onclick="toggleAuto(1)">▶ Auto Play</button>
-    <button class="btn btn-restart" onclick="restart(1)">↺ Restart</button>
-    <span class="step-info" id="sinfo-1">Step 1 / 6</span>
+  <div class="done-badge" id="done-1"><h3>✅ सिद्ध!</h3><div class="final-formula">I = I_cm + Md²</div></div>
+  <div class="ctrl">
+    <button class="btn b-prev" onclick="prev(1)">◀ पिछला</button>
+    <button class="btn b-next" onclick="next(1)">अगला ▶</button>
+    <button class="btn b-auto" id="ab1" onclick="autoPlay(1)">▶ Auto Play</button>
+    <button class="btn b-rst" onclick="rst(1)">↺ Reset</button>
+    <span class="sinfo" id="si1">Step 1/6</span>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════
-     D3 — TERMINAL VELOCITY
-══════════════════════════════════════════ -->
+<!-- D2 — TERMINAL VELOCITY -->
 <div class="lcard" id="lcard-2">
-  <div class="lcard-title">
-    <h2>💧 Terminal Velocity of a Sphere</h2>
-    <span class="topic-badge">Ch 2 · Properties of Fluids</span>
-    <span class="marks-badge">3 Marks</span>
+  <div class="lcard-hd">
+    <h2>💧 Terminal Velocity (अंतिम वेग)</h2>
+    <p>चिपचिपे माध्यम में गोले का अंतिम वेग निकालना</p>
+    <div class="badge-row"><span class="badge topic">Ch 2 · Fluids</span><span class="badge marks">3M</span><span class="badge hindi">🇮🇳 हिंदी</span></div>
   </div>
-  <div class="prog-wrap"><div class="prog-bar" id="prog-2" style="width:17%"></div></div>
-  <div class="step-counter">Step <span id="scur-2">1</span> of <span id="stot-2">6</span></div>
-  <div class="diagram-area">
-    <svg viewBox="0 0 400 190" style="width:100%;max-width:400px;">
-      <rect x="0" y="0" width="400" height="190" fill="#060f1a" rx="8"/>
-      <!-- Fluid -->
-      <rect x="80" y="10" width="240" height="170" fill="#1e3a5f" opacity="0.4" rx="6"/>
-      <text x="200" y="175" fill="#93c5fd" font-size="10" text-anchor="middle">Viscous fluid (η, σ)</text>
-      <!-- Ball -->
-      <circle id="tv-ball" cx="200" cy="40" r="22" fill="#f59e0b"/>
-      <text x="200" y="45" fill="#1a0a00" font-size="11" text-anchor="middle" font-weight="bold">m,ρ</text>
-      <!-- Weight arrow (down) -->
-      <line id="tv-w" x1="200" y1="62" x2="200" y2="95" stroke="#ef4444" stroke-width="2.5"/>
-      <polygon points="200,98 195,88 205,88" fill="#ef4444"/>
-      <text x="210" y="85" fill="#ef4444" font-size="9">W=mg</text>
+  <div class="prog-wrap"><div class="prog-bar" id="p2" style="width:17%"></div></div>
+  <div class="stage">
+    <svg viewBox="0 0 500 210" style="width:100%;max-width:500px;">
+      <rect width="500" height="210" fill="#060f1a"/>
+      <!-- Fluid background (animated dots) -->
+      <rect x="80" y="10" width="200" height="190" fill="#1e3a5f" opacity="0.3" rx="6"/>
+      <!-- Moving ball (falling then stops) -->
+      <circle id="ball-tv" cx="180" cy="30" r="22" fill="#f59e0b" style="animation:moveDown 3s 0.5s ease-in-out infinite alternate;"/>
+      <text x="180" y="35" fill="#1a0a00" font-size="10" text-anchor="middle" font-weight="bold" style="animation:moveDown 3s 0.5s ease-in-out infinite alternate;">m,ρ</text>
+      <!-- Weight arrow (down, growing) -->
+      <g style="animation:moveDown 3s 0.5s ease-in-out infinite alternate;">
+        <line x1="180" y1="55" x2="180" y2="88" stroke="#ef4444" stroke-width="2.5"/>
+        <polygon points="180,92 174,80 186,80" fill="#ef4444"/>
+        <text x="192" y="78" fill="#ef4444" font-size="9">W=mg↓</text>
+      </g>
       <!-- Buoyancy arrow (up) -->
-      <line id="tv-b" x1="175" y1="62" x2="175" y2="30" stroke="#22c55e" stroke-width="2.5"/>
-      <polygon points="175,27 170,37 180,37" fill="#22c55e"/>
-      <text x="118" y="42" fill="#22c55e" font-size="9">F_b (up)</text>
-      <!-- Viscous drag arrow (up) -->
-      <line id="tv-v" x1="225" y1="62" x2="225" y2="22" stroke="#a78bfa" stroke-width="2.5"/>
-      <polygon points="225,19 220,29 230,29" fill="#a78bfa"/>
-      <text x="228" y="35" fill="#a78bfa" font-size="9">F_v (up)</text>
-      <!-- At terminal velocity label -->
-      <text x="200" y="118" fill="#fde68a" font-size="10" text-anchor="middle">At terminal velocity:</text>
-      <text x="200" y="132" fill="#fde68a" font-size="10" text-anchor="middle">W = F_b + F_v</text>
-      <!-- Formula -->
-      <rect x="60" y="145" width="280" height="22" rx="5" fill="#1e1b4b"/>
-      <text x="200" y="160" fill="#fde68a" font-size="10" text-anchor="middle" font-family="monospace">v_t = 2r²(ρ−σ)g / (9η)</text>
+      <g style="animation:moveDown 3s 0.5s ease-in-out infinite alternate;">
+        <line x1="155" y1="52" x2="155" y2="22" stroke="#22c55e" stroke-width="2.5"/>
+        <polygon points="155,18 149,30 161,30" fill="#22c55e"/>
+        <text x="100" y="38" fill="#22c55e" font-size="9">F_b↑ (उत्प्लावन)</text>
+      </g>
+      <!-- Viscous drag (up, appears later) -->
+      <g style="animation:moveDown 3s 0.5s ease-in-out infinite alternate;">
+        <line x1="207" y1="52" x2="207" y2="15" stroke="#a78bfa" stroke-width="2.5"/>
+        <polygon points="207,11 201,23 213,23" fill="#a78bfa"/>
+        <text x="212" y="30" fill="#a78bfa" font-size="9">F_v↑ (Stokes)</text>
+      </g>
+      <!-- Velocity arrow (growing) -->
+      <g style="animation:grow 3s .5s infinite alternate;">
+        <rect x="320" y="80" width="20" height="80" rx="4" fill="#1565c0" opacity="0.8"/>
+        <polygon points="330,78 322,90 338,90" fill="#1565c0"/>
+        <text x="348" y="85" fill="#1565c0" font-size="9">v बढ़ता</text>
+        <text x="348" y="98" fill="#1565c0" font-size="9">है →</text>
+      </g>
+      <!-- Terminal state box -->
+      <rect x="330" y="150" width="150" height="45" rx="8" fill="#1e1b4b" stroke="#f59e0b" stroke-width="1"/>
+      <text x="405" y="168" fill="#fde68a" font-size="10" text-anchor="middle" font-weight="bold">जब W = F_b + F_v</text>
+      <text x="405" y="183" fill="#c4b5fd" font-size="10" text-anchor="middle" font-family="monospace">v_t = 2r²(ρ−σ)g/9η</text>
+      <!-- Fluid label -->
+      <text x="180" y="200" fill="#93c5fd" font-size="10" text-anchor="middle">Viscous fluid (η, σ)</text>
     </svg>
   </div>
-  <div class="steps-area" id="steps-2">
-    <div class="step-item visible" id="s2-0">
-      <div class="step-header"><span class="step-badge">1</span><span class="step-title">Three Forces on the Falling Sphere</span></div>
-      <div class="step-body">A sphere of radius r, density ρ falls through fluid of density σ, viscosity η. Three forces act:</div>
-      <div class="eq-box">Weight W = (4/3)πr³ρg &nbsp;&nbsp; ↓ downward</div>
-      <div class="eq-box">Buoyancy F_b = (4/3)πr³σg &nbsp;&nbsp; ↑ upward</div>
-      <div class="eq-box">Viscous drag F_v = 6πηrv &nbsp;&nbsp; ↑ upward (Stokes' Law)</div>
+  <div class="step-area" id="sa-2">
+    <div class="step-slide on" id="s2-0">
+      <div class="step-hd"><span class="snum">1</span><span class="stitle">तीन बल (Three Forces)</span></div>
+      <div class="hindi-text">जब गोला तरल में गिरता है, उस पर तीन बल लगते हैं: नीचे भार (W), ऊपर उत्प्लावन (F_b), ऊपर श्यान बाधा (F_v — Stokes का नियम)</div>
+      <div class="eq">W = (4/3)πr³ρg ↓ &nbsp;|&nbsp; F_b = (4/3)πr³σg ↑ &nbsp;|&nbsp; F_v = 6πηrv ↑</div>
     </div>
-    <div class="step-item" id="s2-1">
-      <div class="step-header"><span class="step-badge">2</span><span class="step-title">Condition at Terminal Velocity</span></div>
-      <div class="step-body">At terminal velocity <strong>v_t</strong>, acceleration = 0, so net force = 0. Forces balance:</div>
-      <div class="eq-box">W = F_b + F_v</div>
+    <div class="step-slide" id="s2-1">
+      <div class="step-hd"><span class="snum">2</span><span class="stitle">Terminal Velocity की Condition</span></div>
+      <div class="hindi-text">जब acceleration = 0 हो जाता है (net force = 0), तो गोला constant speed से चलता है — यही <strong>terminal velocity</strong> है!</div>
+      <div class="eq">W = F_b + F_v &nbsp;&nbsp; (net force = 0)</div>
     </div>
-    <div class="step-item" id="s2-2">
-      <div class="step-header"><span class="step-badge">3</span><span class="step-title">Substitute All Forces</span></div>
-      <div class="step-body">Substituting the expressions for each force:</div>
-      <div class="eq-box">(4/3)πr³ρg = (4/3)πr³σg + 6πηrv_t</div>
+    <div class="step-slide" id="s2-2">
+      <div class="step-hd"><span class="snum">3</span><span class="stitle">Values Substitute करें</span></div>
+      <div class="hindi-text">तीनों बलों के expressions डालें:</div>
+      <div class="eq">(4/3)πr³ρg = (4/3)πr³σg + 6πηrv_t</div>
     </div>
-    <div class="step-item" id="s2-3">
-      <div class="step-header"><span class="step-badge">4</span><span class="step-title">Simplify — Collect Terms</span></div>
-      <div class="step-body">Rearranging and simplifying the left side:</div>
-      <div class="eq-box">(4/3)πr³(ρ − σ)g = 6πηrv_t</div>
+    <div class="step-slide" id="s2-3">
+      <div class="step-hd"><span class="snum">4</span><span class="stitle">Simplify करें</span></div>
+      <div class="hindi-text">दोनों तरफ से (4/3)πr³σg घटाएं:</div>
+      <div class="eq">(4/3)πr³(ρ − σ)g = 6πηrv_t</div>
     </div>
-    <div class="step-item" id="s2-4">
-      <div class="step-header"><span class="step-badge">5</span><span class="step-title">Solve for v_t</span></div>
-      <div class="step-body">Dividing both sides by 6πηr:</div>
-      <div class="eq-box">v_t = (4/3)πr³(ρ−σ)g / (6πηr)</div>
-      <div class="eq-box final">∴ v_t = 2r²(ρ − σ)g / (9η)</div>
+    <div class="step-slide" id="s2-4">
+      <div class="step-hd"><span class="snum">5</span><span class="stitle">v_t निकालें — Final Formula</span></div>
+      <div class="hindi-text">दोनों तरफ 6πηr से divide करें:</div>
+      <div class="eq final">v_t = 2r²(ρ − σ)g / (9η)</div>
+      <div class="hindi-text">📌 r बड़ा → v_t बड़ी | η बड़ा → v_t छोटी | ρ > σ तो नीचे गिरे</div>
     </div>
-    <div class="step-item" id="s2-5">
-      <div class="step-header"><span class="step-badge">6</span><span class="step-title">🔢 Worked Example</span></div>
-      <div class="example-box">
-        <h4>✅ Example — Steel ball in glycerin</h4>
-        <div class="example-step"><span class="ex-num">G</span><div>Steel ball: r=0.001 m, ρ=8000 kg/m³. Glycerin: σ=1300 kg/m³, η=1.5 Pa·s. Find v_t.</div></div>
-        <div class="example-step"><span class="ex-num">1</span><div>v_t = 2r²(ρ−σ)g / (9η)</div></div>
-        <div class="ex-eq">v_t = 2×(0.001)²×(8000−1300)×9.8 / (9×1.5)</div>
-        <div class="ex-eq">v_t = 2×10⁻⁶×6700×9.8 / 13.5</div>
-        <div class="ex-eq">v_t = 0.1313/13.5 = 0.00973 m/s</div>
-        <span class="ex-answer">v_t ≈ 9.7 mm/s</span>
+    <div class="step-slide" id="s2-5">
+      <div class="step-hd"><span class="snum">6</span><span class="stitle">🔢 Solved Example</span></div>
+      <div class="ex-box">
+        <h4>✅ Steel ball in Glycerin — स्टील गेंद glycerin में</h4>
+        <div class="ex-step">📌 r=0.001 m, ρ=8000 kg/m³, σ=1300 kg/m³, η=1.5 Pa·s, g=9.8</div>
+        <div class="ex-step">v_t = 2r²(ρ−σ)g/(9η)</div>
+        <div class="ex-eq">= 2×(0.001)²×(8000−1300)×9.8 / (9×1.5)</div>
+        <div class="ex-eq">= 2×10⁻⁶ × 6700 × 9.8 / 13.5</div>
+        <div class="ex-eq">= 0.13132 / 13.5 = 0.00973 m/s</div>
+        <span class="ex-ans">v_t ≈ 9.7 mm/s (बहुत धीमी!)</span>
       </div>
     </div>
   </div>
-  <div class="complete-badge" id="done-2">
-    <h3>✅ Derivation Complete!</h3>
-    <div class="final-formula">v_t = 2r²(ρ − σ)g / (9η)</div>
-  </div>
-  <div class="controls">
-    <button class="btn btn-prev" onclick="prevStep(2)">◀ Prev</button>
-    <button class="btn btn-next" onclick="nextStep(2)">Next ▶</button>
-    <button class="btn btn-auto" id="auto-2" onclick="toggleAuto(2)">▶ Auto Play</button>
-    <button class="btn btn-restart" onclick="restart(2)">↺ Restart</button>
-    <span class="step-info" id="sinfo-2">Step 1 / 6</span>
+  <div class="done-badge" id="done-2"><h3>✅ सिद्ध!</h3><div class="final-formula">v_t = 2r²(ρ − σ)g / (9η)</div></div>
+  <div class="ctrl">
+    <button class="btn b-prev" onclick="prev(2)">◀ पिछला</button>
+    <button class="btn b-next" onclick="next(2)">अगला ▶</button>
+    <button class="btn b-auto" id="ab2" onclick="autoPlay(2)">▶ Auto Play</button>
+    <button class="btn b-rst" onclick="rst(2)">↺ Reset</button>
+    <span class="sinfo" id="si2">Step 1/6</span>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════
-     D4 — ROTATIONAL KE
-══════════════════════════════════════════ -->
+<!-- D3 — YDSE -->
 <div class="lcard" id="lcard-3">
-  <div class="lcard-title">
-    <h2>⚙️ Kinetic Energy of Rotating Body</h2>
-    <span class="topic-badge">Ch 1 · Rotational Dynamics</span>
-    <span class="marks-badge">3 Marks</span>
+  <div class="lcard-hd">
+    <h2>🌈 YDSE — Fringe Width (फ्रिंज चौड़ाई)</h2>
+    <p>Young's Double Slit Experiment में fringe width का सूत्र</p>
+    <div class="badge-row"><span class="badge topic">Ch 7 · Wave Optics</span><span class="badge marks">4M</span><span class="badge hindi">🇮🇳 हिंदी</span></div>
   </div>
-  <div class="prog-wrap"><div class="prog-bar" id="prog-3" style="width:20%"></div></div>
-  <div class="step-counter">Step <span id="scur-3">1</span> of <span id="stot-3">5</span></div>
-  <div class="diagram-area">
-    <svg viewBox="0 0 400 180" style="width:100%;max-width:400px;">
-      <rect x="0" y="0" width="400" height="180" fill="#060f1a" rx="8"/>
-      <!-- Rotating disc -->
-      <circle cx="200" cy="90" r="70" fill="none" stroke="#1565c0" stroke-width="2" stroke-dasharray="10,5"/>
-      <circle cx="200" cy="90" r="6" fill="#f59e0b"/>
-      <!-- Spokes with particles -->
-      <line x1="200" y1="90" x2="255" y2="45" stroke="#1565c0" stroke-width="1.5"/>
-      <circle cx="255" cy="45" r="8" fill="#7c3aed"/>
-      <text x="264" y="42" fill="#c4b5fd" font-size="10">m₁,r₁</text>
-      <line x1="200" y1="90" x2="265" y2="100" stroke="#1565c0" stroke-width="1.5"/>
-      <circle cx="265" cy="100" r="8" fill="#7c3aed"/>
-      <text x="275" y="104" fill="#c4b5fd" font-size="10">m₂,r₂</text>
-      <line x1="200" y1="90" x2="210" y2="158" stroke="#1565c0" stroke-width="1.5"/>
-      <circle cx="210" cy="158" r="8" fill="#7c3aed"/>
-      <text x="220" y="162" fill="#c4b5fd" font-size="10">m₃,r₃</text>
-      <!-- ω arrow -->
-      <path d="M 200,90 m -50,0 a 50,50 0 0,1 50,-50" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arr)"/>
-      <text x="162" y="38" fill="#f59e0b" font-size="12" font-weight="bold">ω</text>
-      <!-- v = ωr -->
-      <text x="20" y="30" fill="#86efac" font-size="10">vᵢ = ωrᵢ</text>
-      <text x="20" y="45" fill="#86efac" font-size="10">KE = ½Iω²</text>
-      <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f59e0b"/></marker></defs>
-    </svg>
-  </div>
-  <div class="steps-area" id="steps-3">
-    <div class="step-item visible" id="s3-0">
-      <div class="step-header"><span class="step-badge">1</span><span class="step-title">Setup — Rigid Body Rotating with ω</span></div>
-      <div class="step-body">A rigid body rotates with angular velocity <strong>ω</strong>. It has particles m₁, m₂... at distances r₁, r₂... from the axis. Each particle has linear velocity:</div>
-      <div class="eq-box">vᵢ = ωrᵢ</div>
-    </div>
-    <div class="step-item" id="s3-1">
-      <div class="step-header"><span class="step-badge">2</span><span class="step-title">KE of Each Particle</span></div>
-      <div class="step-body">KE of each particle:</div>
-      <div class="eq-box">KE_i = ½mᵢvᵢ² = ½mᵢ(ωrᵢ)² = ½mᵢω²rᵢ²</div>
-    </div>
-    <div class="step-item" id="s3-2">
-      <div class="step-header"><span class="step-badge">3</span><span class="step-title">Total KE = Sum of All Particles</span></div>
-      <div class="step-body">Total KE = sum of KE of all particles. Since ω is same for all (rigid body):</div>
-      <div class="eq-box">KE = Σ½mᵢω²rᵢ² = ½ω²(Σmᵢrᵢ²)</div>
-    </div>
-    <div class="step-item" id="s3-3">
-      <div class="step-header"><span class="step-badge">4</span><span class="step-title">Substitute I = Σmᵢrᵢ²</span></div>
-      <div class="step-body">Since moment of inertia <strong>I = Σmᵢrᵢ²</strong>:</div>
-      <div class="eq-box final">KE_rot = ½Iω²</div>
-      <div class="step-body" style="margin-top:8px;">Analogous to translational KE = ½mv² (I replaces m, ω replaces v)</div>
-    </div>
-    <div class="step-item" id="s3-4">
-      <div class="step-header"><span class="step-badge">5</span><span class="step-title">🔢 Worked Example</span></div>
-      <div class="example-box">
-        <h4>✅ Example — Spinning flywheel</h4>
-        <div class="example-step"><span class="ex-num">G</span><div>Disc: M=5 kg, R=0.4 m spinning at 10 rad/s. Find KE.</div></div>
-        <div class="example-step"><span class="ex-num">1</span><div>I_disc = ½MR² = ½×5×(0.4)² = ½×5×0.16 = 0.4 kg·m²</div></div>
-        <div class="ex-eq">I = 0.4 kg·m²</div>
-        <div class="example-step"><span class="ex-num">2</span><div>KE = ½Iω² = ½×0.4×10² = ½×0.4×100</div></div>
-        <div class="ex-eq">KE = 20 J</div>
-        <span class="ex-answer">KE = 20 Joules</span>
-      </div>
-    </div>
-  </div>
-  <div class="complete-badge" id="done-3">
-    <h3>✅ Derivation Complete!</h3>
-    <div class="final-formula">KE_rot = ½Iω² &nbsp;&nbsp; (analogous to ½mv²)</div>
-  </div>
-  <div class="controls">
-    <button class="btn btn-prev" onclick="prevStep(3)">◀ Prev</button>
-    <button class="btn btn-next" onclick="nextStep(3)">Next ▶</button>
-    <button class="btn btn-auto" id="auto-3" onclick="toggleAuto(3)">▶ Auto Play</button>
-    <button class="btn btn-restart" onclick="restart(3)">↺ Restart</button>
-    <span class="step-info" id="sinfo-3">Step 1 / 5</span>
-  </div>
-</div>
-
-<!-- ══════════════════════════════════════════
-     D5 — KINETIC THEORY PRESSURE
-══════════════════════════════════════════ -->
-<div class="lcard" id="lcard-4">
-  <div class="lcard-title">
-    <h2>🔬 Pressure of a Gas — Kinetic Theory</h2>
-    <span class="topic-badge">Ch 3 · Kinetic Theory</span>
-    <span class="marks-badge">4 Marks</span>
-  </div>
-  <div class="prog-wrap"><div class="prog-bar" id="prog-4" style="width:14%"></div></div>
-  <div class="step-counter">Step <span id="scur-4">1</span> of <span id="stot-4">7</span></div>
-  <div class="diagram-area">
-    <svg viewBox="0 0 400 180" style="width:100%;max-width:400px;">
-      <rect x="0" y="0" width="400" height="180" fill="#060f1a" rx="8"/>
-      <!-- Box -->
-      <rect x="80" y="20" width="140" height="140" fill="none" stroke="#1565c0" stroke-width="2.5" rx="4"/>
-      <text x="150" y="102" fill="#1565c0" font-size="10" text-anchor="middle">L³ = V</text>
-      <!-- Molecule bouncing -->
-      <circle cx="130" cy="70" r="7" fill="#f59e0b"/>
-      <line x1="130" y1="70" x2="218" y2="70" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr2)"/>
-      <text x="168" y="62" fill="#f59e0b" font-size="9">vₓ →</text>
-      <!-- Wall hit arrows -->
-      <line x1="219" y1="62" x2="195" y2="62" stroke="#ef4444" stroke-width="2"/>
-      <text x="225" y="66" fill="#ef4444" font-size="9">← 2mvₓ</text>
-      <!-- Multiple molecules -->
-      <circle cx="110" cy="110" r="5" fill="#7c3aed"/>
-      <circle cx="145" cy="135" r="5" fill="#22c55e"/>
-      <circle cx="175" cy="55" r="5" fill="#c4b5fd"/>
-      <circle cx="160" cy="90" r="5" fill="#f9a8d4"/>
-      <!-- Wall label -->
-      <line x1="220" y1="20" x2="220" y2="160" stroke="#94a3b8" stroke-width="2"/>
-      <text x="225" y="100" fill="#94a3b8" font-size="9">Wall (Area=L²)</text>
-      <!-- Formula -->
-      <rect x="270" y="60" width="120" height="60" rx="6" fill="#1e1b4b"/>
-      <text x="330" y="80" fill="#fde68a" font-size="9" text-anchor="middle" font-family="monospace">P = ρ⟨v²⟩/3</text>
-      <text x="330" y="98" fill="#86efac" font-size="8" text-anchor="middle">or PV = ⅓Nmv²_rms</text>
-      <defs><marker id="arr2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f59e0b"/></marker></defs>
-    </svg>
-  </div>
-  <div class="steps-area" id="steps-4">
-    <div class="step-item visible" id="s4-0">
-      <div class="step-header"><span class="step-badge">1</span><span class="step-title">Assumptions of Kinetic Theory</span></div>
-      <div class="step-body">N molecules of gas, each of mass m, in a cubic box of side L (volume V = L³). Molecules move randomly with elastic collisions. No intermolecular forces between collisions.</div>
-    </div>
-    <div class="step-item" id="s4-1">
-      <div class="step-header"><span class="step-badge">2</span><span class="step-title">Momentum Change per Collision</span></div>
-      <div class="step-body">Consider one molecule moving with velocity component <strong>vₓ</strong> in x-direction. It hits the wall and bounces back:</div>
-      <div class="eq-box">Change in momentum = mvₓ − (−mvₓ) = 2mvₓ</div>
-    </div>
-    <div class="step-item" id="s4-2">
-      <div class="step-header"><span class="step-badge">3</span><span class="step-title">Force by One Molecule</span></div>
-      <div class="step-body">Time between successive collisions with same wall = 2L/vₓ. By Newton's 2nd law (impulse/time):</div>
-      <div class="eq-box">F₁ = 2mvₓ / (2L/vₓ) = mvₓ²/L</div>
-    </div>
-    <div class="step-item" id="s4-3">
-      <div class="step-header"><span class="step-badge">4</span><span class="step-title">Total Force by N Molecules</span></div>
-      <div class="step-body">Total force on wall by all N molecules:</div>
-      <div class="eq-box">F = m(v₁ₓ² + v₂ₓ² + ... + vₙₓ²)/L = mN⟨vₓ²⟩/L</div>
-    </div>
-    <div class="step-item" id="s4-4">
-      <div class="step-header"><span class="step-badge">5</span><span class="step-title">Use 3D Symmetry</span></div>
-      <div class="step-body">By isotropy: ⟨vₓ²⟩ = ⟨vy²⟩ = ⟨vz²⟩ = ⟨v²⟩/3. Pressure P = F/Area = F/L²:</div>
-      <div class="eq-box">P = mN⟨v²⟩/(3L³) = mN⟨v²⟩/(3V)</div>
-    </div>
-    <div class="step-item" id="s4-5">
-      <div class="step-header"><span class="step-badge">6</span><span class="step-title">Final Result</span></div>
-      <div class="step-body">Since ρ = mN/V (density of gas), and ⟨v²⟩ = v²_rms:</div>
-      <div class="eq-box final">P = ρv²_rms / 3 &nbsp;&nbsp; OR &nbsp;&nbsp; PV = ⅓Nmv²_rms</div>
-    </div>
-    <div class="step-item" id="s4-6">
-      <div class="step-header"><span class="step-badge">7</span><span class="step-title">🔢 Worked Example</span></div>
-      <div class="example-box">
-        <h4>✅ Example — Find rms speed of O₂</h4>
-        <div class="example-step"><span class="ex-num">G</span><div>Oxygen gas: P = 1.013×10⁵ Pa, density ρ = 1.43 kg/m³. Find v_rms.</div></div>
-        <div class="example-step"><span class="ex-num">1</span><div>From P = ρv²_rms/3: v²_rms = 3P/ρ</div></div>
-        <div class="ex-eq">v²_rms = 3 × 1.013×10⁵ / 1.43 = 2.126×10⁵ m²/s²</div>
-        <div class="example-step"><span class="ex-num">2</span><div>v_rms = √(2.126×10⁵)</div></div>
-        <div class="ex-eq">v_rms ≈ 461 m/s</div>
-        <span class="ex-answer">v_rms of O₂ ≈ 461 m/s</span>
-      </div>
-    </div>
-  </div>
-  <div class="complete-badge" id="done-4">
-    <h3>✅ Derivation Complete!</h3>
-    <div class="final-formula">P = ρv²_rms/3 &nbsp;&nbsp; | &nbsp;&nbsp; PV = ⅓Nmv²_rms</div>
-  </div>
-  <div class="controls">
-    <button class="btn btn-prev" onclick="prevStep(4)">◀ Prev</button>
-    <button class="btn btn-next" onclick="nextStep(4)">Next ▶</button>
-    <button class="btn btn-auto" id="auto-4" onclick="toggleAuto(4)">▶ Auto Play</button>
-    <button class="btn btn-restart" onclick="restart(4)">↺ Restart</button>
-    <span class="step-info" id="sinfo-4">Step 1 / 7</span>
-  </div>
-</div>
-
-<!-- ══════════════════════════════════════════
-     D6 — YDSE FRINGE WIDTH
-══════════════════════════════════════════ -->
-<div class="lcard" id="lcard-5">
-  <div class="lcard-title">
-    <h2>🌈 Fringe Width — Young's Double Slit Experiment</h2>
-    <span class="topic-badge">Ch 7 · Wave Optics</span>
-    <span class="marks-badge">4 Marks</span>
-  </div>
-  <div class="prog-wrap"><div class="prog-bar" id="prog-5" style="width:17%"></div></div>
-  <div class="step-counter">Step <span id="scur-5">1</span> of <span id="stot-5">6</span></div>
-  <div class="diagram-area">
-    <svg viewBox="0 0 420 180" style="width:100%;max-width:420px;">
-      <rect x="0" y="0" width="420" height="180" fill="#060f1a" rx="8"/>
-      <!-- Light source -->
-      <circle cx="30" cy="90" r="15" fill="#f59e0b" opacity="0.8"/>
-      <text x="30" y="94" fill="#1a0a00" font-size="8" text-anchor="middle">S</text>
+  <div class="prog-wrap"><div class="prog-bar" id="p3" style="width:17%"></div></div>
+  <div class="stage">
+    <svg viewBox="0 0 500 210" style="width:100%;max-width:500px;">
+      <rect width="500" height="210" fill="#060f1a"/>
+      <!-- Light source (pulsing) -->
+      <circle cx="30" cy="105" r="16" fill="#f59e0b" style="animation:pulse 1s infinite;"/>
+      <text x="30" y="109" fill="#1a0a00" font-size="9" text-anchor="middle">S</text>
       <!-- Single slit -->
-      <line x1="70" y1="10" x2="70" y2="82" stroke="#475569" stroke-width="5"/>
-      <line x1="70" y1="98" x2="70" y2="170" stroke="#475569" stroke-width="5"/>
+      <rect x="68" y="20" width="8" height="78" fill="#475569" rx="2"/>
+      <rect x="68" y="107" width="8" height="80" fill="#475569" rx="2"/>
       <!-- Double slits -->
-      <line x1="130" y1="10" x2="130" y2="78" stroke="#475569" stroke-width="4"/>
-      <circle cx="130" cy="82" r="4" fill="#f59e0b"/>
-      <text x="122" y="80" fill="#f59e0b" font-size="9">S₁</text>
-      <line x1="130" y1="90" x2="130" y2="98" stroke="transparent" stroke-width="4"/>
-      <circle cx="130" cy="100" r="4" fill="#f59e0b"/>
-      <text x="122" y="104" fill="#f59e0b" font-size="9">S₂</text>
-      <line x1="130" y1="104" x2="130" y2="170" stroke="#475569" stroke-width="4"/>
-      <!-- d arrow -->
-      <line x1="118" y1="82" x2="118" y2="100" stroke="#ef4444" stroke-width="1.5"/>
-      <text x="102" y="92" fill="#ef4444" font-size="9">d</text>
-      <!-- Rays to P -->
-      <line x1="130" y1="82" x2="360" y2="55" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4"/>
-      <line x1="130" y1="100" x2="360" y2="55" stroke="#22c55e" stroke-width="1" stroke-dasharray="4"/>
+      <rect x="130" y="20" width="6" height="75" fill="#475569" rx="2"/>
+      <circle cx="133" cy="98" r="5" fill="#f59e0b" style="animation:pulse 1s infinite;"/>
+      <text x="122" y="96" fill="#f59e0b" font-size="9">S₁</text>
+      <circle cx="133" cy="118" r="5" fill="#f59e0b" style="animation:pulse 1s .3s infinite;"/>
+      <text x="122" y="122" fill="#f59e0b" font-size="9">S₂</text>
+      <rect x="130" y="123" width="6" height="80" fill="#475569" rx="2"/>
+      <!-- d label -->
+      <line x1="118" y1="98" x2="118" y2="118" stroke="#ef4444" stroke-width="2"/>
+      <text x="102" y="109" fill="#ef4444" font-size="10" font-weight="bold">d</text>
+      <!-- Animated rays -->
+      <line x1="136" y1="98" x2="358" y2="68" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6,3" style="animation:blink 2s infinite;"/>
+      <line x1="136" y1="118" x2="358" y2="68" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="6,3" style="animation:blink 2s .4s infinite;"/>
       <!-- Screen -->
-      <line x1="360" y1="10" x2="360" y2="170" stroke="#475569" stroke-width="3"/>
-      <!-- Fringes -->
-      <rect x="358" y="45" width="8" height="6" fill="#fff" opacity="0.9"/>
-      <rect x="358" y="65" width="8" height="4" fill="#fff" opacity="0.4"/>
-      <rect x="358" y="78" width="8" height="6" fill="#fff" opacity="0.9"/>
-      <rect x="358" y="95" width="8" height="6" fill="#fff" opacity="0.9"/>
-      <rect x="358" y="112" width="8" height="4" fill="#fff" opacity="0.4"/>
-      <rect x="358" y="124" width="8" height="6" fill="#fff" opacity="0.9"/>
-      <!-- P label -->
-      <circle cx="360" cy="55" r="4" fill="#22c55e"/>
-      <text x="366" y="58" fill="#22c55e" font-size="9">P(y)</text>
-      <!-- O label -->
-      <circle cx="360" cy="91" r="3" fill="#f59e0b"/>
-      <text x="366" y="95" fill="#f59e0b" font-size="9">O (centre)</text>
+      <rect x="358" y="20" width="6" height="180" fill="#475569" rx="2"/>
+      <!-- Fringes (blinking alternately) -->
+      <rect x="356" y="55" width="10" height="8" fill="#fff" opacity="0.9" style="animation:blink 1.2s infinite;"/>
+      <rect x="356" y="75" width="10" height="4" fill="#fff" opacity="0.3"/>
+      <rect x="356" y="88" width="10" height="8" fill="#fff" opacity="0.9" style="animation:blink 1.2s .3s infinite;"/>
+      <rect x="356" y="108" width="10" height="8" fill="#fff" opacity="0.9" style="animation:blink 1.2s .6s infinite;"/>
+      <rect x="356" y="128" width="10" height="4" fill="#fff" opacity="0.3"/>
+      <rect x="356" y="140" width="10" height="8" fill="#fff" opacity="0.9" style="animation:blink 1.2s .9s infinite;"/>
+      <!-- P point -->
+      <circle cx="358" cy="68" r="5" fill="#22c55e" style="animation:pulse 1.5s infinite;"/>
+      <text x="368" y="71" fill="#22c55e" font-size="9">P(y)</text>
+      <!-- O centre -->
+      <circle cx="358" cy="108" r="4" fill="#f59e0b"/>
+      <text x="368" y="111" fill="#f59e0b" font-size="9">O (centre)</text>
       <!-- y arrow -->
-      <line x1="380" y1="55" x2="380" y2="91" stroke="#f59e0b" stroke-width="1.5"/>
-      <text x="386" y="75" fill="#f59e0b" font-size="9">y</text>
+      <line x1="380" y1="68" x2="380" y2="108" stroke="#f59e0b" stroke-width="2"/>
+      <text x="386" y="90" fill="#f59e0b" font-size="10" font-weight="bold">y</text>
       <!-- D arrow -->
-      <line x1="130" y1="162" x2="360" y2="162" stroke="#60a5fa" stroke-width="1.5"/>
-      <text x="245" y="174" fill="#60a5fa" font-size="9" text-anchor="middle">D</text>
+      <line x1="136" y1="195" x2="358" y2="195" stroke="#60a5fa" stroke-width="2"/>
+      <line x1="136" y1="190" x2="136" y2="200" stroke="#60a5fa" stroke-width="2"/>
+      <line x1="358" y1="190" x2="358" y2="200" stroke="#60a5fa" stroke-width="2"/>
+      <text x="247" y="207" fill="#60a5fa" font-size="10" text-anchor="middle" font-weight="bold">D</text>
+      <!-- Formula -->
+      <rect x="390" y="145" width="100" height="22" rx="6" fill="#1e1b4b"/>
+      <text x="440" y="160" fill="#fde68a" font-size="11" text-anchor="middle" font-family="monospace" font-weight="bold">β = λD/d</text>
     </svg>
   </div>
-  <div class="steps-area" id="steps-5">
-    <div class="step-item visible" id="s5-0">
-      <div class="step-header"><span class="step-badge">1</span><span class="step-title">Setup of YDSE</span></div>
-      <div class="step-body">Two slits S₁ and S₂, separation <strong>d</strong>. Screen at distance <strong>D</strong>. Monochromatic light wavelength <strong>λ</strong>. Point P at height <strong>y</strong> from centre O on screen.</div>
+  <div class="step-area" id="sa-3">
+    <div class="step-slide on" id="s3-0">
+      <div class="step-hd"><span class="snum">1</span><span class="stitle">YDSE का Setup</span></div>
+      <div class="hindi-text">दो slits S₁ और S₂ हैं जो d दूरी पर हैं। Screen D दूरी पर है। एकवर्णी प्रकाश (wavelength λ) से fringes बनती हैं।</div>
     </div>
-    <div class="step-item" id="s5-1">
-      <div class="step-header"><span class="step-badge">2</span><span class="step-title">Path Difference at P</span></div>
-      <div class="step-body">For D >> d (approximation), path difference Δ at point P:</div>
-      <div class="eq-box">Δ = S₂P − S₁P = yd/D</div>
+    <div class="step-slide" id="s3-1">
+      <div class="step-hd"><span class="snum">2</span><span class="stitle">Path Difference (पथान्तर)</span></div>
+      <div class="hindi-text">Point P (height y) पर दोनों slits से आने वाले प्रकाश का पथान्तर:</div>
+      <div class="eq">Δ = S₂P − S₁P = yd/D &nbsp;&nbsp; (जब D >> d हो)</div>
     </div>
-    <div class="step-item" id="s5-2">
-      <div class="step-header"><span class="step-badge">3</span><span class="step-title">Condition for Bright Fringe</span></div>
-      <div class="step-body">For constructive interference (bright fringe): Δ = nλ</div>
-      <div class="eq-box">yd/D = nλ &nbsp;&nbsp; → &nbsp;&nbsp; y_n = nλD/d &nbsp;&nbsp; (n = 0, ±1, ±2 ...)</div>
+    <div class="step-slide" id="s3-2">
+      <div class="step-hd"><span class="snum">3</span><span class="stitle">Bright Fringe की Condition</span></div>
+      <div class="hindi-text">Constructive interference (उज्ज्वल फ्रिंज) के लिए: Δ = nλ</div>
+      <div class="eq">yd/D = nλ &nbsp;&nbsp; → &nbsp;&nbsp; y_n = nλD/d</div>
     </div>
-    <div class="step-item" id="s5-3">
-      <div class="step-header"><span class="step-badge">4</span><span class="step-title">Fringe Width Calculation</span></div>
-      <div class="step-body">Fringe width β = distance between two consecutive bright fringes:</div>
-      <div class="eq-box">β = y_{n+1} − y_n = (n+1)λD/d − nλD/d</div>
-      <div class="eq-box final">∴ β = λD/d</div>
+    <div class="step-slide" id="s3-3">
+      <div class="step-hd"><span class="snum">4</span><span class="stitle">Fringe Width निकालें</span></div>
+      <div class="hindi-text">दो consecutive bright fringes के बीच की दूरी = fringe width β:</div>
+      <div class="eq">β = y_{n+1} − y_n = (n+1)λD/d − nλD/d</div>
+      <div class="eq final">∴ β = λD/d</div>
     </div>
-    <div class="step-item" id="s5-4">
-      <div class="step-header"><span class="step-badge">5</span><span class="step-title">Key Observations</span></div>
-      <div class="step-body">
-        📏 β ∝ λ — red light gives wider fringes than blue<br/>
-        📏 β ∝ D — moving screen away widens fringes<br/>
-        📏 β ∝ 1/d — closer slits give wider fringes<br/>
-        📏 In water (n=1.33): β reduces to β/n (λ decreases)
+    <div class="step-slide" id="s3-4">
+      <div class="step-hd"><span class="snum">5</span><span class="stitle">Important Points (महत्वपूर्ण बातें)</span></div>
+      <div class="hindi-text">
+        📏 β ∝ λ — लाल प्रकाश (λ बड़ा) → fringes चौड़ी<br/>
+        📏 β ∝ D — Screen दूर हो → fringes चौड़ी<br/>
+        📏 β ∝ 1/d — Slits पास हों → fringes चौड़ी<br/>
+        💧 पानी में: λ → λ/n, इसलिए β → β/n (fringes संकरी)
       </div>
     </div>
-    <div class="step-item" id="s5-5">
-      <div class="step-header"><span class="step-badge">6</span><span class="step-title">🔢 Worked Example</span></div>
-      <div class="example-box">
-        <h4>✅ Example — Sodium light YDSE</h4>
-        <div class="example-step"><span class="ex-num">G</span><div>λ=600 nm, d=0.5 mm, D=1.5 m. Find: (i) β (ii) position of 3rd bright fringe (iii) 2nd dark fringe.</div></div>
-        <div class="example-step"><span class="ex-num">1</span><div>β = λD/d = 600×10⁻⁹ × 1.5 / (0.5×10⁻³)</div></div>
+    <div class="step-slide" id="s3-5">
+      <div class="step-hd"><span class="snum">6</span><span class="stitle">🔢 Solved Example</span></div>
+      <div class="ex-box">
+        <h4>✅ Sodium light YDSE calculation</h4>
+        <div class="ex-step">📌 λ=600 nm=6×10⁻⁷m, d=0.5mm=5×10⁻⁴m, D=1.5m</div>
+        <div class="ex-step">β = λD/d = (6×10⁻⁷ × 1.5) / (5×10⁻⁴)</div>
         <div class="ex-eq">β = 9×10⁻⁷ / 5×10⁻⁴ = 1.8×10⁻³ m = 1.8 mm</div>
-        <div class="example-step"><span class="ex-num">2</span><div>3rd bright fringe: y₃ = 3λD/d = 3×β = 5.4 mm</div></div>
-        <div class="example-step"><span class="ex-num">3</span><div>2nd dark fringe: y = (2n−1)λD/2d = 3β/2 = 2.7 mm</div></div>
-        <span class="ex-answer">β = 1.8 mm | y₃(bright) = 5.4 mm | y₂(dark) = 2.7 mm</span>
+        <div class="ex-step">3rd bright fringe: y₃ = 3β = 3×1.8 = 5.4 mm</div>
+        <div class="ex-step">2nd dark fringe: y = (2×2−1)β/2 = 3×1.8/2 = 2.7 mm</div>
+        <span class="ex-ans">β=1.8mm | y₃=5.4mm | y₂dark=2.7mm</span>
       </div>
     </div>
   </div>
-  <div class="complete-badge" id="done-5">
-    <h3>✅ Derivation Complete!</h3>
-    <div class="final-formula">β = λD/d &nbsp;&nbsp; (Fringe width in YDSE)</div>
-  </div>
-  <div class="controls">
-    <button class="btn btn-prev" onclick="prevStep(5)">◀ Prev</button>
-    <button class="btn btn-next" onclick="nextStep(5)">Next ▶</button>
-    <button class="btn btn-auto" id="auto-5" onclick="toggleAuto(5)">▶ Auto Play</button>
-    <button class="btn btn-restart" onclick="restart(5)">↺ Restart</button>
-    <span class="step-info" id="sinfo-5">Step 1 / 6</span>
+  <div class="done-badge" id="done-3"><h3>✅ सिद्ध!</h3><div class="final-formula">β = λD/d &nbsp;&nbsp; (YDSE Fringe Width)</div></div>
+  <div class="ctrl">
+    <button class="btn b-prev" onclick="prev(3)">◀ पिछला</button>
+    <button class="btn b-next" onclick="next(3)">अगला ▶</button>
+    <button class="btn b-auto" id="ab3" onclick="autoPlay(3)">▶ Auto Play</button>
+    <button class="btn b-rst" onclick="rst(3)">↺ Reset</button>
+    <span class="sinfo" id="si3">Step 1/6</span>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════
-     D7 — RADIOACTIVE DECAY
-══════════════════════════════════════════ -->
-<div class="lcard" id="lcard-6">
-  <div class="lcard-title">
-    <h2>⚛️ Law of Radioactive Decay</h2>
-    <span class="topic-badge">Ch 15 · Modern Physics</span>
-    <span class="marks-badge">3 Marks</span>
+<!-- D4 — RADIOACTIVE DECAY -->
+<div class="lcard" id="lcard-4">
+  <div class="lcard-hd">
+    <h2>⚛️ Radioactive Decay Law (रेडियोएक्टिव क्षय नियम)</h2>
+    <p>N = N₀e^(−λt) — exponential decay</p>
+    <div class="badge-row"><span class="badge topic">Ch 15 · Modern Physics</span><span class="badge marks">3M</span><span class="badge hindi">🇮🇳 हिंदी</span></div>
   </div>
-  <div class="prog-wrap"><div class="prog-bar" id="prog-6" style="width:17%"></div></div>
-  <div class="step-counter">Step <span id="scur-6">1</span> of <span id="stot-6">6</span></div>
-  <div class="diagram-area">
-    <svg viewBox="0 0 400 180" style="width:100%;max-width:400px;">
-      <rect x="0" y="0" width="400" height="180" fill="#060f1a" rx="8"/>
+  <div class="prog-wrap"><div class="prog-bar" id="p4" style="width:17%"></div></div>
+  <div class="stage">
+    <svg viewBox="0 0 500 210" style="width:100%;max-width:500px;">
+      <rect width="500" height="210" fill="#060f1a"/>
       <!-- Axes -->
-      <line x1="40" y1="20" x2="40" y2="155" stroke="#475569" stroke-width="2"/>
-      <line x1="40" y1="155" x2="380" y2="155" stroke="#475569" stroke-width="2"/>
-      <text x="20" y="30" fill="#94a3b8" font-size="10">N</text>
-      <text x="380" y="162" fill="#94a3b8" font-size="10">t</text>
-      <!-- N₀ label -->
-      <text x="6" y="45" fill="#f59e0b" font-size="9">N₀</text>
-      <line x1="36" y1="42" x2="44" y2="42" stroke="#f59e0b" stroke-width="1"/>
-      <!-- N₀/2 label -->
-      <text x="2" y="80" fill="#86efac" font-size="8">N₀/2</text>
-      <line x1="36" y1="78" x2="44" y2="78" stroke="#86efac" stroke-width="1"/>
-      <!-- Exponential decay curve (animated) -->
-      <path d="M40,42 Q80,45 120,78 Q200,120 280,140 Q330,148 370,152"
-        fill="none" stroke="#ef4444" stroke-width="2.5"
-        stroke-dasharray="400" stroke-dashoffset="400"
-        style="animation:drawGraph 2s .5s forwards ease;"/>
-      <!-- T1/2 marker -->
-      <line x1="120" y1="78" x2="120" y2="155" stroke="#86efac" stroke-width="1.5" stroke-dasharray="5"/>
-      <text x="88" y="168" fill="#86efac" font-size="9">T₁/₂</text>
+      <line x1="50" y1="25" x2="50" y2="175" stroke="#475569" stroke-width="2"/>
+      <line x1="50" y1="175" x2="460" y2="175" stroke="#475569" stroke-width="2"/>
+      <text x="30" y="35" fill="#f59e0b" font-size="10" font-weight="bold">N</text>
+      <text x="460" y="180" fill="#94a3b8" font-size="10">t</text>
+      <!-- N0 label -->
+      <text x="20" y="50" fill="#f59e0b" font-size="9">N₀</text>
+      <line x1="46" y1="47" x2="54" y2="47" stroke="#f59e0b" stroke-width="1.5"/>
+      <!-- N0/2 -->
+      <text x="10" y="94" fill="#86efac" font-size="8">N₀/2</text>
+      <line x1="46" y1="92" x2="54" y2="92" stroke="#86efac" stroke-width="1.5"/>
+      <!-- Exponential curve (draws itself) -->
+      <path d="M50,47 C100,50 160,80 230,110 S350,152 450,168"
+        fill="none" stroke="#ef4444" stroke-width="3"
+        stroke-dasharray="600" stroke-dashoffset="600"
+        style="animation:drawPath 3s .5s forwards ease-in-out;"/>
+      <!-- Half life markers (pulsing) -->
+      <line x1="230" y1="92" x2="230" y2="175" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6" style="animation:blink 2s infinite;"/>
+      <text x="210" y="188" fill="#86efac" font-size="9">T₁/₂</text>
+      <line x1="390" y1="118" x2="390" y2="175" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6" style="animation:blink 2s .5s infinite;"/>
+      <text x="370" y="188" fill="#86efac" font-size="9">2T₁/₂</text>
       <!-- Formula box -->
-      <rect x="200" y="25" width="170" height="50" rx="6" fill="#1e1b4b"/>
-      <text x="285" y="45" fill="#fde68a" font-size="11" text-anchor="middle" font-family="monospace">N = N₀e^(−λt)</text>
-      <text x="285" y="62" fill="#c4b5fd" font-size="9" text-anchor="middle">T₁/₂ = ln2/λ = 0.693/λ</text>
+      <rect x="260" y="30" width="180" height="55" rx="8" fill="#1e1b4b" stroke="#ef4444" stroke-width="1.5"/>
+      <text x="350" y="52" fill="#fde68a" font-size="12" text-anchor="middle" font-family="monospace" font-weight="bold">N = N₀e^(−λt)</text>
+      <text x="350" y="68" fill="#c4b5fd" font-size="9" text-anchor="middle">T₁/₂ = 0.693/λ</text>
+      <text x="350" y="80" fill="#86efac" font-size="8" text-anchor="middle">हर T₁/₂ में N आधा होता है</text>
+      <!-- Decaying atoms (shrinking) -->
+      <circle cx="80" cy="140" r="8" fill="#f59e0b" style="animation:pulse 1s infinite;"/>
+      <circle cx="100" cy="155" r="6" fill="#f59e0b" style="animation:pulse 1.2s .2s infinite;"/>
+      <circle cx="120" cy="145" r="4" fill="#f59e0b" style="animation:pulse 1.4s .4s infinite;"/>
+      <circle cx="90" cy="162" r="3" fill="#f59e0b" style="animation:pulse 1.6s .6s infinite;"/>
+      <text x="90" y="195" fill="#94a3b8" font-size="8" text-anchor="middle">टूटते परमाणु</text>
     </svg>
   </div>
-  <div class="steps-area" id="steps-6">
-    <div class="step-item visible" id="s6-0">
-      <div class="step-header"><span class="step-badge">1</span><span class="step-title">Rate of Decay ∝ Number of Nuclei</span></div>
-      <div class="step-body">The rate of disintegration of radioactive nuclei is <strong>directly proportional</strong> to the number of undecayed nuclei N present at that instant:</div>
-      <div class="eq-box">dN/dt ∝ N &nbsp;&nbsp; → &nbsp;&nbsp; dN/dt = −λN</div>
-      <div class="step-body" style="margin-top:4px;">(−ve sign because N decreases with time. λ = decay constant)</div>
+  <div class="step-area" id="sa-4">
+    <div class="step-slide on" id="s4-0">
+      <div class="step-hd"><span class="snum">1</span><span class="stitle">Decay Rate ∝ N (क्षय दर)</span></div>
+      <div class="hindi-text">रेडियोएक्टिव nuclei की क्षय दर उपस्थित nuclei N की संख्या के <strong>समानुपाती</strong> होती है:</div>
+      <div class="eq">dN/dt ∝ N &nbsp;&nbsp; → &nbsp;&nbsp; dN/dt = −λN</div>
+      <div class="hindi-text">λ = decay constant | minus sign: N घटता है</div>
     </div>
-    <div class="step-item" id="s6-1">
-      <div class="step-header"><span class="step-badge">2</span><span class="step-title">Separate Variables</span></div>
-      <div class="step-body">Rearranging to separate N and t on opposite sides:</div>
-      <div class="eq-box">dN/N = −λ dt</div>
+    <div class="step-slide" id="s4-1">
+      <div class="step-hd"><span class="snum">2</span><span class="stitle">Variables Separate करें</span></div>
+      <div class="hindi-text">N और t को अलग-अलग sides पर रखें:</div>
+      <div class="eq">dN/N = −λ dt</div>
     </div>
-    <div class="step-item" id="s6-2">
-      <div class="step-header"><span class="step-badge">3</span><span class="step-title">Integrate Both Sides</span></div>
-      <div class="step-body">Integrating left side from N₀ to N, right side from 0 to t:</div>
-      <div class="eq-box">∫(dN/N) = −λ∫dt</div>
-      <div class="eq-box">ln N − ln N₀ = −λt</div>
-      <div class="eq-box">ln(N/N₀) = −λt</div>
+    <div class="step-slide" id="s4-2">
+      <div class="step-hd"><span class="snum">3</span><span class="stitle">Integrate (समाकलन) करें</span></div>
+      <div class="hindi-text">दोनों sides का integration करें (N₀ से N तक, 0 से t तक):</div>
+      <div class="eq">∫dN/N = −λ∫dt &nbsp;&nbsp; → &nbsp;&nbsp; ln N − ln N₀ = −λt</div>
+      <div class="eq">ln(N/N₀) = −λt</div>
     </div>
-    <div class="step-item" id="s6-3">
-      <div class="step-header"><span class="step-badge">4</span><span class="step-title">Take Antilog (e^ both sides)</span></div>
-      <div class="step-body">Taking e raised to both sides of the equation:</div>
-      <div class="eq-box final">N = N₀ e^(−λt)</div>
+    <div class="step-slide" id="s4-3">
+      <div class="step-hd"><span class="snum">4</span><span class="stitle">Antilog लें — Final Formula</span></div>
+      <div class="hindi-text">दोनों sides का e^(x) लें:</div>
+      <div class="eq final">N = N₀ e^(−λt) ✓</div>
     </div>
-    <div class="step-item" id="s6-4">
-      <div class="step-header"><span class="step-badge">5</span><span class="step-title">Half-Life and Activity</span></div>
-      <div class="step-body">At t = T₁/₂, N = N₀/2. Substituting:</div>
-      <div class="eq-box">N₀/2 = N₀e^(−λT₁/₂) &nbsp;&nbsp; → &nbsp;&nbsp; e^(λT₁/₂) = 2</div>
-      <div class="eq-box final">T₁/₂ = ln2/λ = 0.693/λ</div>
-      <div class="eq-box">Activity A = λN = A₀e^(−λt)</div>
+    <div class="step-slide" id="s4-4">
+      <div class="step-hd"><span class="snum">5</span><span class="stitle">Half Life (अर्ध-आयु)</span></div>
+      <div class="hindi-text">जब t = T₁/₂ पर N = N₀/2 होता है:</div>
+      <div class="eq">N₀/2 = N₀e^(−λT₁/₂) → e^(λT₁/₂) = 2</div>
+      <div class="eq final">T₁/₂ = ln2/λ = 0.693/λ</div>
+      <div class="hindi-text">📌 हर अर्ध-आयु में nuclei की संख्या आधी हो जाती है।</div>
     </div>
-    <div class="step-item" id="s6-5">
-      <div class="step-header"><span class="step-badge">6</span><span class="step-title">🔢 Worked Example</span></div>
-      <div class="example-box">
-        <h4>✅ Example — Remaining activity after 3 half-lives</h4>
-        <div class="example-step"><span class="ex-num">G</span><div>Radioactive sample: N₀=800 atoms, T₁/₂=5 days. Find N after 15 days.</div></div>
-        <div class="example-step"><span class="ex-num">1</span><div>Number of half-lives = 15/5 = 3</div></div>
-        <div class="ex-eq">After each T₁/₂, N becomes half: 800 → 400 → 200 → 100</div>
-        <div class="example-step"><span class="ex-num">2</span><div>Using formula: λ = 0.693/T₁/₂ = 0.693/5 = 0.1386 day⁻¹</div></div>
-        <div class="ex-eq">N = 800 × e^(−0.1386×15) = 800 × e^(−2.079) = 800 × 0.125 = 100</div>
-        <span class="ex-answer">N = 100 atoms after 15 days (= N₀/8)</span>
+    <div class="step-slide" id="s4-5">
+      <div class="step-hd"><span class="snum">6</span><span class="stitle">🔢 Solved Example</span></div>
+      <div class="ex-box">
+        <h4>✅ 3 half-lives के बाद कितने atoms बचे?</h4>
+        <div class="ex-step">📌 N₀=800, T₁/₂=5 days. Find N after 15 days.</div>
+        <div class="ex-step">Half-lives की संख्या = 15/5 = 3</div>
+        <div class="ex-eq">800 → 400 → 200 → 100 (हर बार आधा)</div>
+        <div class="ex-step">Formula से: λ = 0.693/5 = 0.1386 day⁻¹</div>
+        <div class="ex-eq">N = 800 × e^(−0.1386×15) = 800 × 0.125 = 100</div>
+        <span class="ex-ans">N = 100 atoms = N₀/8 ✓</span>
       </div>
     </div>
   </div>
-  <div class="complete-badge" id="done-6">
-    <h3>✅ Derivation Complete!</h3>
-    <div class="final-formula">N = N₀e^(−λt) &nbsp;&nbsp; | &nbsp;&nbsp; T₁/₂ = 0.693/λ</div>
-  </div>
-  <div class="controls">
-    <button class="btn btn-prev" onclick="prevStep(6)">◀ Prev</button>
-    <button class="btn btn-next" onclick="nextStep(6)">Next ▶</button>
-    <button class="btn btn-auto" id="auto-6" onclick="toggleAuto(6)">▶ Auto Play</button>
-    <button class="btn btn-restart" onclick="restart(6)">↺ Restart</button>
-    <span class="step-info" id="sinfo-6">Step 1 / 6</span>
+  <div class="done-badge" id="done-4"><h3>✅ सिद्ध!</h3><div class="final-formula">N = N₀e^(−λt) | T₁/₂ = 0.693/λ</div></div>
+  <div class="ctrl">
+    <button class="btn b-prev" onclick="prev(4)">◀ पिछला</button>
+    <button class="btn b-next" onclick="next(4)">अगला ▶</button>
+    <button class="btn b-auto" id="ab4" onclick="autoPlay(4)">▶ Auto Play</button>
+    <button class="btn b-rst" onclick="rst(4)">↺ Reset</button>
+    <span class="sinfo" id="si4">Step 1/6</span>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════
-     D8 — TRANSFORMER
-══════════════════════════════════════════ -->
-<div class="lcard" id="lcard-7">
-  <div class="lcard-title">
-    <h2>⚡ Transformer Equation</h2>
-    <span class="topic-badge">Ch 13 · AC Circuits</span>
-    <span class="marks-badge">4 Marks</span>
+<!-- D5 — TRANSFORMER -->
+<div class="lcard" id="lcard-5">
+  <div class="lcard-hd">
+    <h2>⚡ Transformer Equation (ट्रांसफार्मर समीकरण)</h2>
+    <p>Faraday के नियम से Transformer का equation निकालना</p>
+    <div class="badge-row"><span class="badge topic">Ch 13 · AC</span><span class="badge marks">4M</span><span class="badge hindi">🇮🇳 हिंदी</span></div>
   </div>
-  <div class="prog-wrap"><div class="prog-bar" id="prog-7" style="width:17%"></div></div>
-  <div class="step-counter">Step <span id="scur-7">1</span> of <span id="stot-7">6</span></div>
-  <div class="diagram-area">
-    <svg viewBox="0 0 420 180" style="width:100%;max-width:420px;">
-      <rect x="0" y="0" width="420" height="180" fill="#060f1a" rx="8"/>
+  <div class="prog-wrap"><div class="prog-bar" id="p5" style="width:17%"></div></div>
+  <div class="stage">
+    <svg viewBox="0 0 500 210" style="width:100%;max-width:500px;">
+      <rect width="500" height="210" fill="#060f1a"/>
       <!-- Iron core -->
-      <rect x="140" y="40" width="140" height="100" fill="#374151" rx="4" opacity="0.8"/>
-      <rect x="155" y="55" width="110" height="70" fill="#1e293b" rx="3"/>
-      <!-- Primary coil -->
-      <g fill="none" stroke="#3b82f6" stroke-width="2.5">
-        <path d="M 80,70 Q 95,55 110,70 Q 125,85 140,70"/>
-        <path d="M 80,90 Q 95,75 110,90 Q 125,105 140,90"/>
-        <path d="M 80,110 Q 95,95 110,110 Q 125,125 140,110"/>
+      <rect x="150" y="45" width="200" height="120" fill="#374151" rx="6" opacity="0.8"/>
+      <rect x="165" y="60" width="170" height="90" fill="#1e293b" rx="4"/>
+      <!-- Primary coil (animated) -->
+      <g style="animation:blink 1s infinite;">
+        <path d="M 85,80 Q 100,65 115,80 Q 130,95 145,80" fill="none" stroke="#3b82f6" stroke-width="3"/>
+        <path d="M 85,100 Q 100,85 115,100 Q 130,115 145,100" fill="none" stroke="#3b82f6" stroke-width="3"/>
+        <path d="M 85,120 Q 100,105 115,120 Q 130,135 145,120" fill="none" stroke="#3b82f6" stroke-width="3"/>
       </g>
-      <!-- Secondary coil -->
-      <g fill="none" stroke="#22c55e" stroke-width="2.5">
-        <path d="M 280,65 Q 295,50 310,65 Q 325,80 340,65"/>
-        <path d="M 280,80 Q 295,65 310,80 Q 325,95 340,80"/>
-        <path d="M 280,95 Q 295,80 310,95 Q 325,110 340,95"/>
-        <path d="M 280,110 Q 295,95 310,110 Q 325,125 340,110"/>
+      <!-- Secondary coil (animated, slightly delayed) -->
+      <g style="animation:blink 1s .3s infinite;">
+        <path d="M 355,75 Q 370,60 385,75 Q 400,90 415,75" fill="none" stroke="#22c55e" stroke-width="3"/>
+        <path d="M 355,92 Q 370,77 385,92 Q 400,107 415,92" fill="none" stroke="#22c55e" stroke-width="3"/>
+        <path d="M 355,109 Q 370,94 385,109 Q 400,124 415,109" fill="none" stroke="#22c55e" stroke-width="3"/>
+        <path d="M 355,126 Q 370,111 385,126 Q 400,141 415,126" fill="none" stroke="#22c55e" stroke-width="3"/>
       </g>
-      <!-- Input voltage -->
-      <line x1="30" y1="90" x2="80" y2="90" stroke="#3b82f6" stroke-width="2"/>
-      <line x1="30" y1="70" x2="80" y2="70" stroke="#3b82f6" stroke-width="2"/>
-      <text x="10" y="83" fill="#3b82f6" font-size="10">Vₚ</text>
-      <text x="10" y="95" fill="#93c5fd" font-size="8">Nₚ turns</text>
-      <!-- Output voltage -->
-      <line x1="340" y1="80" x2="390" y2="80" stroke="#22c55e" stroke-width="2"/>
-      <line x1="340" y1="100" x2="390" y2="100" stroke="#22c55e" stroke-width="2"/>
-      <text x="354" y="92" fill="#22c55e" font-size="10">Vₛ</text>
-      <text x="344" y="108" fill="#86efac" font-size="8">Nₛ turns</text>
-      <!-- Flux lines (animated) -->
-      <path d="M 148,90 Q 200,75 252,90" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.8"
-        style="animation:flicker 1.5s infinite;"/>
-      <text x="200" y="104" fill="#f59e0b" font-size="9" text-anchor="middle">φ (flux)</text>
+      <!-- Flux lines (moving) -->
+      <path d="M 158,105 Q 220,88 282,105 Q 230,122 158,105" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="10,5" style="animation:electricity 1s linear infinite;"/>
+      <text x="220" y="120" fill="#f59e0b" font-size="9" text-anchor="middle">φ flux →</text>
+      <!-- Input -->
+      <line x1="30" y1="90" x2="85" y2="90" stroke="#3b82f6" stroke-width="2.5"/>
+      <line x1="30" y1="115" x2="85" y2="115" stroke="#3b82f6" stroke-width="2.5"/>
+      <text x="10" y="100" fill="#3b82f6" font-size="11" font-weight="bold">Vₚ</text>
+      <text x="8" y="113" fill="#93c5fd" font-size="8">Nₚ turns</text>
+      <!-- Output -->
+      <line x1="415" y1="92" x2="470" y2="92" stroke="#22c55e" stroke-width="2.5"/>
+      <line x1="415" y1="118" x2="470" y2="118" stroke="#22c55e" stroke-width="2.5"/>
+      <text x="438" y="102" fill="#22c55e" font-size="11" font-weight="bold">Vₛ</text>
+      <text x="430" y="118" fill="#86efac" font-size="8">Nₛ turns</text>
       <!-- Formula -->
-      <rect x="130" y="150" width="160" height="22" rx="5" fill="#1e1b4b"/>
-      <text x="210" y="165" fill="#fde68a" font-size="10" text-anchor="middle" font-family="monospace">Vₛ/Vₚ = Nₛ/Nₚ</text>
+      <rect x="155" y="175" width="190" height="28" rx="6" fill="#1e1b4b" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="250" y="193" fill="#fde68a" font-size="12" text-anchor="middle" font-family="monospace" font-weight="bold">Vₛ/Vₚ = Nₛ/Nₚ</text>
     </svg>
   </div>
-  <div class="steps-area" id="steps-7">
-    <div class="step-item visible" id="s7-0">
-      <div class="step-header"><span class="step-badge">1</span><span class="step-title">Principle — Mutual Induction</span></div>
-      <div class="step-body">A transformer works on <strong>Faraday's law of mutual induction</strong>. AC in primary coil (Nₚ turns) creates a changing magnetic flux φ in the iron core.</div>
+  <div class="step-area" id="sa-5">
+    <div class="step-slide on" id="s5-0">
+      <div class="step-hd"><span class="snum">1</span><span class="stitle">Principle — Mutual Induction</span></div>
+      <div class="hindi-text">Transformer <strong>Faraday के mutual induction</strong> के नियम पर काम करता है। Primary coil में AC current से iron core में बदलता हुआ magnetic flux बनता है।</div>
     </div>
-    <div class="step-item" id="s7-1">
-      <div class="step-header"><span class="step-badge">2</span><span class="step-title">EMF in Primary Coil</span></div>
-      <div class="step-body">EMF induced in primary coil (Nₚ turns) by Faraday's law:</div>
-      <div class="eq-box">εₚ = −Nₚ(dφ/dt) &nbsp;&nbsp; ...(1)</div>
+    <div class="step-slide" id="s5-1">
+      <div class="step-hd"><span class="snum">2</span><span class="stitle">Primary में EMF</span></div>
+      <div class="hindi-text">Primary coil (Nₚ turns) में Faraday के नियम से induced EMF:</div>
+      <div class="eq">εₚ = −Nₚ(dφ/dt) &nbsp;&nbsp; ...(1)</div>
     </div>
-    <div class="step-item" id="s7-2">
-      <div class="step-header"><span class="step-badge">3</span><span class="step-title">EMF in Secondary Coil</span></div>
-      <div class="step-body">The <strong>same flux</strong> φ links the secondary coil (Nₛ turns). EMF induced in secondary:</div>
-      <div class="eq-box">εₛ = −Nₛ(dφ/dt) &nbsp;&nbsp; ...(2)</div>
+    <div class="step-slide" id="s5-2">
+      <div class="step-hd"><span class="snum">3</span><span class="stitle">Secondary में EMF</span></div>
+      <div class="hindi-text"><strong>वही flux</strong> secondary coil (Nₛ turns) से भी गुजरता है, इसलिए उसमें भी EMF:</div>
+      <div class="eq">εₛ = −Nₛ(dφ/dt) &nbsp;&nbsp; ...(2)</div>
     </div>
-    <div class="step-item" id="s7-3">
-      <div class="step-header"><span class="step-badge">4</span><span class="step-title">Divide to Get Turns Ratio</span></div>
-      <div class="step-body">Dividing equation (2) by equation (1):</div>
-      <div class="eq-box">εₛ/εₚ = Nₛ/Nₚ</div>
-      <div class="eq-box final">Vₛ/Vₚ = Nₛ/Nₚ = k (turns ratio)</div>
+    <div class="step-slide" id="s5-3">
+      <div class="step-hd"><span class="snum">4</span><span class="stitle">Divide करें — Main Formula</span></div>
+      <div class="hindi-text">Equation (2) को (1) से divide करें:</div>
+      <div class="eq">εₛ/εₚ = Nₛ/Nₚ</div>
+      <div class="eq final">Vₛ/Vₚ = Nₛ/Nₚ = k (turns ratio)</div>
     </div>
-    <div class="step-item" id="s7-4">
-      <div class="step-header"><span class="step-badge">5</span><span class="step-title">Power Conservation (Ideal Transformer)</span></div>
-      <div class="step-body">For ideal transformer (100% efficiency): Input power = Output power:</div>
-      <div class="eq-box">VₚIₚ = VₛIₛ</div>
-      <div class="eq-box final">Iₛ/Iₚ = Vₚ/Vₛ = Nₚ/Nₛ</div>
+    <div class="step-slide" id="s5-4">
+      <div class="step-hd"><span class="snum">5</span><span class="stitle">Power Conservation (Ideal)</span></div>
+      <div class="hindi-text">Ideal transformer में: Input power = Output power (कोई loss नहीं):</div>
+      <div class="eq">VₚIₚ = VₛIₛ</div>
+      <div class="eq final">Iₛ/Iₚ = Nₚ/Nₛ &nbsp;&nbsp; (Voltage ↑ तो Current ↓)</div>
     </div>
-    <div class="step-item" id="s7-5">
-      <div class="step-header"><span class="step-badge">6</span><span class="step-title">🔢 Worked Example</span></div>
-      <div class="example-box">
-        <h4>✅ Example — Step-up transformer</h4>
-        <div class="example-step"><span class="ex-num">G</span><div>Vₚ=220V, Nₚ=500 turns, Nₛ=2000 turns. Find Vₛ. If Iₛ=2A, find Iₚ.</div></div>
-        <div class="example-step"><span class="ex-num">1</span><div>Vₛ = Vₚ × (Nₛ/Nₚ) = 220 × (2000/500) = 220 × 4</div></div>
-        <div class="ex-eq">Vₛ = 880 V</div>
-        <div class="example-step"><span class="ex-num">2</span><div>Iₚ = Iₛ × (Nₛ/Nₚ) = 2 × (2000/500) = 2 × 4</div></div>
-        <div class="ex-eq">Iₚ = 8 A &nbsp;&nbsp; (voltage ↑ 4×, current ↓ 4×)</div>
-        <span class="ex-answer">Vₛ=880V | Iₚ=8A | Power in = 220×8 = 1760W = Power out ✓</span>
+    <div class="step-slide" id="s5-5">
+      <div class="step-hd"><span class="snum">6</span><span class="stitle">🔢 Solved Example</span></div>
+      <div class="ex-box">
+        <h4>✅ Step-up Transformer Example</h4>
+        <div class="ex-step">📌 Vₚ=220V, Nₚ=500, Nₛ=2000. Find Vₛ. If Iₛ=2A, find Iₚ.</div>
+        <div class="ex-step">Vₛ = Vₚ × (Nₛ/Nₚ) = 220 × (2000/500) = 220 × 4</div>
+        <div class="ex-eq">Vₛ = 880 V (4 गुना बढ़ा!)</div>
+        <div class="ex-step">Iₚ = Iₛ × (Nₛ/Nₚ) = 2 × 4 = 8 A (current घटा)</div>
+        <div class="ex-eq">Power: 220×8 = 1760W = 880×2 ✓ (conservation!)</div>
+        <span class="ex-ans">Vₛ=880V | Iₚ=8A ✓</span>
       </div>
     </div>
   </div>
-  <div class="complete-badge" id="done-7">
-    <h3>✅ Derivation Complete!</h3>
-    <div class="final-formula">Vₛ/Vₚ = Nₛ/Nₚ &nbsp;&nbsp; | &nbsp;&nbsp; VₚIₚ = VₛIₛ</div>
-  </div>
-  <div class="controls">
-    <button class="btn btn-prev" onclick="prevStep(7)">◀ Prev</button>
-    <button class="btn btn-next" onclick="nextStep(7)">Next ▶</button>
-    <button class="btn btn-auto" id="auto-7" onclick="toggleAuto(7)">▶ Auto Play</button>
-    <button class="btn btn-restart" onclick="restart(7)">↺ Restart</button>
-    <span class="step-info" id="sinfo-7">Step 1 / 6</span>
+  <div class="done-badge" id="done-5"><h3>✅ सिद्ध!</h3><div class="final-formula">Vₛ/Vₚ = Nₛ/Nₚ | VₚIₚ = VₛIₛ</div></div>
+  <div class="ctrl">
+    <button class="btn b-prev" onclick="prev(5)">◀ पिछला</button>
+    <button class="btn b-next" onclick="next(5)">अगला ▶</button>
+    <button class="btn b-auto" id="ab5" onclick="autoPlay(5)">▶ Auto Play</button>
+    <button class="btn b-rst" onclick="rst(5)">↺ Reset</button>
+    <span class="sinfo" id="si5">Step 1/6</span>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════
-     D9 — BREWSTER'S LAW
-══════════════════════════════════════════ -->
-<div class="lcard" id="lcard-8">
-  <div class="lcard-title">
-    <h2>🔮 Brewster's Law — Polarisation</h2>
-    <span class="topic-badge">Ch 7 · Wave Optics</span>
-    <span class="marks-badge">3 Marks</span>
+<!-- D6 — KINETIC THEORY PRESSURE -->
+<div class="lcard" id="lcard-6">
+  <div class="lcard-hd">
+    <h2>🔬 Gas Pressure — Kinetic Theory (गतिज सिद्धांत से दाब)</h2>
+    <p>गैस के अणुओं की गति से दाब का सूत्र निकालना</p>
+    <div class="badge-row"><span class="badge topic">Ch 3 · Kinetic Theory</span><span class="badge marks">4M</span><span class="badge hindi">🇮🇳 हिंदी</span></div>
   </div>
-  <div class="prog-wrap"><div class="prog-bar" id="prog-8" style="width:20%"></div></div>
-  <div class="step-counter">Step <span id="scur-8">1</span> of <span id="stot-8">5</span></div>
-  <div class="diagram-area">
-    <svg viewBox="0 0 400 180" style="width:100%;max-width:400px;">
-      <rect x="0" y="0" width="400" height="180" fill="#060f1a" rx="8"/>
+  <div class="prog-wrap"><div class="prog-bar" id="p6" style="width:14%"></div></div>
+  <div class="stage">
+    <svg viewBox="0 0 500 210" style="width:100%;max-width:500px;">
+      <rect width="500" height="210" fill="#060f1a"/>
+      <!-- Box -->
+      <rect x="80" y="20" width="180" height="170" fill="none" stroke="#1565c0" stroke-width="2.5" rx="4"/>
+      <text x="170" y="115" fill="#1565c0" font-size="11" text-anchor="middle">V = L³</text>
+      <!-- Animated molecules bouncing -->
+      <circle cx="130" cy="60" r="8" fill="#f59e0b" style="animation:moveRight 2s linear infinite;"/>
+      <circle cx="160" cy="100" r="8" fill="#7c3aed" style="animation:moveRight 2.5s .5s linear infinite;"/>
+      <circle cx="140" cy="145" r="8" fill="#22c55e" style="animation:moveRight 1.8s 1s linear infinite;"/>
+      <circle cx="200" cy="75" r="8" fill="#ef4444" style="animation:moveRight 2.2s .3s linear infinite;"/>
+      <circle cx="110" cy="125" r="8" fill="#c4b5fd" style="animation:moveRight 2.8s .7s linear infinite;"/>
+      <!-- Wall hit effect (flashing) -->
+      <line x1="258" y1="20" x2="258" y2="190" stroke="#94a3b8" stroke-width="2"/>
+      <text x="264" y="110" fill="#ef4444" font-size="9">Wall</text>
+      <!-- Momentum change arrow -->
+      <line x1="230" y1="80" x2="258" y2="80" stroke="#f59e0b" stroke-width="2.5" style="animation:blink 1s infinite;"/>
+      <line x1="258" y1="80" x2="232" y2="80" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5" style="animation:blink 1s .2s infinite;"/>
+      <text x="230" y="70" fill="#f59e0b" font-size="8">→ 2mvₓ ←</text>
+      <!-- Formula -->
+      <rect x="290" y="60" width="180" height="55" rx="8" fill="#1e1b4b" stroke="#ef4444" stroke-width="1.5"/>
+      <text x="380" y="80" fill="#fde68a" font-size="11" text-anchor="middle" font-family="monospace" font-weight="bold">P = ρv²_rms/3</text>
+      <text x="380" y="96" fill="#c4b5fd" font-size="9" text-anchor="middle">PV = ⅓Nmv²_rms</text>
+      <text x="380" y="110" fill="#86efac" font-size="8" text-anchor="middle">dाब = ρ × v²_rms / 3</text>
+    </svg>
+  </div>
+  <div class="step-area" id="sa-6">
+    <div class="step-slide on" id="s6-0">
+      <div class="step-hd"><span class="snum">1</span><span class="stitle">मान्यताएं (Assumptions)</span></div>
+      <div class="hindi-text">N अणु, प्रत्येक mass m का, L³ = V आयतन के घन डिब्बे में। अणु random move करते हैं। Collisions elastic हैं। अणुओं के बीच collision में कोई force नहीं।</div>
+    </div>
+    <div class="step-slide" id="s6-1">
+      <div class="step-hd"><span class="snum">2</span><span class="stitle">एक अणु की Collision</span></div>
+      <div class="hindi-text">vₓ velocity से चलता अणु दीवार से टकराकर वापस आता है। Momentum में बदलाव:</div>
+      <div class="eq">Δp = mvₓ − (−mvₓ) = 2mvₓ</div>
+    </div>
+    <div class="step-slide" id="s6-2">
+      <div class="step-hd"><span class="snum">3</span><span class="stitle">Force by One Molecule</span></div>
+      <div class="hindi-text">दो successive collisions के बीच time = 2L/vₓ। Force = rate of momentum change:</div>
+      <div class="eq">F₁ = 2mvₓ / (2L/vₓ) = mvₓ²/L</div>
+    </div>
+    <div class="step-slide" id="s6-3">
+      <div class="step-hd"><span class="snum">4</span><span class="stitle">N अणुओं का Total Force</span></div>
+      <div class="hindi-text">सभी N अणुओं का दीवार पर total force (using mean square velocity):</div>
+      <div class="eq">F = mN⟨vₓ²⟩/L</div>
+    </div>
+    <div class="step-slide" id="s6-4">
+      <div class="step-hd"><span class="snum">5</span><span class="stitle">3D Symmetry Use करें</span></div>
+      <div class="hindi-text">Isotropy से: ⟨vₓ²⟩ = ⟨v²⟩/3। Pressure P = F/L²:</div>
+      <div class="eq">P = mN⟨v²⟩/(3L³) = mN⟨v²⟩/(3V)</div>
+    </div>
+    <div class="step-slide" id="s6-5">
+      <div class="step-hd"><span class="snum">6</span><span class="stitle">Final Result</span></div>
+      <div class="hindi-text">ρ = mN/V (density), ⟨v²⟩ = v²_rms:</div>
+      <div class="eq final">P = ρv²_rms / 3 &nbsp;&nbsp; या &nbsp;&nbsp; PV = ⅓Nmv²_rms</div>
+    </div>
+    <div class="step-slide" id="s6-6">
+      <div class="step-hd"><span class="snum">7</span><span class="stitle">🔢 Solved Example</span></div>
+      <div class="ex-box">
+        <h4>✅ O₂ का rms speed निकालें</h4>
+        <div class="ex-step">📌 P=1.013×10⁵ Pa, ρ=1.43 kg/m³. v_rms = ?</div>
+        <div class="ex-step">v²_rms = 3P/ρ = 3×1.013×10⁵ / 1.43</div>
+        <div class="ex-eq">= 3.039×10⁵ / 1.43 = 2.126×10⁵ m²/s²</div>
+        <div class="ex-step">v_rms = √(2.126×10⁵) ≈ 461 m/s</div>
+        <span class="ex-ans">v_rms(O₂) ≈ 461 m/s ✓</span>
+      </div>
+    </div>
+  </div>
+  <div class="done-badge" id="done-6"><h3>✅ सिद्ध!</h3><div class="final-formula">P = ρv²_rms/3 | PV = ⅓Nmv²_rms</div></div>
+  <div class="ctrl">
+    <button class="btn b-prev" onclick="prev(6)">◀ पिछला</button>
+    <button class="btn b-next" onclick="next(6)">अगला ▶</button>
+    <button class="btn b-auto" id="ab6" onclick="autoPlay(6)">▶ Auto Play</button>
+    <button class="btn b-rst" onclick="rst(6)">↺ Reset</button>
+    <span class="sinfo" id="si6">Step 1/7</span>
+  </div>
+</div>
+
+<!-- D7 — BREWSTER'S LAW -->
+<div class="lcard" id="lcard-7">
+  <div class="lcard-hd">
+    <h2>🔮 Brewster's Law (ब्रूस्टर का नियम)</h2>
+    <p>Polarisation angle पर n = tan(iB)</p>
+    <div class="badge-row"><span class="badge topic">Ch 7 · Wave Optics</span><span class="badge marks">3M</span><span class="badge hindi">🇮🇳 हिंदी</span></div>
+  </div>
+  <div class="prog-wrap"><div class="prog-bar" id="p7" style="width:20%"></div></div>
+  <div class="stage">
+    <svg viewBox="0 0 500 210" style="width:100%;max-width:500px;">
+      <rect width="500" height="210" fill="#060f1a"/>
       <!-- Surface -->
-      <line x1="80" y1="100" x2="320" y2="100" stroke="#475569" stroke-width="3"/>
-      <rect x="80" y="100" width="240" height="50" fill="#1e3a5f" opacity="0.5" rx="0 0 4 4"/>
-      <text x="200" y="140" fill="#93c5fd" font-size="10" text-anchor="middle">Glass (n)</text>
-      <!-- Normal -->
-      <line x1="200" y1="30" x2="200" y2="170" stroke="#475569" stroke-width="1.5" stroke-dasharray="6"/>
-      <text x="204" y="28" fill="#94a3b8" font-size="9">Normal</text>
-      <!-- Incident ray -->
-      <line x1="80" y1="30" x2="200" y2="100" stroke="#f59e0b" stroke-width="2.5"/>
-      <text x="90" y="52" fill="#f59e0b" font-size="10">Unpolarised</text>
-      <!-- Reflected ray (polarised) -->
-      <line x1="200" y1="100" x2="320" y2="30" stroke="#ef4444" stroke-width="2.5"/>
-      <text x="285" y="52" fill="#ef4444" font-size="9">Polarised</text>
-      <text x="285" y="63" fill="#ef4444" font-size="8">(reflected)</text>
-      <!-- Refracted ray -->
-      <line x1="200" y1="100" x2="260" y2="168" stroke="#22c55e" stroke-width="2" stroke-dasharray="5"/>
-      <text x="264" y="150" fill="#22c55e" font-size="8">Refracted</text>
+      <line x1="80" y1="110" x2="420" y2="110" stroke="#475569" stroke-width="3"/>
+      <rect x="80" y="110" width="340" height="60" fill="#1e3a5f" opacity="0.4" rx="0 0 6 6"/>
+      <text x="250" y="155" fill="#93c5fd" font-size="10" text-anchor="middle">Glass (n = refractive index)</text>
+      <!-- Normal (dashed, animated) -->
+      <line x1="250" y1="30" x2="250" y2="185" stroke="#475569" stroke-width="1.5" stroke-dasharray="6" style="animation:blink 3s infinite;"/>
+      <!-- Incident ray (animated glow) -->
+      <line x1="80" y1="30" x2="250" y2="110" stroke="#f59e0b" stroke-width="3" style="animation:blink 2s infinite;"/>
+      <text x="90" y="52" fill="#f59e0b" font-size="10" font-weight="bold">Unpolarised</text>
+      <text x="90" y="65" fill="#f59e0b" font-size="9">light →</text>
+      <!-- Reflected ray (red, polarised) -->
+      <line x1="250" y1="110" x2="420" y2="30" stroke="#ef4444" stroke-width="3" style="animation:blink 2s .3s infinite;"/>
+      <text x="370" y="50" fill="#ef4444" font-size="10" font-weight="bold">Polarised</text>
+      <text x="380" y="63" fill="#ef4444" font-size="9">(reflected)</text>
+      <!-- Refracted ray (green) -->
+      <line x1="250" y1="110" x2="320" y2="185" stroke="#22c55e" stroke-width="2" stroke-dasharray="6" style="animation:blink 2s .6s infinite;"/>
+      <text x="324" y="165" fill="#22c55e" font-size="9">Refracted (r)</text>
+      <!-- 90° box (the key!) -->
+      <rect x="398" y="98" width="14" height="14" fill="none" stroke="#f59e0b" stroke-width="2" style="animation:pulse 1.5s infinite;"/>
+      <text x="416" y="110" fill="#f59e0b" font-size="9">90°!</text>
       <!-- Angle labels -->
-      <text x="175" y="78" fill="#fbbf24" font-size="11">iB</text>
-      <text x="210" y="78" fill="#fbbf24" font-size="11">iB</text>
-      <text x="215" y="130" fill="#86efac" font-size="10">r</text>
-      <!-- 90° box -->
-      <rect x="308" y="92" width="12" height="12" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
-      <text x="320" y="102" fill="#f59e0b" font-size="8">90°</text>
+      <text x="225" y="88" fill="#fbbf24" font-size="13" font-weight="bold">iB</text>
+      <text x="258" y="88" fill="#fbbf24" font-size="13" font-weight="bold">iB</text>
+      <text x="265" y="140" fill="#86efac" font-size="11">r</text>
       <!-- Formula -->
-      <rect x="20" y="10" width="140" height="22" rx="5" fill="#1e1b4b"/>
-      <text x="90" y="25" fill="#fde68a" font-size="11" text-anchor="middle" font-family="monospace">n = tan(iB)</text>
+      <rect x="20" y="12" width="140" height="24" rx="6" fill="#1e1b4b" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="90" y="28" fill="#fde68a" font-size="12" text-anchor="middle" font-family="monospace" font-weight="bold">n = tan(iB)</text>
     </svg>
   </div>
-  <div class="steps-area" id="steps-8">
-    <div class="step-item visible" id="s8-0">
-      <div class="step-header"><span class="step-badge">1</span><span class="step-title">Brewster's Statement</span></div>
-      <div class="step-body">When unpolarised light is incident at <strong>Brewster's angle (iB)</strong> on a surface, the <strong>reflected light is completely plane polarised</strong>. At this angle, reflected ray ⊥ refracted ray.</div>
-      <div class="eq-box">iB + r = 90° &nbsp;&nbsp; → &nbsp;&nbsp; r = (90° − iB)</div>
+  <div class="step-area" id="sa-7">
+    <div class="step-slide on" id="s7-0">
+      <div class="step-hd"><span class="snum">1</span><span class="stitle">Brewster का Statement</span></div>
+      <div class="hindi-text">जब unpolarised प्रकाश <strong>Brewster's angle (iB)</strong> पर किसी surface पर incident होता है, तो <strong>reflected प्रकाश completely polarised</strong> हो जाता है। इस angle पर reflected ray ⊥ refracted ray होती है।</div>
+      <div class="eq">iB + r = 90° &nbsp;&nbsp; → &nbsp;&nbsp; r = (90° − iB)</div>
     </div>
-    <div class="step-item" id="s8-1">
-      <div class="step-header"><span class="step-badge">2</span><span class="step-title">Apply Snell's Law</span></div>
-      <div class="step-body">Applying Snell's law at the glass surface:</div>
-      <div class="eq-box">n = sin(iB) / sin(r)</div>
+    <div class="step-slide" id="s7-1">
+      <div class="step-hd"><span class="snum">2</span><span class="stitle">Snell's Law Apply करें</span></div>
+      <div class="hindi-text">Surface पर Snell का नियम लगाएं:</div>
+      <div class="eq">n = sin(iB) / sin(r)</div>
     </div>
-    <div class="step-item" id="s8-2">
-      <div class="step-header"><span class="step-badge">3</span><span class="step-title">Substitute r = (90° − iB)</span></div>
-      <div class="step-body">Substituting the condition r = (90° − iB) into Snell's law:</div>
-      <div class="eq-box">n = sin(iB) / sin(90° − iB) = sin(iB) / cos(iB)</div>
+    <div class="step-slide" id="s7-2">
+      <div class="step-hd"><span class="snum">3</span><span class="stitle">r की value substitute करें</span></div>
+      <div class="hindi-text">r = (90° − iB) रखें:</div>
+      <div class="eq">n = sin(iB) / sin(90°−iB) = sin(iB)/cos(iB)</div>
     </div>
-    <div class="step-item" id="s8-3">
-      <div class="step-header"><span class="step-badge">4</span><span class="step-title">Brewster's Law Proved</span></div>
-      <div class="step-body">Since sin/cos = tan:</div>
-      <div class="eq-box final">n = tan(iB) &nbsp;&nbsp; → &nbsp;&nbsp; iB = tan⁻¹(n)</div>
+    <div class="step-slide" id="s7-3">
+      <div class="step-hd"><span class="snum">4</span><span class="stitle">Brewster's Law सिद्ध!</span></div>
+      <div class="hindi-text">sin/cos = tan — इसलिए:</div>
+      <div class="eq final">n = tan(iB) &nbsp;&nbsp; → &nbsp;&nbsp; iB = tan⁻¹(n) ✓</div>
     </div>
-    <div class="step-item" id="s8-4">
-      <div class="step-header"><span class="step-badge">5</span><span class="step-title">🔢 Worked Example</span></div>
-      <div class="example-box">
-        <h4>✅ Example — Brewster's angle for glass &amp; water</h4>
-        <div class="example-step"><span class="ex-num">1</span><div>Glass (n=1.5): iB = tan⁻¹(1.5)</div></div>
-        <div class="ex-eq">iB = tan⁻¹(1.5) ≈ 56.3°</div>
-        <div class="example-step"><span class="ex-num">2</span><div>Water (n=1.33): iB = tan⁻¹(1.33)</div></div>
-        <div class="ex-eq">iB = tan⁻¹(1.33) ≈ 53.1°</div>
-        <div class="example-step"><span class="ex-num">3</span><div>Verify: r = 90° − 56.3° = 33.7°. Check Snell's: sin(56.3°)/sin(33.7°) = 0.832/0.555 = 1.50 ✓</div></div>
-        <span class="ex-answer">iB(glass)=56.3° | iB(water)=53.1°</span>
+    <div class="step-slide" id="s7-4">
+      <div class="step-hd"><span class="snum">5</span><span class="stitle">🔢 Solved Example</span></div>
+      <div class="ex-box">
+        <h4>✅ Glass और Water के लिए iB</h4>
+        <div class="ex-step">Glass (n=1.5): iB = tan⁻¹(1.5)</div>
+        <div class="ex-eq">iB = 56.3°</div>
+        <div class="ex-step">Water (n=1.33): iB = tan⁻¹(1.33)</div>
+        <div class="ex-eq">iB = 53.1°</div>
+        <div class="ex-step">Verify: r = 90°−56.3° = 33.7°. Snell: sin(56.3°)/sin(33.7°) = 1.50 ✓</div>
+        <span class="ex-ans">iB(glass)=56.3° | iB(water)=53.1° ✓</span>
       </div>
     </div>
   </div>
-  <div class="complete-badge" id="done-8">
-    <h3>✅ Derivation Complete!</h3>
-    <div class="final-formula">n = tan(iB) &nbsp;&nbsp; (Brewster's Law)</div>
-  </div>
-  <div class="controls">
-    <button class="btn btn-prev" onclick="prevStep(8)">◀ Prev</button>
-    <button class="btn btn-next" onclick="nextStep(8)">Next ▶</button>
-    <button class="btn btn-auto" id="auto-8" onclick="toggleAuto(8)">▶ Auto Play</button>
-    <button class="btn btn-restart" onclick="restart(8)">↺ Restart</button>
-    <span class="step-info" id="sinfo-8">Step 1 / 5</span>
+  <div class="done-badge" id="done-7"><h3>✅ सिद्ध!</h3><div class="final-formula">n = tan(iB) — Brewster's Law</div></div>
+  <div class="ctrl">
+    <button class="btn b-prev" onclick="prev(7)">◀ पिछला</button>
+    <button class="btn b-next" onclick="next(7)">अगला ▶</button>
+    <button class="btn b-auto" id="ab7" onclick="autoPlay(7)">▶ Auto Play</button>
+    <button class="btn b-rst" onclick="rst(7)">↺ Reset</button>
+    <span class="sinfo" id="si7">Step 1/5</span>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════
-     D10 — CONICAL PENDULUM
-══════════════════════════════════════════ -->
-<div class="lcard" id="lcard-9">
-  <div class="lcard-title">
-    <h2>🌀 Conical Pendulum — Time Period</h2>
-    <span class="topic-badge">Ch 1 · Circular Motion</span>
-    <span class="marks-badge">4 Marks</span>
+<!-- D8 — CONICAL PENDULUM -->
+<div class="lcard" id="lcard-8">
+  <div class="lcard-hd">
+    <h2>🌀 Conical Pendulum (शंक्वाकार लोलक)</h2>
+    <p>आवर्तकाल T = 2π√(Lcosθ/g)</p>
+    <div class="badge-row"><span class="badge topic">Ch 1 · Circular Motion</span><span class="badge marks">4M</span><span class="badge hindi">🇮🇳 हिंदी</span></div>
   </div>
-  <div class="prog-wrap"><div class="prog-bar" id="prog-9" style="width:17%"></div></div>
-  <div class="step-counter">Step <span id="scur-9">1</span> of <span id="stot-9">6</span></div>
-  <div class="diagram-area">
-    <svg viewBox="0 0 400 190" style="width:100%;max-width:400px;">
-      <rect x="0" y="0" width="400" height="190" fill="#060f1a" rx="8"/>
+  <div class="prog-wrap"><div class="prog-bar" id="p8" style="width:17%"></div></div>
+  <div class="stage">
+    <svg viewBox="0 0 500 210" style="width:100%;max-width:500px;">
+      <rect width="500" height="210" fill="#060f1a"/>
+      <!-- Ceiling -->
+      <line x1="150" y1="20" x2="350" y2="20" stroke="#475569" stroke-width="4"/>
       <!-- Pivot -->
-      <circle cx="200" cy="20" r="6" fill="#475569"/>
-      <line x1="160" y1="20" x2="240" y2="20" stroke="#475569" stroke-width="4"/>
-      <!-- String -->
-      <line x1="200" y1="20" x2="285" y2="120" stroke="#f59e0b" stroke-width="2.5"/>
-      <!-- Bob -->
-      <circle cx="285" cy="123" r="12" fill="#1565c0"/>
-      <text x="285" y="127" fill="#fff" font-size="9" text-anchor="middle">m</text>
+      <circle cx="250" cy="20" r="6" fill="#94a3b8"/>
+      <!-- Rotating string+bob (animated) -->
+      <g style="animation:rotateSpin 3s linear infinite;transform-origin:250px 20px;transform-box:fill-box;">
+        <line x1="250" y1="20" x2="330" y2="130" stroke="#f59e0b" stroke-width="2.5"/>
+        <circle cx="330" cy="133" r="14" fill="#1565c0"/>
+        <text x="330" y="137" fill="#fff" font-size="9" text-anchor="middle">m</text>
+      </g>
       <!-- Vertical dashed -->
-      <line x1="200" y1="20" x2="200" y2="135" stroke="#475569" stroke-width="1.5" stroke-dasharray="6"/>
-      <!-- Horizontal circle -->
-      <ellipse cx="200" cy="130" rx="85" ry="14" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6"/>
-      <!-- r arrow -->
-      <line x1="200" y1="130" x2="285" y2="130" stroke="#60a5fa" stroke-width="1.5"/>
-      <text x="240" y="145" fill="#60a5fa" font-size="9">r = L sinθ</text>
-      <!-- L label -->
-      <text x="232" y="68" fill="#f59e0b" font-size="10">L</text>
+      <line x1="250" y1="20" x2="250" y2="145" stroke="#475569" stroke-width="1.5" stroke-dasharray="6"/>
+      <!-- Horizontal circle (orbit) -->
+      <ellipse cx="250" cy="140" rx="80" ry="14" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8"/>
       <!-- θ label -->
-      <text x="208" y="52" fill="#fbbf24" font-size="11">θ</text>
-      <!-- T cos θ (up) -->
-      <line x1="285" y1="123" x2="250" y2="58" stroke="#22c55e" stroke-width="2"/>
-      <text x="244" y="52" fill="#22c55e" font-size="9">T cosθ</text>
-      <!-- T sin θ (horizontal) -->
-      <line x1="285" y1="123" x2="210" y2="123" stroke="#a78bfa" stroke-width="2"/>
-      <text x="230" y="116" fill="#a78bfa" font-size="9">T sinθ</text>
-      <!-- mg down -->
-      <line x1="285" y1="135" x2="285" y2="168" stroke="#ef4444" stroke-width="2"/>
-      <text x="290" y="158" fill="#ef4444" font-size="9">mg</text>
+      <text x="260" y="58" fill="#fbbf24" font-size="14" font-weight="bold">θ</text>
+      <!-- L label -->
+      <text x="296" y="82" fill="#f59e0b" font-size="12" font-weight="bold">L</text>
+      <!-- r arrow -->
+      <line x1="250" y1="140" x2="330" y2="140" stroke="#60a5fa" stroke-width="2"/>
+      <text x="286" y="155" fill="#60a5fa" font-size="9">r = Lsinθ</text>
+      <!-- Forces on bob (shown separately, not rotating) -->
+      <text x="380" y="100" fill="#ef4444" font-size="10">mg↓</text>
+      <text x="380" y="115" fill="#22c55e" font-size="10">Tcosθ↑</text>
+      <text x="380" y="130" fill="#a78bfa" font-size="10">Tsinθ →</text>
       <!-- Formula -->
-      <rect x="20" y="155" width="160" height="22" rx="5" fill="#1e1b4b"/>
-      <text x="100" y="170" fill="#fde68a" font-size="10" text-anchor="middle" font-family="monospace">T = 2π√(Lcosθ/g)</text>
+      <rect x="20" y="170" width="230" height="30" rx="8" fill="#1e1b4b" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="135" y="189" fill="#fde68a" font-size="11" text-anchor="middle" font-family="monospace" font-weight="bold">T = 2π√(Lcosθ/g)</text>
     </svg>
   </div>
-  <div class="steps-area" id="steps-9">
-    <div class="step-item visible" id="s9-0">
-      <div class="step-header"><span class="step-badge">1</span><span class="step-title">Setup — Forces on the Bob</span></div>
-      <div class="step-body">Bob of mass m revolves in horizontal circle of radius r = L sinθ. String makes angle θ with vertical. Two forces: <strong>Tension T</strong> (along string) and <strong>Weight mg</strong> (downward).</div>
+  <div class="step-area" id="sa-8">
+    <div class="step-slide on" id="s8-0">
+      <div class="step-hd"><span class="snum">1</span><span class="stitle">Setup — Forces on Bob</span></div>
+      <div class="hindi-text">Mass m का bob horizontal circle में घूम रहा है। String length L, angle θ। दो बल: Tension T (string के साथ) और Weight mg (नीचे)।</div>
     </div>
-    <div class="step-item" id="s9-1">
-      <div class="step-header"><span class="step-badge">2</span><span class="step-title">Resolve Tension into Components</span></div>
-      <div class="step-body">Resolving T into vertical and horizontal components:</div>
-      <div class="eq-box">Vertical: T cosθ = mg &nbsp;&nbsp; ...(1)</div>
-      <div class="eq-box">Horizontal (centripetal): T sinθ = mω²r &nbsp;&nbsp; ...(2)</div>
+    <div class="step-slide" id="s8-1">
+      <div class="step-hd"><span class="snum">2</span><span class="stitle">Tension को Resolve करें</span></div>
+      <div class="hindi-text">T को vertical और horizontal components में तोड़ें:</div>
+      <div class="eq">Vertical: T cosθ = mg &nbsp;&nbsp; ...(1)</div>
+      <div class="eq">Horizontal (centripetal): T sinθ = mω²r &nbsp;&nbsp; ...(2)</div>
     </div>
-    <div class="step-item" id="s9-2">
-      <div class="step-header"><span class="step-badge">3</span><span class="step-title">Divide (2) ÷ (1)</span></div>
-      <div class="step-body">Dividing equation (2) by equation (1) to eliminate T:</div>
-      <div class="eq-box">tanθ = ω²r/g</div>
+    <div class="step-slide" id="s8-2">
+      <div class="step-hd"><span class="snum">3</span><span class="stitle">(2)÷(1) करें</span></div>
+      <div class="hindi-text">Equation (2) को (1) से divide करने पर T हट जाता है:</div>
+      <div class="eq">tanθ = ω²r/g</div>
     </div>
-    <div class="step-item" id="s9-3">
-      <div class="step-header"><span class="step-badge">4</span><span class="step-title">Substitute r = L sinθ</span></div>
-      <div class="step-body">Since r = L sinθ, substituting:</div>
-      <div class="eq-box">sinθ/cosθ = ω²(L sinθ)/g &nbsp;&nbsp; → &nbsp;&nbsp; ω² = g/(L cosθ)</div>
+    <div class="step-slide" id="s8-3">
+      <div class="step-hd"><span class="snum">4</span><span class="stitle">r = Lsinθ Substitute करें</span></div>
+      <div class="hindi-text">r = L sinθ रखें:</div>
+      <div class="eq">sinθ/cosθ = ω²(Lsinθ)/g &nbsp;&nbsp; → &nbsp;&nbsp; ω² = g/(Lcosθ)</div>
     </div>
-    <div class="step-item" id="s9-4">
-      <div class="step-header"><span class="step-badge">5</span><span class="step-title">Time Period and Frequency</span></div>
-      <div class="step-body">Since T = 2π/ω and n = 1/T:</div>
-      <div class="eq-box final">T = 2π/ω = 2π√(L cosθ/g)</div>
-      <div class="eq-box final">n = (1/2π)√(g/L cosθ)</div>
-      <div class="eq-box">Tension: T_string = mg/cosθ</div>
+    <div class="step-slide" id="s8-4">
+      <div class="step-hd"><span class="snum">5</span><span class="stitle">Time Period और Frequency</span></div>
+      <div class="hindi-text">T = 2π/ω और n = 1/T से:</div>
+      <div class="eq final">T = 2π√(Lcosθ/g)</div>
+      <div class="eq final">n = (1/2π)√(g/Lcosθ)</div>
     </div>
-    <div class="step-item" id="s9-5">
-      <div class="step-header"><span class="step-badge">6</span><span class="step-title">🔢 Worked Example</span></div>
-      <div class="example-box">
-        <h4>✅ Example — Find time period</h4>
-        <div class="example-step"><span class="ex-num">G</span><div>L=1 m, θ=30°, g=9.8 m/s². Find: T, n, T_string (m=0.5 kg).</div></div>
-        <div class="example-step"><span class="ex-num">1</span><div>T = 2π√(L cosθ/g) = 2π√(1×cos30°/9.8)</div></div>
-        <div class="ex-eq">T = 2π√(0.866/9.8) = 2π√(0.0884) = 2π×0.297 = 1.87 s</div>
-        <div class="example-step"><span class="ex-num">2</span><div>n = 1/T = 1/1.87 = 0.535 Hz</div></div>
-        <div class="example-step"><span class="ex-num">3</span><div>T_string = mg/cosθ = 0.5×9.8/cos30° = 4.9/0.866 = 5.66 N</div></div>
-        <span class="ex-answer">T = 1.87 s | n = 0.535 Hz | T_string = 5.66 N</span>
+    <div class="step-slide" id="s8-5">
+      <div class="step-hd"><span class="snum">6</span><span class="stitle">🔢 Solved Example</span></div>
+      <div class="ex-box">
+        <h4>✅ Conical Pendulum Calculation</h4>
+        <div class="ex-step">📌 L=1m, θ=30°, m=0.5kg, g=9.8 m/s²</div>
+        <div class="ex-step">T = 2π√(Lcosθ/g) = 2π√(1×cos30°/9.8)</div>
+        <div class="ex-eq">= 2π√(0.866/9.8) = 2π√(0.0884) = 2π×0.297 = 1.87 s</div>
+        <div class="ex-step">n = 1/T = 1/1.87 = 0.535 Hz</div>
+        <div class="ex-step">T_string = mg/cosθ = 0.5×9.8/0.866 = 5.66 N</div>
+        <span class="ex-ans">T=1.87s | n=0.535Hz | Tension=5.66N ✓</span>
       </div>
     </div>
   </div>
-  <div class="complete-badge" id="done-9">
-    <h3>✅ Derivation Complete!</h3>
-    <div class="final-formula">T = 2π√(Lcosθ/g) &nbsp;&nbsp; | &nbsp;&nbsp; n = (1/2π)√(g/Lcosθ)</div>
+  <div class="done-badge" id="done-8"><h3>✅ सिद्ध!</h3><div class="final-formula">T = 2π√(Lcosθ/g) | n = (1/2π)√(g/Lcosθ)</div></div>
+  <div class="ctrl">
+    <button class="btn b-prev" onclick="prev(8)">◀ पिछला</button>
+    <button class="btn b-next" onclick="next(8)">अगला ▶</button>
+    <button class="btn b-auto" id="ab8" onclick="autoPlay(8)">▶ Auto Play</button>
+    <button class="btn b-rst" onclick="rst(8)">↺ Reset</button>
+    <span class="sinfo" id="si8">Step 1/6</span>
   </div>
-  <div class="controls">
-    <button class="btn btn-prev" onclick="prevStep(9)">◀ Prev</button>
-    <button class="btn btn-next" onclick="nextStep(9)">Next ▶</button>
-    <button class="btn btn-auto" id="auto-9" onclick="toggleAuto(9)">▶ Auto Play</button>
-    <button class="btn btn-restart" onclick="restart(9)">↺ Restart</button>
-    <span class="step-info" id="sinfo-9">Step 1 / 6</span>
+</div>
+
+<!-- D9 — ROTATIONAL KE -->
+<div class="lcard" id="lcard-9">
+  <div class="lcard-hd">
+    <h2>⚙️ Rotational KE (घूर्णन गतिज ऊर्जा)</h2>
+    <p>KE_rot = ½Iω²</p>
+    <div class="badge-row"><span class="badge topic">Ch 1 · Rotation</span><span class="badge marks">3M</span><span class="badge hindi">🇮🇳 हिंदी</span></div>
+  </div>
+  <div class="prog-wrap"><div class="prog-bar" id="p9" style="width:20%"></div></div>
+  <div class="stage">
+    <svg viewBox="0 0 500 210" style="width:100%;max-width:500px;">
+      <rect width="500" height="210" fill="#060f1a"/>
+      <!-- Spinning disc -->
+      <circle cx="200" cy="105" r="80" fill="none" stroke="#1565c0" stroke-width="2" stroke-dasharray="12,6" style="animation:rotateSpin 2s linear infinite;transform-origin:200px 105px;transform-box:fill-box;"/>
+      <circle cx="200" cy="105" r="8" fill="#f59e0b" style="animation:pulse 1s infinite;"/>
+      <!-- Spokes with particles (rotating) -->
+      <g style="animation:rotateSpin 2s linear infinite;transform-origin:200px 105px;transform-box:fill-box;">
+        <line x1="200" y1="105" x2="258" y2="58" stroke="#1565c0" stroke-width="2"/>
+        <circle cx="262" cy="55" r="10" fill="#7c3aed"/>
+        <text x="262" y="59" fill="#fff" font-size="9" text-anchor="middle">m₁</text>
+        <line x1="200" y1="105" x2="270" y2="118" stroke="#1565c0" stroke-width="2"/>
+        <circle cx="274" cy="120" r="10" fill="#22c55e"/>
+        <text x="274" y="124" fill="#fff" font-size="9" text-anchor="middle">m₂</text>
+        <line x1="200" y1="105" x2="208" y2="182" stroke="#1565c0" stroke-width="2"/>
+        <circle cx="210" cy="186" r="10" fill="#ef4444"/>
+        <text x="210" y="190" fill="#fff" font-size="9" text-anchor="middle">m₃</text>
+      </g>
+      <!-- ω label -->
+      <text x="140" y="62" fill="#f59e0b" font-size="14" font-weight="bold">ω</text>
+      <path d="M 155,65 Q 170,52 185,62" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#ar1)"/>
+      <!-- vᵢ = ωrᵢ label -->
+      <text x="310" y="80" fill="#86efac" font-size="11">vᵢ = ωrᵢ</text>
+      <text x="310" y="98" fill="#86efac" font-size="11">KE_i = ½mᵢvᵢ²</text>
+      <!-- Formula box -->
+      <rect x="300" y="130" width="175" height="40" rx="8" fill="#1e1b4b" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="387" y="150" fill="#fde68a" font-size="12" text-anchor="middle" font-family="monospace" font-weight="bold">KE = ½Iω²</text>
+      <text x="387" y="165" fill="#c4b5fd" font-size="9" text-anchor="middle">जहाँ I = Σmᵢrᵢ²</text>
+      <defs><marker id="ar1" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f59e0b"/></marker></defs>
+    </svg>
+  </div>
+  <div class="step-area" id="sa-9">
+    <div class="step-slide on" id="s9-0">
+      <div class="step-hd"><span class="snum">1</span><span class="stitle">Setup — Rotating Body</span></div>
+      <div class="hindi-text">एक rigid body ω angular velocity से घूम रही है। उसमें m₁,m₂... masses हैं जो r₁,r₂... distances पर हैं। प्रत्येक particle की linear velocity:</div>
+      <div class="eq">vᵢ = ωrᵢ &nbsp;&nbsp; (सभी particles का ω same)</div>
+    </div>
+    <div class="step-slide" id="s9-1">
+      <div class="step-hd"><span class="snum">2</span><span class="stitle">Each Particle की KE</span></div>
+      <div class="hindi-text">प्रत्येक particle की गतिज ऊर्जा:</div>
+      <div class="eq">KE_i = ½mᵢvᵢ² = ½mᵢ(ωrᵢ)² = ½mᵢω²rᵢ²</div>
+    </div>
+    <div class="step-slide" id="s9-2">
+      <div class="step-hd"><span class="snum">3</span><span class="stitle">Total KE = Sum of All</span></div>
+      <div class="hindi-text">सभी particles की KE का योग (ω common factor है):</div>
+      <div class="eq">KE = Σ½mᵢω²rᵢ² = ½ω²(Σmᵢrᵢ²)</div>
+    </div>
+    <div class="step-slide" id="s9-3">
+      <div class="step-hd"><span class="snum">4</span><span class="stitle">I = Σmᵢrᵢ² Substitute करें</span></div>
+      <div class="hindi-text">Moment of inertia I = Σmᵢrᵢ² रखने पर:</div>
+      <div class="eq final">KE_rot = ½Iω²</div>
+      <div class="hindi-text">📌 यह ½mv² का rotational analogue है (I = m की जगह, ω = v की जगह)</div>
+    </div>
+    <div class="step-slide" id="s9-4">
+      <div class="step-hd"><span class="snum">5</span><span class="stitle">🔢 Solved Example</span></div>
+      <div class="ex-box">
+        <h4>✅ Spinning Flywheel की KE</h4>
+        <div class="ex-step">📌 M=5kg, R=0.4m, ω=10 rad/s. Find KE.</div>
+        <div class="ex-step">I_disc = ½MR² = ½×5×(0.4)² = ½×5×0.16 = 0.4 kg·m²</div>
+        <div class="ex-eq">KE = ½Iω² = ½×0.4×10² = ½×0.4×100</div>
+        <div class="ex-eq">KE = 20 Joules</div>
+        <span class="ex-ans">KE = 20 J ✓</span>
+      </div>
+    </div>
+  </div>
+  <div class="done-badge" id="done-9"><h3>✅ सिद्ध!</h3><div class="final-formula">KE_rot = ½Iω² (analogous to ½mv²)</div></div>
+  <div class="ctrl">
+    <button class="btn b-prev" onclick="prev(9)">◀ पिछला</button>
+    <button class="btn b-next" onclick="next(9)">अगला ▶</button>
+    <button class="btn b-auto" id="ab9" onclick="autoPlay(9)">▶ Auto Play</button>
+    <button class="btn b-rst" onclick="rst(9)">↺ Reset</button>
+    <span class="sinfo" id="si9">Step 1/5</span>
   </div>
 </div>
 
 </div><!-- end wrap -->
 
 <script>
-// State for each card
-const totalSteps = [7,6,6,5,7,6,6,6,5,6];
-const curStep = new Array(10).fill(0);
-const autoTimers = new Array(10).fill(null);
+const TOTAL = [7,6,6,6,6,6,7,5,6,5];
+const cur = new Array(10).fill(0);
+const timers = new Array(10).fill(null);
 
-// SVG update functions per card
-function updateSVG(id, step) {
-  if (id === 0) {
-    // Angular momentum dancer
-    const show = (el, v) => { const e=document.getElementById(el); if(e) e.style.opacity=v; };
-    show('d0-head', step>=0?'1':'0');
-    show('d0-body', step>=0?'1':'0');
-    show('d0-legs', step>=0?'1':'0');
-    show('d0-arms-out', step<=3?'1':'0');
-    show('d0-arms-in', step>=4?'1':'0');
-    show('d0-rot', step>=3?'1':'0');
-    show('d0-formula', step>=3?'1':'0');
-  }
-}
-
-function updateUI(id) {
-  const s = curStep[id];
-  const tot = totalSteps[id];
-  // Progress bar
-  document.getElementById('prog-'+id).style.width = ((s+1)/tot*100)+'%';
-  // Counter
-  document.getElementById('scur-'+id).textContent = s+1;
-  document.getElementById('sinfo-'+id).textContent = 'Step '+(s+1)+' / '+tot;
-  // Show/hide steps
+function updateUI(id){
+  const s=cur[id], tot=TOTAL[id];
+  document.getElementById('p'+id).style.width=((s+1)/tot*100)+'%';
+  document.getElementById('si'+id).textContent='Step '+(s+1)+'/'+tot;
   for(let i=0;i<tot;i++){
-    const el = document.getElementById('s'+id+'-'+i);
-    if(el) el.classList.toggle('visible', i===s);
+    const el=document.getElementById('s'+id+'-'+i);
+    if(el) el.classList.toggle('on',i===s);
   }
-  // Complete badge
-  const done = document.getElementById('done-'+id);
-  if(done) done.classList.toggle('show', s===tot-1);
-  // Update SVG
-  updateSVG(id, s);
+  const done=document.getElementById('done-'+id);
+  if(done) done.classList.toggle('show',s===tot-1);
 }
 
-function nextStep(id) {
-  if(curStep[id] < totalSteps[id]-1) {
-    curStep[id]++;
-    updateUI(id);
-  } else {
-    // Already at last — show completion animation
-    const done = document.getElementById('done-'+id);
-    if(done){ done.classList.remove('show'); void done.offsetWidth; done.classList.add('show'); }
-  }
+function next(id){
+  if(cur[id]<TOTAL[id]-1){cur[id]++;updateUI(id);}
+  else{const d=document.getElementById('done-'+id);if(d){d.classList.remove('show');void d.offsetWidth;d.classList.add('show');}}
 }
-
-function prevStep(id) {
-  if(curStep[id] > 0) {
-    curStep[id]--;
-    updateUI(id);
-  }
+function prev(id){if(cur[id]>0){cur[id]--;updateUI(id);}}
+function rst(id){
+  stopAuto(id);cur[id]=0;updateUI(id);
+  const d=document.getElementById('done-'+id);if(d)d.classList.remove('show');
 }
-
-function restart(id) {
-  stopAuto(id);
-  curStep[id] = 0;
-  updateUI(id);
-  const done = document.getElementById('done-'+id);
-  if(done) done.classList.remove('show');
+function autoPlay(id){
+  if(timers[id]){stopAuto(id);return;}
+  const btn=document.getElementById('ab'+id);
+  btn.textContent='⏸ Pause';btn.classList.add('on');
+  timers[id]=setInterval(()=>{
+    if(cur[id]<TOTAL[id]-1){next(id);}else{stopAuto(id);}
+  },2800);
 }
-
-function toggleAuto(id) {
-  if(autoTimers[id]) {
-    stopAuto(id);
-  } else {
-    const btn = document.getElementById('auto-'+id);
-    btn.textContent = '⏸ Pause';
-    btn.classList.add('playing');
-    autoTimers[id] = setInterval(() => {
-      if(curStep[id] < totalSteps[id]-1) {
-        nextStep(id);
-      } else {
-        stopAuto(id);
-      }
-    }, 2500);
-  }
+function stopAuto(id){
+  if(timers[id]){clearInterval(timers[id]);timers[id]=null;}
+  const btn=document.getElementById('ab'+id);
+  if(btn){btn.textContent='▶ Auto Play';btn.classList.remove('on');}
 }
-
-function stopAuto(id) {
-  if(autoTimers[id]) {
-    clearInterval(autoTimers[id]);
-    autoTimers[id] = null;
-  }
-  const btn = document.getElementById('auto-'+id);
-  if(btn){ btn.textContent = '▶ Auto Play'; btn.classList.remove('playing'); }
-}
-
-function show(id, btn) {
-  // Stop any playing auto
-  for(let i=0;i<10;i++) stopAuto(i);
-  // Hide all cards
+function show(id,btn){
+  for(let i=0;i<10;i++)stopAuto(i);
   document.querySelectorAll('.lcard').forEach(c=>c.classList.remove('active'));
-  // Show selected
   document.getElementById('lcard-'+id).classList.add('active');
-  // Update nav
   document.querySelectorAll('.tnav').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  // Scroll to top of card
-  document.getElementById('lcard-'+id).scrollIntoView({behavior:'smooth', block:'start'});
+  document.getElementById('lcard-'+id).scrollIntoView({behavior:'smooth',block:'start'});
 }
-
-// Keyboard navigation
-document.addEventListener('keydown', e => {
-  const active = document.querySelector('.lcard.active');
-  if(!active) return;
-  const id = parseInt(active.id.replace('lcard-',''));
-  if(e.key==='ArrowRight') nextStep(id);
-  if(e.key==='ArrowLeft') prevStep(id);
+document.addEventListener('keydown',e=>{
+  const a=document.querySelector('.lcard.active');if(!a)return;
+  const id=parseInt(a.id.replace('lcard-',''));
+  if(e.key==='ArrowRight')next(id);
+  if(e.key==='ArrowLeft')prev(id);
 });
-
-// Init all
-for(let i=0;i<10;i++) updateUI(i);
+for(let i=0;i<10;i++)updateUI(i);
 </script>
 </body>
 </html>
