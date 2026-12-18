@@ -1,688 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Class 9 Maths – Polynomials Question Paper</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Times New Roman', Times, serif;
-      background: #f0f0f0;
-      padding: 30px 10px;
-      color: #111;
-    }
-
-    .page {
-      background: #fff;
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 36px 50px;
-      border: 2px solid #333;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-    }
-
-    /* ── VISIONS HEADER ── */
-    .visions-header {
-      text-align: center;
-      padding-bottom: 12px;
-      border-bottom: 4px double #1a1a2e;
-      margin-bottom: 14px;
-    }
-    .visions-header .inst-name {
-      font-size: 30px;
-      font-weight: bold;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: #1a1a2e;
-    }
-    .visions-header .inst-name span { color: #c0392b; }
-    .visions-header .tagline {
-      font-size: 13px;
-      font-style: italic;
-      letter-spacing: 2px;
-      color: #555;
-      margin-top: 4px;
-    }
-
-    /* ── PAPER HEADER ── */
-    .header {
-      text-align: center;
-      border-bottom: 2px solid #333;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-    .header .board {
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #555;
-    }
-    .header h1 {
-      font-size: 20px;
-      font-weight: bold;
-      margin: 5px 0 2px;
-      text-transform: uppercase;
-    }
-    .header h2 {
-      font-size: 15px;
-      font-weight: normal;
-      color: #333;
-      margin-bottom: 4px;
-    }
-    .header .chapter {
-      font-size: 13.5px;
-      font-style: italic;
-      color: #444;
-    }
-
-    /* ── META ROW ── */
-    .meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      padding: 9px 0;
-      border-bottom: 1px solid #aaa;
-      margin-bottom: 14px;
-    }
-    .meta span { font-weight: bold; }
-
-    /* ── INSTRUCTIONS ── */
-    .instructions {
-      background: #fafafa;
-      border: 1px solid #ccc;
-      padding: 10px 16px;
-      margin-bottom: 20px;
-      font-size: 13px;
-    }
-    .instructions p { font-weight: bold; margin-bottom: 4px; font-size: 13.5px; }
-    .instructions ol { padding-left: 20px; }
-    .instructions ol li { margin-bottom: 3px; line-height: 1.7; }
-
-    /* ── SECTION TITLE ── */
-    .section-title {
-      background: #1a1a2e;
-      color: #fff;
-      padding: 7px 14px;
-      font-size: 13.5px;
-      font-weight: bold;
-      margin: 22px 0 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .section-title .marks {
-      background: #fff;
-      color: #1a1a2e;
-      padding: 2px 10px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    /* ── QUESTION ── */
-    .question {
-      margin-bottom: 14px;
-      font-size: 14px;
-      line-height: 1.85;
-    }
-    .question .qnum { font-weight: bold; margin-right: 4px; }
-    .question .qmarks {
-      float: right;
-      font-size: 12.5px;
-      color: #555;
-      font-style: italic;
-    }
-
-    /* ── MCQ OPTIONS ── */
-    .options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px 30px;
-      margin: 6px 0 6px 26px;
-      font-size: 13.5px;
-    }
-
-    /* ── SUB LIST ── */
-    .sub-list {
-      list-style: none;
-      padding-left: 22px;
-      margin: 5px 0;
-    }
-    .sub-list li { margin-bottom: 5px; font-size: 13.5px; line-height: 1.75; }
-
-    /* ── ACTIVITY BOX ── */
-    .activity-box {
-      border: 1px dashed #888;
-      padding: 12px 16px;
-      margin: 8px 0 12px;
-      font-size: 13.5px;
-      line-height: 2.2;
-      background: #fdfdfd;
-    }
-    .blank {
-      display: inline-block;
-      min-width: 45px;
-      border-bottom: 1px solid #333;
-      text-align: center;
-      margin: 0 3px;
-    }
-
-    /* ── DIVIDER ── */
-    hr.divider {
-      border: none;
-      border-top: 1px dashed #bbb;
-      margin: 16px 0;
-    }
-
-    /* ── NOTE ── */
-    .note {
-      font-size: 12px;
-      font-style: italic;
-      color: #666;
-      margin: 3px 0 6px 22px;
-    }
-
-    /* ── TABLE ── */
-    .marks-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
-      font-size: 13px;
-    }
-    .marks-table th {
-      background: #1a1a2e;
-      color: #fff;
-      padding: 7px 10px;
-      text-align: left;
-    }
-    .marks-table td { padding: 6px 10px; border-bottom: 1px solid #ddd; }
-    .marks-table tr:nth-child(even) td { background: #f9f9f9; }
-    .marks-table .total td {
-      font-weight: bold;
-      background: #eef;
-      border-top: 2px solid #333;
-    }
-
-    /* ── FOOTER ── */
-    .footer {
-      text-align: center;
-      margin-top: 28px;
-      font-size: 12.5px;
-      color: #555;
-      border-top: 2px double #333;
-      padding-top: 10px;
-    }
-
-    /* ── PRINT BUTTON ── */
-    .print-btn {
-      display: block;
-      margin: 22px auto 0;
-      padding: 10px 38px;
-      background: #1a1a2e;
-      color: #fff;
-      border: none;
-      font-size: 15px;
-      border-radius: 5px;
-      cursor: pointer;
-      letter-spacing: 1px;
-    }
-    .print-btn:hover { background: #333; }
-
-    @media print {
-      body { background: #fff; padding: 0; }
-      .page { box-shadow: none; border: none; padding: 20px 30px; }
-      .no-print { display: none; }
-    }
-    .vl-print-wm .wm-main span { color: rgba(192,57,43,0.30); }
-    .vl-print-wm .wm-sub {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: rgba(26,26,46,0.18);
-      text-transform: uppercase;
-      margin-top: 6px;
-    }
-    .vl-print-wm .wm-circle {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 4px solid rgba(26,26,46,0.15);
-    }
-    .vl-print-wm .wm-circle2 {
-      position: absolute;
-      inset: 12px;
-      border-radius: 50%;
-      border: 2px dashed rgba(192,57,43,0.22);
-    }
-    
-      body { position: relative; }
-    }
-    
-    
-    }
-
-    
-    
-    /* Screen watermark */
-    .vl-wm-screen {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100vw; height: 100vh;
-      pointer-events: none;
-      z-index: 9999;
-      overflow: hidden;
-    }
-    .vl-wm-screen svg {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-    }
-    /* Print watermark container - absolute, spans full doc */
-    .vl-wm-print {
-      display: none;
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%;
-      pointer-events: none;
-      z-index: 9999;
-    }
-    .vl-wm-print-page {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 300px;
-      height: 300px;
-    }
-      body { position: relative !important; }
-    }
-
-    
-    /* ── VISIONS CLASSES WATERMARK (screen only) ── */
-    #vlScreenLayer { display: block; }
-    #vlPrintLayer  { display: none; }
-    @media print {
-      #vlScreenLayer { display: none !important; }
-      #vlPrintLayer  { display: block !important; }
-      body { position: relative !important; }
-    }
-
-    </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Class 9 Maths — Polynomials Question Paper | Visions Classes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;}
+.hero{background:linear-gradient(135deg,#064e3b,#065f46,#047857);padding:22px 16px 16px;text-align:center;border-bottom:3px solid #f59e0b;}
+.chip{display:inline-block;background:#f59e0b;color:#1a0a00;font-size:.68rem;font-weight:900;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.hero h1{font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.hero p{font-size:.82rem;color:#a7f3d0;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#a7f3d0;padding:7px 14px;border-radius:8px;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:10px;}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px;}
+.qsec{background:#1e293b;border-radius:14px;margin-bottom:16px;overflow:hidden;border:1px solid #334155;}
+.qsec-head{background:linear-gradient(135deg,#065f46,#047857);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.qsec-head h2{font-size:.92rem;font-weight:900;color:#fff;}
+.mbadge{background:#f59e0b;color:#1a0a00;font-size:.7rem;font-weight:900;padding:3px 10px;border-radius:10px;}
+.qsec-body{padding:14px 16px;}
+.qi{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #334155;}
+.qi:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.qi-q{font-size:.86rem;font-weight:700;color:#fde68a;margin-bottom:6px;line-height:1.5;}
+.qi-a{font-size:.85rem;color:#cbd5e1;line-height:1.7;}
+.qi-a strong{color:#6ee7b7;}
+.qi-a ul{padding-left:16px;margin:4px 0;}
+.qi-a li{margin-bottom:3px;}
+.ans-box{background:#0d1b2e;border-left:3px solid #10b981;border-radius:0 8px 8px 0;padding:7px 12px;margin:5px 0;font-size:.84rem;color:#6ee7b7;}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.82rem;}
+.tbl th{background:#065f46;color:#fff;padding:8px 10px;text-align:left;}
+.tbl td{padding:7px 10px;border-bottom:1px solid #334155;vertical-align:top;}
+.tbl tr:nth-child(even) td{background:#1a2240;}
+.tbl td.hi{color:#6ee7b7;font-weight:700;}
+.tree-wrap{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px;margin:8px 0;}
+</style>
 </head>
 <body>
 
+<div class="hero">
+  <a href="notes-class9.html" class="back-btn">← Class 9 Notes</a>
+  <div class="chip">Class 9 · Maths · Chapter 3 Polynomials</div>
+  <h1>📏 Polynomials — Question Paper (Practice Set 3.1)</h1>
+  <p>Maths Part-I · 15 marks · 45 minutes · all questions compulsory</p>
 </div>
 
-</script>
+<div class="wrap">
 
-<div class="wm-circle2"></div>
-  <div class="wm-main"><span>VISIONS</span><br/>CLASSES</div>
-  <div class="wm-sub">visionslearning.in</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.1 — Choose the Correct Alternative (MCQ)</h2><span class="mbadge">4 Marks</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">1. Which of the following is NOT a polynomial?</div>
+      <div class="qi-a">(A) x² + 7x + 9 &nbsp; (B) 10 &nbsp; (C) y + 1/y &nbsp; (D) 5p</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">2. What is the degree of the polynomial 7y − y³ + y⁵?</div>
+      <div class="qi-a">(A) 1 &nbsp; (B) 3 &nbsp; (C) 5 &nbsp; (D) 7</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">3. The coefficient form of the polynomial x³ − 2 is:</div>
+      <div class="qi-a">(A) (1, 2) &nbsp; (B) (1, 0, 0, −2) &nbsp; (C) (1, −2) &nbsp; (D) (1, 0, −2)</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">4. Which of the following is a quadratic polynomial?</div>
+      <div class="qi-a">(A) 5p &nbsp; (B) 3r³ &nbsp; (C) 2x² + 3x + 1 &nbsp; (D) m³ + 7m² + 5</div>
+    </div>
+  </div>
 </div>
 
-
-<div class="page">
-
-  <!-- VISIONS CLASSES HEADING -->
-  <div class="visions-header">
-    <div class="inst-name">Visions <span>Classes</span></div>
-    <div class="tagline">✦ &nbsp; Learn Today, Lead Tomorrow &nbsp; ✦</div>
-  </div>
-
-  <!-- PAPER HEADER -->
-  <div class="header">
-    <div class="board">Maharashtra State Board of Secondary &amp; Higher Secondary Education</div>
-    <h1>Secondary School Certificate (SSC) Examination</h1>
-    <h2>Mathematics (Part – I) &nbsp;|&nbsp; Standard IX</h2>
-    <div class="chapter">Chapter 3 : Polynomials &nbsp;—&nbsp; Practice Set 3.1</div>
-  </div>
-
-  <!-- META -->
-  <div class="meta">
-    <div>Total Marks : <span>15</span></div>
-    <div>Time : <span>45 Minutes</span></div>
-  </div>
-
-  <!-- INSTRUCTIONS -->
-  <div class="instructions">
-    <p>General Instructions :</p>
-    <ol>
-      <li>All questions are <strong>compulsory</strong>.</li>
-      <li>Use of calculator is <strong>not allowed</strong>.</li>
-      <li>Show all steps clearly. Figures to the right indicate marks.</li>
-      <li>For Q.3, attempt any <strong>2 out of 3</strong>.</li>
-    </ol>
-  </div>
-
-  <!-- ══════════════════════════════════════════
-       Q.1  MCQ  — 4 Marks
-  ══════════════════════════════════════════ -->
-  <div class="section-title">
-    Q. 1 &nbsp; Choose the Correct Alternative (MCQ)
-    <span class="marks">4 Marks (1 each)</span>
-  </div>
-
-  <div class="question">
-    <span class="qnum">(1)</span>
-    Which of the following is <strong>NOT</strong> a polynomial?
-    <div class="options">
-      <div>(A) &nbsp; x² + 7x + 9</div>
-      <div>(B) &nbsp; 10</div>
-      <div>(C) &nbsp; y + 1/y</div>
-      <div>(D) &nbsp; 5p</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.2 — Complete the Following Activity</h2><span class="mbadge">4 Marks</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">A. Write the polynomial p(m) = 3m⁵ − 7m + 5m³ + 2 in the required forms. [2 Marks]</div>
+      <div class="qi-a">Fill in: standard form · index form (3m⁵ + m⁴ + 5m³ + m² − 7m + 2) · coefficient form ( , , , , , ) · degree of the polynomial.</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">B. Write the appropriate polynomials in the correct boxes. [2 Marks]</div>
+      <div class="qi-a">Given: x + 7, x², x³ + x² + x + 5, 2x² + 5x + 10, x³ + 9, 3x² + 5x.<br/>
+        Fill in: quadratic polynomial · cubic polynomial · linear polynomial · monomial · binomial · trinomial.</div>
     </div>
   </div>
-
-  <div class="question">
-    <span class="qnum">(2)</span>
-    What is the degree of the polynomial &nbsp; 7y − y³ + y⁵ ?
-    <div class="options">
-      <div>(A) &nbsp; 1</div>
-      <div>(B) &nbsp; 3</div>
-      <div>(C) &nbsp; 5</div>
-      <div>(D) &nbsp; 7</div>
-    </div>
-  </div>
-
-  <div class="question">
-    <span class="qnum">(3)</span>
-    The coefficient form of the polynomial &nbsp; x³ − 2 &nbsp; is :
-    <div class="options">
-      <div>(A) &nbsp; (1, 2)</div>
-      <div>(B) &nbsp; (1, 0, 0, −2)</div>
-      <div>(C) &nbsp; (1, −2)</div>
-      <div>(D) &nbsp; (1, 0, −2)</div>
-    </div>
-  </div>
-
-  <div class="question">
-    <span class="qnum">(4)</span>
-    Which of the following is a <strong>quadratic</strong> polynomial?
-    <div class="options">
-      <div>(A) &nbsp; 5p</div>
-      <div>(B) &nbsp; 3r³</div>
-      <div>(C) &nbsp; 2x² + 3x + 1</div>
-      <div>(D) &nbsp; m³ + 7m² + 5</div>
-    </div>
-  </div>
-
-  <hr class="divider"/>
-
-  <!-- ══════════════════════════════════════════
-       Q.2  ACTIVITY  — 4 Marks
-  ══════════════════════════════════════════ -->
-  <div class="section-title">
-    Q. 2 &nbsp; Complete the Following Activity
-    <span class="marks">4 Marks</span>
-  </div>
-
-  <div class="question">
-    <span class="qnum">(A)</span>
-    Write the polynomial p(m) = 3m⁵ − 7m + 5m³ + 2 in the required forms :
-    <span class="qmarks">[2 Marks]</span>
-    <div class="activity-box">
-      Standard form : &nbsp; <span class="blank" style="min-width:200px;"></span>
-      <br/>
-      Index form : &nbsp; 3m⁵ + <span class="blank"></span>m⁴ + 5m³ + <span class="blank"></span>m² − 7m + 2
-      <br/>
-      Coefficient form : &nbsp; ( <span class="blank"></span>, <span class="blank"></span>, <span class="blank"></span>, <span class="blank"></span>, <span class="blank"></span>, <span class="blank"></span> )
-      <br/>
-      Degree of the polynomial : &nbsp; <span class="blank"></span>
-    </div>
-  </div>
-
-  <div class="question">
-    <span class="qnum">(B)</span>
-    Write the appropriate polynomials in the correct boxes :
-    <span class="qmarks">[2 Marks]</span>
-    <br/>
-    <span class="note">Given : &nbsp; x + 7, &nbsp; x², &nbsp; x³ + x² + x + 5, &nbsp; 2x² + 5x + 10, &nbsp; x³ + 9, &nbsp; 3x² + 5x</span>
-    <div class="activity-box">
-      Quadratic polynomial : &nbsp; <span class="blank" style="min-width:180px;"></span>
-      <br/>
-      Cubic polynomial : &nbsp; <span class="blank" style="min-width:180px;"></span>
-      <br/>
-      Linear polynomial : &nbsp; <span class="blank" style="min-width:180px;"></span>
-      <br/>
-      Monomial : &nbsp; <span class="blank" style="min-width:120px;"></span>
-      <br/>
-      Binomial : &nbsp; <span class="blank" style="min-width:120px;"></span>
-      <br/>
-      Trinomial : &nbsp; <span class="blank" style="min-width:120px;"></span>
-    </div>
-  </div>
-
-  <hr class="divider"/>
-
-  <!-- ══════════════════════════════════════════
-       Q.3  SHORT ANSWER  — 4 Marks (Any 2 of 3)
-  ══════════════════════════════════════════ -->
-  <div class="section-title">
-    Q. 3 &nbsp; Solve the Following &nbsp; (Any 2 out of 3)
-    <span class="marks">4 Marks (2 each)</span>
-  </div>
-
-  <div class="question">
-    <span class="qnum">(1)</span>
-    State whether the given algebraic expressions are polynomials. Justify your answer.
-    <ul class="sub-list">
-      <li>(i) &nbsp; y + 1/y</li>
-      <li>(ii) &nbsp; 2 − 5√x</li>
-      <li>(iii) &nbsp; x² + 7x + 9</li>
-      <li>(iv) &nbsp; 2m⁻² + 7m − 5</li>
-    </ul>
-  </div>
-
-  <div class="question">
-    <span class="qnum">(2)</span>
-    Write the following polynomials in coefficient form :
-    <ul class="sub-list">
-      <li>(i) &nbsp; x³ − 2</li>
-      <li>(ii) &nbsp; 5y</li>
-      <li>(iii) &nbsp; 2m⁴ − 3m² + 7</li>
-    </ul>
-  </div>
-
-  <div class="question">
-    <span class="qnum">(3)</span>
-    Write the polynomials in index form (standard form) from the given coefficient forms :
-    <ul class="sub-list">
-      <li>(i) &nbsp; (1, 2, 3)</li>
-      <li>(ii) &nbsp; (5, 0, 0, 0, −1)</li>
-      <li>(iii) &nbsp; (−2, 2, −2, 2)</li>
-    </ul>
-  </div>
-
-  <hr class="divider"/>
-
-  <!-- ══════════════════════════════════════════
-       Q.4  LONG ANSWER  — 3 Marks
-  ══════════════════════════════════════════ -->
-  <div class="section-title">
-    Q. 4 &nbsp; Solve the Following
-    <span class="marks">3 Marks</span>
-  </div>
-
-  <div class="question">
-    Write the polynomial in x using the given information :
-    <ul class="sub-list">
-      <li>(i) &nbsp; Monomial with degree 7 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [1 Mark]</li>
-      <li>(ii) &nbsp; Binomial with degree 35 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [1 Mark]</li>
-      <li>(iii) &nbsp; Trinomial with degree 8 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [1 Mark]</li>
-    </ul>
-  </div>
-
-  <hr class="divider"/>
-
-  <!-- MARKS DISTRIBUTION TABLE -->
-  <div class="section-title">
-    Marks Distribution
-    <span class="marks">For Reference</span>
-  </div>
-
-  <table class="marks-table">
-    <thead>
-      <tr>
-        <th>Q. No.</th>
-        <th>Type</th>
-        <th>Topic</th>
-        <th>Marks</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Q. 1</td>
-        <td>MCQ (4 × 1)</td>
-        <td>Polynomials, Degree, Coefficient form, Types</td>
-        <td>4</td>
-      </tr>
-      <tr>
-        <td>Q. 2</td>
-        <td>Activity (A + B)</td>
-        <td>Standard / Index / Coefficient form &amp; Classification</td>
-        <td>4</td>
-      </tr>
-      <tr>
-        <td>Q. 3</td>
-        <td>Short Answer (Any 2 × 2)</td>
-        <td>Identify polynomials, Coefficient form, Index form</td>
-        <td>4</td>
-      </tr>
-      <tr>
-        <td>Q. 4</td>
-        <td>Long Answer</td>
-        <td>Writing polynomials — Monomial, Binomial, Trinomial</td>
-        <td>3</td>
-      </tr>
-      <tr class="total">
-        <td colspan="3">Total</td>
-        <td>15</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <!-- FOOTER -->
-  <div class="footer">
-    *** Best of Luck *** &nbsp;|&nbsp; Be Honest, Work Hard
-    <br/>
-    <small>Visions Classes &nbsp;|&nbsp; Learn Today, Lead Tomorrow &nbsp;|&nbsp; Class 9 Mathematics (Part–I) — Chapter 3 : Polynomials</small>
-  </div>
-
 </div>
 
-<!-- PRINT BUTTON -->
-<button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.3 — Solve the Following (Any 2 out of 3)</h2><span class="mbadge">4 Marks</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">1. State whether the given algebraic expressions are polynomials. Justify your answer.</div>
+      <div class="qi-a">(i) y + 1/y &nbsp; (ii) 2 − 5√x &nbsp; (iii) x² + 7x + 9 &nbsp; (iv) 2m⁻² + 7m − 5</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">2. Write the following polynomials in coefficient form:</div>
+      <div class="qi-a">(i) x³ − 2 &nbsp; (ii) 5y &nbsp; (iii) 2m⁴ − 3m² + 7</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">3. Write the polynomials in index form (standard form) from the given coefficient forms:</div>
+      <div class="qi-a">(i) (1, 2, 3) &nbsp; (ii) (5, 0, 0, 0, −1) &nbsp; (iii) (−2, 2, −2, 2)</div>
+    </div>
+  </div>
+</div>
 
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.4 — Solve the Following</h2><span class="mbadge">3 Marks</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Write the polynomial in x using the given information:</div>
+      <div class="qi-a">
+        <ul>
+          <li>(i) Monomial with degree 7 &nbsp;[1 Mark]</li>
+          <li>(ii) Binomial with degree 35 &nbsp;[1 Mark]</li>
+          <li>(iii) Trinomial with degree 8 &nbsp;[1 Mark]</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
 
-<script id="vlWmScript">
-(function(){
-  var SVG_W = 300, SVG_H = 300;
-
-  // Build one watermark SVG as data URL (no external resources)
-  function svgDataUrl() {
-    var svg = [
-      '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">',
-      '<g transform="rotate(-30,150,150)">',
-      '<circle cx="150" cy="150" r="140" fill="none" stroke="#c0392b" stroke-opacity="0.30" stroke-width="5"/>',
-      '<circle cx="150" cy="150" r="128" fill="none" stroke="#1a1a2e" stroke-opacity="0.15" stroke-width="2" stroke-dasharray="6,4"/>',
-      '<text x="150" y="135" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="900" letter-spacing="3" fill="#c0392b" fill-opacity="0.30">VISIONS</text>',
-      '<text x="150" y="178" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="900" letter-spacing="3" fill="#1a1a2e" fill-opacity="0.22">CLASSES</text>',
-      '<text x="150" y="202" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#1a1a2e" fill-opacity="0.18">visionslearning.in</text>',
-      '</g></svg>'
-    ].join('');
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  }
-
-  // Create/update the print watermark overlay
-  function buildPrintLayer() {
-    var existing = document.getElementById('vlPrintLayer');
-    if (existing) existing.parentNode.removeChild(existing);
-
-    var totalH = Math.max(
-      document.body.scrollHeight || 0,
-      document.documentElement.scrollHeight || 0
-    );
-    if (totalH < 100) totalH = 2000; // fallback
-
-    var layer = document.createElement('div');
-    layer.id = 'vlPrintLayer';
-    layer.style.cssText = [
-      'position:absolute',
-      'top:0','left:0',
-      'width:100%',
-      'height:' + totalH + 'px',
-      'pointer-events:none',
-      'z-index:99999',
-      'display:none'
-    ].join(';');
-
-    var A4 = 1123; // A4 at 96dpi
-    var pages = Math.ceil(totalH / A4);
-    var url = svgDataUrl();
-    var html = '';
-    for (var i = 0; i < pages; i++) {
-      var top = Math.round(i * A4 + A4/2 - SVG_H/2);
-      html += '<img src="' + url + '" width="300" height="300" '
-           +  'style="position:absolute;top:' + top + 'px;left:50%;margin-left:-150px;opacity:1;" />';
-    }
-    layer.innerHTML = html;
-
-    // Insert as first child of body so it paints under content
-    document.body.insertBefore(layer, document.body.firstChild);
-    return layer;
-  }
-
-  // Screen watermark: single fixed SVG
-  function buildScreenLayer() {
-    var existing = document.getElementById('vlScreenLayer');
-    if (existing) return;
-    var div = document.createElement('div');
-    div.id = 'vlScreenLayer';
-    div.style.cssText = [
-      'position:fixed','top:50%','left:50%',
-      'transform:translate(-50%,-50%)',
-      'pointer-events:none','z-index:99999'
-    ].join(';');
-    var img = document.createElement('img');
-    img.src = svgDataUrl();
-    img.width = 300; img.height = 300;
-    div.appendChild(img);
-    document.body.appendChild(div);
-  }
-
-  function init() {
-    buildScreenLayer();
-    // Don't build print layer yet — body may be hidden (password pages)
-    // It gets built on beforeprint
-  }
-
-  window.addEventListener('beforeprint', function() {
-    var screen = document.getElementById('vlScreenLayer');
-    if (screen) screen.style.display = 'none';
-    var layer = buildPrintLayer();
-    layer.style.display = 'block';
-  });
-
-  window.addEventListener('afterprint', function() {
-    var screen = document.getElementById('vlScreenLayer');
-    if (screen) screen.style.display = '';
-    var layer = document.getElementById('vlPrintLayer');
-    if (layer) layer.style.display = 'none';
-  });
-
-  // Expose for password-protected pages to call after unlock
-  window.vlInjectWatermark = function() {
-    buildScreenLayer();
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-})();
-</script>
-
+</div>
 </body>
 </html>

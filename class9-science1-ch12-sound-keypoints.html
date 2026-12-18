@@ -7,249 +7,209 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;}
-.hero{background:linear-gradient(135deg,#0a1628,#0d47a1,#1565c0);padding:20px 16px 14px;text-align:center;border-bottom:3px solid #f59e0b;}
+.hero{background:linear-gradient(135deg,#064e3b,#065f46,#047857);padding:22px 16px 16px;text-align:center;border-bottom:3px solid #f59e0b;}
 .chip{display:inline-block;background:#f59e0b;color:#1a0a00;font-size:.68rem;font-weight:900;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
-.hero h1{font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:4px;}
-.hero p{font-size:.8rem;color:#90caf9;}
-.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#90caf9;padding:7px 14px;border-radius:8px;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:10px;}
-
+.hero h1{font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.hero p{font-size:.82rem;color:#a7f3d0;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#a7f3d0;padding:7px 14px;border-radius:8px;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:10px;}
 .wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px;}
-
-/* TOPIC CARD */
-.card{background:#1e293b;border-radius:12px;margin-bottom:14px;overflow:hidden;border:1px solid #334155;}
-.card-head{background:linear-gradient(135deg,#0d47a1,#1565c0);padding:11px 16px;display:flex;align-items:center;gap:10px;}
-.card-head h2{font-size:.92rem;font-weight:900;color:#fff;}
-.card-icon{font-size:1.2rem;}
-.card-body{padding:14px 16px;}
-
-/* KEY POINT ITEM */
-.kp{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:8px;margin-bottom:7px;background:#0d1b2e;border-left:4px solid #f59e0b;}
-.kp-dot{font-size:1rem;flex-shrink:0;margin-top:1px;}
-.kp-text{font-size:.87rem;line-height:1.6;color:#e2e8f0;}
-.kp-text strong{color:#fbbf24;}
-.kp-text span.hl{color:#86efac;font-weight:700;}
-
-/* FORMULA */
-.formula{background:linear-gradient(135deg,#0d1b2e,#1e3a5f);border:1px solid #1565c0;border-radius:8px;padding:10px 14px;margin:8px 0;text-align:center;}
-.formula p{font-family:monospace;font-size:.95rem;color:#7dd3fc;font-weight:900;}
-.formula span{font-size:.72rem;color:#94a3b8;display:block;margin-top:3px;}
-
-/* TABLE */
+.qsec{background:#1e293b;border-radius:14px;margin-bottom:16px;overflow:hidden;border:1px solid #334155;}
+.qsec-head{background:linear-gradient(135deg,#065f46,#047857);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.qsec-head h2{font-size:.92rem;font-weight:900;color:#fff;}
+.mbadge{background:#f59e0b;color:#1a0a00;font-size:.7rem;font-weight:900;padding:3px 10px;border-radius:10px;}
+.qsec-body{padding:14px 16px;}
+.qi{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #334155;}
+.qi:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.qi-q{font-size:.86rem;font-weight:700;color:#fde68a;margin-bottom:6px;line-height:1.5;}
+.qi-a{font-size:.85rem;color:#cbd5e1;line-height:1.7;}
+.qi-a strong{color:#6ee7b7;}
+.qi-a ul{padding-left:16px;margin:4px 0;}
+.qi-a li{margin-bottom:3px;}
+.ans-box{background:#0d1b2e;border-left:3px solid #10b981;border-radius:0 8px 8px 0;padding:7px 12px;margin:5px 0;font-size:.84rem;color:#6ee7b7;}
 .tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.82rem;}
-.tbl th{background:#0d47a1;color:#fff;padding:8px 10px;text-align:left;}
-.tbl td{padding:7px 10px;border-bottom:1px solid #334155;}
+.tbl th{background:#065f46;color:#fff;padding:8px 10px;text-align:left;}
+.tbl td{padding:7px 10px;border-bottom:1px solid #334155;vertical-align:top;}
 .tbl tr:nth-child(even) td{background:#1a2240;}
-.tbl td.hi{color:#86efac;font-weight:800;}
-.tbl td.warn{color:#fca5a5;font-weight:700;}
-
-/* REMEMBER BOX */
-.remember{background:#14532d;border-radius:10px;padding:12px 16px;margin:10px 0;border:1px solid #22c55e;}
-.remember h3{font-size:.82rem;font-weight:900;color:#22c55e;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;}
-.remember ul{padding-left:16px;}
-.remember li{font-size:.85rem;color:#bbf7d0;margin-bottom:4px;line-height:1.55;}
-.remember li strong{color:#fff;}
-
-.warn-box{background:#2d1515;border-radius:10px;padding:12px 16px;margin:10px 0;border:1px solid #ef4444;}
-.warn-box p{font-size:.85rem;color:#fca5a5;line-height:1.6;}
-.warn-box strong{color:#fff;}
+.tbl td.hi{color:#6ee7b7;font-weight:700;}
+.tree-wrap{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px;margin:8px 0;}
 </style>
 </head>
 <body>
 
 <div class="hero">
-  <a href="class9-science1-ch12-sound.html" class="back-btn">← Full Notes</a>
-  <a href="notes-class9.html" class="back-btn">← Class 9</a>
+  <a href="notes-class9.html" class="back-btn">← Class 9 Notes</a>
   <div class="chip">Class 9 · Science 1 · Chapter 12</div>
   <h1>🔊 Study of Sound — Key Points</h1>
-  <p>Maharashtra Board · All important points at a glance</p>
+  <p>All important points of the chapter at a glance</p>
 </div>
 
 <div class="wrap">
 
-  <!-- 1. What is Sound -->
-  <div class="card">
-    <div class="card-head"><span class="card-icon">🔊</span><h2>What is Sound?</h2></div>
-    <div class="card-body">
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Sound is a form of <strong>energy</strong> which creates the sensation of hearing in our ears.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Sound energy travels in the form of <strong>waves</strong>.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">A <strong>medium is necessary</strong> for the propagation of sound. Sound <strong>cannot travel in vacuum</strong>.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Sound gives rise to a chain of <strong>compression</strong> (high density) and <strong>rarefaction</strong> (low density) in the medium.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Particles of medium oscillate about their mean positions in a direction <strong>parallel</strong> to propagation → called <strong>longitudinal wave</strong>.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Water waves are <strong>transverse waves</strong> — particles move <strong>perpendicular</strong> to direction of propagation.</div></div>
-    </div>
-  </div>
-
-  <!-- 2. Key Terms -->
-  <div class="card">
-    <div class="card-head"><span class="card-icon">📐</span><h2>Key Terms</h2></div>
-    <div class="card-body">
-      <div class="kp"><span class="kp-dot">🔵</span><div class="kp-text"><strong>Wavelength (λ):</strong> Distance between two consecutive compressions or rarefactions. Unit: <span class="hl">metre (m)</span></div></div>
-      <div class="kp"><span class="kp-dot">🔵</span><div class="kp-text"><strong>Frequency (ν):</strong> Number of oscillations per second. Unit: <span class="hl">Hz (Hertz)</span></div></div>
-      <div class="kp"><span class="kp-dot">🔵</span><div class="kp-text"><strong>Amplitude (A):</strong> Maximum value of pressure or density. Determines <strong>loudness</strong>.</div></div>
-      <div class="kp"><span class="kp-dot">🔵</span><div class="kp-text"><strong>Time Period (T):</strong> Time for one complete oscillation. Unit: <span class="hl">second (s)</span></div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text"><strong>Frequency → Pitch</strong> | High frequency = high pitch (shrill). Low frequency = low pitch (deep).</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text"><strong>Amplitude → Loudness</strong> | Large amplitude = loud sound. Small amplitude = soft sound.</div></div>
-    </div>
-  </div>
-
-  <!-- 3. Velocity -->
-  <div class="card">
-    <div class="card-head"><span class="card-icon">⚡</span><h2>Velocity of Sound</h2></div>
-    <div class="card-body">
-      <div class="formula">
-        <p>v = νλ &nbsp;&nbsp; (Velocity = Frequency × Wavelength)</p>
-        <span>Also: v = Distance / Time &nbsp;|&nbsp; v = λ/T</span>
-      </div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Velocity is <strong>highest in solids</strong> and <strong>lowest in gases</strong>. &nbsp; Solid &gt; Liquid &gt; Gas</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Velocity <strong>increases with temperature</strong>. Increases by <strong>0.6 m/s per °C</strong> rise.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">At fixed temperature, velocity does <strong>NOT depend on pressure</strong>.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text"><strong>v ∝ √T</strong> (temperature) &nbsp;|&nbsp; <strong>v ∝ 1/√ρ</strong> (density) &nbsp;|&nbsp; <strong>v ∝ 1/√M</strong> (molecular weight)</div></div>
-
-      <table class="tbl">
-        <tr><th>State</th><th>Substance</th><th>Speed (m/s)</th></tr>
-        <tr><td>Solid</td><td>Nickel</td><td class="hi">6040 ← Fastest</td></tr>
-        <tr><td>Solid</td><td>Steel</td><td>5960</td></tr>
-        <tr><td>Solid</td><td>Iron</td><td>5950</td></tr>
-        <tr><td>Solid</td><td>Aluminium</td><td>5420</td></tr>
-        <tr><td>Liquid</td><td>Sea water</td><td>1531</td></tr>
-        <tr><td>Liquid</td><td>Pure water</td><td>1498</td></tr>
-        <tr><td>Gas</td><td><strong>Air</strong></td><td class="hi">346</td></tr>
-        <tr><td>Gas</td><td>Sulphur dioxide</td><td class="warn">213 ← Slowest (gas)</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <!-- 4. Audible / Infra / Ultra -->
-  <div class="card">
-    <div class="card-head"><span class="card-icon">👂</span><h2>Audible Sound · Infrasound · Ultrasound</h2></div>
-    <div class="card-body">
-      <div class="formula">
-        <p>Human hearing range: 20 Hz to 20,000 Hz (20 kHz)</p>
-      </div>
-      <div class="kp"><span class="kp-dot">🔴</span><div class="kp-text"><strong>Infrasound:</strong> Frequency <strong>below 20 Hz</strong>. Examples: pendulum sound, earthquake vibrations before quake.</div></div>
-      <div class="kp"><span class="kp-dot">🟢</span><div class="kp-text"><strong>Audible sound:</strong> Frequency <strong>20 Hz – 20,000 Hz</strong>. Heard by human ear.</div></div>
-      <div class="kp"><span class="kp-dot">🔵</span><div class="kp-text"><strong>Ultrasound:</strong> Frequency <strong>above 20,000 Hz</strong>. Used in SONAR, Sonography, industrial cleaning.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text"><strong>Dog, mouse, bat, dolphin</strong> — can hear infrasound. <strong>Bats, mice, dolphins</strong> — can also produce ultrasound.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text"><strong>Children under 5</strong> and some insects can hear up to 25 kHz.</div></div>
-
-      <div class="remember">
-        <h3>✅ Uses of Ultrasound</h3>
+<div class="qsec">
+  <div class="qsec-head"><h2>What is Sound?</h2><span class="mbadge">Basics</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Nature of sound</div>
+      <div class="qi-a">
         <ul>
-          <li>Communication between <strong>ships at sea</strong></li>
-          <li>Joining <strong>plastic surfaces</strong></li>
-          <li>Sterilizing liquids like <strong>milk</strong> (kills bacteria)</li>
-          <li><strong>Echocardiography</strong> — studies heartbeats</li>
-          <li>Images of <strong>internal organs</strong> (Sonography)</li>
-          <li>Cleaning <strong>machine parts</strong> in industry</li>
-          <li>Locating <strong>cracks in metals</strong></li>
+          <li>Sound is a form of energy that creates the sensation of hearing; it travels as <strong>waves</strong>.</li>
+          <li>A medium is necessary — sound <strong>cannot travel in vacuum</strong>.</li>
+          <li>It produces a chain of <strong>compression</strong> (high density) and <strong>rarefaction</strong> (low density).</li>
+          <li>Particles oscillate parallel to propagation → sound is a <strong>longitudinal wave</strong>; water waves are <strong>transverse</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Key terms</div>
+      <div class="qi-a">
+        <ul>
+          <li><strong>Wavelength (λ):</strong> distance between two consecutive compressions or rarefactions — metre (m).</li>
+          <li><strong>Frequency (ν):</strong> oscillations per second — Hz.</li>
+          <li><strong>Amplitude (A):</strong> maximum pressure/density value — decides <strong>loudness</strong>.</li>
+          <li><strong>Time period (T):</strong> time for one complete oscillation — second (s).</li>
+        </ul>
+        <div class="ans-box">→ <strong>Frequency → pitch (high ν = shrill) · Amplitude → loudness (large A = loud)</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="qsec">
+  <div class="qsec-head"><h2>Velocity of Sound</h2><span class="mbadge">Formulae</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Velocity relations</div>
+      <div class="qi-a">
+        <div class="ans-box">→ <strong>v = νλ (Velocity = Frequency × Wavelength)</strong></div>
+        <div class="ans-box">→ <strong>v = Distance / Time = λ/T</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Dependence of velocity</div>
+      <div class="qi-a">
+        <ul>
+          <li>Highest in solids, lowest in gases — <strong>Solid &gt; Liquid &gt; Gas</strong>.</li>
+          <li>Increases with temperature: <strong>+0.6 m/s per °C</strong>; v ∝ √T.</li>
+          <li>v ∝ 1/√ρ (density) and v ∝ 1/√M (molecular weight).</li>
+          <li>At fixed temperature velocity does <strong>not</strong> depend on pressure.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Speed of sound in different media</div>
+      <div class="qi-a">
+        <table class="tbl">
+          <tr><th>State</th><th>Substance</th><th>Speed (m/s)</th></tr>
+          <tr><td>Solid</td><td>Nickel</td><td class="hi">6040 (fastest)</td></tr>
+          <tr><td>Solid</td><td>Steel</td><td>5960</td></tr>
+          <tr><td>Solid</td><td>Iron</td><td>5950</td></tr>
+          <tr><td>Solid</td><td>Aluminium</td><td>5420</td></tr>
+          <tr><td>Liquid</td><td>Sea water</td><td>1531</td></tr>
+          <tr><td>Liquid</td><td>Pure water</td><td>1498</td></tr>
+          <tr><td>Gas</td><td>Air</td><td>346</td></tr>
+          <tr><td>Gas</td><td>Sulphur dioxide</td><td class="hi">213 (slowest gas)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="qsec">
+  <div class="qsec-head"><h2>Audible Sound · Infrasound · Ultrasound</h2><span class="mbadge">Ranges</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Frequency ranges</div>
+      <div class="qi-a">
+        <ul>
+          <li><strong>Infrasound:</strong> below 20 Hz — pendulum sound, earthquake vibrations before a quake.</li>
+          <li><strong>Audible:</strong> 20 Hz – 20,000 Hz — human hearing range.</li>
+          <li><strong>Ultrasound:</strong> above 20,000 Hz — SONAR, sonography, industrial cleaning.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Animal hearing</div>
+      <div class="qi-a">Dog, mouse, bat, dolphin hear infrasound; bats, mice, dolphins also <strong>produce ultrasound</strong>. Children under 5 and some insects hear up to 25 kHz.</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Uses of ultrasound</div>
+      <div class="qi-a">
+        <ul>
+          <li>Communication between ships at sea</li>
+          <li>Joining plastic surfaces</li>
+          <li>Sterilizing liquids like milk (kills bacteria)</li>
+          <li>Echocardiography (heartbeats) and sonography (internal organs)</li>
+          <li>Cleaning machine parts; locating cracks in metals</li>
         </ul>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- 5. Reflection -->
-  <div class="card">
-    <div class="card-head"><span class="card-icon">🔄</span><h2>Reflection of Sound</h2></div>
-    <div class="card-body">
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Sound gets <strong>reflected</strong> from solid or liquid surfaces just like light.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text"><strong>Angle of incidence = Angle of reflection</strong> (∠i = ∠r)</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Incident ray, reflected ray and normal are all in the <strong>same plane</strong>.</div></div>
-      <div class="kp"><span class="kp-dot">🟢</span><div class="kp-text"><strong>Good reflectors:</strong> Hard, flat surfaces (walls, floors, ceilings).</div></div>
-      <div class="kp"><span class="kp-dot">🔴</span><div class="kp-text"><strong>Bad reflectors (absorbers):</strong> Clothes, curtains, carpet, furniture, paper — absorb sound.</div></div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Reflection of Sound · Echo · Reverberation</h2><span class="mbadge">Reflection</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Laws of reflection</div>
+      <div class="qi-a">Angle of incidence = angle of reflection (∠i = ∠r); incident ray, reflected ray and normal lie in one plane.<br/>Good reflectors: hard flat surfaces (walls, floors, ceilings). Absorbers: clothes, curtains, carpet, furniture, paper.</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Echo — minimum distance</div>
+      <div class="qi-a">Brain retains a sound for <strong>0.1 s</strong>; at 22°C, v = 344 m/s.<div class="ans-box">→ <strong>Minimum distance = v × t/2 = 344 × 0.1/2 = 17.2 m</strong></div></div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Echo facts</div>
+      <div class="qi-a">Distance changes with temperature. <strong>Golghumat, Vijapur (Karnataka)</strong> shows multiple echoes from its curved dome. No echo in a classroom — its length is less than 17.2 m, so the reflection merges with the original sound.</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Reverberation</div>
+      <div class="qi-a">Multiple reflections from walls and roof make one sound continue with increased loudness that cannot be deciphered clearly.<br/>Reduce it with <strong>sound absorbers</strong>: curtains, carpets, foam, fabric-covered walls; theatre roofs are curved to spread sound evenly.</div>
     </div>
   </div>
+</div>
 
-  <!-- 6. Echo -->
-  <div class="card">
-    <div class="card-head"><span class="card-icon">🏔️</span><h2>Echo</h2></div>
-    <div class="card-body">
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text"><strong>Echo:</strong> Repetition of original sound due to reflection by a surface.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Human brain retains a sound for <strong>0.1 seconds</strong>.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">At 22°C, velocity of sound = <strong>344 m/s</strong>.</div></div>
-      <div class="formula">
-        <p>Minimum distance = v × t/2 = 344 × 0.1/2 = <strong>17.2 m</strong></p>
-        <span>Reflecting surface must be at least 17.2 m away for distinct echo (at 22°C)</span>
-      </div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">This distance <strong>changes with temperature</strong> (since velocity depends on temperature).</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text"><strong>Golghumat, Vijapur (Karnataka)</strong> — excellent example of multiple echoes due to multiple reflections from curved dome.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">We <strong>cannot hear echo in a classroom</strong> — length is less than 17.2 m, reflected sound merges with original.</div></div>
+<div class="qsec">
+  <div class="qsec-head"><h2>SONAR · Sonography · Human Ear</h2><span class="mbadge">Applications</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">SONAR — Sound Navigation And Ranging</div>
+      <div class="qi-a">Finds direction, distance and speed of underwater objects using ultrasonic waves; a transmitter sends and a receiver collects the reflected waves.<div class="ans-box">→ <strong>Depth = v × t/2</strong> (v = velocity in water, t = total echo time)</div>Uses: sea depth, submarines, icebergs, sunken ships, underwater hills and valleys. First developed in World War I.</div>
     </div>
-  </div>
-
-  <!-- 7. Reverberation -->
-  <div class="card">
-    <div class="card-head"><span class="card-icon">🔁</span><h2>Reverberation</h2></div>
-    <div class="card-body">
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text"><strong>Reverberation:</strong> Sound gets reflected multiple times from walls and roof → single sound is heard <strong>continuously</strong>. This is reverberation.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Reflected sounds mix → <strong>continuous sound of increased loudness</strong> which cannot be deciphered clearly.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Intensity of reverberation is <strong>higher in a closed, empty house</strong> (no absorbers).</div></div>
-      <div class="kp"><span class="kp-dot">🟢</span><div class="kp-text"><strong>Roof of theatre is curved</strong> to reflect sound evenly to all parts of the hall and reduce reverberation.</div></div>
-      <div class="kp"><span class="kp-dot">🟢</span><div class="kp-text"><strong>Reduce reverberation:</strong> Use sound absorbing materials — curtains, carpets, foam, fabric-covered walls.</div></div>
+    <div class="qi">
+      <div class="qi-q">Sonography</div>
+      <div class="qi-a">Ultrasonic waves image internal organs — used for swelling/infection/pain, heart condition, foetal growth. Probe + gel ensure contact; painless.<br/><strong>Female foeticide by sonography is a cognizable offence under the PNDT Act — save the girl child.</strong></div>
     </div>
-  </div>
-
-  <!-- 8. SONAR -->
-  <div class="card">
-    <div class="card-head"><span class="card-icon">🚢</span><h2>SONAR</h2></div>
-    <div class="card-body">
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text"><strong>SONAR = Sound Navigation And Ranging.</strong></div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Used to find <strong>direction, distance and speed</strong> of underwater objects using <strong>ultrasonic waves</strong>.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Has a <strong>transmitter</strong> (sends waves) and a <strong>receiver</strong> (collects reflected waves) — fitted on ship.</div></div>
-      <div class="formula">
-        <p>Depth = v × t/2</p>
-        <span>v = velocity of sound in water | t = total time for reflected wave to return</span>
-      </div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Uses: Find <strong>depth of sea</strong>, locate submarines, icebergs, sunken ships, underwater hills &amp; valleys.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">First developed during <strong>World War I</strong> to detect enemy submarines.</div></div>
-    </div>
-  </div>
-
-  <!-- 9. Sonography -->
-  <div class="card">
-    <div class="card-head"><span class="card-icon">🏥</span><h2>Sonography</h2></div>
-    <div class="card-body">
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text"><strong>Sonography</strong> uses ultrasonic waves to generate images of <strong>internal organs</strong> of human body.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Uses: Finding swelling/infection/pain · Heart condition · <strong>Growth of foetus</strong> in pregnant woman.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Uses a <strong>probe + gel</strong>. Gel ensures proper contact between skin and probe.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Painless method → increasingly used in medical practice.</div></div>
-      <div class="warn-box"><p><strong>⚠️ Always Remember:</strong> Female foeticide using sonography is a grave misuse and is a <strong>cognizable offence under the PNDT Act</strong>. <strong>Save the girl child.</strong></p></div>
-    </div>
-  </div>
-
-  <!-- 10. Human Ear -->
-  <div class="card">
-    <div class="card-head"><span class="card-icon">👂</span><h2>Human Ear</h2></div>
-    <div class="card-body">
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Ear has <strong>three parts:</strong> Outer ear (Pinna) · Middle ear · Inner ear.</div></div>
-      <div class="kp"><span class="kp-dot">🔵</span><div class="kp-text"><strong>Outer ear (Pinna):</strong> Funnel-shaped. Collects sound waves → passes through auditory canal to middle ear.</div></div>
-      <div class="kp"><span class="kp-dot">🔵</span><div class="kp-text"><strong>Middle ear:</strong> Contains <strong>eardrum</strong> (tympanic membrane) + chain of 3 bones. Eardrum vibrates with compressions and rarefactions.</div></div>
-      <div class="kp"><span class="kp-dot">🔵</span><div class="kp-text"><strong>Inner ear:</strong> Contains <strong>cochlea</strong> (snail-shaped). Converts vibrations → electrical signals → sent to brain via auditory nerve.</div></div>
-      <div class="kp"><span class="kp-dot">⭐</span><div class="kp-text">Path: Sound → Pinna → Auditory canal → Eardrum → 3 bones → Cochlea → Auditory nerve → Brain</div></div>
-      <div class="warn-box"><p><strong>⚠️ Always Remember:</strong> Never insert sticks/pointed objects in ear. Never hear very loud music using earphones — may cause grave injury to eardrum.</p></div>
-    </div>
-  </div>
-
-  <!-- Formula Summary -->
-  <div class="card">
-    <div class="card-head"><span class="card-icon">📋</span><h2>All Formulas at a Glance</h2></div>
-    <div class="card-body">
-      <div class="formula"><p>v = νλ</p><span>Velocity = Frequency × Wavelength</span></div>
-      <div class="formula"><p>v = Distance / Time = λ/T</p><span>Velocity formula</span></div>
-      <div class="formula"><p>Minimum distance for echo = v × t / 2 = 17.2 m (at 22°C)</p><span>t = 0.1 s (persistence of hearing) | v = 344 m/s at 22°C</span></div>
-      <div class="formula"><p>Depth (SONAR) = v × t / 2</p><span>v = velocity of sound in water | t = total time for echo</span></div>
-      <div class="remember">
-        <h3>✅ Remember These Ranges</h3>
+    <div class="qi">
+      <div class="qi-q">Human ear</div>
+      <div class="qi-a">
         <ul>
-          <li>Infrasound: <strong>below 20 Hz</strong></li>
-          <li>Audible: <strong>20 Hz to 20,000 Hz</strong></li>
-          <li>Ultrasound: <strong>above 20,000 Hz (20 kHz)</strong></li>
-          <li>Speed of sound in air: <strong>346 m/s</strong> at 25°C</li>
-          <li>Speed of sound in air: <strong>344 m/s</strong> at 22°C</li>
-          <li>Speed of sound increases by <strong>0.6 m/s per °C</strong></li>
+          <li><strong>Outer ear (pinna):</strong> funnel-shaped, collects waves via the auditory canal.</li>
+          <li><strong>Middle ear:</strong> eardrum (tympanic membrane) + chain of 3 bones; the eardrum vibrates with compressions and rarefactions.</li>
+          <li><strong>Inner ear:</strong> cochlea (snail-shaped) converts vibrations to electrical signals → auditory nerve → brain.</li>
         </ul>
+        <div class="ans-box">→ <strong>Sound → Pinna → Auditory canal → Eardrum → 3 bones → Cochlea → Auditory nerve → Brain</strong></div>
+        Never insert sticks/pointed objects in the ear; very loud earphone music can injure the eardrum.
       </div>
     </div>
   </div>
+</div>
+
+<div class="qsec">
+  <div class="qsec-head"><h2>All Formulas &amp; Ranges at a Glance</h2><span class="mbadge">Quick Ref</span></div>
+  <div class="qsec-body">
+    <table class="tbl">
+      <tr><th>Formula / Range</th><th>Value</th></tr>
+      <tr><td>Velocity</td><td class="hi">v = νλ = Distance/Time = λ/T</td></tr>
+      <tr><td>Minimum echo distance</td><td class="hi">v × t/2 = 17.2 m (at 22°C, t = 0.1 s)</td></tr>
+      <tr><td>SONAR depth</td><td class="hi">v × t/2</td></tr>
+      <tr><td>Infrasound</td><td class="hi">below 20 Hz</td></tr>
+      <tr><td>Audible range</td><td class="hi">20 Hz to 20,000 Hz</td></tr>
+      <tr><td>Ultrasound</td><td class="hi">above 20,000 Hz</td></tr>
+      <tr><td>Speed in air</td><td class="hi">346 m/s at 25°C · 344 m/s at 22°C</td></tr>
+      <tr><td>Temperature effect</td><td class="hi">+0.6 m/s per °C</td></tr>
+    </table>
+  </div>
+</div>
 
 </div>
 </body>
