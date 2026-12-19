@@ -1,488 +1,325 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Class 11 Chemistry — Mahatma Gandhi Practice Q&A | Visions Classes</title>
-  <link rel="stylesheet" href="style.css"/>
-  <link rel="icon" href="logo.png" type="image/png"/>
-  <style>
-    body{background:#e8f5e9;font-family:'Segoe UI',sans-serif;color:#1a1a2e;line-height:1.8;}
-    .ch-hero{background:linear-gradient(135deg,#004d40,#00695c,#00897b);color:#fff;padding:88px 20px 30px;text-align:center;}
-    .ch-hero .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 16px;font-size:.78rem;font-weight:700;letter-spacing:1px;margin-bottom:10px;}
-    .ch-hero h1{font-size:clamp(1.4rem,4vw,1.9rem);font-weight:900;margin-bottom:5px;}
-    .ch-hero p{font-size:.88rem;opacity:.85;}
-    .qnav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:9px 12px;background:#fff;border-bottom:2px solid #b2dfdb;position:sticky;top:0;z-index:100;}
-    .qnav a{background:#e0f2f1;color:#004d40;border:1px solid #80cbc4;padding:4px 10px;border-radius:16px;font-size:.72rem;font-weight:700;text-decoration:none;white-space:nowrap;}
-    .qnav a:hover{background:#004d40;color:#fff;}
-    .wrap{max-width:840px;margin:0 auto;padding:16px 12px 50px;}
-    .sec-title{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#004d40,#00695c);color:#fff;padding:10px 15px;border-radius:9px;margin:22px 0 11px;font-size:.95rem;font-weight:800;}
-    .sec-title .sn{min-width:28px;height:28px;background:rgba(255,255,255,.22);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:900;}
-    .qcard{background:#fff;border-radius:9px;margin-bottom:11px;overflow:hidden;box-shadow:0 2px 7px rgba(0,0,0,.07);border-left:4px solid #00695c;}
-    .qhead{padding:9px 13px;display:flex;align-items:flex-start;gap:9px;background:#e0f2f1;border-bottom:1px solid #b2dfdb;}
-    .qnum{min-width:38px;height:20px;background:#00695c;color:#fff;font-size:.65rem;font-weight:800;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;padding:0 5px;}
-    .qtext{font-size:.89rem;font-weight:700;color:#1a1a2e;line-height:1.5;flex:1;}
-    .sol-row{display:flex;align-items:flex-start;border-bottom:1px solid #e0f2f1;padding:6px 13px;gap:9px;font-size:.87rem;color:#374151;line-height:1.8;}
-    .sol-row:last-child{border-bottom:none;}
-    .lbl{min-width:80px;font-weight:700;font-size:.73rem;letter-spacing:.3px;flex-shrink:0;padding-top:2px;color:#004d40;}
-    .lbl.note{color:#e65100;}
-    .cnt{flex:1;}
-    .cnt ul{padding-left:15px;margin:2px 0;}
-    .cnt ul li{margin-bottom:3px;}
-    .cnt strong{color:#004d40;}
-    .cnt code{background:#e0f2f1;border-radius:3px;padding:1px 5px;font-size:.84rem;font-family:'Courier New',monospace;color:#004d40;}
-    .ans-row{background:#f0fdf4;border-top:2px solid #43a047;padding:7px 13px;font-weight:700;color:#1b5e20;font-size:.86rem;}
-    footer{text-align:center;padding:20px;color:#888;font-size:.82rem;border-top:1px solid #eee;margin-top:30px;}
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Class 11 Chemistry — Mahatma Gandhi Practice Q&amp;A | Visions Classes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;}
+.hero{background:linear-gradient(135deg,#064e3b,#065f46,#047857);padding:22px 16px 16px;text-align:center;border-bottom:3px solid #f59e0b;}
+.chip{display:inline-block;background:#f59e0b;color:#1a0a00;font-size:.68rem;font-weight:900;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.hero h1{font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.hero p{font-size:.82rem;color:#a7f3d0;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#a7f3d0;padding:7px 14px;border-radius:8px;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:10px;}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px;}
+.qsec{background:#1e293b;border-radius:14px;margin-bottom:16px;overflow:hidden;border:1px solid #334155;}
+.qsec-head{background:linear-gradient(135deg,#065f46,#047857);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.qsec-head h2{font-size:.92rem;font-weight:900;color:#fff;}
+.mbadge{background:#f59e0b;color:#1a0a00;font-size:.7rem;font-weight:900;padding:3px 10px;border-radius:10px;}
+.qsec-body{padding:14px 16px;}
+.qi{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #334155;}
+.qi:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.qi-q{font-size:.86rem;font-weight:700;color:#fde68a;margin-bottom:6px;line-height:1.5;}
+.qi-a{font-size:.85rem;color:#cbd5e1;line-height:1.7;}
+.qi-a strong{color:#6ee7b7;}
+.qi-a ul{padding-left:16px;margin:4px 0;}
+.qi-a li{margin-bottom:3px;}
+.ans-box{background:#0d1b2e;border-left:3px solid #10b981;border-radius:0 8px 8px 0;padding:7px 12px;margin:5px 0;font-size:.84rem;color:#6ee7b7;}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.82rem;}
+.tbl th{background:#065f46;color:#fff;padding:8px 10px;text-align:left;}
+.tbl td{padding:7px 10px;border-bottom:1px solid #334155;vertical-align:top;}
+.tbl tr:nth-child(even) td{background:#1a2240;}
+.tbl td.hi{color:#6ee7b7;font-weight:700;}
+.tree-wrap{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px;margin:8px 0;}
+</style>
 </head>
 <body>
-<div id="vlScreenLayer" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:9999;">
-  <svg width="210" height="210" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
-    <g transform="rotate(-30,150,150)">
-      <circle cx="150" cy="150" r="140" fill="none" stroke="#00695c" stroke-opacity="0.18" stroke-width="5"/>
-      <text x="150" y="138" text-anchor="middle" font-family="Arial" font-size="30" font-weight="900" fill="#c0392b" fill-opacity="0.18">VISIONS</text>
-      <text x="150" y="174" text-anchor="middle" font-family="Arial" font-size="30" font-weight="900" fill="#1a1a2e" fill-opacity="0.11">CLASSES</text>
-    </g>
-  </svg>
-</div>
-<nav class="navbar">
-  <div class="container nav-inner">
-    <a href="index.html" class="nav-logo"><img src="logo.png" alt="logo" style="height:32px;"/><span class="logo-text"><span>Visions</span> Classes</span></a>
-    <ul class="nav-links"><li><a href="notes-class11.html">Class 11</a></li></ul>
-  </div>
-</nav>
 
-<div class="ch-hero">
-  <div class="badge">Class 11 · Chemistry · Mahatma Gandhi College · Sem 1</div>
-  <h1>⚗️ Mahatma Gandhi — Chemistry Practice Q&amp;A</h1>
-  <p>Laws · Organic · Definitions · Atomic Theory · Reactions · Medicinal Plants</p>
-</div>
-
-<div class="qnav">
-  <a href="#q1">Q1 Laws</a>
-  <a href="#q2">Q2 Distinguish</a>
-  <a href="#q3">Q3 Structural</a>
-  <a href="#q4">Q4 Definitions</a>
-  <a href="#q5">Q5 Explain</a>
-  <a href="#q6">Q6 Hydrocarbons</a>
-  <a href="#q7">Q7 Reactions</a>
-  <a href="#q8">Q8 Medicinal</a>
-  <a href="#q9">Electronic Config</a>
+<div class="hero">
+  <a href="notes-class11.html" class="back-btn">← Class 11 Notes</a>
+  <div class="chip">Class 11 · Chemistry · Mahatma Gandhi College</div>
+  <h1>⚗️ Chemistry Practice Q&amp;A</h1>
+  <p>Laws · Organic · Definitions · Atomic Theory · Reactions · Medicinal Chemistry</p>
 </div>
 
 <div class="wrap">
 
-<!-- ══ Q1: LAWS ══ -->
-<div class="sec-title" id="q1"><div class="sn">1</div> State and Explain the Laws</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q1a</div><div class="qtext">Law of Definite Proportion</div></div>
-  <div class="sol-row"><div class="lbl">Statement</div><div class="cnt">A pure chemical compound always contains the same elements combined in the same fixed ratio by mass, regardless of source or method of preparation.</div></div>
-  <div class="sol-row"><div class="lbl">Example</div><div class="cnt">Water (H₂O) always contains H:O = 1:8 by mass, whether made in lab or found in nature.</div></div>
-  <div class="sol-row"><div class="lbl">Proposed by</div><div class="cnt">Joseph Louis Proust (1799)</div></div>
-  <div class="ans-row">∴ Compound = Fixed ratio of elements by mass, always.</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q1 — State and Explain the Laws</h2><span class="mbadge">Answers</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q1a. Law of Definite Proportion</div>
+      <div class="qi-a">A pure chemical compound always contains the same elements in the same fixed ratio by mass, regardless of source or preparation (Proust, 1799).
+        <div class="ans-box">→ <strong>Water: H:O = 1:8 by mass always</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1b. Law of Conservation of Mass</div>
+      <div class="qi-a">Matter can neither be created nor destroyed. Total mass of reactants = total mass of products (Lavoisier, 1789).
+        <div class="ans-box">→ <strong>C + O₂ → CO₂ &nbsp;|&nbsp; 12g + 32g = 44g ✓</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1c. Avogadro's Law</div>
+      <div class="qi-a">Equal volumes of all gases at the same temperature and pressure contain the same number of molecules. 1 mole of any substance contains 6.022×10²³ particles.
+        <div class="ans-box">→ <strong>V ∝ n (at constant T, P) &nbsp;|&nbsp; 1 mole H₂ and 1 mole O₂ at STP both = 22.4 L</strong></div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q1b</div><div class="qtext">Law of Conservation of Mass</div></div>
-  <div class="sol-row"><div class="lbl">Statement</div><div class="cnt">Matter (mass) can neither be created nor destroyed in a chemical reaction. The total mass of reactants equals the total mass of products.</div></div>
-  <div class="sol-row"><div class="lbl">Example</div><div class="cnt"><code>C + O₂ → CO₂</code> &nbsp; 12g C + 32g O₂ = 44g CO₂</div></div>
-  <div class="sol-row"><div class="lbl">Proposed by</div><div class="cnt">Antoine Lavoisier (1789)</div></div>
-  <div class="ans-row">∴ Mass of reactants = Mass of products (always).</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q2 — Distinguish Between</h2><span class="mbadge">Answers</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q2a. Aromatic vs Aliphatic Compounds</div>
+      <div class="qi-a">
+        <table class="tbl">
+          <tr><th>Aromatic</th><th>Aliphatic</th></tr>
+          <tr><td>Contain benzene ring (cyclic, planar)</td><td>Open-chain structures (straight/branched)</td></tr>
+          <tr><td>Undergo substitution reactions (EAS)</td><td>Undergo addition (if unsaturated)</td></tr>
+          <tr><td class="hi">Benzene, Toluene, Naphthalene</td><td class="hi">Methane, Ethane, Propene</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2b. Homolysis vs Heterolysis</div>
+      <div class="qi-a">
+        <table class="tbl">
+          <tr><th>Homolysis</th><th>Heterolysis</th></tr>
+          <tr><td>Equal bond breaking → free radicals (neutral)</td><td>Unequal → ions (carbocation + anion)</td></tr>
+          <tr><td>A:B → A• + B•</td><td>A:B → A⁺ + B⁻</td></tr>
+          <tr><td class="hi">UV light, non-polar conditions</td><td class="hi">Polar solvents</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2c. Electrophiles vs Nucleophiles</div>
+      <div class="qi-a">
+        <table class="tbl">
+          <tr><th>Electrophile</th><th>Nucleophile</th></tr>
+          <tr><td>Electron-deficient; accepts e⁻ pair</td><td>Electron-rich; donates e⁻ pair</td></tr>
+          <tr><td class="hi">H⁺, Cl⁺, NO₂⁺, BF₃, AlCl₃, R⁺</td><td class="hi">OH⁻, CN⁻, NH₃, H₂O, R⁻</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2d. Carbocation vs Carbanion</div>
+      <div class="qi-a">
+        <table class="tbl">
+          <tr><th>Carbocation</th><th>Carbanion</th></tr>
+          <tr><td>C⁺; 6 electrons; electron-deficient</td><td>C⁻; 8 electrons; electron-rich (lone pair)</td></tr>
+          <tr><td>sp² hybridised, planar; acts as electrophile</td><td>sp³ hybridised, pyramidal; acts as nucleophile</td></tr>
+          <tr><td class="hi">Stability: 3° &gt; 2° &gt; 1° &gt; CH₃⁺</td><td class="hi">CH₃⁻ (methyl carbanion)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q1c</div><div class="qtext">Avogadro's Law</div></div>
-  <div class="sol-row"><div class="lbl">Statement</div><div class="cnt">Equal volumes of all gases at the same temperature and pressure contain the same number of molecules.</div></div>
-  <div class="sol-row"><div class="lbl">Mathematically</div><div class="cnt"><code>V ∝ n</code> (at constant T and P) &nbsp; → &nbsp; V/n = constant</div></div>
-  <div class="sol-row"><div class="lbl">Avogadro's Number</div><div class="cnt">1 mole of any substance contains 6.022 × 10²³ particles.</div></div>
-  <div class="sol-row"><div class="lbl">Example</div><div class="cnt">1 mole H₂ and 1 mole O₂ at STP both occupy 22.4 L.</div></div>
-  <div class="ans-row">∴ Equal volumes of gases (same T, P) = same number of molecules.</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q3 — Structural Formulae of Functional Groups</h2><span class="mbadge">Answers</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Write structural formulae for: Cyanide, Ketone, Carboxylic Acid, Alcohol, Ester</div>
+      <div class="qi-a">
+        <table class="tbl">
+          <tr><th>Group</th><th>Functional group</th><th>Example</th></tr>
+          <tr><td>Cyanide</td><td>–C≡N</td><td class="hi">CH₃–C≡N (acetonitrile)</td></tr>
+          <tr><td>Ketone</td><td>C=O (between 2 C atoms)</td><td class="hi">CH₃–CO–CH₃ (acetone)</td></tr>
+          <tr><td>Carboxylic acid</td><td>–COOH</td><td class="hi">CH₃–COOH (acetic acid)</td></tr>
+          <tr><td>Alcohol</td><td>–OH</td><td class="hi">CH₃–OH (methanol)</td></tr>
+          <tr><td>Ester</td><td>–COO–</td><td class="hi">CH₃–COO–C₂H₅ (ethyl acetate)</td></tr>
+        </table>
+        <div class="ans-box">→ <strong>Functional groups determine chemical properties of organic compounds</strong></div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<!-- ══ Q2: DISTINGUISH ══ -->
-<div class="sec-title" id="q2"><div class="sn">2</div> Distinguish Between</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q2a</div><div class="qtext">Aromatic vs Aliphatic Compounds</div></div>
-  <div class="sol-row"><div class="lbl">Aromatic</div><div class="cnt"><ul><li>Contain benzene ring (cyclic, planar)</li><li>Have alternating double bonds (delocalized π electrons)</li><li>Undergo substitution reactions</li><li>Example: Benzene, Toluene, Naphthalene</li></ul></div></div>
-  <div class="sol-row"><div class="lbl">Aliphatic</div><div class="cnt"><ul><li>Open-chain (straight or branched) structures</li><li>No benzene ring</li><li>Undergo addition reactions (if unsaturated)</li><li>Example: Methane, Ethane, Propene</li></ul></div></div>
-  <div class="ans-row">∴ Key difference: Benzene ring (aromatic) vs open chain (aliphatic).</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q4 — Define the Terms</h2><span class="mbadge">Answers</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q4.1 Molarity</div>
+      <div class="qi-a"><div class="ans-box">→ <strong>M = moles of solute / volume of solution (L) &nbsp;|&nbsp; Unit: mol/L</strong></div></div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q4.2 Normality</div>
+      <div class="qi-a"><div class="ans-box">→ <strong>N = gram equivalents / V(L) = M × n-factor &nbsp;|&nbsp; Unit: eq/L</strong></div></div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q4.3 Mole Fraction</div>
+      <div class="qi-a">Ratio of moles of one component to total moles. Dimensionless; sum of all = 1.
+        <div class="ans-box">→ <strong>χA = nA / (nA + nB) &nbsp;|&nbsp; Always between 0 and 1</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q4.4 Crystallization</div>
+      <div class="qi-a">Purification: impure solid dissolved in hot solvent → cool slowly → pure crystals separate.
+        <div class="ans-box">→ <strong>Dissolve in hot solvent → cool → pure crystals form &nbsp;|&nbsp; Example: CuSO₄ purification</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q4.5 One AMU (Atomic Mass Unit)</div>
+      <div class="qi-a"><div class="ans-box">→ <strong>1 amu = 1/12 × mass of one ¹²C atom = 1.66054 × 10⁻²⁴ g</strong></div></div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q4.6 Molality</div>
+      <div class="qi-a">Moles of solute per kg of solvent (not solution). Temperature-independent.
+        <div class="ans-box">→ <strong>m = n / mass of solvent (kg) &nbsp;|&nbsp; Unit: mol/kg</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q4.7 Wavelength (λ)</div>
+      <div class="qi-a">Distance between two consecutive crests (or troughs) of a wave.
+        <div class="ans-box">→ <strong>λ = c/ν &nbsp;|&nbsp; Shorter λ = higher ν = higher energy</strong></div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q2b</div><div class="qtext">Homolysis vs Heterolysis</div></div>
-  <div class="sol-row"><div class="lbl">Homolysis</div><div class="cnt"><ul><li>Bond breaks <strong>equally</strong> — each atom gets one electron</li><li>Forms free radicals (neutral, with unpaired electron)</li><li>Occurs in non-polar conditions, UV light</li><li>A:B → A• + B•</li></ul></div></div>
-  <div class="sol-row"><div class="lbl">Heterolysis</div><div class="cnt"><ul><li>Bond breaks <strong>unequally</strong> — one atom gets both electrons</li><li>Forms ions (carbocation or carbanion)</li><li>Occurs in polar solvents</li><li>A:B → A⁺ + B⁻</li></ul></div></div>
-  <div class="ans-row">∴ Homolysis → free radicals; Heterolysis → ions.</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q5 — Explain the Following</h2><span class="mbadge">Answers</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q5.1 Quantum Numbers</div>
+      <div class="qi-a">
+        <table class="tbl">
+          <tr><th>QN</th><th>Symbol</th><th>Significance</th></tr>
+          <tr><td>Principal</td><td>n</td><td>Shell, energy level, size; max electrons = 2n²</td></tr>
+          <tr><td>Azimuthal</td><td>l</td><td>Subshell shape; l=0(s),1(p),2(d),3(f)</td></tr>
+          <tr><td>Magnetic</td><td>m</td><td>Orientation; m = −l to +l</td></tr>
+          <tr><td>Spin</td><td>s</td><td>Spin direction; +½(↑) or −½(↓)</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5.2 Hund's Rule of Maximum Multiplicity</div>
+      <div class="qi-a">Electrons fill degenerate orbitals one by one before pairing; all unpaired electrons have parallel spins.
+        <div class="ans-box">→ <strong>N (Z=7): 2p³ → ↑_ ↑_ ↑_ &nbsp;|&nbsp; O (Z=8): 2p⁴ → ↑↓ ↑_ ↑_</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5.3 Geometrical Isomerism in Alkenes</div>
+      <div class="qi-a">Same molecular formula but different spatial arrangement around C=C (restricted rotation). Requires two different substituents on each C of C=C.
+        <div class="ans-box">→ <strong>cis-2-butene: both CH₃ same side &nbsp;|&nbsp; trans-2-butene: CH₃ on opposite sides</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5.4 Ionic Bond</div>
+      <div class="qi-a">Electrostatic attraction between oppositely charged ions formed by complete electron transfer from metal to non-metal. Example: Na(2,8,1) → Na⁺; Cl(2,8,7) + e⁻ → Cl⁻ → NaCl.
+        <div class="ans-box">→ <strong>High mp, soluble in water, conducts electricity in molten/solution state</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5.5 Postulates of Bohr's Atomic Theory</div>
+      <div class="qi-a">
+        <ul>
+          <li>Electrons revolve in fixed circular orbits without emitting energy</li>
+          <li>Angular momentum quantised: mvr = nh/2π</li>
+          <li>Energy absorbed/emitted on electron jump: ΔE = hν</li>
+        </ul>
+        <div class="ans-box">→ <strong>Limitations: fails for multi-electron atoms; ignores wave nature; no Zeeman/Stark</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5.6 Analgesics</div>
+      <div class="qi-a">Medicines that relieve pain without causing loss of consciousness. <strong>Non-narcotic:</strong> Aspirin, Paracetamol, Ibuprofen (mild pain). <strong>Narcotic:</strong> Morphine, Codeine (severe pain, can cause addiction).
+        <div class="ans-box">→ <strong>Analgesics = pain relievers; non-narcotic (mild, OTC) or narcotic (strong, prescription)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5.7 Antiseptics vs Disinfectants</div>
+      <div class="qi-a"><strong>Antiseptics:</strong> applied to living tissue (skin, wounds) — Dettol, Savlon, H₂O₂, iodine tincture.<br>
+        <strong>Disinfectants:</strong> used on non-living surfaces only — phenol 5%, bleach.
+        <div class="ans-box">→ <strong>Phenol 1% = antiseptic &nbsp;|&nbsp; Phenol 5% = disinfectant</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5.8 Saponification</div>
+      <div class="qi-a">Hydrolysis of fat/oil with strong alkali (NaOH/KOH) to give soap + glycerol.
+        <div class="ans-box">→ <strong>Fat + NaOH → Soap (RCOONa) + Glycerol</strong></div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q2c</div><div class="qtext">Electrophiles vs Nucleophiles</div></div>
-  <div class="sol-row"><div class="lbl">Electrophile</div><div class="cnt"><ul><li>Electron-deficient species — <strong>loves electrons</strong></li><li>Accepts electron pair</li><li>Attacks electron-rich centres</li><li>Examples: H⁺, Cl⁺, NO₂⁺, BF₃, AlCl₃, carbocations (R⁺)</li></ul></div></div>
-  <div class="sol-row"><div class="lbl">Nucleophile</div><div class="cnt"><ul><li>Electron-rich species — <strong>loves nucleus (positive centre)</strong></li><li>Donates electron pair</li><li>Attacks electron-deficient centres</li><li>Examples: OH⁻, CN⁻, NH₃, H₂O, carbanions (R⁻)</li></ul></div></div>
-  <div class="ans-row">∴ Electrophile = electron seeker; Nucleophile = nucleus seeker.</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q6 — Physical Properties and Uses of Hydrocarbons</h2><span class="mbadge">Answers</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q6.1 Alkanes — Physical Properties and Uses</div>
+      <div class="qi-a"><strong>Properties:</strong> C₁–C₄ gases; C₅–C₁₇ liquids; C₁₈+ solids; non-polar, insoluble in water; bp increases with M; density &lt; 1 g/cm³.<br>
+        <strong>Uses:</strong> methane = fuel + H₂ manufacture; LPG (propane/butane) = cooking; petrol/diesel/kerosene = transport; paraffin wax = candles/lubricants.
+        <div class="ans-box">→ <strong>Alkanes: low reactivity (paraffins); useful as fuels and industrial feedstocks</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q6.2 Alkenes — Properties and Uses</div>
+      <div class="qi-a"><strong>Properties:</strong> ethene/propene = gases; slightly soluble in water; undergo addition reactions (C=C); decolourise Br₂ water (test for C=C).<br>
+        <strong>Uses:</strong> ethene → polyethylene; propene → polypropylene; ethanol synthesis (hydration); synthetic rubber (styrene/butadiene).
+        <div class="ans-box">→ <strong>Alkenes: more reactive than alkanes; addition reactions across C=C</strong></div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q2d</div><div class="qtext">Carbocation vs Carbanion</div></div>
-  <div class="sol-row"><div class="lbl">Carbocation</div><div class="cnt"><ul><li>Carbon bears a <strong>positive charge</strong> (C⁺)</li><li>Carbon has only 6 electrons (electron-deficient)</li><li>sp² hybridized, planar structure</li><li>Acts as electrophile</li><li>Example: CH₃⁺ (methyl carbocation)</li></ul></div></div>
-  <div class="sol-row"><div class="lbl">Carbanion</div><div class="cnt"><ul><li>Carbon bears a <strong>negative charge</strong> (C⁻)</li><li>Carbon has 8 electrons (electron-rich, lone pair)</li><li>sp³ hybridized, pyramidal</li><li>Acts as nucleophile</li><li>Example: CH₃⁻ (methyl carbanion)</li></ul></div></div>
-  <div class="ans-row">∴ Carbocation = C⁺ (electrophile); Carbanion = C⁻ (nucleophile).</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q7 — Reactions of Hydrocarbons</h2><span class="mbadge">Answers</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q7.1 Combustion of alkanes (complete and incomplete)</div>
+      <div class="qi-a"><strong>Complete:</strong> CH₄ + 2O₂ → CO₂ + 2H₂O + heat (blue flame, excess O₂).<br>
+        <strong>Incomplete:</strong> 2CH₄ + 3O₂ → 2CO + 4H₂O (limited O₂, CO formed — toxic).
+        <div class="ans-box">→ <strong>Complete combustion = CO₂ + H₂O &nbsp;|&nbsp; Incomplete = CO + H₂O</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q7.2 Addition reactions of alkenes</div>
+      <div class="qi-a">
+        <ul>
+          <li><strong>Hydrogenation:</strong> CH₂=CH₂ + H₂ →(Ni)→ CH₃–CH₃</li>
+          <li><strong>Halogenation:</strong> CH₂=CH₂ + Br₂ → CH₂Br–CH₂Br (decolourises Br₂)</li>
+          <li><strong>Hydration:</strong> CH₂=CH₂ + H₂O →(H₂SO₄)→ CH₃CH₂OH (ethanol)</li>
+          <li><strong>Ozonolysis:</strong> R–CH=CH–R' + O₃ →(Zn/H₂O)→ RCHO + R'CHO</li>
+        </ul>
+        <div class="ans-box">→ <strong>Alkenes undergo addition reactions across C=C double bond</strong></div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<!-- ══ Q3: STRUCTURAL FORMULA ══ -->
-<div class="sec-title" id="q3"><div class="sn">3</div> Structural Formulae of Functional Groups</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q3</div><div class="qtext">Write structural formula for: Cyanide, Ketone, Carboxylic Acid, Alcohol, Ester</div></div>
-  <div class="sol-row"><div class="lbl">a) Cyanide</div><div class="cnt">Functional group: <code>−C≡N</code> &nbsp; Example: CH₃−C≡N (Methyl cyanide / Acetonitrile)</div></div>
-  <div class="sol-row"><div class="lbl">b) Ketone</div><div class="cnt">Functional group: <code>C=O</code> (between two carbon atoms) &nbsp; Example: CH₃−C(=O)−CH₃ (Acetone/Propanone)</div></div>
-  <div class="sol-row"><div class="lbl">c) Carboxylic Acid</div><div class="cnt">Functional group: <code>−COOH</code> &nbsp; Example: CH₃−COOH (Acetic acid / Ethanoic acid)</div></div>
-  <div class="sol-row"><div class="lbl">d) Alcohol</div><div class="cnt">Functional group: <code>−OH</code> &nbsp; Example: CH₃−OH (Methanol) ; C₂H₅−OH (Ethanol)</div></div>
-  <div class="sol-row"><div class="lbl">e) Ester</div><div class="cnt">Functional group: <code>−COO−</code> &nbsp; Example: CH₃−COO−C₂H₅ (Ethyl acetate)</div></div>
-  <div class="ans-row">∴ Functional groups determine chemical properties of organic compounds.</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q8 &amp; Q9 — Medicinal Plants &amp; Electronic Configuration</h2><span class="mbadge">Answers</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q8. Uses of medicinal plants — Neem, Tulsi, Turmeric.</div>
+      <div class="qi-a">
+        <table class="tbl">
+          <tr><th>Plant</th><th>Active compound</th><th>Uses</th></tr>
+          <tr><td class="hi">Neem</td><td>Azadirachtin</td><td>Antibacterial, antifungal, insecticide</td></tr>
+          <tr><td class="hi">Tulsi</td><td>Eugenol</td><td>Cough, cold, fever; antimicrobial</td></tr>
+          <tr><td class="hi">Turmeric</td><td>Curcumin</td><td>Anti-inflammatory, wound healing, antioxidant</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q9. Write electronic configurations of K (Z=19), Ca (Z=20), Cr (Z=24), Cu (Z=29).</div>
+      <div class="qi-a">
+        <table class="tbl">
+          <tr><th>Element</th><th>Configuration</th><th>Note</th></tr>
+          <tr><td>K (Z=19)</td><td class="hi">[Ar] 4s¹</td><td>Group 1</td></tr>
+          <tr><td>Ca (Z=20)</td><td class="hi">[Ar] 4s²</td><td>Group 2</td></tr>
+          <tr><td>Cr (Z=24)</td><td class="hi">[Ar] 3d⁵ 4s¹</td><td>Exception: half-filled 3d extra stable</td></tr>
+          <tr><td>Cu (Z=29)</td><td class="hi">[Ar] 3d¹⁰ 4s¹</td><td>Exception: fully-filled 3d extra stable</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
 </div>
 
-<!-- ══ Q4: DEFINITIONS ══ -->
-<div class="sec-title" id="q4"><div class="sn">4</div> Define the Terms</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q4.1</div><div class="qtext">Molarity</div></div>
-  <div class="sol-row"><div class="lbl">Definition</div><div class="cnt">Number of moles of solute dissolved per litre (dm³) of solution. <code>M = moles of solute / volume of solution (L)</code> Unit: mol/L or M</div></div>
-  <div class="ans-row">∴ M = n/V(L) &nbsp; e.g. 1M NaCl = 1 mole NaCl in 1 litre solution.</div>
 </div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q4.2</div><div class="qtext">Normality</div></div>
-  <div class="sol-row"><div class="lbl">Definition</div><div class="cnt">Number of gram equivalents of solute dissolved per litre of solution. <code>N = gram equivalents / volume (L)</code> Unit: N (equivalents/L)</div></div>
-  <div class="ans-row">∴ N = Molarity × n-factor (valence factor).</div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q4.3</div><div class="qtext">Mole Fraction</div></div>
-  <div class="sol-row"><div class="lbl">Definition</div><div class="cnt">Ratio of moles of one component to the total moles of all components in the mixture. <code>χA = nA / (nA + nB)</code> Dimensionless. Sum of all mole fractions = 1.</div></div>
-  <div class="ans-row">∴ Mole fraction = moles of component / total moles. Always between 0 and 1.</div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q4.4</div><div class="qtext">Crystallization</div></div>
-  <div class="sol-row"><div class="lbl">Definition</div><div class="cnt">A purification technique where an impure solid is dissolved in a hot solvent and then allowed to cool slowly so that pure crystals separate out. Used to purify substances like sugar, salt, alum.</div></div>
-  <div class="ans-row">∴ Crystallization = dissolve in hot solvent → cool → pure crystals form.</div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q4.5</div><div class="qtext">One AMU (Atomic Mass Unit)</div></div>
-  <div class="sol-row"><div class="lbl">Definition</div><div class="cnt">One amu is defined as exactly 1/12th of the mass of one atom of Carbon-12 isotope. <code>1 amu = 1.66054 × 10⁻²⁴ g = 1.66054 × 10⁻²⁷ kg</code></div></div>
-  <div class="ans-row">∴ 1 amu = 1/12 × mass of one ¹²C atom.</div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q4.6</div><div class="qtext">Molality</div></div>
-  <div class="sol-row"><div class="lbl">Definition</div><div class="cnt">Number of moles of solute dissolved per kilogram of solvent (not solution). <code>m = moles of solute / mass of solvent (kg)</code> Unit: mol/kg. Independent of temperature.</div></div>
-  <div class="ans-row">∴ m = n / mass of solvent (kg). Does NOT change with temperature.</div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q4.7</div><div class="qtext">Formula Mass</div></div>
-  <div class="sol-row"><div class="lbl">Definition</div><div class="cnt">Sum of atomic masses of all atoms present in the empirical or molecular formula of a compound. Used for ionic compounds. Example: NaCl → 23+35.5 = 58.5 g/mol</div></div>
-  <div class="ans-row">∴ Formula mass = sum of atomic masses of all atoms in formula.</div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q4.8</div><div class="qtext">Wavelength (λ)</div></div>
-  <div class="sol-row"><div class="lbl">Definition</div><div class="cnt">The distance between two consecutive crests (or troughs) of a wave. Symbol: λ (lambda). Unit: metres (m), nm, or Å. Related to frequency: <code>c = νλ</code> where c = speed of light.</div></div>
-  <div class="ans-row">∴ λ = c/ν &nbsp; Shorter wavelength = higher frequency = higher energy.</div>
-</div>
-
-<!-- ══ Q5: EXPLAIN ══ -->
-<div class="sec-title" id="q5"><div class="sn">5</div> Explain the Following</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q5.1</div><div class="qtext">Quantum Numbers</div></div>
-  <div class="sol-row"><div class="lbl">n (Principal)</div><div class="cnt">Shell number. Indicates energy level and size. n = 1,2,3... Maximum electrons = 2n².</div></div>
-  <div class="sol-row"><div class="lbl">l (Azimuthal)</div><div class="cnt">Subshell shape. l = 0 to (n-1). l=0(s), l=1(p), l=2(d), l=3(f).</div></div>
-  <div class="sol-row"><div class="lbl">m (Magnetic)</div><div class="cnt">Orientation of orbital in space. m = −l to +l. Indicates number of orbitals in subshell.</div></div>
-  <div class="sol-row"><div class="lbl">s (Spin)</div><div class="cnt">Electron spin direction. s = +½ (↑) or −½ (↓). Max 2 electrons per orbital.</div></div>
-  <div class="ans-row">∴ 4 quantum numbers (n, l, m, s) uniquely describe each electron in an atom.</div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q5.2</div><div class="qtext">Hund's Rule of Maximum Multiplicity</div></div>
-  <div class="sol-row"><div class="lbl">Rule</div><div class="cnt">Electrons fill orbitals of the same energy level (degenerate orbitals) <strong>one by one</strong> before pairing. All unpaired electrons have parallel spins.</div></div>
-  <div class="sol-row"><div class="lbl">Example</div><div class="cnt">Carbon (Z=6): 1s² 2s² 2p² → two 2p electrons occupy different p orbitals with parallel spins: 2p: ↑_ ↑_ __</div></div>
-  <div class="sol-row"><div class="lbl">Nitrogen</div><div class="cnt">N (Z=7): 2p³ → each p orbital has one electron: ↑_ ↑_ ↑_</div></div>
-  <div class="ans-row">∴ Fill each orbital singly first (maximum spin) before doubling up.</div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q5.3</div><div class="qtext">Crystallization (with example)</div></div>
-  <div class="sol-row"><div class="lbl">Process</div><div class="cnt">Impure solid dissolved in minimum hot solvent → hot solution filtered → filtrate cooled slowly → pure crystals form → filtered and dried.</div></div>
-  <div class="sol-row"><div class="lbl">Example</div><div class="cnt">Purification of copper sulphate: Dissolve in hot water → filter → cool → blue CuSO₄·5H₂O crystals form.</div></div>
-  <div class="sol-row"><div class="lbl">Principle</div><div class="cnt">Solubility of most solids increases with temperature. On cooling, pure substance crystallizes first.</div></div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q5.4</div><div class="qtext">Simple Distillation (with example)</div></div>
-  <div class="sol-row"><div class="lbl">Definition</div><div class="cnt">Separation of a liquid from non-volatile dissolved solids or separation of two liquids with a large difference in boiling points (&gt;25°C).</div></div>
-  <div class="sol-row"><div class="lbl">Process</div><div class="cnt">Liquid heated → vapours condense in condenser → distillate collected. Residue stays in flask.</div></div>
-  <div class="sol-row"><div class="lbl">Example</div><div class="cnt">Separating water from common salt (NaCl); Distilling acetone from water.</div></div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q5.5</div><div class="qtext">Adsorption Chromatography</div></div>
-  <div class="sol-row"><div class="lbl">Principle</div><div class="cnt">Different components of a mixture have different affinities for the stationary phase (adsorbent). More strongly adsorbed components move slower.</div></div>
-  <div class="sol-row"><div class="lbl">Types</div><div class="cnt">Column chromatography (silica gel column) and TLC (Thin Layer Chromatography on alumina plate).</div></div>
-  <div class="sol-row"><div class="lbl">Uses</div><div class="cnt">Separating plant pigments, purifying organic compounds, testing purity.</div></div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q5.6</div><div class="qtext">Geometrical Isomerism in Alkenes</div></div>
-  <div class="sol-row"><div class="lbl">Definition</div><div class="cnt">Isomers having same molecular formula but different spatial arrangement of atoms/groups around C=C double bond (restricted rotation around C=C).</div></div>
-  <div class="sol-row"><div class="lbl">Types</div><div class="cnt"><strong>cis-isomer:</strong> same groups on same side of double bond. &nbsp; <strong>trans-isomer:</strong> same groups on opposite sides.</div></div>
-  <div class="sol-row"><div class="lbl">Example</div><div class="cnt">2-Butene (CH₃CH=CHCH₃): cis-2-butene (both CH₃ on same side) and trans-2-butene (CH₃ on opposite sides).</div></div>
-  <div class="sol-row"><div class="lbl">Condition</div><div class="cnt">Each carbon of C=C must have two different substituents.</div></div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q5.7</div><div class="qtext">Ionic Bond</div></div>
-  <div class="sol-row"><div class="lbl">Definition</div><div class="cnt">Electrostatic force of attraction between oppositely charged ions (cation and anion) formed by complete transfer of electrons from metal to non-metal.</div></div>
-  <div class="sol-row"><div class="lbl">Formation</div><div class="cnt">Metal loses electrons → cation. Non-metal gains electrons → anion. Strong electrostatic attraction between them.</div></div>
-  <div class="sol-row"><div class="lbl">Example</div><div class="cnt">NaCl: Na → Na⁺ + e⁻ ; &nbsp; Cl + e⁻ → Cl⁻ ; &nbsp; Na⁺ + Cl⁻ → NaCl</div></div>
-  <div class="sol-row"><div class="lbl">Properties</div><div class="cnt">High melting point | Soluble in water | Conducts electricity in molten/solution state | Crystalline solids.</div></div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q5.8</div><div class="qtext">Covalent Bond</div></div>
-  <div class="sol-row"><div class="lbl">Definition</div><div class="cnt">A chemical bond formed by the <strong>sharing</strong> of electron pairs between two atoms (usually non-metals).</div></div>
-  <div class="sol-row"><div class="lbl">Types</div><div class="cnt">Single bond (1 shared pair), Double bond (2 shared pairs), Triple bond (3 shared pairs).</div></div>
-  <div class="sol-row"><div class="lbl">Example</div><div class="cnt">H₂ (H−H), O₂ (O=O), N₂ (N≡N), H₂O, CO₂</div></div>
-  <div class="sol-row"><div class="lbl">Properties</div><div class="cnt">Low melting point | Generally insoluble in water | Poor conductors | Exist as molecules.</div></div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q5.9</div><div class="qtext">Dalton's Atomic Theory</div></div>
-  <div class="sol-row"><div class="lbl">Postulates</div><div class="cnt"><ul>
-    <li>All matter is made of indivisible particles called atoms.</li>
-    <li>Atoms of the same element are identical in mass and properties.</li>
-    <li>Atoms cannot be created or destroyed in chemical reactions.</li>
-    <li>Atoms combine in simple whole number ratios to form compounds.</li>
-    <li>Chemical reactions are rearrangements of atoms.</li>
-  </ul></div></div>
-  <div class="sol-row"><div class="lbl note">Limitations</div><div class="cnt">Atom is divisible (electrons, protons, neutrons). Isotopes exist. Atomic mass is not always whole number.</div></div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q5.10</div><div class="qtext">Postulates of Bohr's Atomic Theory</div></div>
-  <div class="sol-row"><div class="lbl">Postulates</div><div class="cnt"><ul>
-    <li>Electrons revolve in fixed circular orbits (shells) around nucleus without losing energy.</li>
-    <li>Each orbit has fixed energy — called energy levels or stationary states.</li>
-    <li>Energy is absorbed when electron jumps to higher orbit; emitted when it falls to lower orbit.</li>
-    <li>Angular momentum of electron is quantized: <code>mvr = nh/2π</code></li>
-    <li>Only certain orbits are allowed where angular momentum = integer multiple of h/2π.</li>
-  </ul></div></div>
-  <div class="sol-row"><div class="lbl note">Limitations</div><div class="cnt">Cannot explain spectra of multi-electron atoms | Does not explain Zeeman/Stark effect | Ignores wave nature of electron.</div></div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q5.11</div><div class="qtext">Analgesics</div></div>
-  <div class="sol-row"><div class="lbl">Definition</div><div class="cnt">Medicines that relieve pain without causing loss of consciousness. Also called pain killers.</div></div>
-  <div class="sol-row"><div class="lbl">Types</div><div class="cnt"><ul>
-    <li><strong>Non-narcotic (mild):</strong> Aspirin, Paracetamol, Ibuprofen — for headache, fever, mild pain</li>
-    <li><strong>Narcotic (strong/opioid):</strong> Morphine, Codeine — for severe pain (post-surgery). Can cause addiction.</li>
-  </ul></div></div>
-  <div class="ans-row">∴ Analgesics = pain relievers. Non-narcotic (mild) or Narcotic (strong, addictive).</div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q5.12</div><div class="qtext">Saponification</div></div>
-  <div class="sol-row"><div class="lbl">Definition</div><div class="cnt">Hydrolysis of an ester (fat/oil) with a strong alkali (NaOH or KOH) to give soap (sodium/potassium salt of fatty acid) and glycerol.</div></div>
-  <div class="sol-row"><div class="lbl">Reaction</div><div class="cnt"><code>Fat/Oil + NaOH → Soap (RCOONa) + Glycerol</code></div></div>
-  <div class="sol-row"><div class="lbl">Example</div><div class="cnt">Sodium stearate (C₁₇H₃₅COONa) is a soap made from stearic acid and NaOH.</div></div>
-  <div class="ans-row">∴ Saponification = Fat + NaOH → Soap + Glycerol</div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q5.13</div><div class="qtext">Types of Cleansing Agents</div></div>
-  <div class="sol-row"><div class="lbl">1. Soaps</div><div class="cnt">Sodium/Potassium salts of higher fatty acids. Made by saponification. Ineffective in hard water (forms scum). Biodegradable.</div></div>
-  <div class="sol-row"><div class="lbl">2. Synthetic Detergents</div><div class="cnt">Sulphonates of long chain hydrocarbons. Three types: Anionic (SLS), Cationic (fabric softeners), Non-ionic (dishwash). Effective in hard water.</div></div>
-  <div class="sol-row"><div class="lbl">Action</div><div class="cnt">Both have hydrophilic (water-loving) head and hydrophobic (oil-loving) tail. They form micelles that trap grease and remove dirt.</div></div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q5.14</div><div class="qtext">Limitations of Bohr's Atomic Model</div></div>
-  <div class="sol-row"><div class="lbl">Limitations</div><div class="cnt"><ul>
-    <li>Explains spectrum of hydrogen only — fails for multi-electron atoms.</li>
-    <li>Cannot explain Zeeman effect (splitting of spectral lines in magnetic field).</li>
-    <li>Cannot explain Stark effect (splitting in electric field).</li>
-    <li>Does not consider wave nature of electron (de Broglie).</li>
-    <li>Ignores Heisenberg's Uncertainty Principle.</li>
-    <li>Cannot explain fine structure of spectral lines.</li>
-  </ul></div></div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q5.15</div><div class="qtext">Browning of Cut Fruits</div></div>
-  <div class="sol-row"><div class="lbl">Cause</div><div class="cnt">Enzymatic oxidation. When fruit is cut, enzyme <strong>polyphenol oxidase (PPO)</strong> is exposed to oxygen in air. It oxidizes phenolic compounds (colourless) to brown-coloured quinones.</div></div>
-  <div class="sol-row"><div class="lbl">Prevention</div><div class="cnt">Lemon juice (ascorbic acid acts as antioxidant) | Store in cold water | Blanching | Airtight packaging.</div></div>
-  <div class="ans-row">∴ Cut fruit + O₂ → enzyme (PPO) oxidizes phenols → brown quinones.</div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q5.16</div><div class="qtext">Antiseptics</div></div>
-  <div class="sol-row"><div class="lbl">Definition</div><div class="cnt">Chemical agents applied to living tissues (skin, wounds) to kill or inhibit the growth of microorganisms and prevent infection.</div></div>
-  <div class="sol-row"><div class="lbl">Examples</div><div class="cnt">Dettol (chloroxylenol + terpineol) | Savlon | Hydrogen peroxide (H₂O₂) | Iodine tincture (2% I₂ in alcohol) | Boric acid (eye wash)</div></div>
-  <div class="sol-row"><div class="lbl">vs Disinfectants</div><div class="cnt">Antiseptics = safe for living tissue. Disinfectants = used on non-living surfaces only (floors, instruments). e.g. Phenol 1% = antiseptic; 5% = disinfectant.</div></div>
-</div>
-
-<!-- ══ Q6: HYDROCARBONS ══ -->
-<div class="sec-title" id="q6"><div class="sn">6</div> Physical Properties and Uses of Hydrocarbons</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q6.1</div><div class="qtext">Alkanes — Physical Properties and Uses</div></div>
-  <div class="sol-row"><div class="lbl">Physical Properties</div><div class="cnt"><ul>
-    <li>Colourless, odourless (lower members — petrol smell)</li>
-    <li>C₁–C₄ = gases; C₅–C₁₇ = liquids; C₁₈+ = solids at room temp</li>
-    <li>Insoluble in water; soluble in organic solvents</li>
-    <li>Boiling point increases with molecular weight</li>
-    <li>Density &lt; 1 g/cm³ (lighter than water)</li>
-  </ul></div></div>
-  <div class="sol-row"><div class="lbl">Uses</div><div class="cnt"><ul>
-    <li>Methane: fuel (natural gas), manufacture of H₂ and carbon black</li>
-    <li>Propane/Butane: LPG fuel for cooking</li>
-    <li>Petrol, diesel, kerosene: transport fuels</li>
-    <li>Paraffin wax (long chain alkanes): candles, lubricants</li>
-    <li>Dry cleaning solvent (petroleum ether)</li>
-  </ul></div></div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q6.2</div><div class="qtext">Alkenes — Physical Properties and Uses</div></div>
-  <div class="sol-row"><div class="lbl">Physical Properties</div><div class="cnt"><ul>
-    <li>Ethene, propene = gases; higher alkenes = liquids</li>
-    <li>Slightly soluble in water; soluble in organic solvents</li>
-    <li>BP higher than corresponding alkanes</li>
-    <li>Colourless with slight sweet odour</li>
-    <li>Undergo addition reactions (due to C=C double bond)</li>
-  </ul></div></div>
-  <div class="sol-row"><div class="lbl">Uses</div><div class="cnt"><ul>
-    <li>Ethene: manufacture of polyethylene (plastic bags, containers)</li>
-    <li>Ripening agent for fruits (ethylene gas)</li>
-    <li>Propene → polypropylene (fibres, plastics)</li>
-    <li>Manufacture of alcohols (ethanol from ethene)</li>
-    <li>Synthesis of PVC, polystyrene</li>
-  </ul></div></div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q6.3</div><div class="qtext">Acetylene (Ethyne) — Physical Properties and Uses</div></div>
-  <div class="sol-row"><div class="lbl">Physical Properties</div><div class="cnt"><ul>
-    <li>Colourless gas with garlic-like odour</li>
-    <li>Slightly soluble in water; very soluble in acetone</li>
-    <li>BP = −84°C; lighter than air</li>
-    <li>Highly flammable; burns with luminous sooty flame</li>
-    <li>Triple bond (C≡C) — most reactive hydrocarbon</li>
-  </ul></div></div>
-  <div class="sol-row"><div class="lbl">Uses</div><div class="cnt"><ul>
-    <li>Oxyacetylene flame: welding and cutting metals (temp ~3500°C)</li>
-    <li>Starting material for synthesis of vinyl chloride (PVC)</li>
-    <li>Manufacture of acetic acid, acetaldehyde</li>
-    <li>Artificial ripening of fruits (calcium carbide)</li>
-  </ul></div></div>
-</div>
-
-<!-- ══ Q7: REACTIONS ══ -->
-<div class="sec-title" id="q7"><div class="sn">7</div> Explain with Reactions</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q7.1</div><div class="qtext">Dehalogenation of Vicinal Dihalide to Prepare Alkene</div></div>
-  <div class="sol-row"><div class="lbl">Reagent</div><div class="cnt">Zinc (Zn) dust in ethanol</div></div>
-  <div class="sol-row"><div class="lbl">Reaction</div><div class="cnt"><code>CH₂Br−CH₂Br + Zn → CH₂=CH₂ + ZnBr₂</code><br/>(1,2-dibromoethane + Zn → Ethene + Zinc bromide)</div></div>
-  <div class="sol-row"><div class="lbl">Mechanism</div><div class="cnt">Zn removes one Br from each adjacent carbon (vicinal = neighbouring carbons), forming double bond.</div></div>
-  <div class="ans-row">∴ Vicinal dihalide + Zn → Alkene + ZnX₂</div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q7.2</div><div class="qtext">Reduction of Alkyl Halide to Prepare Methane</div></div>
-  <div class="sol-row"><div class="lbl">Method</div><div class="cnt">Using Zinc (Zn) and HCl or Zn-Cu couple, or catalytic hydrogenation, or reaction with Mg in dry ether (Grignard) then water</div></div>
-  <div class="sol-row"><div class="lbl">Reaction (Zn+HCl)</div><div class="cnt"><code>CH₃Cl + H₂ → CH₄ + HCl</code> (using Ni catalyst, 200°C)</div></div>
-  <div class="sol-row"><div class="lbl">Grignard Method</div><div class="cnt"><code>CH₃Br + Mg (dry ether) → CH₃MgBr → + H₂O → CH₄ + Mg(OH)Br</code></div></div>
-  <div class="ans-row">∴ CH₃X + H₂ (Ni catalyst) → CH₄ + HX</div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q7.3</div><div class="qtext">Dehydration of Alcohols to Prepare Alkene</div></div>
-  <div class="sol-row"><div class="lbl">Reagent</div><div class="cnt">Concentrated H₂SO₄ at 170°C (or Al₂O₃ at 350°C)</div></div>
-  <div class="sol-row"><div class="lbl">Reaction</div><div class="cnt"><code>CH₃CH₂OH → (conc. H₂SO₄, 170°C) → CH₂=CH₂ + H₂O</code><br/>Ethanol → Ethene + Water</div></div>
-  <div class="sol-row"><div class="lbl">Mechanism</div><div class="cnt">H₂SO₄ protonates OH group → forms carbocation → loses H⁺ from adjacent carbon → alkene forms.</div></div>
-  <div class="sol-row"><div class="lbl note">Note</div><div class="cnt">At 140°C with excess alcohol → ether (C₂H₅OC₂H₅) forms instead.</div></div>
-  <div class="ans-row">∴ Alcohol → (conc. H₂SO₄, 170°C) → Alkene + H₂O</div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q7.4</div><div class="qtext">Friedel-Crafts Alkylation Reaction</div></div>
-  <div class="sol-row"><div class="lbl">Definition</div><div class="cnt">Introduction of an alkyl group into benzene ring using alkyl halide in presence of Lewis acid catalyst (AlCl₃).</div></div>
-  <div class="sol-row"><div class="lbl">Reaction</div><div class="cnt"><code>C₆H₆ + CH₃Cl → (AlCl₃) → C₆H₅CH₃ + HCl</code><br/>Benzene + Chloromethane → Toluene + HCl</div></div>
-  <div class="sol-row"><div class="lbl">Mechanism</div><div class="cnt">AlCl₃ activates alkyl halide → forms carbocation (CH₃⁺) → electrophilic attack on benzene ring → substitution occurs.</div></div>
-  <div class="sol-row"><div class="lbl">Type</div><div class="cnt">Electrophilic Aromatic Substitution (EAS)</div></div>
-  <div class="ans-row">∴ Benzene + RX → (AlCl₃) → Alkylbenzene + HX</div>
-</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q7.5</div><div class="qtext">Addition of HBr to Ethene (Markovnikov's Rule)</div></div>
-  <div class="sol-row"><div class="lbl">Reaction</div><div class="cnt"><code>CH₂=CH₂ + HBr → CH₃−CH₂Br</code><br/>Ethene + HBr → Bromoethane (ethyl bromide)</div></div>
-  <div class="sol-row"><div class="lbl">Mechanism</div><div class="cnt">Step 1: H⁺ (electrophile) attacks C=C → carbocation forms. Step 2: Br⁻ (nucleophile) attacks carbocation → product.</div></div>
-  <div class="sol-row"><div class="lbl">For Propene</div><div class="cnt"><code>CH₃−CH=CH₂ + HBr → CH₃−CHBr−CH₃</code> (2-bromopropane, major product per Markovnikov's rule: H adds to C with more H)</div></div>
-  <div class="sol-row"><div class="lbl">Type</div><div class="cnt">Electrophilic Addition reaction (characteristic of alkenes)</div></div>
-  <div class="ans-row">∴ Alkene + HBr → alkyl bromide (addition reaction)</div>
-</div>
-
-<!-- ══ Q8: MEDICINAL PLANTS ══ -->
-<div class="sec-title" id="q8"><div class="sn">8</div> Medicinal Properties of Plants</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">Q8</div><div class="qtext">Name the medicinal property of: Turmeric, Clove, Wintergreen, Cinnamon</div></div>
-  <div class="sol-row"><div class="lbl">1. Turmeric</div><div class="cnt"><strong>Active compound:</strong> Curcumin. <strong>Properties:</strong> Anti-inflammatory, antiseptic, antibacterial, antioxidant. Used to heal wounds, treat skin infections, reduce inflammation.</div></div>
-  <div class="sol-row"><div class="lbl">2. Clove</div><div class="cnt"><strong>Active compound:</strong> Eugenol. <strong>Properties:</strong> Analgesic (pain relief), antiseptic, antimicrobial. Used as dental anaesthetic (toothache), clove oil for sore gums, digestive problems.</div></div>
-  <div class="sol-row"><div class="lbl">3. Wintergreen</div><div class="cnt"><strong>Active compound:</strong> Methyl salicylate (oil of wintergreen). <strong>Properties:</strong> Analgesic, anti-inflammatory, counterirritant. Used in pain relief balms/ointments (Deep Heat, Tiger Balm) for muscle pain.</div></div>
-  <div class="sol-row"><div class="lbl">4. Cinnamon</div><div class="cnt"><strong>Active compound:</strong> Cinnamaldehyde. <strong>Properties:</strong> Antimicrobial, antidiabetic, antioxidant, anti-inflammatory. Used to control blood sugar, digestive aid, antibacterial food preservative.</div></div>
-  <div class="ans-row">∴ Turmeric=curcumin (antiseptic); Clove=eugenol (analgesic); Wintergreen=methyl salicylate (pain relief); Cinnamon=cinnamaldehyde (antimicrobial).</div>
-</div>
-
-<!-- ══ ELECTRONIC CONFIGURATION ══ -->
-<div class="sec-title" id="q9"><div class="sn">⚛️</div> Electronic Configuration Z = 1 to 20</div>
-
-<div class="qcard">
-  <div class="qhead"><div class="qnum">EC</div><div class="qtext">Electronic configuration of elements Z = 1 to 20</div></div>
-  <div class="sol-row"><div class="lbl">Note</div><div class="cnt">Fill orbitals in order: 1s → 2s → 2p → 3s → 3p → 4s (Aufbau principle)</div></div>
-  <div class="sol-row"><div class="lbl">H–Ne (1–10)</div><div class="cnt">
-    H(1): 1s¹ &nbsp;|&nbsp; He(2): 1s² &nbsp;|&nbsp; Li(3): 1s²2s¹ &nbsp;|&nbsp; Be(4): 1s²2s²<br/>
-    B(5): 1s²2s²2p¹ &nbsp;|&nbsp; C(6): 1s²2s²2p² &nbsp;|&nbsp; N(7): 1s²2s²2p³<br/>
-    O(8): 1s²2s²2p⁴ &nbsp;|&nbsp; F(9): 1s²2s²2p⁵ &nbsp;|&nbsp; Ne(10): 1s²2s²2p⁶
-  </div></div>
-  <div class="sol-row"><div class="lbl">Na–Ar (11–18)</div><div class="cnt">
-    Na(11): [Ne]3s¹ &nbsp;|&nbsp; Mg(12): [Ne]3s² &nbsp;|&nbsp; Al(13): [Ne]3s²3p¹<br/>
-    Si(14): [Ne]3s²3p² &nbsp;|&nbsp; P(15): [Ne]3s²3p³ &nbsp;|&nbsp; S(16): [Ne]3s²3p⁴<br/>
-    Cl(17): [Ne]3s²3p⁵ &nbsp;|&nbsp; Ar(18): [Ne]3s²3p⁶
-  </div></div>
-  <div class="sol-row"><div class="lbl">K–Ca (19–20)</div><div class="cnt">
-    K(19): [Ar]4s¹ &nbsp;|&nbsp; Ca(20): [Ar]4s²<br/>
-    (4s fills before 3d — Aufbau rule)
-  </div></div>
-  <div class="ans-row">∴ Follow Aufbau (lowest energy first), Pauli (max 2e/orbital), Hund's (one e per orbital first).</div>
-</div>
-
-</div><!-- end .wrap -->
-
-<footer>
-  <p>⚗️ Visions Classes · Class 11 Chemistry · Semester 1 Practice Questions</p>
-  <p>Maharashtra Board | Short Answers — Laws · Organic · Atomic Theory · Reactions</p>
-  <p style="margin-top:6px;"><a href="notes-class11.html" style="color:#004d40;font-weight:700;">← Back to Class 11 Notes</a></p>
-</footer>
-<script>
-  const ham = document.getElementById('hamburger');
-  const nav = document.getElementById('navLinks');
-  if(ham) ham.addEventListener('click', () => nav && nav.classList.toggle('open'));
-</script>
 </body>
 </html>
