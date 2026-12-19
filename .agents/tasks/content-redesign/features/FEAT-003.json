@@ -1,0 +1,40 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Rewrite Class 10 english papers, hindi grammar, exam-pro pages to the gold-standard short pattern (class9-science2-ch16-exercise.html): in-place reformat keeping filename, questions and facts, dropping old layouts. Groups covered: class10. 7 files. Back targets per plan.md section 1 table.",
+  "status": "completed",
+  "files": [
+    "class10-english-hindi-medium-paper.html",
+    "class10-english-question-paper.html",
+    "class10-hindi-grammar.html",
+    "class10-notes-sep18to23.html",
+    "hindi-grammar-10.html",
+    "visions-exam-pro-class10-qna.html",
+    "visions-exam-pro-class10.html"
+  ],
+  "steps": [
+    "Read /Users/shashikant/Downloads/MyBookingTool/visionslearning/.agents/tasks/content-redesign/context.json and this feature file FIRST; then read plan.md sections 1-2 (pattern skeleton, element rules, back-target table) and the gold-standard file class9-science2-ch16-exercise.html.",
+    "Rewrite each file in the files array below, in place, using the plan.md skeleton: hero+chip+back-btn (notes-class10.html / label 'Class 10 Notes' for class-group files, index.html / 'Visions Home' for other-group files), one .qsec per exercise group / paper section / set / chapter, one .qi per question with .qi-q question text (verbatim) and a 1-4 line .qi-a answer, final result in .ans-box starting with the arrow marker, comparisons/keys/timetables as table.tbl. Drop all old markup (navbars, watermarks, tabs, collapsibles, footers, print buttons).",
+    "Keep titles in the form '<topic> | Visions Classes' matching each page's current subject and class.",
+    "For any file over ~150 KB (notably class12-physics-21sets.html, class11-biology-notes-complete.html, class10-science1-21sets.html) follow the plan.md section 2 chunking rule: extract one source section at a time with sed/python into /tmp scratch output, appending finished .qsec blocks, then assemble and move onto the original path; never read the whole large file into context.",
+    "After each file run: python3 .agents/tasks/content-redesign/check.py <file> (expect OK). Facts must be unchanged: same question set, same final answers/formulas/ratios/units.",
+    "When every file passes run: python3 .agents/tasks/content-redesign/check.py --feat FEAT-003 and require N/N files passed, then confirm git status --porcelain lists only this FEAT's HTML files and git diff --stat HEAD -- class9-science2-ch16-exercise.html is empty.",
+    "Set status to completed in this JSON file and record anything later FEATs need (e.g. recurring pitfalls) in findings.",
+    "Commit: git add <this FEAT's html files> .agents/tasks/content-redesign/features/FEAT-003.json && git commit -m 'redesign: shorten Class 10 english papers, hindi grammar, exam-pro pages to gold pattern (FEAT-003)'. Never push."
+  ],
+  "acceptance_criteria": [
+    "Every file in the files array has been rewritten in place; filenames unchanged.",
+    "python3 .agents/tasks/content-redesign/check.py --feat FEAT-003 exits 0 with N/N files passed.",
+    "Each rewritten page contains the hero/chip/back-btn header, at least one .qsec section, and per-question .qi-q/.qi-a blocks (or a .tbl where the content is a grid/timetable).",
+    "Answers are 1-4 lines, final answers in .ans-box with the arrow marker; no trailing note/summary sections.",
+    "No protected file, style.css, main.js or non-HTML asset is modified or committed.",
+    "Reference file class9-science2-ch16-exercise.html is byte-identical to HEAD."
+  ],
+  "verification": [
+    "python3 .agents/tasks/content-redesign/check.py --feat FEAT-003 prints OK for every listed file and ends with 'N/N files passed' (exit code 0).",
+    "git status --porcelain shows modifications only for this FEAT's HTML files (plus .agents/tasks/content-redesign/features/FEAT-003.json); no protected page, style.css, main.js, PDF, audio/ entry or remove_fake_tags.py is staged.",
+    "git diff --stat HEAD -- class9-science2-ch16-exercise.html is empty (reference file untouched)."
+  ],
+  "blocked_reason": null,
+  "findings": "7/7 files rewritten and passing check.py --feat FEAT-003 (class10-english-question-paper.html was already in gold form from an earlier pass and passed unchanged). Pitfalls for later FEATs: (1) non-gold source pages embed big watermark/print JS blocks and navbars — copy only the content, never the scripts; (2) Hindi/Devanagari pages work fine with the gold inline <style>; keep lang=\"hi\" and use .tbl for grammar tables, .qi/.ans-box for formats and samples; (3) paper-only pages need qi-q/qi-a or a .tbl to satisfy check.py — instructions + marks-grid as one .qsec with a .tbl works; (4) MCQ banks keep the source's marked-correct option in .ans-box (never invent keys); (5) check.py forbids byte growth vs HEAD, so verbose passages must be trimmed while keeping every question/answer fact; (6) worktree carries pre-existing unstaged deletions (five student PDFs and class12-it-imp-qa.html — the latter is in FEAT-015's file list) plus untracked class12-timetable-nov-jan.html (also FEAT-015): FEAT-015 must restore/recreate class12-it-imp-qa.html before its checker run and must not commit the PDF deletions or stray .DS_Store/remove_fake_tags.py; (7) commit only the FEAT's html files plus its features JSON, as done here."
+}

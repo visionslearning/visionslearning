@@ -2,873 +2,577 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Class 10 – Notes & Important Q&A | Sep 18–23</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Class 10 Notes &amp; Important Q&amp;A — Sep 18–23 | Visions Classes</title>
 <style>
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Segoe UI',Arial,sans-serif;font-size:14px;color:#1a1a2e;background:#f0f2f8;padding:20px}
-
-  @media print{
-    body{background:#fff;padding:0;font-size:11.5px}
-    .page{box-shadow:none;margin:0;padding:16mm 15mm;border-radius:0}
-    .no-print{display:none}
-    .page-break{page-break-before:always}
-    h1{font-size:18px} h2{font-size:13px} h3{font-size:12px}
-    .qa-item{page-break-inside:avoid}
-  }
-
-  /* ── page card ── */
-  .page{max-width:900px;margin:0 auto 28px;background:#fff;border-radius:12px;
-        box-shadow:0 4px 20px rgba(0,0,0,.10);padding:36px 44px}
-
-  /* ── cover banner ── */
-  .cover{background:linear-gradient(135deg,#1565c0 0%,#0d47a1 100%);color:#fff;
-         border-radius:10px;padding:26px 32px;margin-bottom:32px;text-align:center}
-  .cover .label{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.8}
-  .cover h1{font-size:26px;font-weight:900;margin:8px 0 6px}
-  .cover .sub{font-size:13px;opacity:.9;line-height:1.6}
-
-  /* ── day header ── */
-  .day-header{display:flex;align-items:center;gap:14px;margin:28px 0 14px;
-              background:#e8eaf6;border-radius:8px;padding:10px 16px}
-  .day-badge{background:#1565c0;color:#fff;font-size:12px;font-weight:700;
-             padding:4px 12px;border-radius:20px;white-space:nowrap}
-  .day-header h2{font-size:15px;font-weight:700;color:#1a237e}
-
-  /* ── subject banner ── */
-  .subj{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;
-        letter-spacing:1px;padding:3px 10px;border-radius:10px;margin-bottom:10px}
-  .sci1{background:#fce4ec;color:#c62828}
-  .sci2{background:#e8f5e9;color:#2e7d32}
-  .math{background:#e3f2fd;color:#0d47a1}
-  .math2{background:#f3e5f5;color:#6a1b9a}
-
-  /* ── section heading ── */
-  h3{font-size:14px;font-weight:700;padding:6px 14px;border-radius:6px;
-     display:inline-block;margin:14px 0 8px}
-  .h3-s1{background:#fce4ec;color:#b71c1c}
-  .h3-s2{background:#e8f5e9;color:#1b5e20}
-  .h3-m1{background:#e3f2fd;color:#0d47a1}
-  .h3-m2{background:#f3e5f5;color:#4a148c}
-
-  /* ── note boxes ── */
-  .key-box{border-radius:8px;padding:13px 16px;margin:10px 0;font-size:13px;line-height:1.7}
-  .kb-yellow{background:#fff8e1;border-left:5px solid #f9a825}
-  .kb-blue  {background:#e3f2fd;border-left:5px solid #1976d2}
-  .kb-green {background:#e8f5e9;border-left:5px solid #388e3c}
-  .kb-pink  {background:#fce4ec;border-left:5px solid #e91e63}
-  .kb-purple{background:#f3e5f5;border-left:5px solid #7b1fa2}
-
-  .box-label{font-size:10px;font-weight:800;text-transform:uppercase;
-             letter-spacing:1.2px;margin-bottom:6px;opacity:.75}
-
-  /* ── formula strip ── */
-  .formula{background:#1a237e;color:#fff;border-radius:7px;padding:10px 16px;
-           margin:8px 0;font-size:13px;font-family:'Courier New',monospace;line-height:1.8}
-
-  /* ── Q&A ── */
-  .qa-block{margin:12px 0}
-  .qa-item{border:1.5px solid #e0e0e0;border-radius:8px;margin:8px 0;overflow:hidden}
-  .qa-q{background:#f5f5f5;padding:9px 14px;font-weight:700;font-size:13px;color:#1a1a2e;
-        border-bottom:1px solid #e0e0e0}
-  .qa-q .qnum{color:#1565c0;margin-right:6px}
-  .qa-a{padding:9px 14px;font-size:13px;line-height:1.7;color:#2d2d2d;background:#fff}
-  .qa-a .ans-tag{font-size:10px;font-weight:800;text-transform:uppercase;color:#2e7d32;
-                 margin-right:6px;letter-spacing:1px}
-
-  /* ── table ── */
-  table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
-  th{background:#1565c0;color:#fff;padding:8px 10px;text-align:left;font-size:11.5px}
-  td{padding:7px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top}
-  tr:nth-child(even) td{background:#f8f9ff}
-
-  /* ── bullet list ── */
-  ul.pts{margin:6px 0 6px 20px} ul.pts li{margin:4px 0;line-height:1.7}
-  .hl{color:#c62828;font-weight:700}
-  .hlb{color:#0d47a1;font-weight:700}
-  .hlg{color:#2e7d32;font-weight:700}
-  .hlp{color:#6a1b9a;font-weight:700}
-
-  hr{border:none;border-top:2px solid #f0f0f0;margin:20px 0}
-
-  /* ── print btn ── */
-  .print-btn{display:block;width:fit-content;margin:0 auto 18px;padding:10px 28px;
-             background:#1565c0;color:#fff;border:none;border-radius:8px;
-             font-size:14px;font-weight:600;cursor:pointer}
-  .print-btn:hover{background:#0d47a1}
-
-  /* ── index card ── */
-  .index-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-  .index-card{border-radius:8px;padding:10px 14px;font-size:12px;line-height:1.6}
-  .ic1{background:#fce4ec;border-left:4px solid #e91e63}
-  .ic2{background:#e8f5e9;border-left:4px solid #4caf50}
-  .ic3{background:#e3f2fd;border-left:4px solid #1976d2}
-  .ic4{background:#f3e5f5;border-left:4px solid #7b1fa2}
-  .index-card .day-tag{font-weight:800;font-size:11px;text-transform:uppercase;opacity:.7;margin-bottom:4px}
-  .index-card .topic{font-weight:700;font-size:13px}
-    .vl-print-wm .wm-main span { color: rgba(192,57,43,0.30); }
-    .vl-print-wm .wm-sub {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: rgba(26,26,46,0.18);
-      text-transform: uppercase;
-      margin-top: 6px;
-    }
-    .vl-print-wm .wm-circle {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 4px solid rgba(26,26,46,0.15);
-    }
-    .vl-print-wm .wm-circle2 {
-      position: absolute;
-      inset: 12px;
-      border-radius: 50%;
-      border: 2px dashed rgba(192,57,43,0.22);
-    }
-    
-      body { position: relative; }
-    }
-    
-    
-    }
-
-    
-    
-    /* Screen watermark */
-    .vl-wm-screen {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100vw; height: 100vh;
-      pointer-events: none;
-      z-index: 9999;
-      overflow: hidden;
-    }
-    .vl-wm-screen svg {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-    }
-    /* Print watermark container - absolute, spans full doc */
-    .vl-wm-print {
-      display: none;
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%;
-      pointer-events: none;
-      z-index: 9999;
-    }
-    .vl-wm-print-page {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 300px;
-      height: 300px;
-    }
-      body { position: relative !important; }
-    }
-
-    
-    /* ── VISIONS CLASSES WATERMARK (screen only) ── */
-    #vlScreenLayer { display: block; }
-    #vlPrintLayer  { display: none; }
-    @media print {
-      #vlScreenLayer { display: none !important; }
-      #vlPrintLayer  { display: block !important; }
-      body { position: relative !important; }
-    }
-
-    </style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;}
+.hero{background:linear-gradient(135deg,#064e3b,#065f46,#047857);padding:22px 16px 16px;text-align:center;border-bottom:3px solid #f59e0b;}
+.chip{display:inline-block;background:#f59e0b;color:#1a0a00;font-size:.68rem;font-weight:900;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.hero h1{font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.hero p{font-size:.82rem;color:#a7f3d0;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#a7f3d0;padding:7px 14px;border-radius:8px;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:10px;}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px;}
+.qsec{background:#1e293b;border-radius:14px;margin-bottom:16px;overflow:hidden;border:1px solid #334155;}
+.qsec-head{background:linear-gradient(135deg,#065f46,#047857);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.qsec-head h2{font-size:.92rem;font-weight:900;color:#fff;}
+.mbadge{background:#f59e0b;color:#1a0a00;font-size:.7rem;font-weight:900;padding:3px 10px;border-radius:10px;}
+.qsec-body{padding:14px 16px;}
+.qi{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #334155;}
+.qi:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.qi-q{font-size:.86rem;font-weight:700;color:#fde68a;margin-bottom:6px;line-height:1.5;}
+.qi-a{font-size:.85rem;color:#cbd5e1;line-height:1.7;}
+.qi-a strong{color:#6ee7b7;}
+.qi-a ul{padding-left:16px;margin:4px 0;}
+.qi-a li{margin-bottom:3px;}
+.ans-box{background:#0d1b2e;border-left:3px solid #10b981;border-radius:0 8px 8px 0;padding:7px 12px;margin:5px 0;font-size:.84rem;color:#6ee7b7;}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.82rem;}
+.tbl th{background:#065f46;color:#fff;padding:8px 10px;text-align:left;}
+.tbl td{padding:7px 10px;border-bottom:1px solid #334155;vertical-align:top;}
+.tbl tr:nth-child(even) td{background:#1a2240;}
+.tbl td.hi{color:#6ee7b7;font-weight:700;}
+.tree-wrap{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px;margin:8px 0;}
+</style>
 </head>
 <body>
 
+<div class="hero">
+  <a href="notes-class10.html" class="back-btn">← Class 10 Notes</a>
+  <div class="chip">Class 10 · Study Plan · Sep 18–23</div>
+  <h1>📚 Notes &amp; Important Q&amp;A — Sep 18–23</h1>
+  <p>6 Days · 7 Topics · Science 1 · Science 2 · Maths 1 · Maths 2</p>
 </div>
 
-</script>
+<div class="wrap">
 
-<div class="wm-circle2"></div>
-  <div class="wm-main"><span>VISIONS</span><br/>CLASSES</div>
-  <div class="wm-sub">visionslearning.in</div>
-</div>
-
-
-<button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
-
-<!-- ════════════ COVER PAGE ════════════ -->
-<div class="page">
-  <div class="cover">
-    <div class="label">Visions Learning · Class 10 · Study Plan</div>
-    <h1>📚 Notes & Important Q&A</h1>
-    <div class="sub">
-      September 18 – 23, 2026 &nbsp;|&nbsp; 6 Days &nbsp;|&nbsp; 7 Topics<br/>
-      Science 1 · Science 2 · Maths 1 · Maths 2
-    </div>
-  </div>
-
-  <h2 style="color:#1565c0;border-left:5px solid #1565c0;padding-left:10px;font-size:15px;margin-bottom:14px">📅 What You'll Study This Week</h2>
-  <div class="index-grid">
-    <div class="index-card ic1"><div class="day-tag">Day 8 · Sep 18</div><div class="topic">🔥 Heat</div><div>Conduction, Convection, Radiation, Specific Heat</div></div>
-    <div class="index-card ic3"><div class="day-tag">Day 8 · Sep 18</div><div class="topic">📐 Arithmetic Progression</div><div>nth term, Sum formula, Word problems</div></div>
-    <div class="index-card ic2"><div class="day-tag">Day 9 · Sep 19</div><div class="topic">🧬 Life Processes Part 2</div><div>Control & Coordination, Reproduction</div></div>
-    <div class="index-card ic3"><div class="day-tag">Day 9 · Sep 19</div><div class="topic">🎲 Probability</div><div>Basic concepts, Coins, Cards, Dice</div></div>
-    <div class="index-card ic1"><div class="day-tag">Day 10–11 · Sep 20–21</div><div class="topic">💡 Refraction & Lenses</div><div>Laws, Refractive index, Lens formula</div></div>
-    <div class="index-card ic4"><div class="day-tag">Day 10–11 · Sep 20–21</div><div class="topic">⭕ Circle</div><div>Tangents, Chords, Theorems</div></div>
-    <div class="index-card ic2" style="grid-column:1/3"><div class="day-tag">Day 12 · Sep 22</div><div class="topic">🌿 Environmental Management</div><div>Ecosystem, Pollution, Conservation</div></div>
-    <div class="index-card ic1"><div class="day-tag">Day 13 · Sep 23</div><div class="topic">📝 Practice Test 2 – Science 2</div><div>Revision + Full test</div></div>
-  </div>
-</div>
-
-
-<!-- ════════════ PAGE 2 – HEAT ════════════ -->
-<div class="page page-break">
-  <div class="day-header"><span class="day-badge">Day 8 · Sep 18</span><h2>Heat — Science 1</h2></div>
-  <span class="subj sci1">Science 1</span>
-
-  <h3 class="h3-s1">🔑 Key Notes</h3>
-  <div class="key-box kb-pink">
-    <div class="box-label">★ Core Concepts</div>
-    <ul class="pts">
-      <li><span class="hl">Heat</span> is a form of energy that flows from a body at higher temperature to one at lower temperature.</li>
-      <li><span class="hl">Temperature</span> is the measure of the degree of hotness or coldness of a body. SI unit: Kelvin (K). Common unit: °C.</li>
-      <li>Relation: <b>K = °C + 273</b></li>
-      <li><span class="hl">Specific Heat Capacity (s)</span>: Heat required to raise temperature of 1 kg of a substance by 1°C (or 1 K). Unit: J/kg·°C</li>
-      <li>Water has the highest specific heat capacity: <b>4200 J/kg·°C</b></li>
-    </ul>
-  </div>
-
-  <h3 class="h3-s1">🌡️ Modes of Heat Transfer</h3>
-  <table>
-    <tr><th>Mode</th><th>Medium Required?</th><th>How it Works</th><th>Example</th></tr>
-    <tr><td><b>Conduction</b></td><td>Yes (solid)</td><td>Particle-to-particle transfer without movement of particles</td><td>Metal spoon in hot tea</td></tr>
-    <tr><td><b>Convection</b></td><td>Yes (liquid/gas)</td><td>Bulk movement of fluid particles</td><td>Boiling water, sea breeze</td></tr>
-    <tr><td><b>Radiation</b></td><td>No (vacuum also)</td><td>Electromagnetic waves (infrared)</td><td>Sun's heat reaching Earth</td></tr>
-  </table>
-
-  <h3 class="h3-s1">📐 Important Formula</h3>
-  <div class="formula">
-    Q = m × s × ΔT<br/>
-    Q = Heat gained/lost (Joules)<br/>
-    m = mass (kg)<br/>
-    s = specific heat capacity (J/kg·°C)<br/>
-    ΔT = change in temperature (T₂ − T₁)
-  </div>
-
-  <div class="key-box kb-yellow">
-    <div class="box-label">Also Remember</div>
-    <ul class="pts">
-      <li><span class="hl">Good conductors</span> (metals: copper, iron) transfer heat quickly. <span class="hl">Bad conductors / Insulators</span> (wood, plastic, air) transfer heat slowly.</li>
-      <li><span class="hl">Black/rough surfaces</span> absorb and radiate heat better than white/smooth surfaces.</li>
-      <li><span class="hl">Calorimetry principle</span>: Heat lost by hot body = Heat gained by cold body (when no heat is lost to surroundings).</li>
-      <li><span class="hl">Latent heat</span>: Heat absorbed/released during change of state without change in temperature.</li>
-    </ul>
-  </div>
-
-  <h3 class="h3-s1">❓ Important Questions & Answers</h3>
-  <div class="qa-block">
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q1.</span> What is specific heat capacity? Give the value for water.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> Specific heat capacity is the amount of heat required to raise the temperature of 1 kg of a substance by 1°C. The specific heat capacity of water is <b>4200 J/kg·°C</b>, which is the highest among common substances. This is why water is used as a coolant.</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q2.</span> Differentiate between conduction, convection and radiation with examples.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> <b>Conduction</b>: Transfer of heat through a solid without movement of particles. Ex: metal rod heated at one end gets hot at other end. <b>Convection</b>: Transfer through movement of fluid particles. Ex: warm air rises, cool air takes its place (room heater). <b>Radiation</b>: Transfer through electromagnetic waves, no medium needed. Ex: heat from the Sun.</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q3 (Numerical).</span> How much heat is needed to raise the temperature of 5 kg of water from 20°C to 70°C? (s of water = 4200 J/kg·°C)</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> Q = m × s × ΔT = 5 × 4200 × (70 − 20) = 5 × 4200 × 50 = <b>10,50,000 J = 1.05 × 10⁶ J</b></div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q4.</span> Why is cooking utensil made of metal but its handle is made of plastic/wood?</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> Metals are good conductors of heat so the utensil body conducts heat quickly to cook food. Wood/plastic are bad conductors (insulators), so the handle remains cool and safe to hold — this prevents burning of hands.</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q5.</span> State the principle of calorimetry.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> When two bodies at different temperatures are mixed (in an insulated system), the <b>heat lost by the hotter body = heat gained by the colder body</b>. That is: m₁s₁ΔT₁ = m₂s₂ΔT₂</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q6.</span> Why does the Earth not become too hot during the day or too cold at night compared to the Moon?</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> The Earth has an atmosphere and large amounts of water. Water has high specific heat capacity, so it absorbs a lot of heat during the day without a large temperature rise, and releases heat slowly at night. The atmosphere also traps some heat. The Moon has no atmosphere or water, so it experiences extreme temperature changes.</div>
-    </div>
-  </div>
-</div>
-
-
-<!-- ════════════ PAGE 3 – ARITHMETIC PROGRESSION ════════════ -->
-<div class="page page-break">
-  <div class="day-header"><span class="day-badge">Day 8 · Sep 18</span><h2>Arithmetic Progression (AP) — Maths 1</h2></div>
-  <span class="subj math">Maths 1</span>
-
-  <h3 class="h3-m1">🔑 Key Notes</h3>
-  <div class="key-box kb-blue">
-    <div class="box-label">★ Definitions</div>
-    <ul class="pts">
-      <li><span class="hlb">AP</span>: A sequence in which the difference between any two consecutive terms is constant.</li>
-      <li><span class="hlb">Common Difference (d)</span> = any term − previous term = a₂ − a₁ = a₃ − a₂ …</li>
-      <li><span class="hlb">First term</span> = a (or a₁)</li>
-      <li>General AP: a, a+d, a+2d, a+3d, …</li>
-      <li>If d &gt; 0 → increasing AP &nbsp;|&nbsp; d &lt; 0 → decreasing AP &nbsp;|&nbsp; d = 0 → constant sequence</li>
-    </ul>
-  </div>
-
-  <h3 class="h3-m1">📐 Key Formulas</h3>
-  <div class="formula">
-    nth term:    tₙ = a + (n−1)d<br/><br/>
-    Sum of n terms:  Sₙ = n/2 × [2a + (n−1)d]<br/>
-                 OR  Sₙ = n/2 × (a + l)   [l = last term]<br/><br/>
-    Middle term (odd n):  t_{(n+1)/2}<br/>
-    If tₙ is known:  n = (tₙ − a)/d + 1
-  </div>
-
-  <div class="key-box kb-yellow">
-    <div class="box-label">★ Important Tips</div>
-    <ul class="pts">
-      <li>To check if a sequence is AP: check if d is constant throughout.</li>
-      <li>Three terms in AP: take them as <b>(a−d), a, (a+d)</b> — their sum = 3a.</li>
-      <li>Four terms in AP: take them as <b>(a−3d), (a−d), (a+d), (a+3d)</b>.</li>
-      <li>Sum of n terms: <b>Sₙ − S_{n−1} = tₙ</b></li>
-    </ul>
-  </div>
-
-  <h3 class="h3-m1">❓ Important Questions & Answers</h3>
-  <div class="qa-block">
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q1.</span> Find the 20th term of the AP: 3, 7, 11, 15, …</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> a = 3, d = 4, n = 20.<br/> t₂₀ = a + (n−1)d = 3 + 19 × 4 = 3 + 76 = <b>79</b></div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q2.</span> Find the sum of first 25 terms of the AP: 5, 8, 11, 14, …</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> a = 5, d = 3, n = 25.<br/> S₂₅ = 25/2 × [2×5 + 24×3] = 25/2 × [10 + 72] = 25/2 × 82 = 25 × 41 = <b>1025</b></div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q3.</span> Which term of the AP 4, 9, 14, 19, … is 124?</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> a = 4, d = 5, tₙ = 124.<br/> 124 = 4 + (n−1)×5 → 120 = (n−1)×5 → n−1 = 24 → <b>n = 25</b>. So 124 is the 25th term.</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q4 (Word Problem).</span> A contractor pays ₹200 for the first day, ₹225 for the second day, ₹250 for the third day and so on. What will he pay on the 15th day?</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> a = 200, d = 25, n = 15.<br/> t₁₅ = 200 + 14×25 = 200 + 350 = <b>₹550</b></div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q5.</span> The sum of three consecutive terms of an AP is 27 and their product is 504. Find the terms.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> Let terms be (a−d), a, (a+d).<br/> Sum: 3a = 27 → a = 9.<br/> Product: (9−d) × 9 × (9+d) = 504 → 9(81−d²) = 504 → 81−d² = 56 → d² = 25 → d = ±5.<br/> Terms: <b>4, 9, 14</b> or <b>14, 9, 4</b>.</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q6.</span> Find the sum of all multiples of 7 between 1 and 200.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> AP: 7, 14, 21, … 196. a = 7, d = 7, l = 196.<br/> n = (196−7)/7 + 1 = 28.<br/> S = 28/2 × (7 + 196) = 14 × 203 = <b>2842</b></div>
-    </div>
-  </div>
-</div>
-
-
-<!-- ════════════ PAGE 4 – LIFE PROCESSES PART 2 ════════════ -->
-<div class="page page-break">
-  <div class="day-header"><span class="day-badge">Day 9 · Sep 19</span><h2>Life Processes Part 2 — Science 2</h2></div>
-  <span class="subj sci2">Science 2</span>
-  <p style="font-size:12px;color:#555;margin-bottom:10px">Topics: Control & Coordination (Nervous + Hormonal) · Reproduction</p>
-
-  <h3 class="h3-s2">🧠 Control & Coordination</h3>
-  <div class="key-box kb-green">
-    <div class="box-label">★ Nervous System</div>
-    <ul class="pts">
-      <li><span class="hlg">Neurons</span> are the basic structural and functional units of the nervous system.</li>
-      <li>Parts of neuron: <b>Dendrite → Cell body (Cyton) → Axon → Nerve endings</b></li>
-      <li><span class="hlg">CNS</span> (Central Nervous System) = Brain + Spinal cord</li>
-      <li><span class="hlg">PNS</span> (Peripheral Nervous System) = Cranial nerves + Spinal nerves</li>
-      <li><span class="hlg">Reflex action</span>: Automatic, involuntary response to a stimulus. Path = Reflex arc.</li>
-      <li>Reflex arc: Receptor → Afferent nerve → Spinal cord → Efferent nerve → Effector</li>
-    </ul>
-  </div>
-
-  <div class="key-box kb-green">
-    <div class="box-label">★ Endocrine System (Chemical Coordination)</div>
-    <table>
-      <tr><th>Gland</th><th>Hormone</th><th>Function</th></tr>
-      <tr><td>Pituitary (master gland)</td><td>GH, TSH, FSH, LH</td><td>Growth, controls other glands</td></tr>
-      <tr><td>Thyroid</td><td>Thyroxine</td><td>Controls metabolism</td></tr>
-      <tr><td>Pancreas (Islets of Langerhans)</td><td>Insulin, Glucagon</td><td>Regulates blood sugar</td></tr>
-      <tr><td>Adrenal</td><td>Adrenaline</td><td>Emergency hormone (fight or flight)</td></tr>
-      <tr><td>Testes/Ovaries</td><td>Testosterone/Estrogen</td><td>Secondary sexual characteristics</td></tr>
+<div class="qsec">
+  <div class="qsec-head"><h2>This Week's Study Plan</h2><span class="mbadge">Plan</span></div>
+  <div class="qsec-body">
+    <table class="tbl">
+      <tr><th>Day</th><th>Topic</th><th>Scope</th></tr>
+      <tr><td>Day 8 · Sep 18</td><td class="hi">Heat</td><td>Conduction, Convection, Radiation, Specific Heat</td></tr>
+      <tr><td>Day 8 · Sep 18</td><td class="hi">Arithmetic Progression</td><td>nth term, Sum formula, Word problems</td></tr>
+      <tr><td>Day 9 · Sep 19</td><td class="hi">Life Processes Part 2</td><td>Control &amp; Coordination, Reproduction</td></tr>
+      <tr><td>Day 9 · Sep 19</td><td class="hi">Probability</td><td>Basic concepts, Coins, Cards, Dice</td></tr>
+      <tr><td>Day 10–11 · Sep 20–21</td><td class="hi">Refraction &amp; Lenses</td><td>Laws, Refractive index, Lens formula</td></tr>
+      <tr><td>Day 10–11 · Sep 20–21</td><td class="hi">Circle</td><td>Tangents, Chords, Theorems</td></tr>
+      <tr><td>Day 12 · Sep 22</td><td class="hi">Environmental Management</td><td>Ecosystem, Pollution, Conservation</td></tr>
+      <tr><td>Day 13 · Sep 23</td><td class="hi">Practice Test 2 — Science 2</td><td>Revision + Full test</td></tr>
     </table>
   </div>
+</div>
 
-  <h3 class="h3-s2">🌱 Plant Hormones (Phytohormones)</h3>
-  <div class="key-box kb-yellow">
-    <ul class="pts">
-      <li><span class="hlg">Auxin</span> – promotes cell elongation, phototropism</li>
-      <li><span class="hlg">Gibberellin</span> – promotes stem elongation, seed germination</li>
-      <li><span class="hlg">Cytokinin</span> – promotes cell division</li>
-      <li><span class="hlg">Abscisic acid (ABA)</span> – inhibits growth, promotes dormancy (stress hormone)</li>
-      <li><span class="hlg">Ethylene</span> – promotes fruit ripening</li>
-    </ul>
-  </div>
-
-  <h3 class="h3-s2">🔬 Reproduction</h3>
-  <div class="key-box kb-green">
-    <div class="box-label">★ Types</div>
-    <ul class="pts">
-      <li><span class="hlg">Asexual reproduction</span>: Single parent, no gametes. Types: Fission (Amoeba, Paramecium), Budding (Hydra, Yeast), Fragmentation (Spirogyra), Spore formation (Rhizopus), Vegetative propagation (plants).</li>
-      <li><span class="hlg">Sexual reproduction</span>: Two parents, involves gametes (male + female). Results in genetic variation.</li>
-      <li>In humans: Male gamete = sperm; Female gamete = ovum. Fertilisation occurs in fallopian tube.</li>
-      <li><span class="hlg">Pollination</span> in plants: Self-pollination (same flower) or Cross-pollination (different flower/plant).</li>
-    </ul>
-  </div>
-
-  <h3 class="h3-s2">❓ Important Questions & Answers</h3>
-  <div class="qa-block">
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q1.</span> What is a reflex action? Give one example and explain the reflex arc.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> A reflex action is a sudden, automatic and involuntary response of the body to a stimulus, without conscious thought. Example: Withdrawing hand on touching a hot object. <b>Reflex arc:</b> Stimulus → Receptor (skin) → Sensory/Afferent nerve → Spinal cord (nerve centre) → Motor/Efferent nerve → Effector (muscle) → Response.</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Day 8 · Heat — Science 1</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Key concepts</div>
+      <div class="qi-a">
+        <ul>
+          <li><strong>Heat</strong> flows from a body at higher temperature to one at lower temperature.</li>
+          <li><strong>Temperature</strong> measures hotness or coldness. SI unit Kelvin (K); common unit °C. Relation: <strong>K = °C + 273</strong>.</li>
+          <li><strong>Specific heat capacity (s):</strong> heat needed to raise 1 kg of a substance by 1°C (1 K). Unit: J/kg·°C. Water has the highest: <strong>4200 J/kg·°C</strong>.</li>
+          <li><strong>Good conductors</strong> (copper, iron) transfer heat quickly; <strong>insulators</strong> (wood, plastic, air) slowly.</li>
+          <li><strong>Black/rough surfaces</strong> absorb and radiate heat better than white/smooth ones.</li>
+          <li><strong>Latent heat:</strong> heat absorbed/released during change of state without temperature change.</li>
+        </ul>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q2.</span> What is the role of adrenaline hormone? Why is it called the emergency hormone?</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> Adrenaline is secreted by the adrenal glands in emergency situations (fear, anger, excitement). It: increases heart rate, raises blood pressure, dilates pupils, increases blood sugar, prepares the body for 'fight or flight'. Because it prepares the body for immediate response to danger, it is called the <b>emergency hormone</b>.</div>
+    <div class="qi">
+      <div class="qi-q">Modes of heat transfer</div>
+      <div class="qi-a">
+        <table class="tbl">
+          <tr><th>Mode</th><th>Medium?</th><th>How it works</th><th>Example</th></tr>
+          <tr><td><strong>Conduction</strong></td><td>Yes (solid)</td><td>Particle-to-particle transfer without movement of particles</td><td>Metal spoon in hot tea</td></tr>
+          <tr><td><strong>Convection</strong></td><td>Yes (liquid/gas)</td><td>Bulk movement of fluid particles</td><td>Boiling water, sea breeze</td></tr>
+          <tr><td><strong>Radiation</strong></td><td>No (vacuum also)</td><td>Electromagnetic (infrared) waves</td><td>Sun's heat reaching Earth</td></tr>
+        </table>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q3.</span> Why is the pituitary gland called the 'master gland'?</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> The pituitary gland is called the master gland because it secretes hormones (like TSH, FSH, LH) that control and regulate the secretion of hormones from other endocrine glands such as the thyroid, gonads and adrenal glands.</div>
+    <div class="qi">
+      <div class="qi-q">Formula</div>
+      <div class="qi-a">
+        <strong>Q = m × s × ΔT</strong> — Q = heat gained/lost (J), m = mass (kg), s = specific heat (J/kg·°C), ΔT = T₂ − T₁.
+        <div class="ans-box">→ <strong>Q = m × s × ΔT</strong></div>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q4.</span> What is the function of insulin? What happens when it is not produced sufficiently?</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> Insulin (secreted by beta cells of islets of Langerhans in pancreas) lowers blood glucose levels by promoting the conversion of glucose to glycogen in the liver. When insulin is insufficient, blood glucose levels rise, causing <b>Diabetes mellitus</b>.</div>
+    <div class="qi">
+      <div class="qi-q">Q1. What is specific heat capacity? Give the value for water.</div>
+      <div class="qi-a">Heat required to raise the temperature of 1 kg of a substance by 1°C. Water's value is the highest among common substances, which is why water is used as a coolant.
+        <div class="ans-box">→ <strong>4200 J/kg·°C</strong></div>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q5.</span> Name and explain any two asexual reproduction methods with examples.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> <b>1. Binary Fission</b>: The parent organism splits into two equal daughter cells. Example: Amoeba, Paramecium. <b>2. Budding</b>: A small outgrowth (bud) develops on the parent body, grows, and detaches to form a new organism. Example: Hydra, Yeast.</div>
+    <div class="qi">
+      <div class="qi-q">Q2. Differentiate conduction, convection and radiation with examples.</div>
+      <div class="qi-a"><strong>Conduction</strong> — through a solid without particle movement (metal rod hot at both ends). <strong>Convection</strong> — by movement of fluid particles (warm air rises near a room heater). <strong>Radiation</strong> — electromagnetic waves, no medium (heat from the Sun).</div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q6.</span> What is phototropism? How do auxins explain it?</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> Phototropism is the growth movement of a plant in response to light. When light falls from one side, auxin migrates to the shaded side, causing greater cell elongation on that side, making the shoot bend <b>towards light</b> (positive phototropism). Roots show negative phototropism.</div>
+    <div class="qi">
+      <div class="qi-q">Q3 (Numerical). Heat needed to raise 5 kg of water from 20°C to 70°C? (s = 4200 J/kg·°C)</div>
+      <div class="qi-a">Q = m × s × ΔT = 5 × 4200 × (70 − 20) = 5 × 4200 × 50.
+        <div class="ans-box">→ <strong>10,50,000 J = 1.05 × 10⁶ J</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q4. Why is a cooking utensil made of metal but its handle of plastic/wood?</div>
+      <div class="qi-a">Metals conduct heat quickly so food cooks; wood/plastic are bad conductors so the handle stays cool and safe to hold.</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5. State the principle of calorimetry.</div>
+      <div class="qi-a">In an insulated mixture, heat lost by the hotter body equals heat gained by the colder body.
+        <div class="ans-box">→ <strong>m₁s₁ΔT₁ = m₂s₂ΔT₂</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q6. Why does the Earth not get too hot by day or too cold by night, unlike the Moon?</div>
+      <div class="qi-a">Earth has atmosphere and large water bodies; water's high specific heat absorbs heat by day and releases it slowly at night, and the atmosphere traps heat. The Moon has neither, so it shows extreme temperature swings.</div>
     </div>
   </div>
 </div>
 
-
-<!-- ════════════ PAGE 5 – PROBABILITY ════════════ -->
-<div class="page page-break">
-  <div class="day-header"><span class="day-badge">Day 9 · Sep 19</span><h2>Probability — Maths 1</h2></div>
-  <span class="subj math">Maths 1</span>
-
-  <h3 class="h3-m1">🔑 Key Notes</h3>
-  <div class="key-box kb-blue">
-    <div class="box-label">★ Basic Definitions</div>
-    <ul class="pts">
-      <li><span class="hlb">Experiment</span>: An action with a well-defined outcome (e.g., tossing a coin).</li>
-      <li><span class="hlb">Sample Space (S)</span>: Set of all possible outcomes.</li>
-      <li><span class="hlb">Event (E)</span>: Any subset of the sample space.</li>
-      <li><span class="hlb">Probability of event E</span>: P(E) = Number of favourable outcomes / Total number of outcomes</li>
-      <li>0 ≤ P(E) ≤ 1 always. &nbsp; P(E) + P(E') = 1</li>
-      <li><span class="hlb">Impossible event</span>: P = 0. &nbsp; <span class="hlb">Sure event</span>: P = 1.</li>
-    </ul>
-  </div>
-
-  <h3 class="h3-m1">🎯 Quick Reference — Sample Spaces</h3>
-  <div class="formula">
-    Coin (1): S = {H, T}  → n(S) = 2<br/>
-    Coin (2): S = {HH, HT, TH, TT}  → n(S) = 4<br/>
-    Die (1):  S = {1,2,3,4,5,6}  → n(S) = 6<br/>
-    Two Dice: n(S) = 36<br/>
-    Cards (1 pack): n(S) = 52  (4 suits × 13 cards each)<br/>
-      → Suits: Hearts♥, Diamonds♦ (Red) | Spades♠, Clubs♣ (Black)<br/>
-      → Face cards: Jack, Queen, King (3 per suit = 12 total)<br/>
-      → Ace cards: 4 total (1 per suit)
-  </div>
-
-  <h3 class="h3-m1">❓ Important Questions & Answers</h3>
-  <div class="qa-block">
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q1.</span> A die is thrown once. Find P(getting an even number) and P(getting a prime number).</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> S = {1,2,3,4,5,6}, n(S) = 6.<br/> Even numbers: {2,4,6} → P(even) = 3/6 = <b>1/2</b><br/> Prime numbers: {2,3,5} → P(prime) = 3/6 = <b>1/2</b></div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Day 8 · Arithmetic Progression — Maths 1</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Definitions</div>
+      <div class="qi-a">
+        <ul>
+          <li><strong>AP:</strong> sequence whose consecutive-term difference is constant.</li>
+          <li><strong>Common difference (d)</strong> = a₂ − a₁ = a₃ − a₂ …; general AP: a, a+d, a+2d, a+3d, …</li>
+          <li>d &gt; 0 increasing · d &lt; 0 decreasing · d = 0 constant.</li>
+          <li>Three terms in AP: take <strong>(a−d), a, (a+d)</strong> (sum = 3a). Four terms: <strong>(a−3d), (a−d), (a+d), (a+3d)</strong>.</li>
+          <li>Sum check: <strong>Sₙ − S₍n₋₁₎ = tₙ</strong>.</li>
+        </ul>
+        <div class="ans-box">→ <strong>tₙ = a + (n−1)d &nbsp;|&nbsp; Sₙ = n/2 × [2a + (n−1)d] = n/2 × (a + l)</strong></div>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q2.</span> Two coins are tossed simultaneously. Find P(at least one head).</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> S = {HH, HT, TH, TT}, n(S) = 4.<br/> At least one head: {HH, HT, TH} → 3 outcomes.<br/> P(at least one H) = 3/4 &nbsp; OR &nbsp; P = 1 − P(no head) = 1 − 1/4 = <b>3/4</b></div>
+    <div class="qi">
+      <div class="qi-q">Q1. Find the 20th term of the AP: 3, 7, 11, 15, …</div>
+      <div class="qi-a">a = 3, d = 4, n = 20 → t₂₀ = a + (n−1)d = 3 + 19 × 4.
+        <div class="ans-box">→ <strong>79</strong></div>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q3.</span> A card is drawn at random from a pack of 52 cards. Find P(a king), P(a red card), P(a face card).</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> n(S) = 52.<br/> Kings = 4 → P(king) = 4/52 = <b>1/13</b><br/> Red cards = 26 → P(red) = 26/52 = <b>1/2</b><br/> Face cards = 12 → P(face card) = 12/52 = <b>3/13</b></div>
+    <div class="qi">
+      <div class="qi-q">Q2. Find the sum of the first 25 terms of the AP: 5, 8, 11, 14, …</div>
+      <div class="qi-a">a = 5, d = 3, n = 25 → S₂₅ = 25/2 × [2×5 + 24×3] = 25/2 × 82.
+        <div class="ans-box">→ <strong>1025</strong></div>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q4.</span> Two dice are thrown together. Find P(sum = 7) and P(sum = 11).</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> n(S) = 36.<br/> Sum = 7: {(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)} → 6 outcomes → P = 6/36 = <b>1/6</b><br/> Sum = 11: {(5,6),(6,5)} → 2 outcomes → P = 2/36 = <b>1/18</b></div>
+    <div class="qi">
+      <div class="qi-q">Q3. Which term of the AP 4, 9, 14, 19, … is 124?</div>
+      <div class="qi-a">124 = 4 + (n−1)×5 → 120 = (n−1)×5 → n−1 = 24.
+        <div class="ans-box">→ <strong>n = 25 (124 is the 25th term)</strong></div>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q5.</span> A bag contains 3 red, 5 blue and 2 green balls. A ball is drawn at random. Find P(red), P(not green), P(blue or green).</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> Total = 10.<br/> P(red) = 3/10 &nbsp;|&nbsp; P(not green) = 8/10 = <b>4/5</b> &nbsp;|&nbsp; P(blue or green) = 7/10</div>
+    <div class="qi">
+      <div class="qi-q">Q4. A contractor pays ₹200 the first day, ₹225 the second, ₹250 the third and so on. What is the 15th-day payment?</div>
+      <div class="qi-a">a = 200, d = 25 → t₁₅ = 200 + 14 × 25.
+        <div class="ans-box">→ <strong>₹550</strong></div>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q6.</span> The probability of winning a game is 0.4. What is the probability of losing it?</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> P(lose) = 1 − P(win) = 1 − 0.4 = <b>0.6</b></div>
+    <div class="qi">
+      <div class="qi-q">Q5. Sum of three consecutive AP terms is 27 and their product is 504. Find the terms.</div>
+      <div class="qi-a">3a = 27 → a = 9; 9(81 − d²) = 504 → 81 − d² = 56 → d² = 25 → d = ±5.
+        <div class="ans-box">→ <strong>4, 9, 14 or 14, 9, 4</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q6. Find the sum of all multiples of 7 between 1 and 200.</div>
+      <div class="qi-a">AP 7, 14, …, 196: n = (196−7)/7 + 1 = 28; S = 28/2 × (7 + 196) = 14 × 203.
+        <div class="ans-box">→ <strong>2842</strong></div>
+      </div>
     </div>
   </div>
 </div>
 
-
-<!-- ════════════ PAGE 6 – REFRACTION + LENSES ════════════ -->
-<div class="page page-break">
-  <div class="day-header"><span class="day-badge">Day 10–11 · Sep 20–21</span><h2>Refraction of Light & Lenses — Science 1</h2></div>
-  <span class="subj sci1">Science 1</span>
-
-  <h3 class="h3-s1">💡 Refraction of Light — Key Notes</h3>
-  <div class="key-box kb-pink">
-    <div class="box-label">★ Definition & Laws</div>
-    <ul class="pts">
-      <li><span class="hl">Refraction</span>: Bending of light when it passes from one medium to another due to change in speed.</li>
-      <li><b>Laws of Refraction:</b>
-        <ol style="margin-left:20px;margin-top:4px">
-          <li>Incident ray, refracted ray and normal — all lie in the same plane.</li>
-          <li><b>Snell's Law</b>: sin i / sin r = constant = n (refractive index)</li>
-        </ol>
-      </li>
-      <li>Light bends <b>towards normal</b> when going from rarer to denser medium (speed decreases).</li>
-      <li>Light bends <b>away from normal</b> when going from denser to rarer medium (speed increases).</li>
-    </ul>
-  </div>
-
-  <h3 class="h3-s1">📐 Refractive Index</h3>
-  <div class="formula">
-    n = sin i / sin r  (Snell's Law)<br/>
-    n = Speed of light in vacuum (c) / Speed of light in medium (v)<br/>
-    n = c / v<br/>
-    n of water ≈ 1.33 | n of glass ≈ 1.5 | n of diamond ≈ 2.42
-  </div>
-
-  <div class="key-box kb-yellow">
-    <div class="box-label">★ Total Internal Reflection (TIR)</div>
-    <ul class="pts">
-      <li>Occurs when light travels from denser to rarer medium AND angle of incidence exceeds the <b>critical angle</b>.</li>
-      <li>Examples: Optical fibres, Sparkling of diamond, Mirage.</li>
-      <li>Critical angle of glass ≈ 42°, Diamond ≈ 24° (high refractive index → small critical angle → more TIR → more sparkle).</li>
-    </ul>
-  </div>
-
-  <h3 class="h3-s1">🔭 Lenses — Key Notes</h3>
-  <div class="key-box kb-pink">
-    <div class="box-label">★ Types & Key Terms</div>
-    <ul class="pts">
-      <li><span class="hl">Convex lens</span>: Converging lens — thicker at centre. Used in cameras, magnifying glasses, eye correction (hypermetropia).</li>
-      <li><span class="hl">Concave lens</span>: Diverging lens — thinner at centre. Used in eye correction (myopia).</li>
-      <li><span class="hl">Optical centre (O)</span>: Centre of the lens.</li>
-      <li><span class="hl">Principal focus (F)</span>: Point where parallel rays converge (convex) or appear to diverge from (concave).</li>
-      <li><span class="hl">Focal length (f)</span>: Distance from optical centre to principal focus. +ve for convex, −ve for concave.</li>
-    </ul>
-  </div>
-
-  <h3 class="h3-s1">📐 Lens Formulas</h3>
-  <div class="formula">
-    Lens formula:  1/v − 1/u = 1/f<br/>
-    Magnification: m = v/u = h'/h<br/>
-    Power of lens: P = 1/f  (f in metres, P in Dioptre D)<br/><br/>
-    Sign convention: distances measured from optical centre;<br/>
-    distances in direction of incident light = +ve; opposite = −ve
-  </div>
-
-  <table>
-    <tr><th>Object Position (Convex)</th><th>Image Nature</th><th>Image Position</th></tr>
-    <tr><td>At infinity</td><td>Real, inverted, highly diminished</td><td>At F</td></tr>
-    <tr><td>Beyond 2F</td><td>Real, inverted, diminished</td><td>Between F and 2F</td></tr>
-    <tr><td>At 2F</td><td>Real, inverted, same size</td><td>At 2F</td></tr>
-    <tr><td>Between F and 2F</td><td>Real, inverted, magnified</td><td>Beyond 2F</td></tr>
-    <tr><td>At F</td><td>At infinity</td><td>—</td></tr>
-    <tr><td>Between O and F</td><td>Virtual, erect, magnified</td><td>Same side as object</td></tr>
-  </table>
-
-  <h3 class="h3-s1">❓ Important Questions & Answers</h3>
-  <div class="qa-block">
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q1.</span> State Snell's Law of refraction. Define refractive index.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> <b>Snell's Law</b>: The ratio of the sine of the angle of incidence to the sine of the angle of refraction is constant for a given pair of media. This constant is called the <b>refractive index (n)</b>: n = sin i / sin r. Refractive index is also equal to the ratio of speed of light in vacuum to speed of light in the medium: n = c/v.</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Day 9 · Life Processes Part 2 — Science 2</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Control &amp; Coordination — key points</div>
+      <div class="qi-a">
+        <ul>
+          <li><strong>Neurons</strong> are the structural and functional units of the nervous system: Dendrite → Cell body (Cyton) → Axon → Nerve endings.</li>
+          <li><strong>CNS</strong> = Brain + Spinal cord; <strong>PNS</strong> = Cranial + Spinal nerves.</li>
+          <li><strong>Reflex action:</strong> automatic, involuntary response to a stimulus; path = reflex arc.</li>
+          <li>Reflex arc: Receptor → Afferent nerve → Spinal cord → Efferent nerve → Effector.</li>
+        </ul>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q2.</span> What is total internal reflection? State its two conditions and two applications.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> TIR occurs when all light is reflected back into the same medium without any refraction. <b>Conditions:</b> (1) Light must travel from denser to rarer medium. (2) Angle of incidence must exceed the critical angle. <b>Applications:</b> Optical fibres (internet/communication), sparkling of diamond, mirage formation.</div>
+    <div class="qi">
+      <div class="qi-q">Endocrine system — chemical coordination</div>
+      <div class="qi-a">
+        <table class="tbl">
+          <tr><th>Gland</th><th>Hormone</th><th>Function</th></tr>
+          <tr><td>Pituitary (master gland)</td><td>GH, TSH, FSH, LH</td><td>Growth, controls other glands</td></tr>
+          <tr><td>Thyroid</td><td>Thyroxine</td><td>Controls metabolism</td></tr>
+          <tr><td>Pancreas (Islets of Langerhans)</td><td>Insulin, Glucagon</td><td>Regulates blood sugar</td></tr>
+          <tr><td>Adrenal</td><td>Adrenaline</td><td>Emergency hormone (fight or flight)</td></tr>
+          <tr><td>Testes / Ovaries</td><td>Testosterone / Estrogen</td><td>Secondary sexual characteristics</td></tr>
+        </table>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q3 (Numerical).</span> A convex lens has focal length 10 cm. Object is placed 30 cm from lens. Find image distance and magnification.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> f = +10 cm, u = −30 cm.<br/> 1/v − 1/u = 1/f → 1/v − 1/(−30) = 1/10 → 1/v = 1/10 − 1/30 = 2/30 → v = <b>+15 cm</b> (real, on other side).<br/> m = v/u = 15/(−30) = <b>−0.5</b> (real, inverted, diminished).</div>
+    <div class="qi">
+      <div class="qi-q">Plant hormones (phytohormones)</div>
+      <div class="qi-a">
+        <ul>
+          <li><strong>Auxin</strong> — cell elongation, phototropism</li>
+          <li><strong>Gibberellin</strong> — stem elongation, seed germination</li>
+          <li><strong>Cytokinin</strong> — cell division</li>
+          <li><strong>Abscisic acid (ABA)</strong> — inhibits growth, dormancy (stress hormone)</li>
+          <li><strong>Ethylene</strong> — fruit ripening</li>
+        </ul>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q4.</span> What is the power of a lens? A doctor prescribes −2.5 D lens. What type is it and what is its focal length?</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> Power of a lens (P) = 1/f (f in metres), unit = Dioptre (D). Positive power = convex; Negative power = concave. Here P = −2.5 D → <b>Concave lens</b>. f = 1/P = 1/(−2.5) = <b>−0.4 m = −40 cm</b>.</div>
+    <div class="qi">
+      <div class="qi-q">Reproduction — types</div>
+      <div class="qi-a">
+        <ul>
+          <li><strong>Asexual:</strong> single parent, no gametes — Fission (Amoeba, Paramecium), Budding (Hydra, Yeast), Fragmentation (Spirogyra), Spore formation (Rhizopus), Vegetative propagation (plants).</li>
+          <li><strong>Sexual:</strong> two parents and gametes; gives genetic variation. Male gamete = sperm, female = ovum; fertilisation in the fallopian tube.</li>
+          <li><strong>Pollination:</strong> self (same flower) or cross (different flower/plant).</li>
+        </ul>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q5.</span> A pencil placed in water appears bent at the surface. Why?</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> When light travels from water (denser medium) to air (rarer medium) it bends away from the normal. The eye traces back these rays in a straight line, so the submerged part of the pencil appears bent/displaced at the water surface. This is due to <b>refraction of light</b>.</div>
+    <div class="qi">
+      <div class="qi-q">Q1. What is a reflex action? Give an example and explain the reflex arc.</div>
+      <div class="qi-a">Sudden, automatic, involuntary response to a stimulus without conscious thought — e.g. withdrawing the hand from a hot object.
+        <div class="ans-box">→ <strong>Stimulus → Receptor → Sensory nerve → Spinal cord → Motor nerve → Effector (muscle)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2. Role of adrenaline? Why is it called the emergency hormone?</div>
+      <div class="qi-a">Secreted by adrenal glands in fear, anger or excitement; increases heart rate, blood pressure and blood sugar, dilates pupils — preparing the body for 'fight or flight'.</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q3. Why is the pituitary gland called the 'master gland'?</div>
+      <div class="qi-a">Its hormones (TSH, FSH, LH) control secretion by other endocrine glands — thyroid, gonads, adrenals.</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q4. Function of insulin, and effect of its deficiency?</div>
+      <div class="qi-a">Insulin (beta cells of islets of Langerhans) lowers blood glucose by converting glucose to glycogen in the liver.
+        <div class="ans-box">→ Insufficiency raises blood glucose → <strong>Diabetes mellitus</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5. Name and explain two asexual reproduction methods with examples.</div>
+      <div class="qi-a"><strong>Binary fission</strong> — parent splits into two equal daughter cells (Amoeba, Paramecium). <strong>Budding</strong> — a bud grows on the parent, then detaches (Hydra, Yeast).</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q6. What is phototropism? How do auxins explain it?</div>
+      <div class="qi-a">Growth movement of a plant in response to light. Auxin migrates to the shaded side, causing greater cell elongation there, so the shoot bends <strong>towards light</strong> (roots show negative phototropism).</div>
     </div>
   </div>
 </div>
 
-
-<!-- ════════════ PAGE 7 – CIRCLE ════════════ -->
-<div class="page page-break">
-  <div class="day-header"><span class="day-badge">Day 10–11 · Sep 20–21</span><h2>Circle — Maths 2</h2></div>
-  <span class="subj math2">Maths 2</span>
-
-  <h3 class="h3-m2">🔑 Key Terms</h3>
-  <div class="key-box kb-purple">
-    <div class="box-label">★ Definitions</div>
-    <ul class="pts">
-      <li><span class="hlp">Circle</span>: Locus of all points equidistant from a fixed point (centre).</li>
-      <li><span class="hlp">Chord</span>: Line segment joining any two points on a circle. Diameter is the longest chord.</li>
-      <li><span class="hlp">Tangent</span>: A line that touches the circle at exactly one point (point of tangency). It is always perpendicular to the radius at that point.</li>
-      <li><span class="hlp">Secant</span>: A line that intersects a circle at two points.</li>
-      <li><span class="hlp">Arc</span>: Part of the circumference. Minor arc (smaller) and Major arc (larger).</li>
-      <li><span class="hlp">Sector</span>: Region between two radii and the arc.</li>
-    </ul>
-  </div>
-
-  <h3 class="h3-m2">📜 Important Theorems</h3>
-  <div class="key-box kb-purple">
-    <div class="box-label">★ Theorems to Know</div>
-    <ul class="pts">
-      <li><b>Theorem 1:</b> The tangent to a circle is perpendicular to the radius drawn to the point of tangency. (∠OAT = 90°)</li>
-      <li><b>Theorem 2:</b> Two tangents drawn from an external point to a circle are equal in length. (PA = PB if P is external point)</li>
-      <li><b>Theorem 3:</b> The perpendicular from the centre of a circle to a chord bisects the chord.</li>
-      <li><b>Theorem 4:</b> Equal chords are equidistant from the centre.</li>
-      <li><b>Theorem 5:</b> The angle subtended by an arc at the centre is double the angle subtended at any point on the remaining part of the circle. (∠AOB = 2∠ACB)</li>
-      <li><b>Theorem 6:</b> Angles in the same segment of a circle are equal.</li>
-      <li><b>Theorem 7:</b> Angle in a semicircle is 90°.</li>
-      <li><b>Theorem 8 (Cyclic quadrilateral):</b> Opposite angles of a cyclic quadrilateral are supplementary (sum = 180°).</li>
-    </ul>
-  </div>
-
-  <h3 class="h3-m2">📐 Formulas</h3>
-  <div class="formula">
-    Circumference = 2πr<br/>
-    Area of circle = πr²<br/>
-    Area of sector = (θ/360) × πr²<br/>
-    Length of arc = (θ/360) × 2πr<br/>
-    Tangent–Radius angle = 90°<br/>
-    PA² = PO² − r²  (length of tangent from external point P)
-  </div>
-
-  <h3 class="h3-m2">❓ Important Questions & Answers</h3>
-  <div class="qa-block">
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q1.</span> Prove that the tangent to a circle is perpendicular to the radius at the point of contact.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> Let O be the centre of a circle and T be the point of tangency of tangent XY. Take any point P on the tangent (other than T). Since P lies outside the circle, OP &gt; OT (radius). This is true for every point on the tangent. Thus OT is the shortest distance from O to line XY. The shortest distance from a point to a line is the perpendicular. Therefore <b>OT ⊥ XY</b>, i.e., radius ⊥ tangent at point of contact. ✓</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Day 9 · Probability — Maths 1</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Basic definitions</div>
+      <div class="qi-a">
+        <ul>
+          <li><strong>Experiment:</strong> action with a well-defined outcome (tossing a coin).</li>
+          <li><strong>Sample space (S):</strong> set of all outcomes; <strong>Event (E):</strong> any subset of S.</li>
+          <li>0 ≤ P(E) ≤ 1; P(E) + P(E') = 1. Impossible event P = 0; sure event P = 1.</li>
+        </ul>
+        <div class="ans-box">→ <strong>P(E) = favourable outcomes / total outcomes</strong></div>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q2.</span> Two tangents PA and PB are drawn from external point P. Prove PA = PB.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> In △OAP and △OBP: OA = OB (radii), OP = OP (common), ∠OAP = ∠OBP = 90° (tangent ⊥ radius). By RHS congruence: △OAP ≅ △OBP. Therefore <b>PA = PB</b>. ✓</div>
+    <div class="qi">
+      <div class="qi-q">Quick reference — sample spaces</div>
+      <div class="qi-a">
+        One coin: n(S) = 2 · Two coins: n(S) = 4 · One die: n(S) = 6 · Two dice: n(S) = 36 · One card pack: n(S) = 52 (4 suits × 13; hearts/diamonds red, spades/clubs black; face cards J+Q+K = 12; aces = 4).
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q3.</span> If PA and PB are tangents from P and ∠APB = 60°, find ∠OAP and ∠AOB.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> ∠OAP = 90° (tangent–radius). In quadrilateral OAPB: ∠AOB + ∠OAP + ∠APB + ∠OBP = 360° → ∠AOB + 90° + 60° + 90° = 360° → <b>∠AOB = 120°</b>. Also ∠OAP = 90°.</div>
+    <div class="qi">
+      <div class="qi-q">Q1. A die is thrown once. Find P(even number) and P(prime number).</div>
+      <div class="qi-a">S = {1,2,3,4,5,6}; even = {2,4,6}, prime = {2,3,5}.
+        <div class="ans-box">→ <strong>P(even) = 3/6 = 1/2 &nbsp;|&nbsp; P(prime) = 3/6 = 1/2</strong></div>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q4.</span> State and verify: angle in a semicircle is 90°.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> <b>Theorem:</b> The angle subtended by a diameter at any point on the circle is 90°. If AB is a diameter and C is any point on the circle, then ∠ACB = 90°. This follows from the theorem that the central angle (180°) is double the inscribed angle, so ∠ACB = 180°/2 = 90°.</div>
+    <div class="qi">
+      <div class="qi-q">Q2. Two coins tossed together. Find P(at least one head).</div>
+      <div class="qi-a">S = {HH, HT, TH, TT}; at least one head = {HH, HT, TH} = 3 outcomes.
+        <div class="ans-box">→ <strong>3/4</strong> (also 1 − P(no head) = 1 − 1/4)</div>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q5.</span> The distance from external point P to the centre O is 10 cm and radius = 6 cm. Find the length of the tangent from P.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> PA² = PO² − r² = 10² − 6² = 100 − 36 = 64. PA = <b>8 cm</b>.</div>
+    <div class="qi">
+      <div class="qi-q">Q3. From a 52-card pack, find P(king), P(red card), P(face card).</div>
+      <div class="qi-a">Kings = 4, red cards = 26, face cards = 12.
+        <div class="ans-box">→ <strong>P(king) = 1/13 &nbsp;|&nbsp; P(red) = 1/2 &nbsp;|&nbsp; P(face card) = 3/13</strong></div>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q6.</span> ABCD is a cyclic quadrilateral where ∠A = 80°. Find ∠C.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> In a cyclic quadrilateral, opposite angles are supplementary. ∠A + ∠C = 180° → 80° + ∠C = 180° → <b>∠C = 100°</b>.</div>
+    <div class="qi">
+      <div class="qi-q">Q4. Two dice thrown together. Find P(sum = 7) and P(sum = 11).</div>
+      <div class="qi-a">n(S) = 36; sum 7 has 6 outcomes, sum 11 has 2 outcomes.
+        <div class="ans-box">→ <strong>P(sum 7) = 6/36 = 1/6 &nbsp;|&nbsp; P(sum 11) = 2/36 = 1/18</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5. Bag: 3 red, 5 blue, 2 green balls. Find P(red), P(not green), P(blue or green).</div>
+      <div class="qi-a">Total = 10.
+        <div class="ans-box">→ <strong>P(red) = 3/10 · P(not green) = 8/10 = 4/5 · P(blue or green) = 7/10</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q6. P(winning a game) = 0.4. Find P(losing).</div>
+      <div class="qi-a">P(lose) = 1 − 0.4.
+        <div class="ans-box">→ <strong>0.6</strong></div>
+      </div>
     </div>
   </div>
 </div>
 
-
-<!-- ════════════ PAGE 8 – ENVIRONMENTAL MANAGEMENT ════════════ -->
-<div class="page page-break">
-  <div class="day-header"><span class="day-badge">Day 12 · Sep 22</span><h2>Environmental Management — Science 2</h2></div>
-  <span class="subj sci2">Science 2</span>
-
-  <h3 class="h3-s2">🌍 Ecosystem — Key Notes</h3>
-  <div class="key-box kb-green">
-    <div class="box-label">★ Core Concepts</div>
-    <ul class="pts">
-      <li><span class="hlg">Ecosystem</span>: A system formed by the interaction of living organisms (biotic) with their non-living environment (abiotic).</li>
-      <li><span class="hlg">Producers</span>: Green plants — make their own food by photosynthesis.</li>
-      <li><span class="hlg">Consumers</span>: Animals — Primary (herbivores), Secondary (carnivores), Tertiary.</li>
-      <li><span class="hlg">Decomposers</span>: Bacteria, fungi — break down dead matter, recycle nutrients.</li>
-      <li><span class="hlg">Food chain</span>: Grass → Grasshopper → Frog → Snake → Hawk</li>
-      <li><span class="hlg">Food web</span>: Interconnected network of food chains.</li>
-      <li><span class="hlg">10% energy law</span>: Only 10% of energy is transferred from one trophic level to the next.</li>
-    </ul>
+<div class="qsec">
+  <div class="qsec-head"><h2>Day 10–11 · Refraction of Light &amp; Lenses — Science 1</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Refraction — laws</div>
+      <div class="qi-a">
+        <ul>
+          <li><strong>Refraction:</strong> bending of light passing from one medium to another due to change in speed.</li>
+          <li>Incident ray, refracted ray and normal lie in one plane; <strong>Snell's law: sin i / sin r = constant = n</strong>.</li>
+          <li>Rarer → denser: light bends <strong>towards</strong> the normal (speed decreases); denser → rarer: bends <strong>away</strong> from it.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Refractive index</div>
+      <div class="qi-a">
+        n = c/v — water ≈ 1.33, glass ≈ 1.5, diamond ≈ 2.42.
+        <div class="ans-box">→ <strong>n = sin i / sin r = c / v</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Total internal reflection (TIR)</div>
+      <div class="qi-a">
+        Occurs when light goes denser → rarer and the angle of incidence exceeds the <strong>critical angle</strong> (glass ≈ 42°, diamond ≈ 24° — high n → small critical angle → more sparkle). Applications: optical fibres, sparkling of diamond, mirage.
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Lenses — types and terms</div>
+      <div class="qi-a">
+        <ul>
+          <li><strong>Convex</strong> (converging, thicker at centre): cameras, magnifying glasses, corrects hypermetropia.</li>
+          <li><strong>Concave</strong> (diverging, thinner at centre): corrects myopia.</li>
+          <li><strong>Optical centre (O)</strong> centre of lens; <strong>principal focus (F)</strong> where parallel rays converge (convex) or appear to diverge from (concave); <strong>focal length (f)</strong>: +ve convex, −ve concave.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Lens formulas</div>
+      <div class="qi-a">
+        Sign convention: distances measured from optical centre; along incident light +ve, opposite −ve.
+        <div class="ans-box">→ <strong>1/v − 1/u = 1/f · m = v/u = h'/h · P = 1/f (f in m, P in Dioptre D)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Image positions for a convex lens</div>
+      <div class="qi-a">
+        <table class="tbl">
+          <tr><th>Object position</th><th>Image nature</th><th>Image position</th></tr>
+          <tr><td>At infinity</td><td>Real, inverted, highly diminished</td><td>At F</td></tr>
+          <tr><td>Beyond 2F</td><td>Real, inverted, diminished</td><td>Between F and 2F</td></tr>
+          <tr><td>At 2F</td><td>Real, inverted, same size</td><td>At 2F</td></tr>
+          <tr><td>Between F and 2F</td><td>Real, inverted, magnified</td><td>Beyond 2F</td></tr>
+          <tr><td>At F</td><td>At infinity</td><td>—</td></tr>
+          <tr><td>Between O and F</td><td>Virtual, erect, magnified</td><td>Same side as object</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1. State Snell's law. Define refractive index.</div>
+      <div class="qi-a">Ratio sin i / sin r is constant for a pair of media; the constant is the refractive index, also equal to the ratio of the speed of light in vacuum to that in the medium.
+        <div class="ans-box">→ <strong>n = sin i / sin r = c / v</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2. What is TIR? Two conditions and two applications.</div>
+      <div class="qi-a">All light reflects back into the denser medium with no refraction. <strong>Conditions:</strong> (1) denser → rarer travel, (2) i &gt; critical angle. <strong>Applications:</strong> optical fibres (communication/medical), sparkle of diamond, mirage.</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q3 (Numerical). Convex lens f = 10 cm, object at 30 cm. Find image distance and magnification.</div>
+      <div class="qi-a">1/v = 1/f + 1/u = 1/10 − 1/30 = 2/30; m = v/u = 15/(−30).
+        <div class="ans-box">→ <strong>v = +15 cm (real) · m = −0.5 (inverted, diminished)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q4. Power of a lens? A −2.5 D lens is prescribed — type and focal length?</div>
+      <div class="qi-a">P = 1/f (f in metres), unit Dioptre; positive → convex, negative → concave.
+        <div class="ans-box">→ <strong>Concave lens · f = 1/(−2.5) = −0.4 m = −40 cm</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5. Why does a pencil in water appear bent at the surface?</div>
+      <div class="qi-a">Light from water to air bends away from the normal; the eye traces the rays back in straight lines, so the submerged part appears displaced — refraction of light.</div>
+    </div>
   </div>
+</div>
 
-  <h3 class="h3-s2">⚠️ Pollution</h3>
-  <table>
-    <tr><th>Type</th><th>Main Causes</th><th>Effects</th><th>Control</th></tr>
-    <tr><td><b>Air Pollution</b></td><td>Vehicles, industries, burning fossil fuels</td><td>Respiratory diseases, acid rain, global warming</td><td>CNG vehicles, scrubbers, afforestation</td></tr>
-    <tr><td><b>Water Pollution</b></td><td>Industrial effluents, sewage, pesticides</td><td>Water-borne diseases, aquatic life damage</td><td>Sewage treatment, ban on dumping, ETP</td></tr>
-    <tr><td><b>Soil Pollution</b></td><td>Pesticides, plastics, chemical fertilizers</td><td>Reduced soil fertility, toxic food chain</td><td>Organic farming, proper waste disposal</td></tr>
-    <tr><td><b>Noise Pollution</b></td><td>Vehicles, industries, loudspeakers</td><td>Hearing loss, stress, hypertension</td><td>Noise barriers, silencers, green belts</td></tr>
-  </table>
-
-  <h3 class="h3-s2">🌿 Conservation</h3>
-  <div class="key-box kb-green">
-    <div class="box-label">★ Key Points</div>
-    <ul class="pts">
-      <li><span class="hlg">Biodiversity</span>: Variety of living organisms in a region. Essential for ecosystem stability.</li>
-      <li><span class="hlg">Deforestation</span>: Removal of forests → loss of habitat, soil erosion, reduced rainfall, global warming.</li>
-      <li><span class="hlg">Afforestation</span>: Planting trees — best solution to many environmental problems.</li>
-      <li><span class="hlg">Wildlife sanctuaries & National parks</span>: Protected areas for wildlife conservation.</li>
-      <li><span class="hlg">3 R's</span>: <b>Reduce, Reuse, Recycle</b> — for waste management.</li>
-      <li><span class="hlg">Global Warming</span>: Rise in Earth's average temperature due to increase in greenhouse gases (CO₂, CH₄, N₂O). Leads to melting of glaciers, rise in sea level, climate change.</li>
-      <li><span class="hlg">Ozone layer depletion</span>: CFCs (chlorofluorocarbons) destroy ozone (O₃) layer → harmful UV rays reach Earth's surface → skin cancer, eye damage.</li>
-    </ul>
+<div class="qsec">
+  <div class="qsec-head"><h2>Day 10–11 · Circle — Maths 2</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Key terms</div>
+      <div class="qi-a">
+        <ul>
+          <li><strong>Circle:</strong> locus of points equidistant from a fixed centre.</li>
+          <li><strong>Chord:</strong> joins two points on the circle; diameter is the longest chord.</li>
+          <li><strong>Tangent:</strong> touches at exactly one point; ⊥ to the radius there.</li>
+          <li><strong>Secant:</strong> cuts the circle at two points; <strong>arc</strong>: part of the circumference (minor/major); <strong>sector</strong>: region between two radii and the arc.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Theorems</div>
+      <div class="qi-a">
+        <ul>
+          <li><strong>T1:</strong> tangent ⊥ radius at the point of tangency (∠OAT = 90°).</li>
+          <li><strong>T2:</strong> two tangents from an external point are equal (PA = PB).</li>
+          <li><strong>T3:</strong> perpendicular from centre to a chord bisects the chord.</li>
+          <li><strong>T4:</strong> equal chords are equidistant from the centre.</li>
+          <li><strong>T5:</strong> angle subtended by an arc at the centre = double the angle in the remaining part (∠AOB = 2∠ACB).</li>
+          <li><strong>T6:</strong> angles in the same segment are equal; <strong>T7:</strong> angle in a semicircle is 90°.</li>
+          <li><strong>T8:</strong> opposite angles of a cyclic quadrilateral are supplementary (sum 180°).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Formulas</div>
+      <div class="qi-a">
+        <div class="ans-box">→ <strong>Circumference = 2πr · Area = πr² · Sector area = (θ/360)πr² · Arc = (θ/360)2πr · PA² = PO² − r²</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1. Prove: the tangent to a circle is perpendicular to the radius at the point of contact.</div>
+      <div class="qi-a">Let O be the centre, T the tangency point of tangent XY, and P any other point on XY. P lies outside the circle, so OP &gt; OT (radius) for every such P — OT is the shortest distance from O to line XY, and the shortest distance from a point to a line is the perpendicular.
+        <div class="ans-box">→ <strong>OT ⊥ XY</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2. Two tangents PA and PB from external point P — prove PA = PB.</div>
+      <div class="qi-a">In △OAP and △OBP: OA = OB (radii), OP common, ∠OAP = ∠OBP = 90° → RHS congruence gives △OAP ≅ △OBP.
+        <div class="ans-box">→ <strong>PA = PB (CPCT)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q3. Tangents PA, PB from P with ∠APB = 60° — find ∠OAP and ∠AOB.</div>
+      <div class="qi-a">∠OAP = 90° (tangent–radius); in quadrilateral OAPB: ∠AOB + 90° + 60° + 90° = 360°.
+        <div class="ans-box">→ <strong>∠OAP = 90° · ∠AOB = 120°</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q4. State and verify: the angle in a semicircle is 90°.</div>
+      <div class="qi-a">If AB is a diameter and C any point on the circle, the central angle 180° is double the inscribed angle.
+        <div class="ans-box">→ <strong>∠ACB = 180°/2 = 90°</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5. PO = 10 cm, radius = 6 cm. Find the tangent length from P.</div>
+      <div class="qi-a">PA² = PO² − r² = 100 − 36 = 64.
+        <div class="ans-box">→ <strong>PA = 8 cm</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q6. ABCD cyclic with ∠A = 80° — find ∠C.</div>
+      <div class="qi-a">Opposite angles are supplementary: 80° + ∠C = 180°.
+        <div class="ans-box">→ <strong>∠C = 100°</strong></div>
+      </div>
+    </div>
   </div>
+</div>
 
-  <h3 class="h3-s2">❓ Important Questions & Answers</h3>
-  <div class="qa-block">
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q1.</span> What is an ecosystem? Explain its biotic and abiotic components.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> An ecosystem is a functional unit of nature where living organisms interact with each other and with their physical environment. <b>Biotic components</b>: all living organisms — producers (plants), consumers (animals), decomposers (bacteria, fungi). <b>Abiotic components</b>: non-living factors — sunlight, temperature, water, soil, air, minerals.</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Day 12 · Environmental Management — Science 2</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Ecosystem — key points</div>
+      <div class="qi-a">
+        <ul>
+          <li><strong>Ecosystem:</strong> interaction of living (biotic) organisms with the non-living (abiotic) environment.</li>
+          <li><strong>Producers</strong> (green plants, photosynthesis) · <strong>Consumers</strong> — primary (herbivores), secondary, tertiary · <strong>Decomposers</strong> (bacteria, fungi) recycle nutrients.</li>
+          <li><strong>Food chain:</strong> Grass → Grasshopper → Frog → Snake → Hawk; <strong>food web:</strong> interconnected chains.</li>
+          <li><strong>10% energy law:</strong> only 10% of energy passes to the next trophic level.</li>
+        </ul>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q2.</span> Explain the 10% energy law with a food chain example.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> Only 10% of energy at one trophic level is available to the next level; 90% is lost as heat. Example: If grass has 10,000 J → grasshopper gets 1000 J → frog gets 100 J → snake gets 10 J → hawk gets 1 J. This explains why food chains rarely have more than 4–5 levels.</div>
+    <div class="qi">
+      <div class="qi-q">Pollution — causes, effects, control</div>
+      <div class="qi-a">
+        <table class="tbl">
+          <tr><th>Type</th><th>Main causes</th><th>Effects</th><th>Control</th></tr>
+          <tr><td><strong>Air</strong></td><td>Vehicles, industries, fossil fuels</td><td>Respiratory diseases, acid rain, global warming</td><td>CNG vehicles, scrubbers, afforestation</td></tr>
+          <tr><td><strong>Water</strong></td><td>Industrial effluents, sewage, pesticides</td><td>Water-borne diseases, aquatic damage</td><td>Sewage treatment, dumping ban, ETP</td></tr>
+          <tr><td><strong>Soil</strong></td><td>Pesticides, plastics, chemical fertilizers</td><td>Reduced fertility, toxic food chain</td><td>Organic farming, waste disposal</td></tr>
+          <tr><td><strong>Noise</strong></td><td>Vehicles, industries, loudspeakers</td><td>Hearing loss, stress, hypertension</td><td>Barriers, silencers, green belts</td></tr>
+        </table>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q3.</span> What is acid rain? How is it formed and what are its effects?</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> Acid rain is precipitation (rain, snow) with pH below 5.6. It forms when sulphur dioxide (SO₂) and nitrogen oxides (NOₓ) from burning fossil fuels react with water vapour in the atmosphere to form H₂SO₄ and HNO₃. <b>Effects</b>: damages forests, aquatic life, corrodes buildings and monuments, makes soil acidic.</div>
+    <div class="qi">
+      <div class="qi-q">Conservation — key points</div>
+      <div class="qi-a">
+        <ul>
+          <li><strong>Biodiversity:</strong> variety of living organisms; essential for ecosystem stability.</li>
+          <li><strong>Deforestation</strong> → habitat loss, soil erosion, less rainfall, global warming; <strong>afforestation</strong> is the best counter-measure.</li>
+          <li><strong>Sanctuaries &amp; national parks</strong> protect wildlife; <strong>3 R's</strong> = Reduce, Reuse, Recycle.</li>
+          <li><strong>Global warming:</strong> rise in average temperature due to greenhouse gases (CO₂, CH₄, N₂O) → glacier melt, sea-level rise, climate change.</li>
+          <li><strong>Ozone depletion:</strong> CFCs destroy the O₃ layer → harmful UV → skin cancer, eye damage.</li>
+        </ul>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q4.</span> What is global warming? What are its causes and effects?</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> Global warming is the gradual increase in Earth's average surface temperature. <b>Causes:</b> Increased CO₂, CH₄, N₂O (greenhouse gases) from burning fossil fuels, deforestation, industries trap more heat in the atmosphere. <b>Effects:</b> Melting of polar ice caps and glaciers, rise in sea levels, flooding of coastal areas, extreme weather events, extinction of species.</div>
+    <div class="qi">
+      <div class="qi-q">Q1. What is an ecosystem? Explain its biotic and abiotic components.</div>
+      <div class="qi-a">A functional unit of nature where organisms interact with each other and their physical environment. <strong>Biotic:</strong> producers, consumers, decomposers. <strong>Abiotic:</strong> sunlight, temperature, water, soil, air, minerals.</div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q5.</span> What is the importance of the ozone layer? What causes its depletion?</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> The ozone layer (in the stratosphere) absorbs harmful UV radiation from the sun, protecting life on Earth. <b>Depletion:</b> Chlorofluorocarbons (CFCs) — used in refrigerators, air conditioners, aerosol sprays — release chlorine atoms that react with and destroy ozone molecules. Effects: increased UV radiation causes skin cancer, cataracts, weakens immune system, harms crops.</div>
+    <div class="qi">
+      <div class="qi-q">Q2. Explain the 10% energy law with a food chain example.</div>
+      <div class="qi-a">Only 10% of energy reaches the next trophic level; 90% is lost as heat.
+        <div class="ans-box">→ <strong>Grass 10,000 J → grasshopper 1000 J → frog 100 J → snake 10 J → hawk 1 J</strong></div>
+      </div>
     </div>
-    <div class="qa-item">
-      <div class="qa-q"><span class="qnum">Q6.</span> State any four measures to conserve biodiversity.</div>
-      <div class="qa-a"><span class="ans-tag">Ans:</span> (1) Establishing wildlife sanctuaries and national parks to protect habitats. (2) Afforestation — planting trees to restore forests. (3) Banning hunting/poaching of endangered species. (4) Reducing pollution and use of pesticides. (5) Practicing sustainable agriculture. (6) Public awareness and education about conservation.</div>
+    <div class="qi">
+      <div class="qi-q">Q3. What is acid rain — how formed, and effects?</div>
+      <div class="qi-a">Precipitation with pH below 5.6, formed when SO₂ and NOₓ from fossil-fuel burning react with water vapour to give H₂SO₄ and HNO₃. Damages forests and aquatic life, corrodes buildings, makes soil acidic.</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q4. What is global warming — causes and effects?</div>
+      <div class="qi-a">Gradual rise in Earth's average surface temperature. <strong>Causes:</strong> rising CO₂, CH₄, N₂O from fossil fuels, deforestation and industry trapping heat. <strong>Effects:</strong> melting ice caps and glaciers, sea-level rise, coastal flooding, extreme weather, species extinction.</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5. Importance of the ozone layer and cause of its depletion.</div>
+      <div class="qi-a">The stratospheric ozone layer absorbs harmful UV radiation. CFCs (refrigerators, ACs, aerosols) release chlorine atoms that destroy ozone → more UV → skin cancer, cataracts, weakened immunity, crop harm.</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q6. State any four measures to conserve biodiversity.</div>
+      <div class="qi-a">
+        <ul>
+          <li>Wildlife sanctuaries and national parks for habitats</li>
+          <li>Afforestation to restore forests</li>
+          <li>Ban on hunting/poaching of endangered species</li>
+          <li>Reduced pollution and pesticide use · sustainable agriculture · public awareness</li>
+        </ul>
+      </div>
     </div>
   </div>
+</div>
 
-  <hr/>
-
-  <!-- ── REVISION REMINDER ── -->
-  <div class="key-box kb-blue" style="margin-top:16px">
-    <div class="box-label">📝 Day 13 – Sep 23 · Practice Test 2 – Science 2</div>
-    <ul class="pts">
-      <li>Covers all 4 chapters of Science 2: Heredity & Evolution, Life Processes Part 1 & 2, Environmental Management.</li>
-      <li>Attempt under <b>real exam conditions</b> — timed (1 hour), no book.</li>
-      <li>After the test, mark your mistakes and revisit those specific topics.</li>
-      <li>Quick tip before the test: revise your formula sheet and key diagrams (reflex arc, food chain, neuron diagram).</li>
-    </ul>
+<div class="qsec">
+  <div class="qsec-head"><h2>Day 13 · Practice Test 2 — Science 2</h2><span class="mbadge">Test</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Test plan — Sep 23</div>
+      <div class="qi-a">
+        <ul>
+          <li>Covers all 4 chapters of Science 2: Heredity &amp; Evolution, Life Processes Part 1 &amp; 2, Environmental Management.</li>
+          <li>Attempt under <strong>real exam conditions</strong> — timed (1 hour), no book.</li>
+          <li>Mark your mistakes afterwards and revisit those topics.</li>
+          <li>Before the test revise the formula sheet and key diagrams — reflex arc, food chain, neuron.</li>
+        </ul>
+      </div>
+    </div>
   </div>
+</div>
 
-  <!-- footer -->
-  <div style="text-align:center;margin-top:28px;font-size:11px;color:#aaa">
-    Visions Learning · Class 10 Notes · September 18–23, 2026 · 7 Topics Covered
-  </div>
-</div><!-- end last page -->
-
-
-<script id="vlWmScript">
-(function(){
-  var SVG_W = 300, SVG_H = 300;
-
-  // Build one watermark SVG as data URL (no external resources)
-  function svgDataUrl() {
-    var svg = [
-      '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">',
-      '<g transform="rotate(-30,150,150)">',
-      '<circle cx="150" cy="150" r="140" fill="none" stroke="#c0392b" stroke-opacity="0.30" stroke-width="5"/>',
-      '<circle cx="150" cy="150" r="128" fill="none" stroke="#1a1a2e" stroke-opacity="0.15" stroke-width="2" stroke-dasharray="6,4"/>',
-      '<text x="150" y="135" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="900" letter-spacing="3" fill="#c0392b" fill-opacity="0.30">VISIONS</text>',
-      '<text x="150" y="178" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="900" letter-spacing="3" fill="#1a1a2e" fill-opacity="0.22">CLASSES</text>',
-      '<text x="150" y="202" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#1a1a2e" fill-opacity="0.18">visionslearning.in</text>',
-      '</g></svg>'
-    ].join('');
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  }
-
-  // Create/update the print watermark overlay
-  function buildPrintLayer() {
-    var existing = document.getElementById('vlPrintLayer');
-    if (existing) existing.parentNode.removeChild(existing);
-
-    var totalH = Math.max(
-      document.body.scrollHeight || 0,
-      document.documentElement.scrollHeight || 0
-    );
-    if (totalH < 100) totalH = 2000; // fallback
-
-    var layer = document.createElement('div');
-    layer.id = 'vlPrintLayer';
-    layer.style.cssText = [
-      'position:absolute',
-      'top:0','left:0',
-      'width:100%',
-      'height:' + totalH + 'px',
-      'pointer-events:none',
-      'z-index:99999',
-      'display:none'
-    ].join(';');
-
-    var A4 = 1123; // A4 at 96dpi
-    var pages = Math.ceil(totalH / A4);
-    var url = svgDataUrl();
-    var html = '';
-    for (var i = 0; i < pages; i++) {
-      var top = Math.round(i * A4 + A4/2 - SVG_H/2);
-      html += '<img src="' + url + '" width="300" height="300" '
-           +  'style="position:absolute;top:' + top + 'px;left:50%;margin-left:-150px;opacity:1;" />';
-    }
-    layer.innerHTML = html;
-
-    // Insert as first child of body so it paints under content
-    document.body.insertBefore(layer, document.body.firstChild);
-    return layer;
-  }
-
-  // Screen watermark: single fixed SVG
-  function buildScreenLayer() {
-    var existing = document.getElementById('vlScreenLayer');
-    if (existing) return;
-    var div = document.createElement('div');
-    div.id = 'vlScreenLayer';
-    div.style.cssText = [
-      'position:fixed','top:50%','left:50%',
-      'transform:translate(-50%,-50%)',
-      'pointer-events:none','z-index:99999'
-    ].join(';');
-    var img = document.createElement('img');
-    img.src = svgDataUrl();
-    img.width = 300; img.height = 300;
-    div.appendChild(img);
-    document.body.appendChild(div);
-  }
-
-  function init() {
-    buildScreenLayer();
-    // Don't build print layer yet — body may be hidden (password pages)
-    // It gets built on beforeprint
-  }
-
-  window.addEventListener('beforeprint', function() {
-    var screen = document.getElementById('vlScreenLayer');
-    if (screen) screen.style.display = 'none';
-    var layer = buildPrintLayer();
-    layer.style.display = 'block';
-  });
-
-  window.addEventListener('afterprint', function() {
-    var screen = document.getElementById('vlScreenLayer');
-    if (screen) screen.style.display = '';
-    var layer = document.getElementById('vlPrintLayer');
-    if (layer) layer.style.display = 'none';
-  });
-
-  // Expose for password-protected pages to call after unlock
-  window.vlInjectWatermark = function() {
-    buildScreenLayer();
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-})();
-</script>
-
+</div>
 </body>
 </html>
