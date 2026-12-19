@@ -1,0 +1,49 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "Rewrite Class 11 maths exercise/notes/question-bank pages to the gold-standard short pattern (class9-science2-ch16-exercise.html): in-place reformat keeping filename, questions and facts, dropping old layouts. Groups covered: class11. 16 files. Back targets per plan.md section 1 table.",
+  "status": "completed",
+  "files": [
+    "class11-maths-birla-qb.html",
+    "class11-maths-ch1-angles.html",
+    "class11-maths-ch2-trigonometry-notes.html",
+    "class11-maths-ch3-trigonometry2-notes.html",
+    "class11-maths1-ch6-circle-exercise.html",
+    "class11-maths1-ch6-circle-notes.html",
+    "class11-maths1-ch8-dispersion.html",
+    "class11-maths1-imp-questions.html",
+    "class11-maths2-ch1-ch2-qbank.html",
+    "class11-maths2-ch1-complex.html",
+    "class11-maths2-ch2-notes.html",
+    "class11-maths2-ch6-functions.html",
+    "class11-maths2-ch8-continuity.html",
+    "class11-maths2-mahatma-gandhi-qa.html",
+    "exercise-11-maths1.html",
+    "exercise-11-maths2.html"
+  ],
+  "steps": [
+    "Read /Users/shashikant/Downloads/MyBookingTool/visionslearning/.agents/tasks/content-redesign/context.json and this feature file FIRST; then read plan.md sections 1-2 (pattern skeleton, element rules, back-target table) and the gold-standard file class9-science2-ch16-exercise.html.",
+    "Rewrite each file in the files array below, in place, using the plan.md skeleton: hero+chip+back-btn (notes-class11.html / label 'Class 11 Notes' for class-group files, index.html / 'Visions Home' for other-group files), one .qsec per exercise group / paper section / set / chapter, one .qi per question with .qi-q question text (verbatim) and a 1-4 line .qi-a answer, final result in .ans-box starting with the arrow marker, comparisons/keys/timetables as table.tbl. Drop all old markup (navbars, watermarks, tabs, collapsibles, footers, print buttons).",
+    "Keep titles in the form '<topic> | Visions Classes' matching each page's current subject and class.",
+    "For any file over ~150 KB (notably class12-physics-21sets.html, class11-biology-notes-complete.html, class10-science1-21sets.html) follow the plan.md section 2 chunking rule: extract one source section at a time with sed/python into /tmp scratch output, appending finished .qsec blocks, then assemble and move onto the original path; never read the whole large file into context.",
+    "After each file run: python3 .agents/tasks/content-redesign/check.py <file> (expect OK). Facts must be unchanged: same question set, same final answers/formulas/ratios/units.",
+    "When every file passes run: python3 .agents/tasks/content-redesign/check.py --feat FEAT-004 and require N/N files passed, then confirm git status --porcelain lists only this FEAT's HTML files and git diff --stat HEAD -- class9-science2-ch16-exercise.html is empty.",
+    "Set status to completed in this JSON file and record anything later FEATs need (e.g. recurring pitfalls) in findings.",
+    "Commit: git add <this FEAT's html files> .agents/tasks/content-redesign/features/FEAT-004.json && git commit -m 'redesign: shorten Class 11 maths exercise/notes/question-bank pages to gold pattern (FEAT-004)'. Never push."
+  ],
+  "acceptance_criteria": [
+    "Every file in the files array has been rewritten in place; filenames unchanged.",
+    "python3 .agents/tasks/content-redesign/check.py --feat FEAT-004 exits 0 with N/N files passed.",
+    "Each rewritten page contains the hero/chip/back-btn header, at least one .qsec section, and per-question .qi-q/.qi-a blocks (or a .tbl where the content is a grid/timetable).",
+    "Answers are 1-4 lines, final answers in .ans-box with the arrow marker; no trailing note/summary sections.",
+    "No protected file, style.css, main.js or non-HTML asset is modified or committed.",
+    "Reference file class9-science2-ch16-exercise.html is byte-identical to HEAD."
+  ],
+  "verification": [
+    "python3 .agents/tasks/content-redesign/check.py --feat FEAT-004 prints OK for every listed file and ends with 'N/N files passed' (exit code 0).",
+    "git status --porcelain shows modifications only for this FEAT's HTML files (plus .agents/tasks/content-redesign/features/FEAT-004.json); no protected page, style.css, main.js, PDF, audio/ entry or remove_fake_tags.py is staged.",
+    "git diff --stat HEAD -- class9-science2-ch16-exercise.html is empty (reference file untouched)."
+  ],
+  "blocked_reason": null,
+  "findings": "All 16 Class 11 maths files rewritten in place to the gold pattern (hero+chip+back-btn to notes-class11.html, one .qsec per exercise group/section/chapter, .qi per question with .qi-q verbatim stem and 1-4 line .qi-a, final result in .ans-box with arrow, formulas kept as ans-box lines, source tables converted to class=\"tbl\" with first row as th). Question/fact coverage verified per file against source marker counts (qcard/qb/qwrap/digest-qa/sub-q): every question block has a .qi and an ans-box except pure notes/theory blocks (definitions, key-point lists, formula sheets). Pitfalls for later FEATs: (1) many sources wrap content in div#vlScreenLayer with a duplicate div#vlPrintLayer and start the body with stray </div></script>; prune print-layer ids plus navbar/toc/tabs/footer/watermark classes before walking the DOM, otherwise content is duplicated or dropped. (2) capture chapter/section labels during the DOM walk, not after it (a post-walk variable holds the last chapter and mislabels earlier sections). (3) never drop a .qsec whose title repeats - exercise groups across pages reuse titles like 'Q.1 - Find the values of'; suffix repeats with (2),(3) instead, or whole question groups are lost. (4) question-level dedupe on the .qi-q text (only for stems longer than 25 chars) is safe and removes print-layer duplicates. (5) several maths sources carry fraction markup span.fr>span.num/span.den - render it as (num)/(den). (6) some source titles lack '| Visions Classes'; add it. (7) working tree note (pre-existing, not from this FEAT): unstaged deletions of five student PDFs and class12-it-imp-qa.html (listed in FEAT-015) are present; later steps must restore or explicitly handle them before the final push."
+}

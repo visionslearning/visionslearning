@@ -1,893 +1,713 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Class 11 Maths 2 — Ch 2 Sequences & Series | Visions Classes</title>
-  <link rel="stylesheet" href="style.css"/>
-  <link rel="icon" href="logo.png" type="image/png"/>
-  <style>
-    #vlScreenLayer{display:block;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:9999;}
-    #vlPrintLayer{display:none;position:absolute;top:0;left:0;width:100%;pointer-events:none;z-index:9999;}
-    @media print{#vlScreenLayer{display:none!important;}#vlPrintLayer{display:block!important;}body{position:relative!important;}}
-    body{background:#f4f6fb;}
-
-    /* HERO */
-    .ch-hero{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:28px 20px 24px;text-align:center;}
-    .ch-hero .badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 16px;font-size:.72rem;letter-spacing:1px;margin-bottom:10px;}
-    .ch-hero h1{font-size:clamp(1.3rem,4vw,1.9rem);font-weight:900;margin-bottom:5px;}
-    .ch-hero p{font-size:.88rem;opacity:.85;}
-
-    /* QUICK NAV */
-    .qnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px 16px;background:#fff;border-bottom:1px solid #e0e7ff;position:sticky;top:0;z-index:100;}
-    .qnav a{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:5px 13px;border-radius:20px;font-size:.75rem;font-weight:700;text-decoration:none;}
-    .qnav a:hover{background:#1d4ed8;color:#fff;}
-
-    /* WRAP */
-    .wrap{max-width:820px;margin:0 auto;padding:0 16px 40px;}
-
-    /* SECTION TITLE */
-    .sec-title{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#1e3a8a,#1d4ed8);color:#fff;padding:11px 16px;border-radius:10px;margin:26px 0 12px;font-size:1rem;font-weight:800;}
-    .sec-title .sn{min-width:28px;height:28px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:900;}
-
-    /* FORMULA BOX */
-    .formula-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px 16px;margin-bottom:14px;font-size:.9rem;line-height:1.9;}
-    .formula-box h3{color:#1d4ed8;font-size:.92rem;font-weight:800;margin-bottom:6px;}
-    .f{background:#fff;border:1.5px solid #1d4ed8;border-radius:5px;padding:4px 12px;font-size:.9rem;display:inline-block;margin:3px 4px;}
-
-    /* QUESTION CARD — Shaalaa style */
-    .qcard{background:#fff;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:12px;overflow:hidden;page-break-inside:avoid;}
-    .qcard-head{background:#f8faff;border-bottom:1px solid #e2e8f0;padding:9px 14px;display:flex;align-items:flex-start;gap:10px;}
-    .qnum{min-width:34px;height:22px;background:#1d4ed8;color:#fff;font-size:.68rem;font-weight:800;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
-    .qtext{font-size:.91rem;font-weight:600;color:#1a1a2e;line-height:1.5;}
-
-    /* SOLUTION BODY — vertical Shaalaa style */
-    .sol{padding:12px 16px;border-top:2px solid #f0f4ff;}
-    .sol-lbl{font-size:.68rem;font-weight:800;letter-spacing:1px;color:#1d4ed8;text-transform:uppercase;margin-bottom:8px;}
-
-    /* Each solution line */
-    .sol p{font-size:.92rem;line-height:1.9;margin-bottom:2px;padding-left:0;}
-    .sol .indent{padding-left:20px;}
-    .sol .indent2{padding-left:36px;}
-    .sol .ans-line{background:#f0fdf4;border-left:3px solid #16a34a;padding:4px 10px;border-radius:0 4px 4px 0;font-weight:700;color:#14532d;font-size:.9rem;margin:5px 0;}
-    .sol .note-line{background:#fff7ed;border-left:3px solid #f97316;padding:4px 10px;border-radius:0 4px 4px 0;font-size:.83rem;color:#9a3412;margin:4px 0;}
-
-    /* Part label within a question */
-    .part-lbl{font-weight:700;color:#1d4ed8;font-size:.87rem;margin:10px 0 4px;}
-    .part-divider{border:none;border-top:1px dashed #e0e7ff;margin:10px 0;}
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Class 11 Maths 2 — Ch 2 Sequences &amp; Series | Visions Classes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;}
+.hero{background:linear-gradient(135deg,#064e3b,#065f46,#047857);padding:22px 16px 16px;text-align:center;border-bottom:3px solid #f59e0b;}
+.chip{display:inline-block;background:#f59e0b;color:#1a0a00;font-size:.68rem;font-weight:900;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.hero h1{font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.hero p{font-size:.82rem;color:#a7f3d0;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#a7f3d0;padding:7px 14px;border-radius:8px;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:10px;}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px;}
+.qsec{background:#1e293b;border-radius:14px;margin-bottom:16px;overflow:hidden;border:1px solid #334155;}
+.qsec-head{background:linear-gradient(135deg,#065f46,#047857);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.qsec-head h2{font-size:.92rem;font-weight:900;color:#fff;}
+.mbadge{background:#f59e0b;color:#1a0a00;font-size:.7rem;font-weight:900;padding:3px 10px;border-radius:10px;}
+.qsec-body{padding:14px 16px;}
+.qi{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #334155;}
+.qi:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.qi-q{font-size:.86rem;font-weight:700;color:#fde68a;margin-bottom:6px;line-height:1.5;}
+.qi-a{font-size:.85rem;color:#cbd5e1;line-height:1.7;}
+.qi-a strong{color:#6ee7b7;}
+.qi-a ul{padding-left:16px;margin:4px 0;}
+.qi-a li{margin-bottom:3px;}
+.ans-box{background:#0d1b2e;border-left:3px solid #10b981;border-radius:0 8px 8px 0;padding:7px 12px;margin:5px 0;font-size:.84rem;color:#6ee7b7;}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.82rem;}
+.tbl th{background:#065f46;color:#fff;padding:8px 10px;text-align:left;}
+.tbl td{padding:7px 10px;border-bottom:1px solid #334155;vertical-align:top;}
+.tbl tr:nth-child(even) td{background:#1a2240;}
+.tbl td.hi{color:#6ee7b7;font-weight:700;}
+.tree-wrap{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px;margin:8px 0;}
+</style>
 </head>
 <body>
 
-<div id="vlScreenLayer">
-  <svg width="260" height="260" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
-    <g transform="rotate(-30,150,150)">
-      <circle cx="150" cy="150" r="140" fill="none" stroke="#c0392b" stroke-opacity="0.25" stroke-width="5"/>
-      <circle cx="150" cy="150" r="128" fill="none" stroke="#1a1a2e" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="6,4"/>
-      <text x="150" y="135" text-anchor="middle" font-family="Arial" font-size="34" font-weight="900" fill="#c0392b" fill-opacity="0.25">VISIONS</text>
-      <text x="150" y="175" text-anchor="middle" font-family="Arial" font-size="34" font-weight="900" fill="#1a1a2e" fill-opacity="0.18">CLASSES</text>
-    </g>
-  </svg>
-</div>
-<div id="vlPrintLayer"></div>
-
-<nav class="navbar">
-  <div class="container nav-inner">
-    <a href="index.html" class="nav-logo"><img src="logo.png" alt="logo" style="height:32px;"/><span class="logo-text"><span>Visions</span> Classes</span></a>
-    <ul class="nav-links"><li><a href="notes-maths2.html" class="active">Maths 2</a></li></ul>
-  </div>
-</nav>
-
-<div class="ch-hero">
-  <div class="badge">Class 11 · Maths Paper 2</div>
-  <h1>Chapter 2 — Sequences and Series</h1>
-  <p>All Exercises Solved Step-by-Step · Ex 2.1 · 2.2 · 2.3 · 2.4 · 2.5 · 2.6 · Miscellaneous</p>
-</div>
-
-<div class="qnav">
-  <a href="#formula">📐 Formulas</a>
-  <a href="#ex21">Ex 2.1</a>
-  <a href="#ex22">Ex 2.2</a>
-  <a href="#ex23">Ex 2.3</a>
-  <a href="#ex24">Ex 2.4</a>
-  <a href="#ex25">Ex 2.5</a>
-  <a href="#ex26">Ex 2.6</a>
-  <a href="#misc">Misc</a>
+<div class="hero">
+  <a href="notes-class11.html" class="back-btn">← Class 11 Notes</a>
+  <div class="chip">Class 11 · Maths 2 · Chapter 2</div>
+  <h1>🔁 Sequences &amp; Series — Notes &amp; Solutions</h1>
+  <p>A.P., G.P., means and all exercise solutions</p>
 </div>
 
 <div class="wrap">
 
-<!-- FORMULAS -->
-<div class="sec-title" id="formula"><div class="sn">📘</div>Key Formulas</div>
-<div class="formula-box">
-  <h3>G.P.</h3>
-  <div class="f">tₙ = arⁿ⁻¹</div>
-  <div class="f">Sₙ = a(rⁿ−1)/(r−1), r≠1</div>
-  <div class="f">S∞ = a/(1−r), |r|&lt;1</div>
-  <h3 style="margin-top:8px;">H.P. / Means</h3>
-  <div class="f">A = (x+y)/2</div>
-  <div class="f">G = √(xy)</div>
-  <div class="f">H = 2xy/(x+y)</div>
-  <div class="f">G² = AH</div>
-  <h3 style="margin-top:8px;">Summation</h3>
-  <div class="f">Σr = n(n+1)/2</div>
-  <div class="f">Σr² = n(n+1)(2n+1)/6</div>
-  <div class="f">Σr³ = [n(n+1)/2]²</div>
-</div>
-
-<!-- ══════════════ EXERCISE 2.1 ══════════════ -->
-<div class="sec-title" id="ex21"><div class="sn">1</div>Exercise 2.1 — G.P.: nᵗʰ Term</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q1</div><div class="qtext">Check whether the following sequences are G.P. If so, write tₙ.<br/>i) 2, 6, 18, 54, … &nbsp; ii) 1, −5, 25, −125, … &nbsp; iii) √5, 1/√5, 1/5√5, … &nbsp; iv) 3, 4, 5, 6, … &nbsp; v) 7, 14, 21, 28, …</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <div class="part-lbl">i) 2, 6, 18, 54, …</div>
-    <p>t₂/t₁ = 6/2 = 3, &nbsp; t₃/t₂ = 18/6 = 3, &nbsp; t₄/t₃ = 54/18 = 3</p>
-    <p>∴ Common ratio r = 3 (constant)</p>
-    <p class="ans-line">∴ The sequence IS a G.P. with a = 2, r = 3. &nbsp; tₙ = 2·(3)ⁿ⁻¹</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">ii) 1, −5, 25, −125, …</div>
-    <p>t₂/t₁ = −5/1 = −5, &nbsp; t₃/t₂ = 25/(−5) = −5, &nbsp; t₄/t₃ = −125/25 = −5</p>
-    <p>∴ r = −5 (constant)</p>
-    <p class="ans-line">∴ IS a G.P. with a = 1, r = −5. &nbsp; tₙ = (−5)ⁿ⁻¹</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">iii) √5, 1/√5, 1/5√5, …</div>
-    <p>t₂/t₁ = (1/√5)/√5 = 1/5, &nbsp; t₃/t₂ = (1/5√5)/(1/√5) = 1/5</p>
-    <p>∴ r = 1/5 (constant)</p>
-    <p class="ans-line">∴ IS a G.P. with a = √5, r = 1/5. &nbsp; tₙ = √5·(1/5)ⁿ⁻¹ = 5^(3/2−n)</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">iv) 3, 4, 5, 6, …</div>
-    <p>t₂/t₁ = 4/3, &nbsp; t₃/t₂ = 5/4 → ratios are NOT equal</p>
-    <p class="ans-line">∴ NOT a G.P. (it is an A.P. with d = 1)</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">v) 7, 14, 21, 28, …</div>
-    <p>t₂/t₁ = 14/7 = 2, &nbsp; t₃/t₂ = 21/14 = 3/2 → ratios are NOT equal</p>
-    <p class="ans-line">∴ NOT a G.P. (it is an A.P. with d = 7)</p>
+<div class="qsec">
+  <div class="qsec-head"><h2>Key Formulas</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">G.P.</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>tₙ = arⁿ⁻¹</strong></div>
+<div class="ans-box">→ <strong>Sₙ = a(rⁿ−1)/(r−1), r≠1</strong></div>
+<div class="ans-box">→ <strong>S∞ = a/(1−r), |r|&lt;1</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">H.P. / Means</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>A = (x+y)/2</strong></div>
+<div class="ans-box">→ <strong>G = √(xy)</strong></div>
+<div class="ans-box">→ <strong>H = 2xy/(x+y)</strong></div>
+<div class="ans-box">→ <strong>G² = AH</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Summation</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>Σr = n(n+1)/2</strong></div>
+<div class="ans-box">→ <strong>Σr² = n(n+1)(2n+1)/6</strong></div>
+<div class="ans-box">→ <strong>Σr³ = [n(n+1)/2]²</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q2</div><div class="qtext">For the G.P.: i) r = 1/3, a = 9, find t₇ &nbsp; ii) a = 7/243, r = 3, find t₆ &nbsp; iii) r = −3, t₆ = 1701, find a &nbsp; iv) a = 2/3, t₆ = 162, find r</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution &nbsp; [Formula: tₙ = arⁿ⁻¹]</div>
-    <div class="part-lbl">i) r = 1/3, a = 9, find t₇</div>
-    <p>t₇ = a·r⁶ = 9·(1/3)⁶</p>
-    <p class="indent">= 9 × 1/729</p>
-    <p class="ans-line">∴ t₇ = 1/81</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">ii) a = 7/243, r = 3, find t₆</div>
-    <p>t₆ = a·r⁵ = (7/243)·(3)⁵</p>
-    <p class="indent">= (7/243)·243</p>
-    <p class="ans-line">∴ t₆ = 7</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">iii) r = −3, t₆ = 1701, find a</div>
-    <p>t₆ = a·r⁵ = a·(−3)⁵ = −243a = 1701</p>
-    <p class="indent">∴ a = 1701/(−243)</p>
-    <p class="ans-line">∴ a = −7</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">iv) a = 2/3, t₆ = 162, find r</div>
-    <p>t₆ = a·r⁵ → 162 = (2/3)·r⁵</p>
-    <p class="indent">∴ r⁵ = 162 × 3/2 = 243 = 3⁵</p>
-    <p class="ans-line">∴ r = 3</p>
+<div class="qsec">
+  <div class="qsec-head"><h2>Exercise 2.1 — G.P.: nᵗʰ Term</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q1 Check whether the following sequences are G.P. If so, write tₙ. i) 2, 6, 18, 54, … ii) 1, −5, 25, −125, … iii) √5, 1/√5, 1/5√5, … iv) 3, 4, 5, 6, … v) 7, 14, 21, 28, … — i) 2, 6, 18, 54, …</div>
+      <div class="qi-a">
+t₂/t₁ = 6/2 = 3, t₃/t₂ = 18/6 = 3, t₄/t₃ = 54/18 = 3<br/>
+∴ Common ratio r = 3 (constant)<br/>
+<div class="ans-box">→ <strong>The sequence IS a G.P. with a = 2, r = 3. tₙ = 2·(3)ⁿ⁻¹</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 — ii) 1, −5, 25, −125, …</div>
+      <div class="qi-a">
+t₂/t₁ = −5/1 = −5, t₃/t₂ = 25/(−5) = −5, t₄/t₃ = −125/25 = −5<br/>
+∴ r = −5 (constant)<br/>
+<div class="ans-box">→ <strong>IS a G.P. with a = 1, r = −5. tₙ = (−5)ⁿ⁻¹</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 — iii) √5, 1/√5, 1/5√5, …</div>
+      <div class="qi-a">
+t₂/t₁ = (1/√5)/√5 = 1/5, t₃/t₂ = (1/5√5)/(1/√5) = 1/5<br/>
+∴ r = 1/5 (constant)<br/>
+<div class="ans-box">→ <strong>IS a G.P. with a = √5, r = 1/5. tₙ = √5·(1/5)ⁿ⁻¹ = 5^(3/2−n)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 — iv) 3, 4, 5, 6, …</div>
+      <div class="qi-a">
+t₂/t₁ = 4/3, t₃/t₂ = 5/4 → ratios are NOT equal<br/>
+<div class="ans-box">→ <strong>NOT a G.P. (it is an A.P. with d = 1)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 — v) 7, 14, 21, 28, …</div>
+      <div class="qi-a">
+t₂/t₁ = 14/7 = 2, t₃/t₂ = 21/14 = 3/2 → ratios are NOT equal<br/>
+<div class="ans-box">→ <strong>NOT a G.P. (it is an A.P. with d = 7)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 For the G.P.: i) r = 1/3, a = 9, find t₇ ii) a = 7/243, r = 3, find t₆ iii) r = −3, t₆ = 1701, find a iv) a = 2/3, t₆ = 162, find r — (1)</div>
+      <div class="qi-a">
+Solution [Formula: tₙ = arⁿ⁻¹]<br/>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 — i) r = 1/3, a = 9, find t₇</div>
+      <div class="qi-a">
+t₇ = a·r⁶ = 9·(1/3)⁶<br/>
+= 9 × 1/729<br/>
+<div class="ans-box">→ <strong>t₇ = 1/81</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 — ii) a = 7/243, r = 3, find t₆</div>
+      <div class="qi-a">
+t₆ = a·r⁵ = (7/243)·(3)⁵<br/>
+= (7/243)·243<br/>
+<div class="ans-box">→ <strong>t₆ = 7</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 — iii) r = −3, t₆ = 1701, find a</div>
+      <div class="qi-a">
+t₆ = a·r⁵ = a·(−3)⁵ = −243a = 1701<br/>
+∴ a = 1701/(−243)<br/>
+<div class="ans-box">→ <strong>a = −7</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 — iv) a = 2/3, t₆ = 162, find r</div>
+      <div class="qi-a">
+t₆ = a·r⁵ → 162 = (2/3)·r⁵<br/>
+∴ r⁵ = 162 × 3/2 = 243 = 3⁵<br/>
+<div class="ans-box">→ <strong>r = 3</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q3 Which term of the G.P. 5, 25, 125, 625, … is 5¹⁰?</div>
+      <div class="qi-a">
+∴ 5ⁿ = 5¹⁰<br/>
+∴ n = 10<br/>
+<div class="ans-box">→ <strong>5¹⁰ is the 10th term of the G.P.</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q4 For what values of x are the terms 4/3, x, 4/27 in G.P.?</div>
+      <div class="qi-a">
+∴ x² = 16/81<br/>
+∴ x = ±4/9<br/>
+<div class="ans-box">→ <strong>x = 4/9 or x = −4/9</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5 If tₙ = 5ⁿ⁻³/2ⁿ⁻³, show the sequence is a G.P. Find first term and common ratio.</div>
+      <div class="qi-a">
+∴ The sequence is a G.P. with r = 5/2<br/>
+t₁ = (5/2)¹⁻³ = (5/2)⁻² = (2/5)² = 4/25<br/>
+<div class="ans-box">→ <strong>First term = 4/25, Common ratio = 5/2</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q6 Find three numbers in G.P. such that their sum is 21 and sum of their squares is 189.</div>
+      <div class="qi-a">
+Try numbers 3, 6, 12: sum = 21 ✓, sum of squares = 9+36+144 = 189 ✓<br/>
+∴ a = 6, r = 2 (middle term)<br/>
+<div class="ans-box">→ <strong>The three numbers are 3, 6, 12 (or 12, 6, 3)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q7 Find four numbers in G.P. such that sum of middle two is 10/3 and product is 1.</div>
+      <div class="qi-a">
+∴ r = 1/3 or r = 3<br/>
+If r = 3: numbers = 1/27, 1/3, 3, 27<br/>
+<div class="ans-box">→ <strong>The four numbers are 1/27, 1/3, 3, 27</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q8 Find five numbers in G.P. such that product = 1024 and fifth term = square of third term.</div>
+      <div class="qi-a">
+∴ r = 2<br/>
+Numbers: 4/4, 4/2, 4, 8, 16 = 1, 2, 4, 8, 16<br/>
+<div class="ans-box">→ <strong>The five numbers are 1, 2, 4, 8, 16</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q9 Fifth term = x, eighth term = y, eleventh term = z. Verify y² = xz.</div>
+      <div class="qi-a">
+xz = (ar⁴)(ar¹⁰) = a²r¹⁴<br/>
+∴ y² = xz ✓<br/>
+<div class="ans-box">→ <strong>Verified: y² = xz</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q10 If p, q, r, s are in G.P., show that p+q, q+r, r+s are also in G.P.</div>
+      <div class="qi-a">
+(r+s)/(q+r) = pk²(1+k)/pk(1+k) = k<br/>
+∴ Both ratios = k (constant)<br/>
+<div class="ans-box">→ <strong>p+q, q+r, r+s are in G.P. ✓</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q11 Bacteria doubles every hour. Initially 50. How many at end of 5th hour?</div>
+      <div class="qi-a">
+After n hours: tₙ₊₁ = 50·2ⁿ<br/>
+After 5th hour: 50·2⁵ = 50·32<br/>
+<div class="ans-box">→ <strong>1600 bacteria at end of 5th hour</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q12 Ball dropped from 80 ft, rebounds (3/4) of height fallen. Height on 6th bounce? nth bounce?</div>
+      <div class="qi-a">
+Height on nth bounce: tₙ = 60·(3/4)ⁿ⁻¹<br/>
+6th bounce: t₆ = 60·(3/4)⁵ = 60·243/1024 = 14580/1024<br/>
+<div class="ans-box">→ <strong>Height on 6th bounce = 14580/1024 ft | nth bounce = 60·(3/4)ⁿ⁻¹</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q13 Numbers 3, x and x+6 form a G.P. Find (i) x (ii) 20th term (iii) nth term.</div>
+      <div class="qi-a">
+Taking x = 6: G.P. is 3, 6, 12 with r = 2<br/>
+t₂₀ = 3·2¹⁹<br/>
+<div class="ans-box">→ <strong>x = 6, 20th term = 3·2¹⁹, tₙ = 3·2ⁿ⁻¹</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q14 Mosquitoes grow at 10% per year, initially 200. How many after (i) 3 years (ii) 10 years (iii) n years?</div>
+      <div class="qi-a">
+G.P. with a = 200, r = 1.1<br/>
+After n years: 200·(1.1)ⁿ<br/>
+<div class="ans-box">→ <strong>(i) 200·(1.1)³ (ii) 200·(1.1)¹⁰ (iii) 200·(1.1)ⁿ</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q15 Numbers x−6, 2x and x² are in G.P. Find (i) x (ii) 1st term (iii) nth term.</div>
+      <div class="qi-a">
+∴ x = 10<br/>
+G.P.: 4, 20, 100 (r = 5)<br/>
+<div class="ans-box">→ <strong>x = 10, First term = 4, tₙ = 4·5ⁿ⁻¹</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q3</div><div class="qtext">Which term of the G.P. 5, 25, 125, 625, … is 5¹⁰?</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>Here a = 5, r = 5, tₙ = 5¹⁰</p>
-    <p>∴ arⁿ⁻¹ = 5¹⁰</p>
-    <p class="indent">∴ 5·5ⁿ⁻¹ = 5¹⁰</p>
-    <p class="indent">∴ 5ⁿ = 5¹⁰</p>
-    <p class="indent">∴ n = 10</p>
-    <p class="ans-line">∴ 5¹⁰ is the 10th term of the G.P.</p>
+<div class="qsec">
+  <div class="qsec-head"><h2>Exercise 2.2 — Sum of G.P. (Sₙ)</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q1 For the following G.P.s find Sₙ: i) 3, 6, 12, 24, … ii) p, q, q²/p, … iii) 0.7, 0.07, 0.007, … iv) √5, −5, 5√5, −25, … — i) a = 3, r = 2</div>
+      <div class="qi-a">
+Sₙ = 3(2ⁿ−1)/(2−1)<br/>
+<div class="ans-box">→ <strong>Sₙ = 3(2ⁿ − 1)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 — ii) a = p, r = q/p</div>
+      <div class="qi-a">
+Sₙ = p·[(q/p)ⁿ − 1]/[(q/p) − 1]<br/>
+= p·[qⁿ/pⁿ − 1]/[(q−p)/p]<br/>
+<div class="ans-box">→ <strong>Sₙ = p(qⁿ − pⁿ)/[pⁿ⁻¹(q − p)]</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 — iii) a = 0.7, r = 0.1</div>
+      <div class="qi-a">
+Sₙ = 0.7(1−0.1ⁿ)/(1−0.1) = 0.7(1−0.1ⁿ)/0.9<br/>
+<div class="ans-box">→ <strong>Sₙ = (7/9)[1 − (0.1)ⁿ]</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 — iv) a = √5, r = −5/√5 = −√5</div>
+      <div class="qi-a">
+Sₙ = √5·[(−√5)ⁿ − 1]/(−√5 − 1)<br/>
+<div class="ans-box">→ <strong>Sₙ = √5·[(−√5)ⁿ − 1]/(−√5 − 1)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 i) a = 2, r = −2/3, find S₆ ii) S₅ = 1023, r = 4, find a — i) a = 2, r = −2/3</div>
+      <div class="qi-a">
+= 2·(1 − 64/729)/(5/3)<br/>
+= 2·(665/729)·(3/5)<br/>
+<div class="ans-box">→ <strong>S₆ = 266/243</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 — ii) S₅ = 1023, r = 4, find a</div>
+      <div class="qi-a">
+∴ 1023 = a(4⁵−1)/(4−1) = a·1023/3<br/>
+∴ a = 1023·3/1023<br/>
+<div class="ans-box">→ <strong>a = 3</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q3 i) a = 2, r = 3, Sₙ = 242, find n ii) Sum of first 3 terms = 125, next 3 = 27, find r — i) a = 2, r = 3, Sₙ = 242</div>
+      <div class="qi-a">
+Sₙ = 2(3ⁿ−1)/(3−1) = 3ⁿ − 1 = 242<br/>
+∴ 3ⁿ = 243 = 3⁵<br/>
+<div class="ans-box">→ <strong>n = 5</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q3 — ii) S₃ = 125, S₆ − S₃ = 27</div>
+      <div class="qi-a">
+∴ 27 = 125·r³<br/>
+∴ r³ = 27/125 = (3/5)³<br/>
+<div class="ans-box">→ <strong>r = 3/5</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q4 i) t₃ = 20, t₆ = 160, find S₇ ii) t₄ = 16, t₉ = 512, find S₁₀ — i) t₃ = 20, t₆ = 160</div>
+      <div class="qi-a">
+t₃ = ar² = 20 → a·4 = 20 → a = 5<br/>
+S₇ = 5·(2⁷−1)/(2−1) = 5·127<br/>
+<div class="ans-box">→ <strong>S₇ = 635</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q4 — ii) t₄ = 16, t₉ = 512</div>
+      <div class="qi-a">
+t₄ = ar³ = 16 → a·8 = 16 → a = 2<br/>
+S₁₀ = 2·(2¹⁰−1)/(2−1) = 2·1023<br/>
+<div class="ans-box">→ <strong>S₁₀ = 2046</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5 Find sum to n terms: i) 3+33+333+… ii) 8+88+888+… — i) 3+33+333+…</div>
+      <div class="qi-a">
+= (1/3)[(10−1)+(100−1)+(1000−1)+…]<br/>
+= (1/3)[10(10ⁿ−1)/9 − n]<br/>
+<div class="ans-box">→ <strong>Sₙ = (1/27)[10(10ⁿ−1) − 9n]</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5 — ii) 8+88+888+…</div>
+      <div class="qi-a">
+= (8/9)(9+99+999+…) = (8/9)[(10−1)+(100−1)+…]<br/>
+<div class="ans-box">→ <strong>Sₙ = (8/81)[10(10ⁿ−1) − 9n]</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q6 Find sum to n terms: i) 0.4+0.44+0.444+… ii) 0.7+0.77+0.777+… — i) 0.4+0.44+0.444+…</div>
+      <div class="qi-a">
+= 4(0.1+0.11+0.111+…) = (4/9)(0.9+0.99+0.999+…)<br/>
+= (4/9)[n − (1/9)(1−(0.1)ⁿ)]<br/>
+<div class="ans-box">→ <strong>Sₙ = (4/9)[n − (1/9)(1−(0.1)ⁿ)]</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q6 — ii) 0.7+0.77+0.777+…</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>Sₙ = (7/9)[n − (1/9)(1−(0.1)ⁿ)]</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q7 Find sum to n terms: i) 0.5, 0.05, 0.005, … ii) 0.2, 0.02, 0.002, … — i) a = 0.5, r = 0.1</div>
+      <div class="qi-a">
+Sₙ = 0.5·(1−0.1ⁿ)/(1−0.1) = 0.5(1−0.1ⁿ)/0.9<br/>
+<div class="ans-box">→ <strong>Sₙ = (5/9)[1 − (0.1)ⁿ]</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q7 — ii) a = 0.2, r = 0.1</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>Sₙ = (2/9)[1 − (0.1)ⁿ]</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q8 If Sₙ = 2(3ⁿ−1), find nth term, show sequence is G.P.</div>
+      <div class="qi-a">
+= 4·3ⁿ⁻¹<br/>
+tₙ₊₁/tₙ = 4·3ⁿ/4·3ⁿ⁻¹ = 3 = constant ∀ n ∈ ℕ<br/>
+<div class="ans-box">→ <strong>tₙ = 4·3ⁿ⁻¹, the sequence is a G.P. with r = 3 ✓</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q4</div><div class="qtext">For what values of x are the terms 4/3, x, 4/27 in G.P.?</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>If 4/3, x, 4/27 are in G.P., then x² = (4/3)·(4/27)</p>
-    <p class="indent">∴ x² = 16/81</p>
-    <p class="indent">∴ x = ±4/9</p>
-    <p class="ans-line">∴ x = 4/9 &nbsp; or &nbsp; x = −4/9</p>
+<div class="qsec">
+  <div class="qsec-head"><h2>Exercise 2.3 — Infinite G.P. (S∞)</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q1 Does S∞ exist? If yes, find it. i) 1/2, 1/4, 1/8, … ii) 2, 4/3, 8/9, … iii) −3, 1, −1/3, 1/9, … iv) 1/5, −2/5, 4/5, … v) 9, 8.1, 7.29, … — i) a = 1/2, r = 1/2, |r| = 1/2 &lt; 1 ✓</div>
+      <div class="qi-a">
+S∞ = (1/2)/(1−1/2) = (1/2)/(1/2)<br/>
+<div class="ans-box">→ <strong>S∞ = 1</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 — ii) a = 2, r = 2/3, |r| &lt; 1 ✓</div>
+      <div class="qi-a">
+S∞ = 2/(1−2/3) = 2/(1/3)<br/>
+<div class="ans-box">→ <strong>S∞ = 6</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 — iii) a = −3, r = −1/3, |r| = 1/3 &lt; 1 ✓</div>
+      <div class="qi-a">
+S∞ = −3/(1−(−1/3)) = −3/(4/3)<br/>
+<div class="ans-box">→ <strong>S∞ = −9/4</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 — iv) a = 1/5, r = −2, |r| = 2 &gt; 1</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>S∞ does not exist</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 — v) a = 9, r = 0.9, |r| &lt; 1 ✓</div>
+      <div class="qi-a">
+S∞ = 9/(1−0.9) = 9/0.1<br/>
+<div class="ans-box">→ <strong>S∞ = 90</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 Express as rational numbers: i) 0.7̄ ii) 2.4̄ iii) 2.35̄ iv) 51.0̄2̄ — i) 0.777… = 0.7 + 0.07 + 0.007 + … (a = 0.7, r = 0.1)</div>
+      <div class="qi-a">
+S = 0.7/(1−0.1) = 0.7/0.9<br/>
+<div class="ans-box">→ <strong>0.7̄ = 7/9</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 — ii) 2.444… = 2 + 0.4/(1−0.1)</div>
+      <div class="qi-a">
+= 2 + 0.4/0.9 = 2 + 4/9<br/>
+<div class="ans-box">→ <strong>2.4̄ = 22/9</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 — iii) 2.3555… = 2.3 + 0.05/(1−0.1)</div>
+      <div class="qi-a">
+= 2.3 + 0.05/0.9 = 23/10 + 1/18 = (207+5)/90<br/>
+<div class="ans-box">→ <strong>2.35̄ = 212/90 = 106/45</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 — iv) 51.020202… = 51 + 0.02/(1−0.01)</div>
+      <div class="qi-a">
+= 51 + 0.02/0.99 = 51 + 2/99<br/>
+<div class="ans-box">→ <strong>51.0̄2̄ = 5051/99</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q3 r = 2/3, S∞ = 12. Find first term.</div>
+      <div class="qi-a">
+S∞ = a/(1−r) = a/(1−2/3) = a/(1/3) = 3a = 12<br/>
+<div class="ans-box">→ <strong>a = 4</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q4 First term = 16, S∞ = 96. Find common ratio.</div>
+      <div class="qi-a">
+∴ 1−r = 16/96 = 1/6<br/>
+∴ r = 1 − 1/6<br/>
+<div class="ans-box">→ <strong>r = 5/6</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5 Sum of infinite G.P. = 5, sum of squares of terms = 15. Find the G.P.</div>
+      <div class="qi-a">
+∴ r = 1/4<br/>
+a = 5(1−1/4) = 5 × 3/4 = 15/4<br/>
+<div class="ans-box">→ <strong>G.P. is 15/4, 15/16, 15/64, … (a = 15/4, r = 1/4)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q7 Midpoints of sides of square of side 1 joined repeatedly. Find sum of (i) all areas (ii) all perimeters.</div>
+      <div class="qi-a">
+(ii) Perimeters: 4, 4/√2, 4/2, … G.P. with a=4, r=1/√2<br/>
+S∞ = 4/(1−1/√2) = 4√2/(√2−1) = 4√2(√2+1)<br/>
+<div class="ans-box">→ <strong>Sum of all areas = 2 sq units | Sum of perimeters = (8+4√2) units</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q8 Ball dropped from 10 m, bounces to 6 m, 3.6 m, … Find total distance.</div>
+      <div class="qi-a">
+S∞ of bounces = 6/(1−0.6) = 6/0.4 = 15<br/>
+Total = 10 + 2×15 = 10 + 30<br/>
+<div class="ans-box">→ <strong>Total distance = 40 m</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q5</div><div class="qtext">If tₙ = 5ⁿ⁻³/2ⁿ⁻³, show the sequence is a G.P. Find first term and common ratio.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>tₙ = 5ⁿ⁻³/2ⁿ⁻³ = (5/2)ⁿ⁻³</p>
-    <p>∴ tₙ₊₁ = (5/2)ⁿ⁻²</p>
-    <p>Consider tₙ₊₁/tₙ = (5/2)ⁿ⁻²/(5/2)ⁿ⁻³ = 5/2 = constant ∀ n ∈ ℕ</p>
-    <p>∴ The sequence is a G.P. with r = 5/2</p>
-    <p>t₁ = (5/2)¹⁻³ = (5/2)⁻² = (2/5)² = 4/25</p>
-    <p class="ans-line">∴ First term = 4/25, Common ratio = 5/2</p>
+<div class="qsec">
+  <div class="qsec-head"><h2>Exercise 2.4 — H.P. and Means (A.M., G.M., H.M.)</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q1 Verify whether the following are H.P.: i) 1/3, 1/5, 1/7, 1/9, … ii) 1/3, 1/6, 1/12, 1/24, … iii) 5, 10/17, 10/32, 10/47, … — i) Reciprocals: 3, 5, 7, 9, … → d = 2 (constant AP)</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>YES, it is H.P.</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 — ii) Reciprocals: 3, 6, 12, 24, … → ratio = 2 (GP, not AP)</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>NOT H.P.</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 — iii) Reciprocals: 1/5, 17/10, 32/10, 47/10, … → d = 3/2 (AP)</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>YES, it is H.P.</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 Find nth term and 8th term: i) 1/2, 1/5, 1/8, 1/11, … ii) 1/4, 1/6, 1/8, 1/10, … iii) 1/5, 1/10, 1/15, 1/20, … — i) Reciprocals AP: 2, 5, 8, 11, … a=2, d=3</div>
+      <div class="qi-a">
+tₙ (AP) = 2 + (n−1)·3 = 3n−1<br/>
+<div class="ans-box">→ <strong>tₙ (HP) = 1/(3n−1), t₈ = 1/23</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 — ii) Reciprocals AP: 4, 6, 8, 10, … a=4, d=2</div>
+      <div class="qi-a">
+tₙ (AP) = 4+(n−1)·2 = 2n+2 = 2(n+1)<br/>
+<div class="ans-box">→ <strong>tₙ (HP) = 1/[2(n+1)], t₈ = 1/18</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 — iii) Reciprocals AP: 5, 10, 15, 20, … a=5, d=5</div>
+      <div class="qi-a">
+tₙ (AP) = 5n<br/>
+<div class="ans-box">→ <strong>tₙ (HP) = 1/(5n), t₈ = 1/40</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q3 Find A.M. of two positive numbers whose G.M. = 4 and H.M. = 16/5.</div>
+      <div class="qi-a">
+G² = AH → 16 = A × 16/5<br/>
+∴ A = 16 × 5/16<br/>
+<div class="ans-box">→ <strong>A.M. = 5</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q4 Find H.M. of two positive numbers whose A.M. = 15/2 and G.M. = 6.</div>
+      <div class="qi-a">
+G² = AH → 36 = (15/2)·H<br/>
+∴ H = 36 × 2/15 = 72/15<br/>
+<div class="ans-box">→ <strong>H.M. = 24/5</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5 Find G.M. of two positive numbers whose A.M. = 75 and H.M. = 48.</div>
+      <div class="qi-a">
+G² = AH = 75 × 48 = 3600<br/>
+∴ G = √3600<br/>
+<div class="ans-box">→ <strong>G.M. = 60</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q6 Insert two numbers between 1/4 and 1/3 so the sequence is H.P.</div>
+      <div class="qi-a">
+H₂ (AP) = 4 + 2(−1/3) = 10/3<br/>
+Numbers in HP = reciprocals: 3/11 and 3/10<br/>
+<div class="ans-box">→ <strong>Insert 3/11 and 3/10 between 1/4 and 1/3</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q8 A.M. exceeds G.M. by 2 and H.M. by 18/5. Find the numbers.</div>
+      <div class="qi-a">
+G = 10 − 2 = 8 | x + y = 2A = 20 | xy = G² = 64<br/>
+t² − 20t + 64 = 0 → (t−16)(t−4) = 0<br/>
+<div class="ans-box">→ <strong>The two numbers are 4 and 16</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q9 Find two numbers whose A.M. exceeds G.M. by 1/2 and H.M. by 25/26.</div>
+      <div class="qi-a">
+G = 13/2 − 1/2 = 6 | x+y = 13 | xy = 36<br/>
+t² − 13t + 36 = 0 → (t−9)(t−4) = 0<br/>
+<div class="ans-box">→ <strong>The two numbers are 4 and 9</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q6</div><div class="qtext">Find three numbers in G.P. such that their sum is 21 and sum of their squares is 189.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>Let the three numbers in G.P. be a/r, a, ar</p>
-    <p>Product = (a/r)·a·ar = a³</p>
-    <p>Sum of squares: a²/r² + a² + a²r² = 189 &nbsp; ...(2)</p>
-    <p>Sum: a/r + a + ar = 21 &nbsp; ...(1)</p>
-    <p>Dividing (2) by (1): a(1/r² + 1 + r²)/(1/r + 1 + r) = 9 → a = 9 when r = 2</p>
-    <p>Check with a = 3, r = 2: 3/2 + 3 + 6 = 10.5 ✗</p>
-    <p>Try numbers 3, 6, 12: sum = 21 ✓, sum of squares = 9+36+144 = 189 ✓</p>
-    <p>∴ a = 6, r = 2 (middle term)</p>
-    <p class="ans-line">∴ The three numbers are 3, 6, 12 &nbsp;(or 12, 6, 3)</p>
+<div class="qsec">
+  <div class="qsec-head"><h2>Exercise 2.5 — A.G.P.</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q2 Find S∞ of AGP: i) 1, 2/4, 3/16, 4/64, … ii) 3, 6/5, 9/25, 12/125, … iii) 1, −4/3, 7/9, −10/27, … — i) AP: 1,2,3,… (d=1); GP: 1,1/4,1/16,… (r=1/4)</div>
+      <div class="qi-a">
+= 1/(3/4) + (1/4)/(9/16)<br/>
+= 4/3 + 4/9<br/>
+<div class="ans-box">→ <strong>S∞ = 16/9</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 — ii) AP: 3,6,9,… (d=3); GP: 1,1/5,1/25,… (r=1/5)</div>
+      <div class="qi-a">
+= 3/(4/5) + (3/5)/(16/25)<br/>
+= 15/4 + 15/16<br/>
+<div class="ans-box">→ <strong>S∞ = 75/16</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 — iii) AP: 1,4,7,… (d=3); GP: 1,−1/3,1/9,… (r=−1/3)</div>
+      <div class="qi-a">
+= 3/4 + (−1)/(16/9)<br/>
+= 3/4 − 9/16<br/>
+<div class="ans-box">→ <strong>S∞ = 3/16</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q7</div><div class="qtext">Find four numbers in G.P. such that sum of middle two is 10/3 and product is 1.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>Let the four numbers be a/r³, a/r, ar, ar³ &nbsp; (common ratio = r²)</p>
-    <p>Product: (a/r³)·(a/r)·(ar)·(ar³) = a⁴ = 1</p>
-    <p class="indent">∴ a = 1</p>
-    <p>Sum of middle two: a/r + ar = 10/3</p>
-    <p class="indent">∴ 1/r + r = 10/3</p>
-    <p class="indent">∴ 3r² − 10r + 3 = 0</p>
-    <p class="indent">∴ (3r − 1)(r − 3) = 0</p>
-    <p class="indent">∴ r = 1/3 &nbsp; or &nbsp; r = 3</p>
-    <p>If r = 3: numbers = 1/27, 1/3, 3, 27</p>
-    <p class="ans-line">∴ The four numbers are 1/27, 1/3, 3, 27</p>
+<div class="qsec">
+  <div class="qsec-head"><h2>Exercise 2.6 — Special Series (Σr, Σr², Σr³)</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q1 Find Σ(r=1 to n) (r+1)(2r−1)</div>
+      <div class="qi-a">
+= n/6[2(n+1)(2n+1) + 3(n+1) − 6]<br/>
+= n/6[4n²+6n+2+3n+3−6]<br/>
+<div class="ans-box">→ <strong>n(4n²+9n−1)/6</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 Find Σ(r=1 to n) (3r²−2r+1)</div>
+      <div class="qi-a">
+= n/2[(n+1)(2n+1) − 2(n+1) + 2]<br/>
+= n/2[2n²+3n+1 − 2n − 2 + 2]<br/>
+<div class="ans-box">→ <strong>n(2n²+n+1)/2</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q3 Find Σ(r=1 to n) (1+2+3+…+r)/r</div>
+      <div class="qi-a">
+Σ(r+1)/2 = (1/2)[Σr + Σ1] = (1/2)[n(n+1)/2 + n]<br/>
+= (1/2)·n(n+3)/2<br/>
+<div class="ans-box">→ <strong>n(n+3)/4</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q5 Find 5×7 + 9×11 + 13×15 + … upto n terms.</div>
+      <div class="qi-a">
+= n/3[8(n+1)(2n+1) + 24(n+1) + 9]<br/>
+= n/3[16n²+24n+8+24n+24+9]<br/>
+<div class="ans-box">→ <strong>Sₙ = n(16n²+48n+41)/3</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q6 Find 2²+4²+6²+8²+… upto n terms.</div>
+      <div class="qi-a">
+= Σ(2r)² = 4Σr² = 4·n(n+1)(2n+1)/6<br/>
+<div class="ans-box">→ <strong>2n(n+1)(2n+1)/3</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q9 If [1×2+2×3+… upto n]/[1+2+3+… upto n] = 100/3, find n.</div>
+      <div class="qi-a">
+∴ 2(n+2) = 100<br/>
+∴ n+2 = 50<br/>
+<div class="ans-box">→ <strong>n = 48</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q8</div><div class="qtext">Find five numbers in G.P. such that product = 1024 and fifth term = square of third term.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>Let five numbers be a/r², a/r, a, ar, ar²</p>
-    <p>Product = a⁵ = 1024 = 4⁵</p>
-    <p class="indent">∴ a = 4</p>
-    <p>Condition: t₅ = (t₃)² → ar² = a²</p>
-    <p class="indent">∴ r² = a = 4</p>
-    <p class="indent">∴ r = 2</p>
-    <p>Numbers: 4/4, 4/2, 4, 8, 16 = 1, 2, 4, 8, 16</p>
-    <p class="ans-line">∴ The five numbers are 1, 2, 4, 8, 16</p>
+<div class="qsec">
+  <div class="qsec-head"><h2>Miscellaneous Exercise 2</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">M1 In a G.P., 4th term = 48, 8th term = 768. Find 10th term.</div>
+      <div class="qi-a">
+t₄ = ar³ = 48 → a·8 = 48 → a = 6<br/>
+t₁₀ = ar⁹ = 6·2⁹ = 6·512<br/>
+<div class="ans-box">→ <strong>t₁₀ = 3072</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">M5 Find three numbers in G.P. with sum = 35 and product = 1000.</div>
+      <div class="qi-a">
+∴ r = 1/2 or r = 2<br/>
+If r = 2: numbers = 5, 10, 20<br/>
+<div class="ans-box">→ <strong>The three numbers are 5, 10, 20</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">M33 Find S∞ of: 1 + 4/5 + 7/25 + 10/125 + … (AGP)</div>
+      <div class="qi-a">
+= 5/4 + 15/16<br/>
+= 20/16 + 15/16<br/>
+<div class="ans-box">→ <strong>S∞ = 35/16</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q9</div><div class="qtext">Fifth term = x, eighth term = y, eleventh term = z. Verify y² = xz.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>t₅ = ar⁴ = x, &nbsp; t₈ = ar⁷ = y, &nbsp; t₁₁ = ar¹⁰ = z</p>
-    <p>y² = (ar⁷)² = a²r¹⁴</p>
-    <p>xz = (ar⁴)(ar¹⁰) = a²r¹⁴</p>
-    <p class="indent">∴ y² = xz &nbsp; ✓</p>
-    <p class="ans-line">∴ Verified: y² = xz</p>
-  </div>
 </div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q10</div><div class="qtext">If p, q, r, s are in G.P., show that p+q, q+r, r+s are also in G.P.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>Since p, q, r, s are in G.P. with ratio k:</p>
-    <p class="indent">q = pk, &nbsp; r = pk², &nbsp; s = pk³</p>
-    <p>∴ p+q = p(1+k), &nbsp; q+r = pk(1+k), &nbsp; r+s = pk²(1+k)</p>
-    <p>(q+r)/(p+q) = pk(1+k)/p(1+k) = k</p>
-    <p>(r+s)/(q+r) = pk²(1+k)/pk(1+k) = k</p>
-    <p>∴ Both ratios = k (constant)</p>
-    <p class="ans-line">∴ p+q, q+r, r+s are in G.P. &nbsp; ✓</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q11</div><div class="qtext">Bacteria doubles every hour. Initially 50. How many at end of 5th hour?</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>G.P. with a = 50, r = 2</p>
-    <p>After n hours: tₙ₊₁ = 50·2ⁿ</p>
-    <p>After 5th hour: 50·2⁵ = 50·32</p>
-    <p class="ans-line">∴ 1600 bacteria at end of 5th hour</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q12</div><div class="qtext">Ball dropped from 80 ft, rebounds (3/4) of height fallen. Height on 6th bounce? nth bounce?</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>1st bounce = 80 × 3/4 = 60 ft</p>
-    <p>G.P. with a = 60, r = 3/4</p>
-    <p>Height on nth bounce: tₙ = 60·(3/4)ⁿ⁻¹</p>
-    <p>6th bounce: t₆ = 60·(3/4)⁵ = 60·243/1024 = 14580/1024</p>
-    <p class="ans-line">∴ Height on 6th bounce = 14580/1024 ft &nbsp;|&nbsp; nth bounce = 60·(3/4)ⁿ⁻¹</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q13</div><div class="qtext">Numbers 3, x and x+6 form a G.P. Find (i) x (ii) 20th term (iii) nth term.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>For G.P.: x² = 3(x+6)</p>
-    <p class="indent">∴ x² − 3x − 18 = 0</p>
-    <p class="indent">∴ (x−6)(x+3) = 0</p>
-    <p class="indent">∴ x = 6 &nbsp; or &nbsp; x = −3</p>
-    <p>Taking x = 6: G.P. is 3, 6, 12 with r = 2</p>
-    <p>t₂₀ = 3·2¹⁹</p>
-    <p class="ans-line">∴ x = 6, &nbsp; 20th term = 3·2¹⁹, &nbsp; tₙ = 3·2ⁿ⁻¹</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q14</div><div class="qtext">Mosquitoes grow at 10% per year, initially 200. How many after (i) 3 years (ii) 10 years (iii) n years?</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>G.P. with a = 200, r = 1.1</p>
-    <p>After n years: 200·(1.1)ⁿ</p>
-    <p class="ans-line">∴ (i) 200·(1.1)³ &nbsp; (ii) 200·(1.1)¹⁰ &nbsp; (iii) 200·(1.1)ⁿ</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q15</div><div class="qtext">Numbers x−6, 2x and x² are in G.P. Find (i) x (ii) 1st term (iii) nth term.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>(2x)² = (x−6)(x²)</p>
-    <p class="indent">∴ 4x² = x²(x−6)</p>
-    <p class="indent">∴ 4 = x−6 &nbsp; (dividing by x², x≠0)</p>
-    <p class="indent">∴ x = 10</p>
-    <p>G.P.: 4, 20, 100 &nbsp; (r = 5)</p>
-    <p class="ans-line">∴ x = 10, &nbsp; First term = 4, &nbsp; tₙ = 4·5ⁿ⁻¹</p>
-  </div>
-</div>
-
-<!-- ══════════════ EXERCISE 2.2 ══════════════ -->
-<div class="sec-title" id="ex22"><div class="sn">2</div>Exercise 2.2 — Sum of G.P. (Sₙ)</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q1</div><div class="qtext">For the following G.P.s find Sₙ: &nbsp; i) 3, 6, 12, 24, … &nbsp; ii) p, q, q²/p, … &nbsp; iii) 0.7, 0.07, 0.007, … &nbsp; iv) √5, −5, 5√5, −25, …</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution &nbsp; [Sₙ = a(rⁿ−1)/(r−1)]</div>
-    <div class="part-lbl">i) a = 3, r = 2</div>
-    <p>Sₙ = 3(2ⁿ−1)/(2−1)</p>
-    <p class="ans-line">∴ Sₙ = 3(2ⁿ − 1)</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">ii) a = p, r = q/p</div>
-    <p>Sₙ = p·[(q/p)ⁿ − 1]/[(q/p) − 1]</p>
-    <p class="indent">= p·[qⁿ/pⁿ − 1]/[(q−p)/p]</p>
-    <p class="ans-line">∴ Sₙ = p(qⁿ − pⁿ)/[pⁿ⁻¹(q − p)]</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">iii) a = 0.7, r = 0.1</div>
-    <p>Sₙ = 0.7(1−0.1ⁿ)/(1−0.1) = 0.7(1−0.1ⁿ)/0.9</p>
-    <p class="ans-line">∴ Sₙ = (7/9)[1 − (0.1)ⁿ]</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">iv) a = √5, r = −5/√5 = −√5</div>
-    <p>Sₙ = √5·[(−√5)ⁿ − 1]/(−√5 − 1)</p>
-    <p class="ans-line">∴ Sₙ = √5·[(−√5)ⁿ − 1]/(−√5 − 1)</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q2</div><div class="qtext">i) a = 2, r = −2/3, find S₆ &nbsp; ii) S₅ = 1023, r = 4, find a</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <div class="part-lbl">i) a = 2, r = −2/3</div>
-    <p>S₆ = 2·[1−(−2/3)⁶]/[1−(−2/3)]</p>
-    <p class="indent">(−2/3)⁶ = 64/729</p>
-    <p class="indent">= 2·(1 − 64/729)/(5/3)</p>
-    <p class="indent">= 2·(665/729)·(3/5)</p>
-    <p class="ans-line">∴ S₆ = 266/243</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">ii) S₅ = 1023, r = 4, find a</div>
-    <p>Sₙ = a(rⁿ−1)/(r−1)</p>
-    <p class="indent">∴ 1023 = a(4⁵−1)/(4−1) = a·1023/3</p>
-    <p class="indent">∴ a = 1023·3/1023</p>
-    <p class="ans-line">∴ a = 3</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q3</div><div class="qtext">i) a = 2, r = 3, Sₙ = 242, find n &nbsp; ii) Sum of first 3 terms = 125, next 3 = 27, find r</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <div class="part-lbl">i) a = 2, r = 3, Sₙ = 242</div>
-    <p>Sₙ = 2(3ⁿ−1)/(3−1) = 3ⁿ − 1 = 242</p>
-    <p class="indent">∴ 3ⁿ = 243 = 3⁵</p>
-    <p class="ans-line">∴ n = 5</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">ii) S₃ = 125, S₆ − S₃ = 27</div>
-    <p>S₆ − S₃ = S₃·r³</p>
-    <p class="indent">∴ 27 = 125·r³</p>
-    <p class="indent">∴ r³ = 27/125 = (3/5)³</p>
-    <p class="ans-line">∴ r = 3/5</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q4</div><div class="qtext">i) t₃ = 20, t₆ = 160, find S₇ &nbsp; ii) t₄ = 16, t₉ = 512, find S₁₀</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <div class="part-lbl">i) t₃ = 20, t₆ = 160</div>
-    <p>t₆/t₃ = r³ = 160/20 = 8</p>
-    <p class="indent">∴ r = 2</p>
-    <p>t₃ = ar² = 20 → a·4 = 20 → a = 5</p>
-    <p>S₇ = 5·(2⁷−1)/(2−1) = 5·127</p>
-    <p class="ans-line">∴ S₇ = 635</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">ii) t₄ = 16, t₉ = 512</div>
-    <p>t₉/t₄ = r⁵ = 512/16 = 32 = 2⁵</p>
-    <p class="indent">∴ r = 2</p>
-    <p>t₄ = ar³ = 16 → a·8 = 16 → a = 2</p>
-    <p>S₁₀ = 2·(2¹⁰−1)/(2−1) = 2·1023</p>
-    <p class="ans-line">∴ S₁₀ = 2046</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q5</div><div class="qtext">Find sum to n terms: i) 3+33+333+… &nbsp; ii) 8+88+888+…</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <div class="part-lbl">i) 3+33+333+…</div>
-    <p>Sₙ = 3(1+11+111+…) = (3/9)(9+99+999+…)</p>
-    <p class="indent">= (1/3)[(10−1)+(100−1)+(1000−1)+…]</p>
-    <p class="indent">= (1/3)[10(10ⁿ−1)/9 − n]</p>
-    <p class="ans-line">∴ Sₙ = (1/27)[10(10ⁿ−1) − 9n]</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">ii) 8+88+888+…</div>
-    <p>= (8/9)(9+99+999+…) = (8/9)[(10−1)+(100−1)+…]</p>
-    <p class="ans-line">∴ Sₙ = (8/81)[10(10ⁿ−1) − 9n]</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q6</div><div class="qtext">Find sum to n terms: i) 0.4+0.44+0.444+… &nbsp; ii) 0.7+0.77+0.777+…</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <div class="part-lbl">i) 0.4+0.44+0.444+…</div>
-    <p>= 4(0.1+0.11+0.111+…) = (4/9)(0.9+0.99+0.999+…)</p>
-    <p class="indent">= (4/9)[n − (1/9)(1−(0.1)ⁿ)]</p>
-    <p class="ans-line">∴ Sₙ = (4/9)[n − (1/9)(1−(0.1)ⁿ)]</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">ii) 0.7+0.77+0.777+…</div>
-    <p class="ans-line">∴ Sₙ = (7/9)[n − (1/9)(1−(0.1)ⁿ)]</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q7</div><div class="qtext">Find sum to n terms: i) 0.5, 0.05, 0.005, … &nbsp; ii) 0.2, 0.02, 0.002, …</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution &nbsp; [GP with r = 0.1]</div>
-    <div class="part-lbl">i) a = 0.5, r = 0.1</div>
-    <p>Sₙ = 0.5·(1−0.1ⁿ)/(1−0.1) = 0.5(1−0.1ⁿ)/0.9</p>
-    <p class="ans-line">∴ Sₙ = (5/9)[1 − (0.1)ⁿ]</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">ii) a = 0.2, r = 0.1</div>
-    <p class="ans-line">∴ Sₙ = (2/9)[1 − (0.1)ⁿ]</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q8</div><div class="qtext">If Sₙ = 2(3ⁿ−1), find nth term, show sequence is G.P.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>tₙ = Sₙ − Sₙ₋₁ = 2(3ⁿ−1) − 2(3ⁿ⁻¹−1)</p>
-    <p class="indent">= 2·3ⁿ − 2·3ⁿ⁻¹</p>
-    <p class="indent">= 2·3ⁿ⁻¹(3−1)</p>
-    <p class="indent">= 4·3ⁿ⁻¹</p>
-    <p>tₙ₊₁/tₙ = 4·3ⁿ/4·3ⁿ⁻¹ = 3 = constant ∀ n ∈ ℕ</p>
-    <p class="ans-line">∴ tₙ = 4·3ⁿ⁻¹, the sequence is a G.P. with r = 3 ✓</p>
-  </div>
-</div>
-
-<!-- ══════════════ EXERCISE 2.3 ══════════════ -->
-<div class="sec-title" id="ex23"><div class="sn">3</div>Exercise 2.3 — Infinite G.P. (S∞)</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q1</div><div class="qtext">Does S∞ exist? If yes, find it.<br/>i) 1/2, 1/4, 1/8, … &nbsp; ii) 2, 4/3, 8/9, … &nbsp; iii) −3, 1, −1/3, 1/9, … &nbsp; iv) 1/5, −2/5, 4/5, … &nbsp; v) 9, 8.1, 7.29, …</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution &nbsp; [S∞ = a/(1−r) when |r| &lt; 1]</div>
-    <div class="part-lbl">i) a = 1/2, r = 1/2, |r| = 1/2 &lt; 1 ✓</div>
-    <p>S∞ = (1/2)/(1−1/2) = (1/2)/(1/2)</p>
-    <p class="ans-line">∴ S∞ = 1</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">ii) a = 2, r = 2/3, |r| &lt; 1 ✓</div>
-    <p>S∞ = 2/(1−2/3) = 2/(1/3)</p>
-    <p class="ans-line">∴ S∞ = 6</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">iii) a = −3, r = −1/3, |r| = 1/3 &lt; 1 ✓</div>
-    <p>S∞ = −3/(1−(−1/3)) = −3/(4/3)</p>
-    <p class="ans-line">∴ S∞ = −9/4</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">iv) a = 1/5, r = −2, |r| = 2 &gt; 1</div>
-    <p class="ans-line">∴ S∞ does not exist</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">v) a = 9, r = 0.9, |r| &lt; 1 ✓</div>
-    <p>S∞ = 9/(1−0.9) = 9/0.1</p>
-    <p class="ans-line">∴ S∞ = 90</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q2</div><div class="qtext">Express as rational numbers: i) 0.7̄ &nbsp; ii) 2.4̄ &nbsp; iii) 2.35̄ &nbsp; iv) 51.0̄2̄</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <div class="part-lbl">i) 0.777… = 0.7 + 0.07 + 0.007 + … (a = 0.7, r = 0.1)</div>
-    <p>S = 0.7/(1−0.1) = 0.7/0.9</p>
-    <p class="ans-line">∴ 0.7̄ = 7/9</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">ii) 2.444… = 2 + 0.4/(1−0.1)</div>
-    <p>= 2 + 0.4/0.9 = 2 + 4/9</p>
-    <p class="ans-line">∴ 2.4̄ = 22/9</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">iii) 2.3555… = 2.3 + 0.05/(1−0.1)</div>
-    <p>= 2.3 + 0.05/0.9 = 23/10 + 1/18 = (207+5)/90</p>
-    <p class="ans-line">∴ 2.35̄ = 212/90 = 106/45</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">iv) 51.020202… = 51 + 0.02/(1−0.01)</div>
-    <p>= 51 + 0.02/0.99 = 51 + 2/99</p>
-    <p class="ans-line">∴ 51.0̄2̄ = 5051/99</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q3</div><div class="qtext">r = 2/3, S∞ = 12. Find first term.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>S∞ = a/(1−r) = a/(1−2/3) = a/(1/3) = 3a = 12</p>
-    <p class="ans-line">∴ a = 4</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q4</div><div class="qtext">First term = 16, S∞ = 96. Find common ratio.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>S∞ = a/(1−r) → 96 = 16/(1−r)</p>
-    <p class="indent">∴ 1−r = 16/96 = 1/6</p>
-    <p class="indent">∴ r = 1 − 1/6</p>
-    <p class="ans-line">∴ r = 5/6</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q5</div><div class="qtext">Sum of infinite G.P. = 5, sum of squares of terms = 15. Find the G.P.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>a/(1−r) = 5 → a = 5(1−r) &nbsp; ...(1)</p>
-    <p>a²/(1−r²) = 15 &nbsp; ...(2)</p>
-    <p>From (1) and (2): [5(1−r)]²/[(1−r)(1+r)] = 15</p>
-    <p class="indent">∴ 25(1−r)/(1+r) = 15</p>
-    <p class="indent">∴ 5(1−r) = 3(1+r)</p>
-    <p class="indent">∴ 5 − 5r = 3 + 3r</p>
-    <p class="indent">∴ 8r = 2</p>
-    <p class="indent">∴ r = 1/4</p>
-    <p>a = 5(1−1/4) = 5 × 3/4 = 15/4</p>
-    <p class="ans-line">∴ G.P. is 15/4, 15/16, 15/64, … (a = 15/4, r = 1/4)</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q7</div><div class="qtext">Midpoints of sides of square of side 1 joined repeatedly. Find sum of (i) all areas (ii) all perimeters.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p><strong>(i) Areas:</strong> 1, 1/2, 1/4, … &nbsp; G.P. with a=1, r=1/2</p>
-    <p>S∞ = 1/(1−1/2) = 2</p>
-    <p class="ans-line">∴ Sum of all areas = 2 sq units</p>
-    <p><strong>(ii) Perimeters:</strong> 4, 4/√2, 4/2, … &nbsp; G.P. with a=4, r=1/√2</p>
-    <p>S∞ = 4/(1−1/√2) = 4√2/(√2−1) = 4√2(√2+1)</p>
-    <p class="ans-line">∴ Sum of perimeters = (8+4√2) units</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q8</div><div class="qtext">Ball dropped from 10 m, bounces to 6 m, 3.6 m, … Find total distance.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>r = 6/10 = 0.6</p>
-    <p>Total = 10 + 2(6 + 3.6 + 2.16 + …)</p>
-    <p>S∞ of bounces = 6/(1−0.6) = 6/0.4 = 15</p>
-    <p>Total = 10 + 2×15 = 10 + 30</p>
-    <p class="ans-line">∴ Total distance = 40 m</p>
-  </div>
-</div>
-
-<!-- ══════════════ EXERCISE 2.4 ══════════════ -->
-<div class="sec-title" id="ex24"><div class="sn">4</div>Exercise 2.4 — H.P. and Means (A.M., G.M., H.M.)</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q1</div><div class="qtext">Verify whether the following are H.P.: i) 1/3, 1/5, 1/7, 1/9, … &nbsp; ii) 1/3, 1/6, 1/12, 1/24, … &nbsp; iii) 5, 10/17, 10/32, 10/47, …</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution &nbsp; [HP if reciprocals are in AP]</div>
-    <div class="part-lbl">i) Reciprocals: 3, 5, 7, 9, … → d = 2 (constant AP)</div>
-    <p class="ans-line">∴ YES, it is H.P.</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">ii) Reciprocals: 3, 6, 12, 24, … → ratio = 2 (GP, not AP)</div>
-    <p class="ans-line">∴ NOT H.P.</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">iii) Reciprocals: 1/5, 17/10, 32/10, 47/10, … → d = 3/2 (AP)</div>
-    <p class="ans-line">∴ YES, it is H.P.</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q2</div><div class="qtext">Find nth term and 8th term: i) 1/2, 1/5, 1/8, 1/11, … &nbsp; ii) 1/4, 1/6, 1/8, 1/10, … &nbsp; iii) 1/5, 1/10, 1/15, 1/20, …</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <div class="part-lbl">i) Reciprocals AP: 2, 5, 8, 11, … a=2, d=3</div>
-    <p>tₙ (AP) = 2 + (n−1)·3 = 3n−1</p>
-    <p class="ans-line">∴ tₙ (HP) = 1/(3n−1), &nbsp; t₈ = 1/23</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">ii) Reciprocals AP: 4, 6, 8, 10, … a=4, d=2</div>
-    <p>tₙ (AP) = 4+(n−1)·2 = 2n+2 = 2(n+1)</p>
-    <p class="ans-line">∴ tₙ (HP) = 1/[2(n+1)], &nbsp; t₈ = 1/18</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">iii) Reciprocals AP: 5, 10, 15, 20, … a=5, d=5</div>
-    <p>tₙ (AP) = 5n</p>
-    <p class="ans-line">∴ tₙ (HP) = 1/(5n), &nbsp; t₈ = 1/40</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q3</div><div class="qtext">Find A.M. of two positive numbers whose G.M. = 4 and H.M. = 16/5.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution &nbsp; [G² = AH]</div>
-    <p>G² = AH → 16 = A × 16/5</p>
-    <p class="indent">∴ A = 16 × 5/16</p>
-    <p class="ans-line">∴ A.M. = 5</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q4</div><div class="qtext">Find H.M. of two positive numbers whose A.M. = 15/2 and G.M. = 6.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>G² = AH → 36 = (15/2)·H</p>
-    <p class="indent">∴ H = 36 × 2/15 = 72/15</p>
-    <p class="ans-line">∴ H.M. = 24/5</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q5</div><div class="qtext">Find G.M. of two positive numbers whose A.M. = 75 and H.M. = 48.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>G² = AH = 75 × 48 = 3600</p>
-    <p class="indent">∴ G = √3600</p>
-    <p class="ans-line">∴ G.M. = 60</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q6</div><div class="qtext">Insert two numbers between 1/4 and 1/3 so the sequence is H.P.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>Reciprocals: 4 and 3 must be in AP with 4 terms</p>
-    <p>a = 4, t₄ = 3 → 4 + 3d = 3</p>
-    <p class="indent">∴ d = −1/3</p>
-    <p>H₁ (AP) = 4 + (−1/3) = 11/3</p>
-    <p>H₂ (AP) = 4 + 2(−1/3) = 10/3</p>
-    <p>Numbers in HP = reciprocals: 3/11 and 3/10</p>
-    <p class="ans-line">∴ Insert 3/11 and 3/10 between 1/4 and 1/3</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q8</div><div class="qtext">A.M. exceeds G.M. by 2 and H.M. by 18/5. Find the numbers.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>A = G + 2 → G = A − 2 &nbsp; ...(1)</p>
-    <p>A = H + 18/5 → H = A − 18/5 &nbsp; ...(2)</p>
-    <p>G² = AH → (A−2)² = A(A−18/5)</p>
-    <p class="indent">∴ A² − 4A + 4 = A² − 18A/5</p>
-    <p class="indent">∴ −4A + 4 = −18A/5</p>
-    <p class="indent">∴ −20A + 20 = −18A</p>
-    <p class="indent">∴ −2A = −20</p>
-    <p class="indent">∴ A = 10</p>
-    <p>G = 10 − 2 = 8 &nbsp;|&nbsp; x + y = 2A = 20 &nbsp;|&nbsp; xy = G² = 64</p>
-    <p>t² − 20t + 64 = 0 → (t−16)(t−4) = 0</p>
-    <p class="ans-line">∴ The two numbers are 4 and 16</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q9</div><div class="qtext">Find two numbers whose A.M. exceeds G.M. by 1/2 and H.M. by 25/26.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>A = G + 1/2 &nbsp; ...(1) &nbsp;&nbsp; H = A − 25/26 &nbsp; ...(2)</p>
-    <p>G² = AH → (A−1/2)² = A(A−25/26)</p>
-    <p class="indent">∴ A² − A + 1/4 = A² − 25A/26</p>
-    <p class="indent">∴ −A + 1/4 = −25A/26</p>
-    <p class="indent">∴ −26A + 6.5 = −25A</p>
-    <p class="indent">∴ A = 13/2</p>
-    <p>G = 13/2 − 1/2 = 6 &nbsp;|&nbsp; x+y = 13 &nbsp;|&nbsp; xy = 36</p>
-    <p>t² − 13t + 36 = 0 → (t−9)(t−4) = 0</p>
-    <p class="ans-line">∴ The two numbers are 4 and 9</p>
-  </div>
-</div>
-
-<!-- ══════════════ EXERCISE 2.5 ══════════════ -->
-<div class="sec-title" id="ex25"><div class="sn">5</div>Exercise 2.5 — A.G.P.</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q2</div><div class="qtext">Find S∞ of AGP: i) 1, 2/4, 3/16, 4/64, … &nbsp; ii) 3, 6/5, 9/25, 12/125, … &nbsp; iii) 1, −4/3, 7/9, −10/27, …</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution &nbsp; [S∞ = a/(1−r) + dr/(1−r)²]</div>
-    <div class="part-lbl">i) AP: 1,2,3,… (d=1); GP: 1,1/4,1/16,… (r=1/4)</div>
-    <p>S∞ = 1/(1−1/4) + 1·(1/4)/(1−1/4)²</p>
-    <p class="indent">= 1/(3/4) + (1/4)/(9/16)</p>
-    <p class="indent">= 4/3 + 4/9</p>
-    <p class="ans-line">∴ S∞ = 16/9</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">ii) AP: 3,6,9,… (d=3); GP: 1,1/5,1/25,… (r=1/5)</div>
-    <p>S∞ = 3/(1−1/5) + 3·(1/5)/(1−1/5)²</p>
-    <p class="indent">= 3/(4/5) + (3/5)/(16/25)</p>
-    <p class="indent">= 15/4 + 15/16</p>
-    <p class="ans-line">∴ S∞ = 75/16</p>
-    <hr class="part-divider"/>
-    <div class="part-lbl">iii) AP: 1,4,7,… (d=3); GP: 1,−1/3,1/9,… (r=−1/3)</div>
-    <p>S∞ = 1/(1+1/3) + 3·(−1/3)/(1+1/3)²</p>
-    <p class="indent">= 3/4 + (−1)/(16/9)</p>
-    <p class="indent">= 3/4 − 9/16</p>
-    <p class="ans-line">∴ S∞ = 3/16</p>
-  </div>
-</div>
-
-<!-- ══════════════ EXERCISE 2.6 ══════════════ -->
-<div class="sec-title" id="ex26"><div class="sn">6</div>Exercise 2.6 — Special Series (Σr, Σr², Σr³)</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q1</div><div class="qtext">Find Σ(r=1 to n) (r+1)(2r−1)</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>Expand: (r+1)(2r−1) = 2r² + r − 1</p>
-    <p>Σ(2r²+r−1) = 2Σr² + Σr − Σ1</p>
-    <p class="indent">= 2·n(n+1)(2n+1)/6 + n(n+1)/2 − n</p>
-    <p class="indent">= n(n+1)(2n+1)/3 + n(n+1)/2 − n</p>
-    <p class="indent">= n/6[2(n+1)(2n+1) + 3(n+1) − 6]</p>
-    <p class="indent">= n/6[4n²+6n+2+3n+3−6]</p>
-    <p class="ans-line">∴ = n(4n²+9n−1)/6</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q2</div><div class="qtext">Find Σ(r=1 to n) (3r²−2r+1)</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>= 3Σr² − 2Σr + Σ1</p>
-    <p class="indent">= 3·n(n+1)(2n+1)/6 − 2·n(n+1)/2 + n</p>
-    <p class="indent">= n(n+1)(2n+1)/2 − n(n+1) + n</p>
-    <p class="indent">= n/2[(n+1)(2n+1) − 2(n+1) + 2]</p>
-    <p class="indent">= n/2[2n²+3n+1 − 2n − 2 + 2]</p>
-    <p class="ans-line">∴ = n(2n²+n+1)/2</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q3</div><div class="qtext">Find Σ(r=1 to n) (1+2+3+…+r)/r</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>(1+2+…+r)/r = r(r+1)/(2r) = (r+1)/2</p>
-    <p>Σ(r+1)/2 = (1/2)[Σr + Σ1] = (1/2)[n(n+1)/2 + n]</p>
-    <p class="indent">= (1/2)·n(n+3)/2</p>
-    <p class="ans-line">∴ = n(n+3)/4</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q5</div><div class="qtext">Find 5×7 + 9×11 + 13×15 + … upto n terms.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>First factors: 5, 9, 13, … → rth = 4r+1</p>
-    <p>Second factors: 7, 11, 15, … → rth = 4r+3</p>
-    <p>Σ(4r+1)(4r+3) = Σ(16r²+16r+3)</p>
-    <p class="indent">= 16Σr² + 16Σr + 3n</p>
-    <p class="indent">= 16·n(n+1)(2n+1)/6 + 16·n(n+1)/2 + 3n</p>
-    <p class="indent">= n/3[8(n+1)(2n+1) + 24(n+1) + 9]</p>
-    <p class="indent">= n/3[16n²+24n+8+24n+24+9]</p>
-    <p class="ans-line">∴ Sₙ = n(16n²+48n+41)/3</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q6</div><div class="qtext">Find 2²+4²+6²+8²+… upto n terms.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>= Σ(2r)² = 4Σr² = 4·n(n+1)(2n+1)/6</p>
-    <p class="ans-line">∴ = 2n(n+1)(2n+1)/3</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">Q9</div><div class="qtext">If [1×2+2×3+… upto n]/[1+2+3+… upto n] = 100/3, find n.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>Numerator: Σr(r+1) = n(n+1)(n+2)/3</p>
-    <p>Denominator: Σr = n(n+1)/2</p>
-    <p>Ratio = [n(n+1)(n+2)/3] / [n(n+1)/2] = 2(n+2)/3 = 100/3</p>
-    <p class="indent">∴ 2(n+2) = 100</p>
-    <p class="indent">∴ n+2 = 50</p>
-    <p class="ans-line">∴ n = 48</p>
-  </div>
-</div>
-
-<!-- ══════════════ MISCELLANEOUS ══════════════ -->
-<div class="sec-title" id="misc"><div class="sn">M</div>Miscellaneous Exercise 2</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">M1</div><div class="qtext">In a G.P., 4th term = 48, 8th term = 768. Find 10th term.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>t₈/t₄ = r⁴ = 768/48 = 16 = 2⁴</p>
-    <p class="indent">∴ r = 2</p>
-    <p>t₄ = ar³ = 48 → a·8 = 48 → a = 6</p>
-    <p>t₁₀ = ar⁹ = 6·2⁹ = 6·512</p>
-    <p class="ans-line">∴ t₁₀ = 3072</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">M5</div><div class="qtext">Find three numbers in G.P. with sum = 35 and product = 1000.</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution</div>
-    <p>Let numbers be a/r, a, ar</p>
-    <p>Product = a³ = 1000</p>
-    <p class="indent">∴ a = 10</p>
-    <p>Sum: 10/r + 10 + 10r = 35 → 10/r + 10r = 25</p>
-    <p class="indent">∴ 10r² − 25r + 10 = 0</p>
-    <p class="indent">∴ 2r² − 5r + 2 = 0</p>
-    <p class="indent">∴ (2r−1)(r−2) = 0</p>
-    <p class="indent">∴ r = 1/2 &nbsp; or &nbsp; r = 2</p>
-    <p>If r = 2: numbers = 5, 10, 20</p>
-    <p class="ans-line">∴ The three numbers are 5, 10, 20</p>
-  </div>
-</div>
-
-<div class="qcard">
-  <div class="qcard-head"><div class="qnum">M33</div><div class="qtext">Find S∞ of: 1 + 4/5 + 7/25 + 10/125 + … (AGP)</div></div>
-  <div class="sol">
-    <div class="sol-lbl">Solution &nbsp; [AP: 1,4,7,… d=3; GP: 1,1/5,1/25,… r=1/5]</div>
-    <p>S∞ = a/(1−r) + dr/(1−r)²</p>
-    <p class="indent">= 1/(1−1/5) + 3·(1/5)/(1−1/5)²</p>
-    <p class="indent">= 1/(4/5) + (3/5)/(16/25)</p>
-    <p class="indent">= 5/4 + 15/16</p>
-    <p class="indent">= 20/16 + 15/16</p>
-    <p class="ans-line">∴ S∞ = 35/16</p>
-  </div>
-</div>
-
-</div><!-- end .wrap -->
-
-<div style="text-align:center;padding:24px;">
-  <a href="notes-maths2.html" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:12px 28px;border-radius:28px;text-decoration:none;font-size:.9rem;font-weight:700;">← Back to Maths 2</a>
-</div>
-
-<script>
-(function(){
-  var H=260;
-  function svgUrl(){
-    var s='<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 300 300">'
-      +'<g transform="rotate(-30,150,150)">'
-      +'<circle cx="150" cy="150" r="140" fill="none" stroke="#c0392b" stroke-opacity="0.25" stroke-width="5"/>'
-      +'<circle cx="150" cy="150" r="128" fill="none" stroke="#1a1a2e" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="6,4"/>'
-      +'<text x="150" y="135" text-anchor="middle" font-family="Arial" font-size="34" font-weight="900" fill="#c0392b" fill-opacity="0.25">VISIONS</text>'
-      +'<text x="150" y="175" text-anchor="middle" font-family="Arial" font-size="34" font-weight="900" fill="#1a1a2e" fill-opacity="0.18">CLASSES</text>'
-      +'</g></svg>';
-    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
-  }
-  function build(){
-    var el=document.getElementById('vlPrintLayer');if(!el)return;
-    var h=Math.max(document.body.scrollHeight||0,document.documentElement.scrollHeight||0);
-    if(h<100)h=5000;el.style.height=h+'px';
-    var A4=1123,pages=Math.ceil(h/A4),u=svgUrl(),html='';
-    for(var i=0;i<pages;i++){var top=Math.round(i*A4+A4/2-H/2);html+='<img src="'+u+'" width="260" height="260" style="position:absolute;top:'+top+'px;left:50%;margin-left:-130px;" />';}
-    el.innerHTML=html;
-  }
-  window.addEventListener('beforeprint',function(){document.getElementById('vlScreenLayer').style.display='none';build();document.getElementById('vlPrintLayer').style.display='block';});
-  window.addEventListener('afterprint',function(){document.getElementById('vlScreenLayer').style.display='';document.getElementById('vlPrintLayer').style.display='none';});
-})();
-</script>
 </body>
 </html>

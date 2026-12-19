@@ -2,1079 +2,572 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Class 11 Maths Paper 1 | Chapter 3 — Trigonometry II | Notes & Solutions</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Class 11 Maths 1 Ch 3 — Trigonometry II | Visions Classes</title>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Georgia,serif;font-size:15px;color:#1a1a1a;background:#f0f2f8;padding:16px}
-
-@media print{
-  body{background:#fff;padding:0;font-size:12px}
-  .page{box-shadow:none;margin:0;padding:12mm 15mm;border-radius:0}
-  .no-print{display:none}
-  .pb{page-break-before:always}
-  .qwrap{page-break-inside:avoid}
-}
-
-.page{max-width:820px;margin:0 auto 24px;background:#fff;border-radius:12px;
-      box-shadow:0 4px 20px rgba(0,0,0,.09);padding:32px 44px}
-
-.cover{background:linear-gradient(135deg,#4a148c,#7b1fa2);color:#fff;
-       border-radius:10px;padding:20px 28px;margin-bottom:28px;text-align:center}
-.cover .lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.8}
-.cover h1{font-size:23px;font-weight:900;margin:6px 0 4px}
-.cover .sub{font-size:13px;opacity:.9;line-height:1.7}
-
-.sh{padding:10px 18px;border-radius:8px;margin:26px 0 16px;font-size:15px;font-weight:800;color:#fff}
-.sh1{background:linear-gradient(135deg,#4a148c,#7b1fa2)}
-.sh2{background:linear-gradient(135deg,#1565c0,#1976d2)}
-.sh3{background:linear-gradient(135deg,#1b5e20,#2e7d32)}
-.sh4{background:linear-gradient(135deg,#880e4f,#ad1457)}
-.sh5{background:linear-gradient(135deg,#e65100,#f57c00)}
-
-.ib{border-left:5px solid;border-radius:0 8px 8px 0;padding:10px 16px;margin:8px 0;font-size:14px;line-height:1.9}
-.ib.y{background:#fffde7;border-color:#f9a825}
-.ib.b{background:#e3f2fd;border-color:#1565c0}
-.ib.p{background:#f3e5f5;border-color:#7b1fa2}
-.ib.g{background:#e8f5e9;border-color:#2e7d32}
-.ib.r{background:#fce4ec;border-color:#c62828}
-.ib-lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;opacity:.6;margin-bottom:3px}
-
-.fml{background:#1a237e;color:#fff;border-radius:8px;padding:12px 18px;
-     margin:8px 0;font-family:'Courier New',monospace;font-size:14px;line-height:2.3}
-.fml span{color:#ffd54f;font-weight:700}
-
-table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
-th{padding:8px;text-align:center;font-size:12px;color:#fff}
-td{padding:7px 8px;text-align:center;border:1px solid #e0e0e0}
-tr:nth-child(even) td{background:#fafafa}
-.th1{background:#4a148c} .th2{background:#1565c0}
-
-/* ── QUESTION WRAPPER ── */
-.qwrap{margin:18px 0;border-radius:10px;overflow:hidden;border:1.5px solid #e0e0e0}
-.qtitle{padding:10px 18px;font-weight:700;font-size:14px;border-bottom:2px solid;
-        display:flex;align-items:flex-start;gap:10px}
-.qt1{background:#f3e5f5;color:#4a148c;border-color:#ce93d8}
-.qt2{background:#e3f2fd;color:#1565c0;border-color:#90caf9}
-.qt3{background:#e8f5e9;color:#1b5e20;border-color:#a5d6a7}
-.qt4{background:#fce4ec;color:#880e4f;border-color:#f48fb1}
-
-.bx{color:#fff;font-size:11px;font-weight:800;padding:3px 10px;
-    border-radius:10px;white-space:nowrap;flex-shrink:0;margin-top:2px}
-.b1{background:#4a148c} .b2{background:#1565c0}
-.b3{background:#1b5e20} .b4{background:#880e4f}
-
-/* ── SOLUTION AREA ── */
-.sol{padding:18px 24px;background:#fff;font-size:15px;font-family:'Segoe UI',Georgia,serif}
-.sol-lbl{display:inline-block;background:#37474f;color:#fff;font-size:12px;
-         font-weight:700;padding:3px 12px;border-radius:4px;margin-bottom:14px;
-         text-transform:uppercase;letter-spacing:1px}
-
-.ln{display:block;margin:4px 0;line-height:1.9;font-size:15px}
-.ln.given{font-weight:600;margin-bottom:8px}
-.ln.step{padding-left:0}
-.ln.eq{padding-left:28px}
-.ln.eq::before{content:"= ";font-weight:600;color:#1565c0}
-.ln.tf{padding-left:4px}
-.ln.tf::before{content:"∴ ";font-weight:700;color:#c62828}
-.ln.bc{padding-left:4px}
-.ln.bc::before{content:"∵ ";font-weight:700;color:#e65100}
-.ln.lhs{padding-left:4px}
-.ln.lhs::before{content:"L.H.S. = ";font-weight:700;color:#1b5e20}
-.ln.rhs{padding-left:4px}
-.ln.rhs::before{content:"R.H.S. = ";font-weight:700;color:#880e4f}
-.ln.note{color:#555;font-size:13.5px;font-style:italic;margin-top:4px}
-.ln.gap{margin-top:10px;display:block}
-.ln.sub{padding-left:20px;color:#555;font-size:14px}
-
-.fr{display:inline-block;text-align:center;vertical-align:middle;margin:0 3px}
-.fr .num{display:block;border-bottom:1.5px solid #1a1a1a;padding:0 4px;font-size:15px}
-.fr .den{display:block;padding:0 4px;font-size:15px}
-
-.ans-box{display:inline-block;background:#e8f5e9;color:#1b5e20;font-weight:800;
-         font-size:16px;padding:4px 14px;border-radius:6px;
-         border:1.5px solid #a5d6a7;margin-top:4px}
-.ans-box.p{background:#f3e5f5;color:#4a148c;border-color:#ce93d8}
-
-.print-btn{display:block;width:fit-content;margin:0 auto 14px;
-           padding:9px 28px;background:#4a148c;color:#fff;
-           border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
-
-/* step connector */
-.conn{color:#1565c0;font-weight:700;padding:0 4px}
-    .vl-print-wm .wm-main span { color: rgba(192,57,43,0.30); }
-    .vl-print-wm .wm-sub {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: rgba(26,26,46,0.18);
-      text-transform: uppercase;
-      margin-top: 6px;
-    }
-    .vl-print-wm .wm-circle {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 4px solid rgba(26,26,46,0.15);
-    }
-    .vl-print-wm .wm-circle2 {
-      position: absolute;
-      inset: 12px;
-      border-radius: 50%;
-      border: 2px dashed rgba(192,57,43,0.22);
-    }
-    
-      body { position: relative; }
-    }
-    
-    
-    }
-
-    
-    
-    /* Screen watermark */
-    .vl-wm-screen {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100vw; height: 100vh;
-      pointer-events: none;
-      z-index: 9999;
-      overflow: hidden;
-    }
-    .vl-wm-screen svg {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-    }
-    /* Print watermark container - absolute, spans full doc */
-    .vl-wm-print {
-      display: none;
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%;
-      pointer-events: none;
-      z-index: 9999;
-    }
-    .vl-wm-print-page {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 300px;
-      height: 300px;
-    }
-      body { position: relative !important; }
-    }
-
-    
-    /* ── VISIONS CLASSES WATERMARK (screen only) ── */
-    #vlScreenLayer { display: block; }
-    #vlPrintLayer  { display: none; }
-    @media print {
-      #vlScreenLayer { display: none !important; }
-      #vlPrintLayer  { display: block !important; }
-      body { position: relative !important; }
-    }
-
-    </style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;}
+.hero{background:linear-gradient(135deg,#064e3b,#065f46,#047857);padding:22px 16px 16px;text-align:center;border-bottom:3px solid #f59e0b;}
+.chip{display:inline-block;background:#f59e0b;color:#1a0a00;font-size:.68rem;font-weight:900;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.hero h1{font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.hero p{font-size:.82rem;color:#a7f3d0;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#a7f3d0;padding:7px 14px;border-radius:8px;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:10px;}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px;}
+.qsec{background:#1e293b;border-radius:14px;margin-bottom:16px;overflow:hidden;border:1px solid #334155;}
+.qsec-head{background:linear-gradient(135deg,#065f46,#047857);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.qsec-head h2{font-size:.92rem;font-weight:900;color:#fff;}
+.mbadge{background:#f59e0b;color:#1a0a00;font-size:.7rem;font-weight:900;padding:3px 10px;border-radius:10px;}
+.qsec-body{padding:14px 16px;}
+.qi{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #334155;}
+.qi:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.qi-q{font-size:.86rem;font-weight:700;color:#fde68a;margin-bottom:6px;line-height:1.5;}
+.qi-a{font-size:.85rem;color:#cbd5e1;line-height:1.7;}
+.qi-a strong{color:#6ee7b7;}
+.qi-a ul{padding-left:16px;margin:4px 0;}
+.qi-a li{margin-bottom:3px;}
+.ans-box{background:#0d1b2e;border-left:3px solid #10b981;border-radius:0 8px 8px 0;padding:7px 12px;margin:5px 0;font-size:.84rem;color:#6ee7b7;}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.82rem;}
+.tbl th{background:#065f46;color:#fff;padding:8px 10px;text-align:left;}
+.tbl td{padding:7px 10px;border-bottom:1px solid #334155;vertical-align:top;}
+.tbl tr:nth-child(even) td{background:#1a2240;}
+.tbl td.hi{color:#6ee7b7;font-weight:700;}
+.tree-wrap{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px;margin:8px 0;}
+</style>
 </head>
 <body>
 
+<div class="hero">
+  <a href="notes-class11.html" class="back-btn">← Class 11 Notes</a>
+  <div class="chip">Class 11 · Maths 1 · Chapter 3</div>
+  <h1>📐 Trigonometry II — Notes &amp; Solutions</h1>
+  <p>Compound angles, multiple angles and exercise solutions</p>
 </div>
 
-</script>
+<div class="wrap">
 
-<div class="wm-circle2"></div>
-  <div class="wm-main"><span>VISIONS</span><br/>CLASSES</div>
-  <div class="wm-sub">visionslearning.in</div>
-</div>
-
-<button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
-
-<!-- ═══════════════ PAGE 1 — COVER & NOTES ═══════════════ -->
-<div class="page">
-<div class="cover">
-  <div class="lbl">Class 11 · Maths Paper 1 · Chapter 3</div>
-  <h1>📐 Trigonometry — II</h1>
-  <div class="sub">Compound Angles · Allied Angles · Multiple Angles · Factorisation<br/>
-  Complete Notes + Exercise 3.1 Full Solutions · Visions Classes, Ambernath</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Theorem 1 — cos(A − B)</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Formulas</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>cos(A − B) = cosA cosB + sinA sinB</strong></div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<!-- ═══ TOPICS ═══ -->
-<div class="sh sh1">📋 Topics in this Chapter</div>
-<div class="ib b">
-  <div class="ib-lbl">Let's Study</div>
-  <b>3.1</b> Trigonometric functions of sum and difference of angles (Compound angles)<br/>
-  <b>3.2</b> Trigonometric functions of allied angles<br/>
-  <b>3.3</b> Trigonometric functions of multiple angles<br/>
-  <b>3.4</b> Factorization formulae<br/>
-  <b>3.5</b> Trigonometric functions of angles of a triangle
+<div class="qsec">
+  <div class="qsec-head"><h2>Theorem 2 — cos(A + B)</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Formulas</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>cos(A + B) = cosA cosB − sinA sinB</strong></div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<!-- ═══ 3.1 COMPOUND ANGLES ═══ -->
-<div class="sh sh1">📖 3.1 — Compound Angles</div>
-
-<div class="ib y">
-  <div class="ib-lbl">Definition</div>
-  <b>Compound angle</b> : An angle formed by the sum or difference of two or more angles is called a compound angle.<br/>
-  Example : (A + B), (A − B), (A + B + C) are compound angles.
+<div class="qsec">
+  <div class="qsec-head"><h2>Theorem 3 — sin(A − B)</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Formulas</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>sin(A − B) = sinA cosB − cosA sinB</strong></div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="sh sh2">📐 Theorem 1 — cos(A − B)</div>
-<div class="fml">
-  <span>cos(A − B) = cosA cosB + sinA sinB</span>
-</div>
-<div class="ib b">
-  <div class="ib-lbl">Proof idea</div>
-  Draw a unit circle. P makes angle A, Q makes angle B with positive X-axis.<br/>
-  ∴ P = (cosA, sinA), Q = (cosB, sinB)<br/>
-  Compute d(PQ)² from coordinates, then re-compute with OQ as new X-axis (angle = A−B).<br/>
-  Equating both gives: <b>cos(A − B) = cosA cosB + sinA sinB</b>
-</div>
-
-<div class="sh sh2">📐 Theorem 2 — cos(A + B)</div>
-<div class="fml">
-  <span>cos(A + B) = cosA cosB − sinA sinB</span>
-</div>
-<div class="ib b">
-  <div class="ib-lbl">Proof</div>
-  In cos(A − B) = cosA cosB + sinA sinB, replace B with −B:<br/>
-  cos(A + B) = cosA cos(−B) + sinA sin(−B) = cosA cosB − sinA sinB<br/>
-  <b>∵ cos(−θ) = cosθ and sin(−θ) = −sinθ</b>
+<div class="qsec">
+  <div class="qsec-head"><h2>Theorem 4 — sin(A + B)</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Formulas</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>sin(A + B) = sinA cosB + cosA sinB</strong></div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="sh sh2">📐 Theorem 3 — sin(A − B)</div>
-<div class="fml">
-  <span>sin(A − B) = sinA cosB − cosA sinB</span>
-</div>
-<div class="ib b">
-  <div class="ib-lbl">Proof</div>
-  Use: sin θ = cos(π/2 − θ). Put θ = A − B:<br/>
-  sin(A−B) = cos(π/2 − (A−B)) = cos((π/2 − A) + B)<br/>
-  = cos(π/2 − A)cosB − sin(π/2 − A)sinB = sinA cosB − cosA sinB
-</div>
-
-<div class="sh sh2">📐 Theorem 4 — sin(A + B)</div>
-<div class="fml">
-  <span>sin(A + B) = sinA cosB + cosA sinB</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Theorem 5 — tan(A + B)</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Formulas</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>tan(A + B) = (tanA + tanB) / (1 − tanA tanB)</strong></div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="sh sh2">📐 Theorem 5 — tan(A + B)</div>
-<div class="fml">
-  <span>tan(A + B) = (tanA + tanB) / (1 − tanA tanB)</span>
-</div>
-<div class="ib b">
-  <div class="ib-lbl">Proof idea</div>
-  tan(A+B) = sin(A+B)/cos(A+B). Divide numerator and denominator by cosA cosB.
-</div>
-
-<div class="sh sh2">📐 Theorem 6 — tan(A − B)</div>
-<div class="fml">
-  <span>tan(A − B) = (tanA − tanB) / (1 + tanA tanB)</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Theorem 6 — tan(A − B)</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Formulas</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>tan(A − B) = (tanA − tanB) / (1 + tanA tanB)</strong></div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="sh sh2">📐 Results for cot</div>
-<div class="fml">
-  cot(A + B) = <span>(cotA cotB − 1) / (cotB + cotA)</span><br/>
-  cot(A − B) = <span>(cotA cotB + 1) / (cotB − cotA)</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Results for cot</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Formulas</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>cot(A + B) = (cotA cotB − 1) / (cotB + cotA)</strong></div>
+<div class="ans-box">→ <strong>cot(A − B) = (cotA cotB + 1) / (cotB − cotA)</strong></div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<!-- ═══ ALLIED ANGLES TABLE ═══ -->
-<div class="sh sh3">📋 3.2 — Allied Angles</div>
-<div class="ib g">
-  <div class="ib-lbl">Definition</div>
-  If the sum or difference of two angles is an integral multiple of π/2, they are called <b>allied angles</b>.<br/>
-  For angle θ, its allied angles are: <b>−θ, π/2 ± θ, π ± θ, 3π/2 ± θ, 2π ± θ</b>
-</div>
-
-<table>
-  <tr>
-    <th class="th1">Function</th>
-    <th class="th1">−θ</th>
-    <th class="th1">π/2 − θ</th>
-    <th class="th1">π/2 + θ</th>
-    <th class="th1">π − θ</th>
-    <th class="th1">π + θ</th>
-    <th class="th1">3π/2 − θ</th>
-    <th class="th1">3π/2 + θ</th>
-    <th class="th1">2π − θ</th>
-    <th class="th1">2π + θ</th>
-  </tr>
-  <tr><td><b>sin</b></td><td>−sinθ</td><td>cosθ</td><td>cosθ</td><td>sinθ</td><td>−sinθ</td><td>−cosθ</td><td>−cosθ</td><td>−sinθ</td><td>sinθ</td></tr>
-  <tr><td><b>cos</b></td><td>cosθ</td><td>sinθ</td><td>−sinθ</td><td>−cosθ</td><td>−cosθ</td><td>−sinθ</td><td>sinθ</td><td>cosθ</td><td>cosθ</td></tr>
-  <tr><td><b>tan</b></td><td>−tanθ</td><td>cotθ</td><td>−cotθ</td><td>−tanθ</td><td>tanθ</td><td>cotθ</td><td>−cotθ</td><td>−tanθ</td><td>tanθ</td></tr>
+<div class="qsec">
+  <div class="qsec-head"><h2>3.2 — Allied Angles</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+<table class="tbl">
+  <tr><th>Function</th><th>−θ</th><th>π/2 − θ</th><th>π/2 + θ</th><th>π − θ</th><th>π + θ</th><th>3π/2 − θ</th><th>3π/2 + θ</th><th>2π − θ</th><th>2π + θ</th></tr>
+  <tr><td>sin</td><td>−sinθ</td><td>cosθ</td><td>cosθ</td><td>sinθ</td><td>−sinθ</td><td>−cosθ</td><td>−cosθ</td><td>−sinθ</td><td>sinθ</td></tr>
+  <tr><td>cos</td><td>cosθ</td><td>sinθ</td><td>−sinθ</td><td>−cosθ</td><td>−cosθ</td><td>−sinθ</td><td>sinθ</td><td>cosθ</td><td>cosθ</td></tr>
+  <tr><td>tan</td><td>−tanθ</td><td>cotθ</td><td>−cotθ</td><td>−tanθ</td><td>tanθ</td><td>cotθ</td><td>−cotθ</td><td>−tanθ</td><td>tanθ</td></tr>
 </table>
-
-<div class="ib y">
-  <div class="ib-lbl">Quick Rule</div>
-  <b>For π/2 ± θ :</b> sin ↔ cos swap, tan ↔ cot swap. Sign depends on quadrant of the original angle.<br/>
-  <b>For π ± θ, 2π ± θ :</b> Function name stays same. Sign depends on quadrant.<br/>
-  <b>ASTC Rule :</b> All (Q1) → Sin (Q2) → Tan (Q3) → Cos (Q4) positive.
+  </div>
 </div>
 
-<!-- ═══ IMPORTANT DERIVED RESULTS ═══ -->
-<div class="sh sh4">⭐ Important Results to Remember</div>
-<div class="fml">
-  cos(π/2 − θ) = sinθ <span>&nbsp;&nbsp;&nbsp;&nbsp;</span> sin(π/2 − θ) = cosθ<br/>
-  cos(π/2 + θ) = −sinθ <span>&nbsp;&nbsp;&nbsp;</span> sin(π/2 + θ) = cosθ<br/>
-  cos(π − θ) = −cosθ <span>&nbsp;&nbsp;&nbsp;&nbsp;</span> sin(π − θ) = sinθ<br/>
-  cos(π + θ) = −cosθ <span>&nbsp;&nbsp;&nbsp;&nbsp;</span> sin(π + θ) = −sinθ<br/>
-  cos(2π − θ) = cosθ <span>&nbsp;&nbsp;&nbsp;&nbsp;</span> sin(2π − θ) = −sinθ<br/>
-  tan(π/2 − θ) = cotθ <span>&nbsp;&nbsp;&nbsp;&nbsp;</span> tan(π/2 + θ) = −cotθ
+<div class="qsec">
+  <div class="qsec-head"><h2>Important Results to Remember</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Formulas</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>cos(π/2 − θ) = sinθ sin(π/2 − θ) = cosθ</strong></div>
+<div class="ans-box">→ <strong>cos(π/2 + θ) = −sinθ sin(π/2 + θ) = cosθ</strong></div>
+<div class="ans-box">→ <strong>cos(π − θ) = −cosθ sin(π − θ) = sinθ</strong></div>
+<div class="ans-box">→ <strong>cos(π + θ) = −cosθ sin(π + θ) = −sinθ</strong></div>
+<div class="ans-box">→ <strong>cos(2π − θ) = cosθ sin(2π − θ) = −sinθ</strong></div>
+<div class="ans-box">→ <strong>tan(π/2 − θ) = cotθ tan(π/2 + θ) = −cotθ</strong></div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<!-- ═══ KEY STANDARD VALUES ═══ -->
-<div class="sh sh5">📊 Standard Values — Quick Reference</div>
-<table>
-  <tr>
-    <th class="th2">Angle</th>
-    <th class="th2">0°</th>
-    <th class="th2">30°</th>
-    <th class="th2">45°</th>
-    <th class="th2">60°</th>
-    <th class="th2">90°</th>
-    <th class="th2">120°</th>
-    <th class="th2">135°</th>
-    <th class="th2">150°</th>
-    <th class="th2">180°</th>
-  </tr>
-  <tr><td><b>sin</b></td><td>0</td><td>1/2</td><td>1/√2</td><td>√3/2</td><td>1</td><td>√3/2</td><td>1/√2</td><td>1/2</td><td>0</td></tr>
-  <tr><td><b>cos</b></td><td>1</td><td>√3/2</td><td>1/√2</td><td>1/2</td><td>0</td><td>−1/2</td><td>−1/√2</td><td>−√3/2</td><td>−1</td></tr>
-  <tr><td><b>tan</b></td><td>0</td><td>1/√3</td><td>1</td><td>√3</td><td>∞</td><td>−√3</td><td>−1</td><td>−1/√3</td><td>0</td></tr>
+<div class="qsec">
+  <div class="qsec-head"><h2>Standard Values — Quick Reference</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+<table class="tbl">
+  <tr><th>Angle</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>120°</th><th>135°</th><th>150°</th><th>180°</th></tr>
+  <tr><td>sin</td><td>0</td><td>1/2</td><td>1/√2</td><td>√3/2</td><td>1</td><td>√3/2</td><td>1/√2</td><td>1/2</td><td>0</td></tr>
+  <tr><td>cos</td><td>1</td><td>√3/2</td><td>1/√2</td><td>1/2</td><td>0</td><td>−1/2</td><td>−1/√2</td><td>−√3/2</td><td>−1</td></tr>
+  <tr><td>tan</td><td>0</td><td>1/√3</td><td>1</td><td>√3</td><td>∞</td><td>−√3</td><td>−1</td><td>−1/√3</td><td>0</td></tr>
 </table>
-
-</div><!-- /page 1 -->
-
-<!-- ═══════════════ PAGE 2 — EXERCISE 3.1 ═══════════════ -->
-<div class="page pb">
-<div class="cover">
-  <div class="lbl">Exercise 3.1 — Complete Solutions</div>
-  <h1>✏️ Exercise 3.1</h1>
-  <div class="sub">All questions solved vertically step-by-step · Visions Classes</div>
-</div>
-
-<!-- ═══ Q1 ═══ -->
-<div class="sh sh1">Q.1 — Find the values of</div>
-
-<!-- Q1 (i) sin 15° -->
-<div class="qwrap">
-  <div class="qtitle qt1"><span class="bx b1">Q1 (i)</span> Find the value of sin 15°</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln given">Write 15° as a difference of known angles :</span>
-    <span class="ln step">sin 15° = sin(45° − 30°)</span>
-    <span class="ln note">Using : sin(A − B) = sinA cosB − cosA sinB</span>
-    <span class="ln step">= sin 45° · cos 30° − cos 45° · sin 30°</span>
-    <span class="ln step">= <span class="fr"><span class="num">1</span><span class="den">√2</span></span> · <span class="fr"><span class="num">√3</span><span class="den">2</span></span> − <span class="fr"><span class="num">1</span><span class="den">√2</span></span> · <span class="fr"><span class="num">1</span><span class="den">2</span></span></span>
-    <span class="ln step">= <span class="fr"><span class="num">√3</span><span class="den">2√2</span></span> − <span class="fr"><span class="num">1</span><span class="den">2√2</span></span></span>
-    <span class="ln step">= <span class="fr"><span class="num">√3 − 1</span><span class="den">2√2</span></span></span>
-    <span class="ln step">Rationalise: multiply and divide by √2:</span>
-    <span class="ln step">= <span class="fr"><span class="num">(√3 − 1)√2</span><span class="den">2√2 · √2</span></span> = <span class="fr"><span class="num">√6 − √2</span><span class="den">4</span></span></span>
-    <span class="ln tf"><span class="ans-box">sin 15° = (√6 − √2) / 4</span></span>
   </div>
 </div>
 
-<!-- Q1 (ii) cos 75° -->
-<div class="qwrap">
-  <div class="qtitle qt1"><span class="bx b1">Q1 (ii)</span> Find the value of cos 75°</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln given">Write 75° = 45° + 30°</span>
-    <span class="ln step">cos 75° = cos(45° + 30°)</span>
-    <span class="ln note">Using : cos(A + B) = cosA cosB − sinA sinB</span>
-    <span class="ln step">= cos 45° · cos 30° − sin 45° · sin 30°</span>
-    <span class="ln step">= <span class="fr"><span class="num">1</span><span class="den">√2</span></span> · <span class="fr"><span class="num">√3</span><span class="den">2</span></span> − <span class="fr"><span class="num">1</span><span class="den">√2</span></span> · <span class="fr"><span class="num">1</span><span class="den">2</span></span></span>
-    <span class="ln step">= <span class="fr"><span class="num">√3</span><span class="den">2√2</span></span> − <span class="fr"><span class="num">1</span><span class="den">2√2</span></span> = <span class="fr"><span class="num">√3 − 1</span><span class="den">2√2</span></span> = <span class="fr"><span class="num">√6 − √2</span><span class="den">4</span></span></span>
-    <span class="ln note">∵ cos 75° = sin 15° (complementary angles)</span>
-    <span class="ln tf"><span class="ans-box">cos 75° = (√6 − √2) / 4</span></span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.1 — Find the values of</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q1 (i) Find the value of sin 15°</div>
+      <div class="qi-a">
+Write 15° as a difference of known angles :<br/>
+Using : sin(A − B) = sinA cosB − cosA sinB<br/>
+= ((√3 − 1)√2)/(2√2 · √2) = (√6 − √2)/(4)<br/>
+sin 15° = (√6 − √2) / 4<br/>
+<div class="ans-box">→ <strong>sin 15° = (√6 − √2) / 4</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 (ii) Find the value of cos 75°</div>
+      <div class="qi-a">
+Write 75° = 45° + 30°<br/>
+Using : cos(A + B) = cosA cosB − sinA sinB<br/>
+= (√3)/(2√2) − (1)/(2√2) = (√3 − 1)/(2√2) = (√6 − √2)/(4)<br/>
+cos 75° = (√6 − √2) / 4<br/>
+<div class="ans-box">→ <strong>cos 75° = (√6 − √2) / 4</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 (iii) Find the value of tan 105°</div>
+      <div class="qi-a">
+Write 105° = 60° + 45°<br/>
+Using : tan(A + B) = (tanA + tanB) / (1 − tanA tanB)<br/>
+= (4 + 2√3)/(−2) = −2 − √3<br/>
+tan 105° = −(2 + √3)<br/>
+<div class="ans-box">→ <strong>tan 105° = −(2 + √3)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 (iv) Find the value of cot 225°</div>
+      <div class="qi-a">
+Write 225° = 180° + 45°<br/>
+Using allied angle: tan(π + θ) = tanθ, so cot(π + θ) = cotθ<br/>
+= 1<br/>
+cot 225° = 1<br/>
+<div class="ans-box">→ <strong>cot 225° = 1</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- Q1 (iii) tan 105° -->
-<div class="qwrap">
-  <div class="qtitle qt1"><span class="bx b1">Q1 (iii)</span> Find the value of tan 105°</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln given">Write 105° = 60° + 45°</span>
-    <span class="ln step">tan 105° = tan(60° + 45°)</span>
-    <span class="ln note">Using : tan(A + B) = (tanA + tanB) / (1 − tanA tanB)</span>
-    <span class="ln step">= <span class="fr"><span class="num">tan 60° + tan 45°</span><span class="den">1 − tan 60° · tan 45°</span></span></span>
-    <span class="ln step">= <span class="fr"><span class="num">√3 + 1</span><span class="den">1 − √3 · 1</span></span> = <span class="fr"><span class="num">√3 + 1</span><span class="den">1 − √3</span></span></span>
-    <span class="ln step">Rationalise — multiply by (1 + √3)/(1 + √3) :</span>
-    <span class="ln step">= <span class="fr"><span class="num">(√3 + 1)(1 + √3)</span><span class="den">(1 − √3)(1 + √3)</span></span> = <span class="fr"><span class="num">√3 + 3 + 1 + √3</span><span class="den">1 − 3</span></span></span>
-    <span class="ln step">= <span class="fr"><span class="num">4 + 2√3</span><span class="den">−2</span></span> = −2 − √3</span>
-    <span class="ln tf"><span class="ans-box">tan 105° = −(2 + √3)</span></span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.2 — Prove the following</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q2 (i) Prove: cos(π/2 − x)cos(π/2 − y) − sin(π/2 − x)sin(π/2 − y) = −cos(x + y)</div>
+      <div class="qi-a">
+Use allied angle results: cos(π/2 − θ) = sinθ and sin(π/2 − θ) = cosθ<br/>
+L.H.S. = cos(π/2 − x) · cos(π/2 − y) − sin(π/2 − x) · sin(π/2 − y)<br/>
+= R.H.S.<br/>
+sinx · siny − cosx · cosy<br/>
+−(cosx cosy − sinx siny)<br/>
+−cos(x + y)<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>−cos(x + y)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (ii) Prove: tan(π/4 + θ) = (1 + tanθ) / (1 − tanθ)</div>
+      <div class="qi-a">
+Using : tan(A + B) = (tanA + tanB) / (1 − tanA tanB)<br/>
+= R.H.S.<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>Hence proved.</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (iii) Prove: ((1 + tanx)/(1 − tanx))² = tan(π/4 + x) / tan(π/4 − x)</div>
+      <div class="qi-a">
+∵ tan(π/4 + x) = (1+tanx)/(1−tanx) and tan(π/4 − x) = (1−tanx)/(1+tanx)<br/>
+= L.H.S.<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>Hence proved.</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (iv) Prove: sin[(n+1)A]·sin[(n+2)A] + cos[(n+1)A]·cos[(n+2)A] = cosA</div>
+      <div class="qi-a">
+Using : cosP cosQ + sinP sinQ = cos(P − Q), with P = (n+2)A, Q = (n+1)A<br/>
+= R.H.S.<br/>
+cos[nA + 2A − nA − A]<br/>
+cos A<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>cos A</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (v) Prove: √2 · cos(π/4 − A) = cosA + sinA</div>
+      <div class="qi-a">
+Using : cos(A − B) = cosA cosB + sinA sinB<br/>
+= R.H.S.<br/>
+cosA + sinA<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>cosA + sinA</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (vi) Prove: cos(x−y)/cos(x+y) = (cotx coty + 1)/(cotx coty − 1)</div>
+      <div class="qi-a">
+= R.H.S.<br/>
+(cotx · coty + 1)/(cotx · coty − 1)<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>(cotx · coty + 1)/(cotx · coty − 1)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (vii) Prove: cos(x+y)·cos(x−y) = cos²y − sin²x</div>
+      <div class="qi-a">
+Using (a − b)(a + b) = a² − b² with a = cosx cosy, b = sinx siny<br/>
+Alternatively write as: (1 − sin²x) − sin²y ... But standard result uses cos²y:<br/>
+= R.H.S.<br/>
+cos²x cos²y − sin²x sin²y<br/>
+cos²x − cos²x sin²y − sin²x sin²y<br/>
+cos²x − sin²y(cos²x + sin²x)<br/>
+cos²x − sin²y · 1<br/>
+cos²y − cos²y sin²x − sin²x + sin²x cos²y<br/>
+cos²y − sin²x<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>cos²y − sin²x</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (viii) Prove: (tan5A − tan3A)/(tan5A + tan3A) = sin2A/sin8A</div>
+      <div class="qi-a">
+Using: sin(A−B) = sinA cosB − cosA sinB and sin(A+B) = sinA cosB + cosA sinB<br/>
+= R.H.S.<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>Hence proved.</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (ix) Prove: tan8θ − tan5θ − tan3θ = tan8θ · tan5θ · tan3θ</div>
+      <div class="qi-a">
+Key idea: 8θ = 5θ + 3θ, so tan8θ = tan(5θ + 3θ)<br/>
+∴ tan8θ − tan5θ − tan3θ = tan8θ · tan5θ · tan3θ<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>Hence proved.</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (x) Prove: tan50° = tan40° + 2 tan10°</div>
+      <div class="qi-a">
+Write 50° = 40° + 10°, so tan50° = tan(40° + 10°)<br/>
+Also write 50° = 90° − 40°, so tan50° = cot40° = 1/tan40°<br/>
+∴ tan50° = tan40° + 2 tan10°<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>Hence proved.</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (xi) Prove: (cos27° + sin27°)/(cos27° − sin27°) = tan72°</div>
+      <div class="qi-a">
+Using: tan(π/4 + θ) = (1 + tanθ)/(1 − tanθ), with θ = 27°<br/>
+= R.H.S.<br/>
+tan 72°<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>tan 72°</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (xii) Prove: tan10° + tan35° + tan10° · tan35° = 1</div>
+      <div class="qi-a">
+Note: 10° + 35° = 45°, so tan(10° + 35°) = tan45° = 1<br/>
+∴ tan10° + tan35° + tan10° · tan35° = 1<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>Hence proved.</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (xiii) Prove: (cotA cot4A + 1)/(cotA cot4A − 1) = cos3A/cos5A</div>
+      <div class="qi-a">
+Using: cot(A − B) = (cotA cotB + 1)/(cotB − cotA) and cot(A + B) = (cotA cotB − 1)/(cotB + cotA)<br/>
+= R.H.S.<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>Hence proved.</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (xiv) Prove: (cos15° − sin15°)/(cos15° + sin15°) = 1/√3</div>
+      <div class="qi-a">
+Using: tan(π/4 − θ) = (1 − tanθ)/(1 + tanθ), with θ = 15°<br/>
+= R.H.S.<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>Hence proved.</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- Q1 (iv) cot 225° -->
-<div class="qwrap">
-  <div class="qtitle qt1"><span class="bx b1">Q1 (iv)</span> Find the value of cot 225°</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln given">Write 225° = 180° + 45°</span>
-    <span class="ln step">cot 225° = cot(180° + 45°)</span>
-    <span class="ln note">Using allied angle: tan(π + θ) = tanθ, so cot(π + θ) = cotθ</span>
-    <span class="ln step">= cot 45°</span>
-    <span class="ln step">= 1</span>
-    <span class="ln tf"><span class="ans-box">cot 225° = 1</span></span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.3 — Find sin(A+B), cos(A−B), tan(A+B)</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q3 sinA = −5/13, π &lt; A &lt; 3π/2 and cosB = 3/5, 3π/2 &lt; B &lt; 2π. Find sin(A+B), cos(A−B), tan(A+B).</div>
+      <div class="qi-a">
+Step 1 — Find all ratios for A :<br/>
+Step 2 — Find all ratios for B :<br/>
+= −396/672 = −33/56<br/>
+sin(A + B) = 33/65<br/>
+cos(A − B) = −16/65<br/>
+tan(A + B) = −33/56<br/>
+<div class="ans-box">→ <strong>sin(A + B) = 33/65 | cos(A − B) = −16/65 | tan(A + B) = −33/56</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- ═══ Q2 — PROVE ═══ -->
-<div class="sh sh2">Q.2 — Prove the following</div>
-
-<!-- Q2 (i) -->
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (i)</span> Prove: cos(π/2 − x)cos(π/2 − y) − sin(π/2 − x)sin(π/2 − y) = −cos(x + y)</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln given">Use allied angle results: cos(π/2 − θ) = sinθ and sin(π/2 − θ) = cosθ</span>
-    <span class="ln step">L.H.S. = cos(π/2 − x) · cos(π/2 − y) − sin(π/2 − x) · sin(π/2 − y)</span>
-    <span class="ln eq">sinx · siny − cosx · cosy</span>
-    <span class="ln eq">−(cosx cosy − sinx siny)</span>
-    <span class="ln eq">−cos(x + y)</span>
-    <span class="ln step">= R.H.S.</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.4 — Prove A + B = π/4</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q4 If tanA = 5/6 and tanB = 1/11, prove that A + B = π/4</div>
+      <div class="qi-a">
+To prove A + B = π/4, it is sufficient to show tan(A + B) = tan(π/4) = 1<br/>
+Since A + B is in the first quadrant,<br/>
+∴ A + B = π/4. Hence proved.<br/>
+<div class="ans-box">→ <strong>A + B = π/4. Hence proved.</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- Q2 (ii) -->
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (ii)</span> Prove: tan(π/4 + θ) = (1 + tanθ) / (1 − tanθ)</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln step">L.H.S. = tan(π/4 + θ)</span>
-    <span class="ln note">Using : tan(A + B) = (tanA + tanB) / (1 − tanA tanB)</span>
-    <span class="ln step">= <span class="fr"><span class="num">tan(π/4) + tanθ</span><span class="den">1 − tan(π/4) · tanθ</span></span></span>
-    <span class="ln step">∵ tan(π/4) = 1 :</span>
-    <span class="ln step">= <span class="fr"><span class="num">1 + tanθ</span><span class="den">1 − 1 · tanθ</span></span> = <span class="fr"><span class="num">1 + tanθ</span><span class="den">1 − tanθ</span></span></span>
-    <span class="ln step">= R.H.S.</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<!-- Q2 (iii) -->
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (iii)</span> Prove: ((1 + tanx)/(1 − tanx))² = tan(π/4 + x) / tan(π/4 − x)</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln step">R.H.S. = <span class="fr"><span class="num">tan(π/4 + x)</span><span class="den">tan(π/4 − x)</span></span></span>
-    <span class="ln step">= <span class="fr"><span class="num">(1 + tanx)/(1 − tanx)</span><span class="den">(1 − tanx)/(1 + tanx)</span></span></span>
-    <span class="ln note">∵ tan(π/4 + x) = (1+tanx)/(1−tanx) and tan(π/4 − x) = (1−tanx)/(1+tanx)</span>
-    <span class="ln step">= <span class="fr"><span class="num">1 + tanx</span><span class="den">1 − tanx</span></span> × <span class="fr"><span class="num">1 + tanx</span><span class="den">1 − tanx</span></span></span>
-    <span class="ln step">= <span class="fr"><span class="num">(1 + tanx)²</span><span class="den">(1 − tanx)²</span></span> = <span class="fr"><span class="num">(1 + tanx)</span><span class="den">(1 − tanx)</span></span>²</span>
-    <span class="ln step">= L.H.S.</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<!-- Q2 (iv) -->
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (iv)</span> Prove: sin[(n+1)A]·sin[(n+2)A] + cos[(n+1)A]·cos[(n+2)A] = cosA</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln step">L.H.S. = sin[(n+1)A] · sin[(n+2)A] + cos[(n+1)A] · cos[(n+2)A]</span>
-    <span class="ln note">Using : cosP cosQ + sinP sinQ = cos(P − Q), with P = (n+2)A, Q = (n+1)A</span>
-    <span class="ln step">= cos[(n+2)A − (n+1)A]</span>
-    <span class="ln eq">cos[nA + 2A − nA − A]</span>
-    <span class="ln eq">cos A</span>
-    <span class="ln step">= R.H.S.</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<!-- Q2 (v) -->
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (v)</span> Prove: √2 · cos(π/4 − A) = cosA + sinA</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln step">L.H.S. = √2 · cos(π/4 − A)</span>
-    <span class="ln note">Using : cos(A − B) = cosA cosB + sinA sinB</span>
-    <span class="ln step">= √2 · [cos(π/4) cosA + sin(π/4) sinA]</span>
-    <span class="ln step">= √2 · [<span class="fr"><span class="num">1</span><span class="den">√2</span></span> · cosA + <span class="fr"><span class="num">1</span><span class="den">√2</span></span> · sinA]</span>
-    <span class="ln step">= √2 · <span class="fr"><span class="num">1</span><span class="den">√2</span></span> · cosA + √2 · <span class="fr"><span class="num">1</span><span class="den">√2</span></span> · sinA</span>
-    <span class="ln eq">cosA + sinA</span>
-    <span class="ln step">= R.H.S.</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<!-- Q2 (vi) -->
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (vi)</span> Prove: cos(x−y)/cos(x+y) = (cotx coty + 1)/(cotx coty − 1)</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln step">L.H.S. = <span class="fr"><span class="num">cos(x − y)</span><span class="den">cos(x + y)</span></span> = <span class="fr"><span class="num">cosx cosy + sinx siny</span><span class="den">cosx cosy − sinx siny</span></span></span>
-    <span class="ln step">Divide numerator and denominator by sinx siny :</span>
-    <span class="ln step">= <span class="fr"><span class="num">(cosx cosy)/(sinx siny) + 1</span><span class="den">(cosx cosy)/(sinx siny) − 1</span></span></span>
-    <span class="ln step">= <span class="fr"><span class="num">(cosx/sinx)(cosy/siny) + 1</span><span class="den">(cosx/sinx)(cosy/siny) − 1</span></span></span>
-    <span class="ln eq"><span class="fr"><span class="num">cotx · coty + 1</span><span class="den">cotx · coty − 1</span></span></span>
-    <span class="ln step">= R.H.S.</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<!-- Q2 (vii) -->
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (vii)</span> Prove: cos(x+y)·cos(x−y) = cos²y − sin²x</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln step">L.H.S. = cos(x + y) · cos(x − y)</span>
-    <span class="ln step">= (cosx cosy − sinx siny)(cosx cosy + sinx siny)</span>
-    <span class="ln note">Using (a − b)(a + b) = a² − b²  with  a = cosx cosy, b = sinx siny</span>
-    <span class="ln eq">cos²x cos²y − sin²x sin²y</span>
-    <span class="ln step">= cos²x cos²y − sin²x sin²y</span>
-    <span class="ln step">= cos²x(1 − sin²y) − sin²x sin²y</span>
-    <span class="ln eq">cos²x − cos²x sin²y − sin²x sin²y</span>
-    <span class="ln eq">cos²x − sin²y(cos²x + sin²x)</span>
-    <span class="ln eq">cos²x − sin²y · 1</span>
-    <span class="ln note">Alternatively write as: (1 − sin²x) − sin²y ... But standard result uses cos²y:</span>
-    <span class="ln step">Re-write: cos²x cos²y − sin²x sin²y</span>
-    <span class="ln step">= cos²y(1 − sin²x) − sin²x(1 − cos²y)</span>
-    <span class="ln eq">cos²y − cos²y sin²x − sin²x + sin²x cos²y</span>
-    <span class="ln eq">cos²y − sin²x</span>
-    <span class="ln step">= R.H.S.</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<!-- Q2 (viii) -->
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (viii)</span> Prove: (tan5A − tan3A)/(tan5A + tan3A) = sin2A/sin8A</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln step">Note that 5A − 3A = 2A and 5A + 3A = 8A</span>
-    <span class="ln step">L.H.S. = <span class="fr"><span class="num">tan5A − tan3A</span><span class="den">tan5A + tan3A</span></span></span>
-    <span class="ln step">= <span class="fr"><span class="num">sin5A/cos5A − sin3A/cos3A</span><span class="den">sin5A/cos5A + sin3A/cos3A</span></span></span>
-    <span class="ln step">= <span class="fr"><span class="num">(sin5A cos3A − cos5A sin3A)/(cos5A cos3A)</span><span class="den">(sin5A cos3A + cos5A sin3A)/(cos5A cos3A)</span></span></span>
-    <span class="ln step">= <span class="fr"><span class="num">sin5A cos3A − cos5A sin3A</span><span class="den">sin5A cos3A + cos5A sin3A</span></span></span>
-    <span class="ln note">Using: sin(A−B) = sinA cosB − cosA sinB and sin(A+B) = sinA cosB + cosA sinB</span>
-    <span class="ln step">= <span class="fr"><span class="num">sin(5A − 3A)</span><span class="den">sin(5A + 3A)</span></span> = <span class="fr"><span class="num">sin 2A</span><span class="den">sin 8A</span></span></span>
-    <span class="ln step">= R.H.S.</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<!-- Q2 (ix) -->
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (ix)</span> Prove: tan8θ − tan5θ − tan3θ = tan8θ · tan5θ · tan3θ</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln given">Key idea: 8θ = 5θ + 3θ, so tan8θ = tan(5θ + 3θ)</span>
-    <span class="ln step">tan 8θ = <span class="fr"><span class="num">tan5θ + tan3θ</span><span class="den">1 − tan5θ · tan3θ</span></span></span>
-    <span class="ln step">∴ tan8θ (1 − tan5θ tan3θ) = tan5θ + tan3θ</span>
-    <span class="ln step">∴ tan8θ − tan8θ · tan5θ · tan3θ = tan5θ + tan3θ</span>
-    <span class="ln step">∴ tan8θ − tan5θ − tan3θ = tan8θ · tan5θ · tan3θ</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<!-- Q2 (x) -->
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (x)</span> Prove: tan50° = tan40° + 2 tan10°</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln given">Write 50° = 40° + 10°, so tan50° = tan(40° + 10°)</span>
-    <span class="ln step">tan 50° = <span class="fr"><span class="num">tan40° + tan10°</span><span class="den">1 − tan40° · tan10°</span></span></span>
-    <span class="ln step">∴ tan50°(1 − tan40° tan10°) = tan40° + tan10°</span>
-    <span class="ln step">∴ tan50° − tan50° · tan40° · tan10° = tan40° + tan10° ... (i)</span>
-    <span class="ln gap"></span>
-    <span class="ln given">Also write 50° = 90° − 40°, so tan50° = cot40° = 1/tan40°</span>
-    <span class="ln step">∴ tan50° · tan40° = 1</span>
-    <span class="ln step">So : tan50° · tan40° · tan10° = tan10°</span>
-    <span class="ln gap"></span>
-    <span class="ln step">Substituting in (i):</span>
-    <span class="ln step">tan50° − tan10° = tan40° + tan10°</span>
-    <span class="ln step">∴ tan50° = tan40° + 2 tan10°</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<!-- Q2 (xi) -->
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (xi)</span> Prove: (cos27° + sin27°)/(cos27° − sin27°) = tan72°</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln step">L.H.S. = <span class="fr"><span class="num">cos27° + sin27°</span><span class="den">cos27° − sin27°</span></span></span>
-    <span class="ln step">Divide numerator and denominator by cos27° :</span>
-    <span class="ln step">= <span class="fr"><span class="num">1 + tan27°</span><span class="den">1 − tan27°</span></span></span>
-    <span class="ln note">Using: tan(π/4 + θ) = (1 + tanθ)/(1 − tanθ), with θ = 27°</span>
-    <span class="ln step">= tan(45° + 27°)</span>
-    <span class="ln eq">tan 72°</span>
-    <span class="ln step">= R.H.S.</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<!-- Q2 (xii) -->
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (xii)</span> Prove: tan10° + tan35° + tan10° · tan35° = 1</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln given">Note: 10° + 35° = 45°, so tan(10° + 35°) = tan45° = 1</span>
-    <span class="ln step">tan(10° + 35°) = <span class="fr"><span class="num">tan10° + tan35°</span><span class="den">1 − tan10° · tan35°</span></span> = 1</span>
-    <span class="ln step">∴ tan10° + tan35° = 1 − tan10° · tan35°</span>
-    <span class="ln step">∴ tan10° + tan35° + tan10° · tan35° = 1</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<!-- Q2 (xiii) -->
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (xiii)</span> Prove: (cotA cot4A + 1)/(cotA cot4A − 1) = cos3A/cos5A</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln step">L.H.S. = <span class="fr"><span class="num">cotA cot4A + 1</span><span class="den">cotA cot4A − 1</span></span></span>
-    <span class="ln note">Using: cot(A − B) = (cotA cotB + 1)/(cotB − cotA) and cot(A + B) = (cotA cotB − 1)/(cotB + cotA)</span>
-    <span class="ln step">Numerator: cotA cot4A + 1 = cot4A cotA + 1</span>
-    <span class="ln step">This matches the formula for cot(4A − A) × (cot4A − cotA) — let's use a direct approach:</span>
-    <span class="ln step">Multiply numerator and denominator by sinA sin4A :</span>
-    <span class="ln step">Numerator: cosA cos4A + sinA sin4A = cos(4A − A) = <b>cos3A</b></span>
-    <span class="ln step">Denominator: cosA cos4A − sinA sin4A = cos(4A + A) = <b>cos5A</b></span>
-    <span class="ln step">= <span class="fr"><span class="num">cos3A</span><span class="den">cos5A</span></span></span>
-    <span class="ln step">= R.H.S.</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<!-- Q2 (xiv) -->
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (xiv)</span> Prove: (cos15° − sin15°)/(cos15° + sin15°) = 1/√3</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln step">L.H.S. = <span class="fr"><span class="num">cos15° − sin15°</span><span class="den">cos15° + sin15°</span></span></span>
-    <span class="ln step">Divide numerator and denominator by cos15° :</span>
-    <span class="ln step">= <span class="fr"><span class="num">1 − tan15°</span><span class="den">1 + tan15°</span></span></span>
-    <span class="ln note">Using: tan(π/4 − θ) = (1 − tanθ)/(1 + tanθ), with θ = 15°</span>
-    <span class="ln step">= tan(45° − 15°) = tan 30°</span>
-    <span class="ln step">= <span class="fr"><span class="num">1</span><span class="den">√3</span></span></span>
-    <span class="ln step">= R.H.S.</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<!-- ═══ Q3 ═══ -->
-<div class="sh sh3">Q.3 — Find sin(A+B), cos(A−B), tan(A+B)</div>
-
-<!-- Q3 -->
-<div class="qwrap">
-  <div class="qtitle qt3"><span class="bx b3">Q3</span> sinA = −5/13, π &lt; A &lt; 3π/2 and cosB = 3/5, 3π/2 &lt; B &lt; 2π. Find sin(A+B), cos(A−B), tan(A+B).</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-
-    <span class="ln given">Step 1 — Find all ratios for A :</span>
-    <span class="ln step">sinA = −5/13, A is in 3rd quadrant (π &lt; A &lt; 3π/2) → cosA is also negative</span>
-    <span class="ln step">cos²A = 1 − sin²A = 1 − 25/169 = 144/169</span>
-    <span class="ln step">cosA = −12/13 (negative in 3rd quadrant)</span>
-    <span class="ln step">tanA = sinA/cosA = (−5/13)/(−12/13) = 5/12</span>
-
-    <span class="ln gap"></span>
-    <span class="ln given">Step 2 — Find all ratios for B :</span>
-    <span class="ln step">cosB = 3/5, B is in 4th quadrant (3π/2 &lt; B &lt; 2π) → sinB is negative</span>
-    <span class="ln step">sin²B = 1 − cos²B = 1 − 9/25 = 16/25</span>
-    <span class="ln step">sinB = −4/5 (negative in 4th quadrant)</span>
-    <span class="ln step">tanB = sinB/cosB = (−4/5)/(3/5) = −4/3</span>
-
-    <span class="ln gap"></span>
-    <span class="ln given">Step 3 — (i) sin(A + B) :</span>
-    <span class="ln step">sin(A+B) = sinA cosB + cosA sinB</span>
-    <span class="ln step">= (−5/13)(3/5) + (−12/13)(−4/5)</span>
-    <span class="ln step">= −15/65 + 48/65</span>
-    <span class="ln step">= 33/65</span>
-    <span class="ln tf"><span class="ans-box">sin(A + B) = 33/65</span></span>
-
-    <span class="ln gap"></span>
-    <span class="ln given">Step 4 — (ii) cos(A − B) :</span>
-    <span class="ln step">cos(A−B) = cosA cosB + sinA sinB</span>
-    <span class="ln step">= (−12/13)(3/5) + (−5/13)(−4/5)</span>
-    <span class="ln step">= −36/65 + 20/65</span>
-    <span class="ln step">= −16/65</span>
-    <span class="ln tf"><span class="ans-box">cos(A − B) = −16/65</span></span>
-
-    <span class="ln gap"></span>
-    <span class="ln given">Step 5 — (iii) tan(A + B) :</span>
-    <span class="ln step">tan(A+B) = (tanA + tanB)/(1 − tanA tanB)</span>
-    <span class="ln step">= (5/12 + (−4/3)) / (1 − (5/12)(−4/3))</span>
-    <span class="ln step">= (5/12 − 16/12) / (1 + 20/36)</span>
-    <span class="ln step">= (−11/12) / (56/36)</span>
-    <span class="ln step">= (−11/12) × (36/56)</span>
-    <span class="ln step">= −396/672 = −33/56</span>
-    <span class="ln tf"><span class="ans-box">tan(A + B) = −33/56</span></span>
-  </div>
-</div>
-
-<!-- ═══ Q4 ═══ -->
-<div class="sh sh4">Q.4 — Prove A + B = π/4</div>
-
-<!-- Q4 -->
-<div class="qwrap">
-  <div class="qtitle qt4"><span class="bx b4">Q4</span> If tanA = 5/6 and tanB = 1/11, prove that A + B = π/4</div>
-  <div class="sol">
-    <span class="sol-lbl">Solution</span>
-    <span class="ln given">To prove A + B = π/4, it is sufficient to show tan(A + B) = tan(π/4) = 1</span>
-    <span class="ln step">tan(A + B) = <span class="fr"><span class="num">tanA + tanB</span><span class="den">1 − tanA · tanB</span></span></span>
-    <span class="ln step">= <span class="fr"><span class="num">5/6 + 1/11</span><span class="den">1 − (5/6)(1/11)</span></span></span>
-    <span class="ln step">Numerator: 5/6 + 1/11 = 55/66 + 6/66 = 61/66</span>
-    <span class="ln step">Denominator: 1 − 5/66 = 66/66 − 5/66 = 61/66</span>
-    <span class="ln step">= <span class="fr"><span class="num">61/66</span><span class="den">61/66</span></span> = 1</span>
-    <span class="ln step">∴ tan(A + B) = 1 = tan(π/4)</span>
-    <span class="ln step">Since A + B is in the first quadrant,</span>
-    <span class="ln tf"><b>∴ A + B = π/4. Hence proved.</b></span>
-  </div>
-</div>
-
-<!-- ═══ FOOTER ═══ -->
-<div style="text-align:center;margin-top:28px;font-size:12.5px;color:#666;border-top:2px double #4a148c;padding-top:12px;">
-  <b>Visions Classes, Ambernath</b> — Class 11 Maths Paper 1 · Chapter 3 : Trigonometry II<br/>
-  <small>Notes + Exercise 3.1 Complete Solutions · By Shashikant Sir · visionslearning.in</small>
-</div>
-
-</div><!-- /page 2 -->
-
-<!-- ═══════════════ PAGE 3 — 3.2 NOTES + EXERCISE 3.2 ═══════════════ -->
-<div class="page pb">
-<div class="cover">
-  <div class="lbl">Class 11 &middot; Maths Paper 1 &middot; Chapter 3 &middot; Section 3.2</div>
-  <h1>&#128208; Allied Angles &mdash; Notes &amp; Exercise 3.2</h1>
-  <div class="sub">Trigonometric functions of Allied Angles &middot; Exercise 3.2 Full Solutions &middot; Visions Classes</div>
-</div>
-
-<div class="sh sh3">&#128218; 3.2 &mdash; Trigonometric Functions of Allied Angles</div>
-
-<div class="ib y">
-  <div class="ib-lbl">Definition</div>
-  If the sum or difference of two angles is an <b>integral multiple of &#x03C0;/2</b>, they are called <b>allied angles</b>.<br/>
-  For angle &theta;, its allied angles are: <b>&minus;&theta;, &pi;/2 &pm; &theta;, &pi; &pm; &theta;, 3&pi;/2 &pm; &theta;, 2&pi; &pm; &theta;</b>
-</div>
-
-<div class="sh sh4">&#11088; Quick Rules</div>
-<div class="ib p">
-  <div class="ib-lbl">Rule 1 &mdash; &pi;/2 &pm; &theta; type</div>
-  Function <b>NAME CHANGES</b> (sin&harr;cos, tan&harr;cot, sec&harr;cosec). Sign depends on quadrant.
-</div>
-<div class="ib p">
-  <div class="ib-lbl">Rule 2 &mdash; &pi; &pm; &theta;, 2&pi; &pm; &theta; type</div>
-  Function <b>NAME STAYS SAME</b>. Sign depends on quadrant (ASTC rule).
-</div>
-<div class="ib y">
-  <div class="ib-lbl">ASTC &mdash; All Students Take Care</div>
-  Q1: All positive &nbsp;|&nbsp; Q2: Sin positive &nbsp;|&nbsp; Q3: Tan positive &nbsp;|&nbsp; Q4: Cos positive
-</div>
-
-<div class="sh sh2">&#128208; Allied Angles Table</div>
-<table>
-<tr>
-  <th class="th1">Angle</th><th class="th1">&minus;&theta;</th><th class="th1">&pi;/2&minus;&theta;</th>
-  <th class="th1">&pi;/2+&theta;</th><th class="th1">&pi;&minus;&theta;</th><th class="th1">&pi;+&theta;</th>
-  <th class="th1">3&pi;/2&minus;&theta;</th><th class="th1">3&pi;/2+&theta;</th><th class="th1">2&pi;&minus;&theta;</th><th class="th1">2&pi;+&theta;</th>
-</tr>
-<tr><td><b>sin</b></td><td>&minus;sin&theta;</td><td>cos&theta;</td><td>cos&theta;</td><td>sin&theta;</td><td>&minus;sin&theta;</td><td>&minus;cos&theta;</td><td>&minus;cos&theta;</td><td>&minus;sin&theta;</td><td>sin&theta;</td></tr>
-<tr><td><b>cos</b></td><td>cos&theta;</td><td>sin&theta;</td><td>&minus;sin&theta;</td><td>&minus;cos&theta;</td><td>&minus;cos&theta;</td><td>&minus;sin&theta;</td><td>sin&theta;</td><td>cos&theta;</td><td>cos&theta;</td></tr>
-<tr><td><b>tan</b></td><td>&minus;tan&theta;</td><td>cot&theta;</td><td>&minus;cot&theta;</td><td>&minus;tan&theta;</td><td>tan&theta;</td><td>cot&theta;</td><td>&minus;cot&theta;</td><td>&minus;tan&theta;</td><td>tan&theta;</td></tr>
-<tr><td><b>sec</b></td><td>sec&theta;</td><td>cosec&theta;</td><td>&minus;cosec&theta;</td><td>&minus;sec&theta;</td><td>&minus;sec&theta;</td><td>&minus;cosec&theta;</td><td>cosec&theta;</td><td>sec&theta;</td><td>sec&theta;</td></tr>
-<tr><td><b>cosec</b></td><td>&minus;cosec&theta;</td><td>sec&theta;</td><td>sec&theta;</td><td>cosec&theta;</td><td>&minus;cosec&theta;</td><td>&minus;sec&theta;</td><td>&minus;sec&theta;</td><td>&minus;cosec&theta;</td><td>cosec&theta;</td></tr>
-<tr><td><b>cot</b></td><td>&minus;cot&theta;</td><td>tan&theta;</td><td>&minus;tan&theta;</td><td>&minus;cot&theta;</td><td>cot&theta;</td><td>tan&theta;</td><td>&minus;tan&theta;</td><td>&minus;cot&theta;</td><td>cot&theta;</td></tr>
+<div class="qsec">
+  <div class="qsec-head"><h2>Allied Angles Table</h2><span class="mbadge">Notes</span></div>
+  <div class="qsec-body">
+<table class="tbl">
+  <tr><th>Angle</th><th>−θ</th><th>π/2−θ</th><th>π/2+θ</th><th>π−θ</th><th>π+θ</th><th>3π/2−θ</th><th>3π/2+θ</th><th>2π−θ</th><th>2π+θ</th></tr>
+  <tr><td>sin</td><td>−sinθ</td><td>cosθ</td><td>cosθ</td><td>sinθ</td><td>−sinθ</td><td>−cosθ</td><td>−cosθ</td><td>−sinθ</td><td>sinθ</td></tr>
+  <tr><td>cos</td><td>cosθ</td><td>sinθ</td><td>−sinθ</td><td>−cosθ</td><td>−cosθ</td><td>−sinθ</td><td>sinθ</td><td>cosθ</td><td>cosθ</td></tr>
+  <tr><td>tan</td><td>−tanθ</td><td>cotθ</td><td>−cotθ</td><td>−tanθ</td><td>tanθ</td><td>cotθ</td><td>−cotθ</td><td>−tanθ</td><td>tanθ</td></tr>
+  <tr><td>sec</td><td>secθ</td><td>cosecθ</td><td>−cosecθ</td><td>−secθ</td><td>−secθ</td><td>−cosecθ</td><td>cosecθ</td><td>secθ</td><td>secθ</td></tr>
+  <tr><td>cosec</td><td>−cosecθ</td><td>secθ</td><td>secθ</td><td>cosecθ</td><td>−cosecθ</td><td>−secθ</td><td>−secθ</td><td>−cosecθ</td><td>cosecθ</td></tr>
+  <tr><td>cot</td><td>−cotθ</td><td>tanθ</td><td>−tanθ</td><td>−cotθ</td><td>cotθ</td><td>tanθ</td><td>−tanθ</td><td>−cotθ</td><td>cotθ</td></tr>
 </table>
-
-<div class="sh sh1">&#9999;&#65039; Exercise 3.2 &mdash; Complete Solutions</div>
-<div class="sh sh2">Q.1 &mdash; Find the values</div>
-
-<div class="qwrap">
-  <div class="qtitle qt1"><span class="bx b1">Q1 (i)</span> Find sin 690&deg;</div>
-  <div class="sol"><span class="sol-lbl">Solution</span>
-    <span class="ln step">sin 690&deg; = sin(720&deg; &minus; 30&deg;) = sin(2&pi; &minus; 30&deg;)</span>
-    <span class="ln note">Using: sin(2&pi; &minus; &theta;) = &minus;sin&theta;</span>
-    <span class="ln step">= &minus;sin 30&deg; = &minus;<span class="fr"><span class="num">1</span><span class="den">2</span></span></span>
-    <span class="ln tf"><span class="ans-box">sin 690&deg; = &minus;1/2</span></span>
   </div>
 </div>
 
-<div class="qwrap">
-  <div class="qtitle qt1"><span class="bx b1">Q1 (ii)</span> Find sin(495&deg;)</div>
-  <div class="sol"><span class="sol-lbl">Solution</span>
-    <span class="ln step">sin 495&deg; = sin(360&deg; + 135&deg;)</span>
-    <span class="ln note">Using: sin(2&pi; + &theta;) = sin&theta;</span>
-    <span class="ln step">= sin 135&deg; = sin(180&deg; &minus; 45&deg;)</span>
-    <span class="ln note">Using: sin(&pi; &minus; &theta;) = sin&theta;</span>
-    <span class="ln step">= sin 45&deg; = <span class="fr"><span class="num">1</span><span class="den">&radic;2</span></span></span>
-    <span class="ln tf"><span class="ans-box">sin(495&deg;) = 1/&radic;2</span></span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.1 — Find the values</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q1 (i) Find sin 690°</div>
+      <div class="qi-a">
+Using: sin(2π − θ) = −sinθ<br/>
+sin 690° = sin(720° − 30°) = sin(2π − 30°)<br/>
+= −sin 30° = − (1)/(2)<br/>
+sin 690° = −1/2<br/>
+<div class="ans-box">→ <strong>sin 690° = −1/2</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 (ii) Find sin(495°)</div>
+      <div class="qi-a">
+Using: sin(2π + θ) = sinθ<br/>
+Using: sin(π − θ) = sinθ<br/>
+= sin 45° = (1)/(√2)<br/>
+sin(495°) = 1/√2<br/>
+<div class="ans-box">→ <strong>sin(495°) = 1/√2</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 (iii) Find cos 315°</div>
+      <div class="qi-a">
+Using: cos(2π − θ) = cosθ<br/>
+cos 315° = cos(360° − 45°) = cos(2π − 45°)<br/>
+= cos 45° = (1)/(√2)<br/>
+cos 315° = 1/√2<br/>
+<div class="ans-box">→ <strong>cos 315° = 1/√2</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 (iv) Find cos(−600°)</div>
+      <div class="qi-a">
+= − (1)/(2)<br/>
+cos(−600°) = −1/2<br/>
+<div class="ans-box">→ <strong>cos(−600°) = −1/2</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 (v) Find tan 225°</div>
+      <div class="qi-a">
+Using: tan(π + θ) = tanθ<br/>
+tan 225° = tan(180° + 45°)<br/>
+= tan 45° = 1<br/>
+tan 225° = 1<br/>
+<div class="ans-box">→ <strong>tan 225° = 1</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 (vi) Find tan(−690°)</div>
+      <div class="qi-a">
+Using: tan(2π − θ) = −tanθ<br/>
+= −(−tan 30°) = tan 30° = (1)/(√3)<br/>
+tan(−690°) = 1/√3<br/>
+<div class="ans-box">→ <strong>tan(−690°) = 1/√3</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 (vii) Find sec 240°</div>
+      <div class="qi-a">
+Using: sec(π + θ) = −secθ<br/>
+sec 240° = sec(180° + 60°)<br/>
+= −sec 60° = −2<br/>
+sec 240° = −2<br/>
+<div class="ans-box">→ <strong>sec 240° = −2</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 (viii) Find sec(−855°)</div>
+      <div class="qi-a">
+= −√2<br/>
+sec(−855°) = −√2<br/>
+<div class="ans-box">→ <strong>sec(−855°) = −√2</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 (ix) Find cosec 780°</div>
+      <div class="qi-a">
+Using: cosec(2π + θ) = cosecθ<br/>
+cosec 780° = cosec(720° + 60°)<br/>
+= cosec 60° = (2)/(√3)<br/>
+cosec 780° = 2/√3<br/>
+<div class="ans-box">→ <strong>cosec 780° = 2/√3</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q1 (x) Find cot(−1110°)</div>
+      <div class="qi-a">
+Using: cot(2nπ + θ) = cotθ<br/>
+= −cot 30° = −√3<br/>
+cot(−1110°) = −√3<br/>
+<div class="ans-box">→ <strong>cot(−1110°) = −√3</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qwrap">
-  <div class="qtitle qt1"><span class="bx b1">Q1 (iii)</span> Find cos 315&deg;</div>
-  <div class="sol"><span class="sol-lbl">Solution</span>
-    <span class="ln step">cos 315&deg; = cos(360&deg; &minus; 45&deg;) = cos(2&pi; &minus; 45&deg;)</span>
-    <span class="ln note">Using: cos(2&pi; &minus; &theta;) = cos&theta;</span>
-    <span class="ln step">= cos 45&deg; = <span class="fr"><span class="num">1</span><span class="den">&radic;2</span></span></span>
-    <span class="ln tf"><span class="ans-box">cos 315&deg; = 1/&radic;2</span></span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.2 — Prove the following (3)</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q2 (i) Prove: [cos(π+x)·cos(−x)] / [sin(π−x)·cos(π/2+x)] = cot²x</div>
+      <div class="qi-a">
+Simplify each factor:<br/>
+= R.H.S.<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>Hence proved.</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (ii) Prove: cos(3π/2+x)·cos(2π+x)·[cot(3π/2−x) + cot(2π+x)] = 1</div>
+      <div class="qi-a">
+= sinx · cosx · (1)/(sinx · cosx) = 1 = R.H.S.<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>Hence proved.</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (iii) Prove: sec 840°·cot(−945°) + sin 600°·tan(−690°) = 3/2</div>
+      <div class="qi-a">
+L.H.S. = (−2)(−1) + (−√3/2)(1/√3) = 2 − 1/2 = 3/2 = R.H.S.<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>Hence proved.</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (iv) Prove: [cosec(90°−x)·sin(180°−x)·cot(360°−x)] / [sec(180°+x)·tan(90°+x)·sin(−x)] = 1</div>
+      <div class="qi-a">
+L.H.S. = (secx · sinx · (−cotx))/((−secx)(−cotx)(−sinx)) = (−secx·sinx·cotx)/(−secx·cotx·sinx) = 1 = R.H.S.<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>Hence proved.</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (v) Prove: [sin³(π+x)·sec²(π−x)·tan(2π−x)] / [cos²(π/2+x)·sin(π−x)·cosec²x] = tan³x</div>
+      <div class="qi-a">
+= (sec²x · tanx)/(cosec²x) = ((1/cos²x)(sinx/cosx))/(1/sin²x) = (sinx)/(cos³x) · sin²x = (sin³x)/(cos³x) = tan³x = R.H.S.<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>Hence proved.</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q2 (vi) Prove: cosθ + sin(270°+θ) − sin(270°−θ) + cos(180°+θ) = 0</div>
+      <div class="qi-a">
+= cosθ − cosθ + cosθ − cosθ = 0 = R.H.S.<br/>
+Hence proved.<br/>
+<div class="ans-box">→ <strong>Hence proved.</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qwrap">
-  <div class="qtitle qt1"><span class="bx b1">Q1 (iv)</span> Find cos(&minus;600&deg;)</div>
-  <div class="sol"><span class="sol-lbl">Solution</span>
-    <span class="ln step">cos(&minus;600&deg;) = cos(600&deg;) &nbsp;&nbsp; [cos(&minus;&theta;) = cos&theta;]</span>
-    <span class="ln step">= cos(360&deg; + 240&deg;) = cos 240&deg; &nbsp;&nbsp; [cos(2&pi;+&theta;) = cos&theta;]</span>
-    <span class="ln step">= cos(180&deg; + 60&deg;) = &minus;cos 60&deg; &nbsp; [cos(&pi;+&theta;) = &minus;cos&theta;]</span>
-    <span class="ln step">= &minus;<span class="fr"><span class="num">1</span><span class="den">2</span></span></span>
-    <span class="ln tf"><span class="ans-box">cos(&minus;600&deg;) = &minus;1/2</span></span>
-  </div>
 </div>
-
-<div class="qwrap">
-  <div class="qtitle qt1"><span class="bx b1">Q1 (v)</span> Find tan 225&deg;</div>
-  <div class="sol"><span class="sol-lbl">Solution</span>
-    <span class="ln step">tan 225&deg; = tan(180&deg; + 45&deg;)</span>
-    <span class="ln note">Using: tan(&pi; + &theta;) = tan&theta;</span>
-    <span class="ln step">= tan 45&deg; = 1</span>
-    <span class="ln tf"><span class="ans-box">tan 225&deg; = 1</span></span>
-  </div>
-</div>
-
-<div class="qwrap">
-  <div class="qtitle qt1"><span class="bx b1">Q1 (vi)</span> Find tan(&minus;690&deg;)</div>
-  <div class="sol"><span class="sol-lbl">Solution</span>
-    <span class="ln step">tan(&minus;690&deg;) = &minus;tan(690&deg;) &nbsp;&nbsp; [tan(&minus;&theta;) = &minus;tan&theta;]</span>
-    <span class="ln step">= &minus;tan(720&deg; &minus; 30&deg;) = &minus;tan(2&pi; &minus; 30&deg;)</span>
-    <span class="ln note">Using: tan(2&pi; &minus; &theta;) = &minus;tan&theta;</span>
-    <span class="ln step">= &minus;(&minus;tan 30&deg;) = tan 30&deg; = <span class="fr"><span class="num">1</span><span class="den">&radic;3</span></span></span>
-    <span class="ln tf"><span class="ans-box">tan(&minus;690&deg;) = 1/&radic;3</span></span>
-  </div>
-</div>
-
-<div class="qwrap">
-  <div class="qtitle qt1"><span class="bx b1">Q1 (vii)</span> Find sec 240&deg;</div>
-  <div class="sol"><span class="sol-lbl">Solution</span>
-    <span class="ln step">sec 240&deg; = sec(180&deg; + 60&deg;)</span>
-    <span class="ln note">Using: sec(&pi; + &theta;) = &minus;sec&theta;</span>
-    <span class="ln step">= &minus;sec 60&deg; = &minus;2</span>
-    <span class="ln tf"><span class="ans-box">sec 240&deg; = &minus;2</span></span>
-  </div>
-</div>
-
-<div class="qwrap">
-  <div class="qtitle qt1"><span class="bx b1">Q1 (viii)</span> Find sec(&minus;855&deg;)</div>
-  <div class="sol"><span class="sol-lbl">Solution</span>
-    <span class="ln step">sec(&minus;855&deg;) = sec(855&deg;) &nbsp;&nbsp; [sec(&minus;&theta;) = sec&theta;]</span>
-    <span class="ln step">= sec(720&deg; + 135&deg;) = sec 135&deg; &nbsp;&nbsp; [sec(2&pi;+&theta;) = sec&theta;]</span>
-    <span class="ln step">= sec(180&deg; &minus; 45&deg;) = &minus;sec 45&deg; &nbsp;&nbsp; [sec(&pi;&minus;&theta;) = &minus;sec&theta;]</span>
-    <span class="ln step">= &minus;&radic;2</span>
-    <span class="ln tf"><span class="ans-box">sec(&minus;855&deg;) = &minus;&radic;2</span></span>
-  </div>
-</div>
-
-<div class="qwrap">
-  <div class="qtitle qt1"><span class="bx b1">Q1 (ix)</span> Find cosec 780&deg;</div>
-  <div class="sol"><span class="sol-lbl">Solution</span>
-    <span class="ln step">cosec 780&deg; = cosec(720&deg; + 60&deg;)</span>
-    <span class="ln note">Using: cosec(2&pi; + &theta;) = cosec&theta;</span>
-    <span class="ln step">= cosec 60&deg; = <span class="fr"><span class="num">2</span><span class="den">&radic;3</span></span></span>
-    <span class="ln tf"><span class="ans-box">cosec 780&deg; = 2/&radic;3</span></span>
-  </div>
-</div>
-
-<div class="qwrap">
-  <div class="qtitle qt1"><span class="bx b1">Q1 (x)</span> Find cot(&minus;1110&deg;)</div>
-  <div class="sol"><span class="sol-lbl">Solution</span>
-    <span class="ln step">cot(&minus;1110&deg;) = &minus;cot(1110&deg;) &nbsp;&nbsp; [cot(&minus;&theta;) = &minus;cot&theta;]</span>
-    <span class="ln step">= &minus;cot(1080&deg; + 30&deg;) = &minus;cot(3&times;360&deg; + 30&deg;)</span>
-    <span class="ln note">Using: cot(2n&pi; + &theta;) = cot&theta;</span>
-    <span class="ln step">= &minus;cot 30&deg; = &minus;&radic;3</span>
-    <span class="ln tf"><span class="ans-box">cot(&minus;1110&deg;) = &minus;&radic;3</span></span>
-  </div>
-</div>
-
-<div class="sh sh2">Q.2 &mdash; Prove the following</div>
-
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (i)</span> Prove: [cos(&pi;+x)&middot;cos(&minus;x)] / [sin(&pi;&minus;x)&middot;cos(&pi;/2+x)] = cot&sup2;x</div>
-  <div class="sol"><span class="sol-lbl">Solution</span>
-    <span class="ln given">Simplify each factor:</span>
-    <span class="ln step">cos(&pi; + x) = &minus;cosx &nbsp;&nbsp;&nbsp; cos(&minus;x) = cosx</span>
-    <span class="ln step">sin(&pi; &minus; x) = sinx &nbsp;&nbsp;&nbsp;&nbsp; cos(&pi;/2 + x) = &minus;sinx</span>
-    <span class="ln step">L.H.S. = <span class="fr"><span class="num">(&minus;cosx)(cosx)</span><span class="den">(sinx)(&minus;sinx)</span></span> = <span class="fr"><span class="num">&minus;cos&sup2;x</span><span class="den">&minus;sin&sup2;x</span></span> = <span class="fr"><span class="num">cos&sup2;x</span><span class="den">sin&sup2;x</span></span> = cot&sup2;x</span>
-    <span class="ln step">= R.H.S.</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (ii)</span> Prove: cos(3&pi;/2+x)&middot;cos(2&pi;+x)&middot;[cot(3&pi;/2&minus;x) + cot(2&pi;+x)] = 1</div>
-  <div class="sol"><span class="sol-lbl">Solution</span>
-    <span class="ln step">cos(3&pi;/2 + x) = sinx &nbsp;&nbsp; cos(2&pi; + x) = cosx</span>
-    <span class="ln step">cot(3&pi;/2 &minus; x) = tanx &nbsp;&nbsp; cot(2&pi; + x) = cotx</span>
-    <span class="ln step">L.H.S. = sinx &middot; cosx &middot; [tanx + cotx]</span>
-    <span class="ln step">= sinx &middot; cosx &middot; <span class="fr"><span class="num">sin&sup2;x + cos&sup2;x</span><span class="den">sinx &middot; cosx</span></span></span>
-    <span class="ln step">= sinx &middot; cosx &middot; <span class="fr"><span class="num">1</span><span class="den">sinx &middot; cosx</span></span> = 1 = R.H.S.</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (iii)</span> Prove: sec 840&deg;&middot;cot(&minus;945&deg;) + sin 600&deg;&middot;tan(&minus;690&deg;) = 3/2</div>
-  <div class="sol"><span class="sol-lbl">Solution</span>
-    <span class="ln step">sec 840&deg; = sec(720&deg;+120&deg;) = sec 120&deg; = sec(180&deg;&minus;60&deg;) = &minus;sec 60&deg; = <b>&minus;2</b></span>
-    <span class="ln step">cot(&minus;945&deg;) = &minus;cot 945&deg; = &minus;cot(720&deg;+225&deg;) = &minus;cot 225&deg; = &minus;cot(180&deg;+45&deg;) = &minus;cot 45&deg; = <b>&minus;1</b></span>
-    <span class="ln step">sin 600&deg; = sin(360&deg;+240&deg;) = sin 240&deg; = sin(180&deg;+60&deg;) = &minus;sin 60&deg; = <b>&minus;&radic;3/2</b></span>
-    <span class="ln step">tan(&minus;690&deg;) = &minus;tan 690&deg; = &minus;tan(720&deg;&minus;30&deg;) = &minus;(&minus;tan 30&deg;) = <b>1/&radic;3</b></span>
-    <span class="ln step">L.H.S. = (&minus;2)(&minus;1) + (&minus;&radic;3/2)(1/&radic;3) = 2 &minus; 1/2 = <b>3/2</b> = R.H.S.</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (iv)</span> Prove: [cosec(90&deg;&minus;x)&middot;sin(180&deg;&minus;x)&middot;cot(360&deg;&minus;x)] / [sec(180&deg;+x)&middot;tan(90&deg;+x)&middot;sin(&minus;x)] = 1</div>
-  <div class="sol"><span class="sol-lbl">Solution</span>
-    <span class="ln step">cosec(90&deg;&minus;x)=secx &nbsp; sin(180&deg;&minus;x)=sinx &nbsp; cot(360&deg;&minus;x)=&minus;cotx</span>
-    <span class="ln step">sec(180&deg;+x)=&minus;secx &nbsp; tan(90&deg;+x)=&minus;cotx &nbsp; sin(&minus;x)=&minus;sinx</span>
-    <span class="ln step">L.H.S. = <span class="fr"><span class="num">secx &middot; sinx &middot; (&minus;cotx)</span><span class="den">(&minus;secx)(&minus;cotx)(&minus;sinx)</span></span> = <span class="fr"><span class="num">&minus;secx&middot;sinx&middot;cotx</span><span class="den">&minus;secx&middot;cotx&middot;sinx</span></span> = 1 = R.H.S.</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (v)</span> Prove: [sin&sup3;(&pi;+x)&middot;sec&sup2;(&pi;&minus;x)&middot;tan(2&pi;&minus;x)] / [cos&sup2;(&pi;/2+x)&middot;sin(&pi;&minus;x)&middot;cosec&sup2;x] = tan&sup3;x</div>
-  <div class="sol"><span class="sol-lbl">Solution</span>
-    <span class="ln step">sin(&pi;+x) = &minus;sinx &rarr; sin&sup3;(&pi;+x) = &minus;sin&sup3;x</span>
-    <span class="ln step">sec(&pi;&minus;x) = &minus;secx &rarr; sec&sup2;(&pi;&minus;x) = sec&sup2;x</span>
-    <span class="ln step">tan(2&pi;&minus;x) = &minus;tanx</span>
-    <span class="ln step">cos(&pi;/2+x) = &minus;sinx &rarr; cos&sup2;(&pi;/2+x) = sin&sup2;x</span>
-    <span class="ln step">sin(&pi;&minus;x) = sinx &nbsp;&nbsp; cosec&sup2;x = cosec&sup2;x</span>
-    <span class="ln step">L.H.S. = <span class="fr"><span class="num">(&minus;sin&sup3;x)(sec&sup2;x)(&minus;tanx)</span><span class="den">(sin&sup2;x)(sinx)(cosec&sup2;x)</span></span> = <span class="fr"><span class="num">sin&sup3;x &middot; sec&sup2;x &middot; tanx</span><span class="den">sin&sup3;x &middot; cosec&sup2;x</span></span></span>
-    <span class="ln step">= <span class="fr"><span class="num">sec&sup2;x &middot; tanx</span><span class="den">cosec&sup2;x</span></span> = <span class="fr"><span class="num">(1/cos&sup2;x)(sinx/cosx)</span><span class="den">1/sin&sup2;x</span></span> = <span class="fr"><span class="num">sinx</span><span class="den">cos&sup3;x</span></span> &middot; sin&sup2;x = <span class="fr"><span class="num">sin&sup3;x</span><span class="den">cos&sup3;x</span></span> = tan&sup3;x = R.H.S.</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<div class="qwrap">
-  <div class="qtitle qt2"><span class="bx b2">Q2 (vi)</span> Prove: cos&theta; + sin(270&deg;+&theta;) &minus; sin(270&deg;&minus;&theta;) + cos(180&deg;+&theta;) = 0</div>
-  <div class="sol"><span class="sol-lbl">Solution</span>
-    <span class="ln step">sin(270&deg;+&theta;) = sin(3&pi;/2+&theta;) = &minus;cos&theta;</span>
-    <span class="ln step">sin(270&deg;&minus;&theta;) = sin(3&pi;/2&minus;&theta;) = &minus;cos&theta;</span>
-    <span class="ln step">cos(180&deg;+&theta;) = cos(&pi;+&theta;) = &minus;cos&theta;</span>
-    <span class="ln step">L.H.S. = cos&theta; + (&minus;cos&theta;) &minus; (&minus;cos&theta;) + (&minus;cos&theta;)</span>
-    <span class="ln step">= cos&theta; &minus; cos&theta; + cos&theta; &minus; cos&theta; = 0 = R.H.S.</span>
-    <span class="ln tf"><b>Hence proved.</b></span>
-  </div>
-</div>
-
-<div style="text-align:center;margin-top:28px;font-size:12.5px;color:#666;border-top:2px double #4a148c;padding-top:12px;">
-  <b>Visions Classes, Ambernath</b> &mdash; Class 11 Maths Paper 1 &middot; Chapter 3 : Trigonometry II<br/>
-  <small>Section 3.2 Notes + Exercise 3.2 Complete Solutions &middot; By Shashikant Sir &middot; visionslearning.in</small>
-</div>
-</div><!-- /page 3 -->
-
-<button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
-
-<script id="vlWmScript">
-(function(){
-  var SVG_W = 300, SVG_H = 300;
-
-  // Build one watermark SVG as data URL (no external resources)
-  function svgDataUrl() {
-    var svg = [
-      '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">',
-      '<g transform="rotate(-30,150,150)">',
-      '<circle cx="150" cy="150" r="140" fill="none" stroke="#c0392b" stroke-opacity="0.30" stroke-width="5"/>',
-      '<circle cx="150" cy="150" r="128" fill="none" stroke="#1a1a2e" stroke-opacity="0.15" stroke-width="2" stroke-dasharray="6,4"/>',
-      '<text x="150" y="135" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="900" letter-spacing="3" fill="#c0392b" fill-opacity="0.30">VISIONS</text>',
-      '<text x="150" y="178" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="900" letter-spacing="3" fill="#1a1a2e" fill-opacity="0.22">CLASSES</text>',
-      '<text x="150" y="202" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#1a1a2e" fill-opacity="0.18">visionslearning.in</text>',
-      '</g></svg>'
-    ].join('');
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  }
-
-  // Create/update the print watermark overlay
-  function buildPrintLayer() {
-    var existing = document.getElementById('vlPrintLayer');
-    if (existing) existing.parentNode.removeChild(existing);
-
-    var totalH = Math.max(
-      document.body.scrollHeight || 0,
-      document.documentElement.scrollHeight || 0
-    );
-    if (totalH < 100) totalH = 2000; // fallback
-
-    var layer = document.createElement('div');
-    layer.id = 'vlPrintLayer';
-    layer.style.cssText = [
-      'position:absolute',
-      'top:0','left:0',
-      'width:100%',
-      'height:' + totalH + 'px',
-      'pointer-events:none',
-      'z-index:99999',
-      'display:none'
-    ].join(';');
-
-    var A4 = 1123; // A4 at 96dpi
-    var pages = Math.ceil(totalH / A4);
-    var url = svgDataUrl();
-    var html = '';
-    for (var i = 0; i < pages; i++) {
-      var top = Math.round(i * A4 + A4/2 - SVG_H/2);
-      html += '<img src="' + url + '" width="300" height="300" '
-           +  'style="position:absolute;top:' + top + 'px;left:50%;margin-left:-150px;opacity:1;" />';
-    }
-    layer.innerHTML = html;
-
-    // Insert as first child of body so it paints under content
-    document.body.insertBefore(layer, document.body.firstChild);
-    return layer;
-  }
-
-  // Screen watermark: single fixed SVG
-  function buildScreenLayer() {
-    var existing = document.getElementById('vlScreenLayer');
-    if (existing) return;
-    var div = document.createElement('div');
-    div.id = 'vlScreenLayer';
-    div.style.cssText = [
-      'position:fixed','top:50%','left:50%',
-      'transform:translate(-50%,-50%)',
-      'pointer-events:none','z-index:99999'
-    ].join(';');
-    var img = document.createElement('img');
-    img.src = svgDataUrl();
-    img.width = 300; img.height = 300;
-    div.appendChild(img);
-    document.body.appendChild(div);
-  }
-
-  function init() {
-    buildScreenLayer();
-    // Don't build print layer yet — body may be hidden (password pages)
-    // It gets built on beforeprint
-  }
-
-  window.addEventListener('beforeprint', function() {
-    var screen = document.getElementById('vlScreenLayer');
-    if (screen) screen.style.display = 'none';
-    var layer = buildPrintLayer();
-    layer.style.display = 'block';
-  });
-
-  window.addEventListener('afterprint', function() {
-    var screen = document.getElementById('vlScreenLayer');
-    if (screen) screen.style.display = '';
-    var layer = document.getElementById('vlPrintLayer');
-    if (layer) layer.style.display = 'none';
-  });
-
-  // Expose for password-protected pages to call after unlock
-  window.vlInjectWatermark = function() {
-    buildScreenLayer();
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-})();
-</script>
-
 </body>
 </html>

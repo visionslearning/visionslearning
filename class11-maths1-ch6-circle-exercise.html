@@ -7,795 +7,206 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;}
-.hero{background:linear-gradient(135deg,#1a0533,#4a148c,#1a237e);padding:22px 16px 16px;text-align:center;border-bottom:3px solid #f59e0b;}
+.hero{background:linear-gradient(135deg,#064e3b,#065f46,#047857);padding:22px 16px 16px;text-align:center;border-bottom:3px solid #f59e0b;}
 .chip{display:inline-block;background:#f59e0b;color:#1a0a00;font-size:.68rem;font-weight:900;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
 .hero h1{font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:4px;}
-.hero p{font-size:.82rem;color:#c4b5fd;}
-.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#c4b5fd;padding:7px 14px;border-radius:8px;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:10px;}
-.hero-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px;}
-.hero-meta span{background:rgba(255,255,255,.12);color:#e2e8f0;font-size:.72rem;font-weight:800;padding:4px 12px;border-radius:12px;}
-
-/* EXERCISE TABS */
-.ex-tabs{display:flex;overflow-x:auto;background:#1e1b4b;border-bottom:2px solid #4c1d95;scrollbar-width:none;}
-.ex-tabs::-webkit-scrollbar{display:none;}
-.ex-tab{flex-shrink:0;padding:11px 20px;font-size:.82rem;font-weight:800;color:#a5b4fc;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;}
-.ex-tab.active{color:#f59e0b;border-bottom-color:#f59e0b;background:rgba(245,158,11,.08);}
-.ex-tab:hover{color:#fff;}
-
-/* PANEL */
-.panel{display:none;max-width:900px;margin:0 auto;padding:14px 14px 60px;}
-.panel.active{display:block;}
-
-/* EXERCISE HEADER */
-.ex-head{background:linear-gradient(135deg,#4a148c,#1565c0);border-radius:12px;padding:14px 18px;margin-bottom:14px;}
-.ex-head h2{font-size:1rem;font-weight:900;color:#fff;margin-bottom:4px;}
-.ex-head p{font-size:.82rem;color:#c4b5fd;}
-
-/* QUESTION CARDS */
-.qcard{background:#1e293b;border-radius:12px;margin-bottom:12px;overflow:hidden;border:1px solid #334155;}
-.qhead{padding:13px 16px;cursor:pointer;display:flex;align-items:flex-start;gap:10px;}
-.qhead:hover{background:#263447;}
-.qno{font-size:.85rem;font-weight:900;color:#a78bfa;min-width:38px;flex-shrink:0;padding-top:1px;}
-.qtext{flex:1;font-size:.88rem;color:#e2e8f0;line-height:1.6;}
-.tog{font-size:.78rem;color:#a78bfa;margin-left:auto;padding-left:8px;white-space:nowrap;flex-shrink:0;}
-
-.qsol{display:none;padding:14px 16px;background:#0f172a;border-top:1px solid #334155;}
-.qsol.open{display:block;}
-.sol-label{font-size:.68rem;font-weight:800;color:#34d399;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
-.sol-body{font-size:.86rem;color:#cbd5e1;line-height:1.7;}
-.sol-body strong{color:#93c5fd;}
-
-/* STEPS */
-.given-box{background:#0d1b2e;border-left:3px solid #7c3aed;border-radius:0 8px 8px 0;padding:9px 13px;margin:7px 0;font-size:.84rem;color:#c4b5fd;line-height:1.8;}
-.step-box{background:#0d1b2e;border-radius:8px;padding:10px 14px;margin:7px 0;}
-.step{display:block;font-family:monospace;font-size:.85rem;color:#7dd3fc;line-height:1.9;padding:2px 0;}
-.step.comment{color:#6b7280;font-style:italic;font-family:inherit;font-size:.8rem;}
-.ans-box{display:inline-block;background:#f59e0b;color:#1a0a00;border-radius:7px;padding:5px 16px;font-size:.88rem;font-weight:900;margin-top:8px;}
-.note-box{background:#1a2e1a;border-left:3px solid #22c55e;border-radius:0 7px 7px 0;padding:8px 12px;margin:7px 0;font-size:.83rem;color:#bbf7d0;}
-.warn-box{background:#2d1515;border-left:3px solid #ef4444;border-radius:0 7px 7px 0;padding:8px 12px;margin:7px 0;font-size:.83rem;color:#fca5a5;}
+.hero p{font-size:.82rem;color:#a7f3d0;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#a7f3d0;padding:7px 14px;border-radius:8px;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:10px;}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px;}
+.qsec{background:#1e293b;border-radius:14px;margin-bottom:16px;overflow:hidden;border:1px solid #334155;}
+.qsec-head{background:linear-gradient(135deg,#065f46,#047857);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.qsec-head h2{font-size:.92rem;font-weight:900;color:#fff;}
+.mbadge{background:#f59e0b;color:#1a0a00;font-size:.7rem;font-weight:900;padding:3px 10px;border-radius:10px;}
+.qsec-body{padding:14px 16px;}
+.qi{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #334155;}
+.qi:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.qi-q{font-size:.86rem;font-weight:700;color:#fde68a;margin-bottom:6px;line-height:1.5;}
+.qi-a{font-size:.85rem;color:#cbd5e1;line-height:1.7;}
+.qi-a strong{color:#6ee7b7;}
+.qi-a ul{padding-left:16px;margin:4px 0;}
+.qi-a li{margin-bottom:3px;}
+.ans-box{background:#0d1b2e;border-left:3px solid #10b981;border-radius:0 8px 8px 0;padding:7px 12px;margin:5px 0;font-size:.84rem;color:#6ee7b7;}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.82rem;}
+.tbl th{background:#065f46;color:#fff;padding:8px 10px;text-align:left;}
+.tbl td{padding:7px 10px;border-bottom:1px solid #334155;vertical-align:top;}
+.tbl tr:nth-child(even) td{background:#1a2240;}
+.tbl td.hi{color:#6ee7b7;font-weight:700;}
+.tree-wrap{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px;margin:8px 0;}
 </style>
 </head>
 <body>
 
 <div class="hero">
-  <a href="class11-maths1-ch6-circle-notes.html" class="back-btn">← Circle Notes</a>
+  <a href="notes-class11.html" class="back-btn">← Class 11 Notes</a>
   <div class="chip">Class 11 · Maths 1 · Chapter 6</div>
-  <h1>⭕ Circle — All Exercise Solutions</h1>
-  <p>Exercise 6.1 · 6.2 · 6.3 · Miscellaneous — Step by Step</p>
-  <div class="hero-meta">
-    <span>📖 Ex 6.1 — Equations</span>
-    <span>📐 Ex 6.2 — Tangents</span>
-    <span>🎯 Ex 6.3 — Miscellaneous</span>
-  </div>
+  <h1>⭕ Circle — Exercise Solutions</h1>
+  <p>All questions of the Circle chapter, solved</p>
 </div>
 
-<div class="ex-tabs">
-  <div class="ex-tab active" onclick="showPanel('ex1',this)">Exercise 6.1</div>
-  <div class="ex-tab" onclick="showPanel('ex2',this)">Exercise 6.2</div>
-  <div class="ex-tab" onclick="showPanel('ex3',this)">Exercise 6.3</div>
-</div>
+<div class="wrap">
 
-<!-- ═══════════════ EXERCISE 6.1 ═══════════════ -->
-<div class="panel active" id="ex1">
-<div class="ex-head">
-  <h2>Exercise 6.1 — Equations of a Circle</h2>
-  <p>All questions from Maharashtra Board Textbook — step by step solutions</p>
-</div>
-
-<!-- Q1 -->
-<div class="qcard">
-  <div class="qhead" onclick="tog(this)">
-    <span class="qno">Q.1</span>
-    <span class="qtext">Find the equation of the circle with:<br/>
-    (i) Centre at origin and radius 4<br/>
-    (ii) Centre at (−3, −2) and radius 6<br/>
-    (iii) Centre at (2, −3) and radius 5<br/>
-    (iv) Centre at (−3, −3) passing through point (−3, −6)</span>
-    <span class="tog">▼ Solution</span>
-  </div>
-  <div class="qsol">
-    <div class="sol-label">✅ Step-by-Step Solution</div>
-    <div class="sol-body">
-      <strong>(i) Centre O(0,0), r = 4</strong>
-      <div class="step-box">
-        <span class="step">Standard form: x² + y² = r²</span>
-        <span class="step">x² + y² = 16</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Exercise 6.1 — Equations of a Circle All questions from Maharashtra Board Textbook — step by step solutions</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q.1 Find the equation of the circle with: (i) Centre at origin and radius 4 (ii) Centre at (−3, −2) and radius 6 (iii) Centre at (2, −3) and radius 5 (iv) Centre at (−3, −3) passing through point (−3, −6)</div>
+      <div class="qi-a">
+x² + 6x + 9 + y² + 6y + 9 = 9<br/>
+x² + y² + 6x + 6y + 9 = 0<br/>
+<div class="ans-box">→ <strong>x² + y² = 16 | x² + y² + 6x + 4y − 23 = 0 | x² + y² − 4x + 6y − 12 = 0</strong></div>
       </div>
-      <div class="ans-box">x² + y² = 16</div>
-
-      <br/><strong>(ii) Centre (−3, −2), r = 6</strong>
-      <div class="step-box">
-        <span class="step">(x − (−3))² + (y − (−2))² = 6²</span>
-        <span class="step">(x + 3)² + (y + 2)² = 36</span>
-        <span class="step">x² + 6x + 9 + y² + 4y + 4 = 36</span>
-        <span class="step">x² + y² + 6x + 4y + 13 − 36 = 0</span>
-      </div>
-      <div class="ans-box">x² + y² + 6x + 4y − 23 = 0</div>
-
-      <br/><strong>(iii) Centre (2, −3), r = 5</strong>
-      <div class="step-box">
-        <span class="step">(x − 2)² + (y − (−3))² = 5²</span>
-        <span class="step">(x − 2)² + (y + 3)² = 25</span>
-        <span class="step">x² − 4x + 4 + y² + 6y + 9 = 25</span>
-        <span class="step">x² + y² − 4x + 6y + 13 − 25 = 0</span>
-      </div>
-      <div class="ans-box">x² + y² − 4x + 6y − 12 = 0</div>
-
-      <br/><strong>(iv) Centre (−3, −3), passes through (−3, −6)</strong>
-      <div class="step-box">
-        <span class="step comment">// r = distance from centre to point</span>
-        <span class="step">r = √((−3−(−3))² + (−3−(−6))²)</span>
-        <span class="step">r = √(0² + 3²) = √9 = 3</span>
-        <span class="step">(x + 3)² + (y + 3)² = 9</span>
-        <span class="step">x² + 6x + 9 + y² + 6y + 9 = 9</span>
-        <span class="step">x² + y² + 6x + 6y + 9 = 0</span>
-      </div>
-      <div class="ans-box">x² + y² + 6x + 6y + 9 = 0</div>
     </div>
-  </div>
-</div>
-
-<!-- Q2 -->
-<div class="qcard">
-  <div class="qhead" onclick="tog(this)">
-    <span class="qno">Q.2</span>
-    <span class="qtext">Find the centre and radius of the circle:<br/>
-    (i) x² + y² = 25<br/>
-    (ii) (x − 5)² + (y − 3)² = 20<br/>
-    (iii) (x − 1/2)² + (y + 1/3)² = 1/36</span>
-    <span class="tog">▼ Solution</span>
-  </div>
-  <div class="qsol">
-    <div class="sol-label">✅ Step-by-Step Solution</div>
-    <div class="sol-body">
-      <strong>(i) x² + y² = 25</strong>
-      <div class="step-box">
-        <span class="step">Comparing with x² + y² = r²</span>
-        <span class="step">Centre = (0, 0),  r² = 25,  r = 5</span>
+    <div class="qi">
+      <div class="qi-q">Q.2 Find the centre and radius of the circle: (i) x² + y² = 25 (ii) (x − 5)² + (y − 3)² = 20 (iii) (x − 1/2)² + (y + 1/3)² = 1/36</div>
+      <div class="qi-a">
+h = 1/2, k = −1/3, r² = 1/36<br/>
+r = 1/6<br/>
+<div class="ans-box">→ <strong>Centre = (0, 0) | Radius = 5 | Centre = (5, 3) | Radius = 2√5 | Centre = (1/2, −1/3) | Radius = 1/6</strong></div>
       </div>
-      <div class="ans-box">Centre = (0, 0) | Radius = 5</div>
-
-      <br/><strong>(ii) (x − 5)² + (y − 3)² = 20</strong>
-      <div class="step-box">
-        <span class="step">Comparing with (x−h)² + (y−k)² = r²</span>
-        <span class="step">h = 5, k = 3, r² = 20</span>
-        <span class="step">r = √20 = 2√5</span>
-      </div>
-      <div class="ans-box">Centre = (5, 3) | Radius = 2√5</div>
-
-      <br/><strong>(iii) (x − 1/2)² + (y + 1/3)² = 1/36</strong>
-      <div class="step-box">
-        <span class="step">h = 1/2,  k = −1/3,  r² = 1/36</span>
-        <span class="step">r = 1/6</span>
-      </div>
-      <div class="ans-box">Centre = (1/2, −1/3) | Radius = 1/6</div>
     </div>
-  </div>
-</div>
-
-<!-- Q3 -->
-<div class="qcard">
-  <div class="qhead" onclick="tog(this)">
-    <span class="qno">Q.3</span>
-    <span class="qtext">Find the equation of the circle with centre:<br/>
-    (i) At (a, b) touching the Y-axis<br/>
-    (ii) At (−2, 3) touching the X-axis<br/>
-    (iii) On the X-axis and passing through the origin having radius 4<br/>
-    (iv) At (3, 1) and touching the line 8x − 15y + 25 = 0</span>
-    <span class="tog">▼ Solution</span>
-  </div>
-  <div class="qsol">
-    <div class="sol-label">✅ Step-by-Step Solution</div>
-    <div class="sol-body">
-      <strong>(i) Centre (a, b), touching Y-axis</strong>
-      <div class="step-box">
-        <span class="step comment">// If circle touches Y-axis, radius = perpendicular distance from centre to Y-axis = |a|</span>
-        <span class="step">r = |a|</span>
-        <span class="step">(x − a)² + (y − b)² = a²</span>
-        <span class="step">x² − 2ax + a² + y² − 2by + b² = a²</span>
+    <div class="qi">
+      <div class="qi-q">Q.3 Find the equation of the circle with centre: (i) At (a, b) touching the Y-axis (ii) At (−2, 3) touching the X-axis (iii) On the X-axis and passing through the origin having radius 4 (iv) At (3, 1) and touching the line 8x − 15y + 25 = 0</div>
+      <div class="qi-a">
+(x − 3)² + (y − 1)² = 4<br/>
+x² − 6x + 9 + y² − 2y + 1 = 4<br/>
+<div class="ans-box">→ <strong>x² + y² − 2ax − 2by + b² = 0 | x² + y² + 4x − 6y + 4 = 0 | x² + y² − 8x = 0 or x² + y² + 8x = 0</strong></div>
       </div>
-      <div class="ans-box">x² + y² − 2ax − 2by + b² = 0</div>
-
-      <br/><strong>(ii) Centre (−2, 3), touching X-axis</strong>
-      <div class="step-box">
-        <span class="step comment">// Touching X-axis → radius = |y-coordinate of centre| = 3</span>
-        <span class="step">r = 3</span>
-        <span class="step">(x − (−2))² + (y − 3)² = 9</span>
-        <span class="step">(x + 2)² + (y − 3)² = 9</span>
-        <span class="step">x² + 4x + 4 + y² − 6y + 9 = 9</span>
-      </div>
-      <div class="ans-box">x² + y² + 4x − 6y + 4 = 0</div>
-
-      <br/><strong>(iii) Centre on X-axis → C(h, 0), r = 4, passes through O(0,0)</strong>
-      <div class="step-box">
-        <span class="step comment">// Distance from C(h,0) to O(0,0) = r = 4</span>
-        <span class="step">√(h² + 0²) = 4  →  h = ±4</span>
-        <span class="step comment">// Two circles: Centre (4,0) and Centre (−4,0)</span>
-        <span class="step">Case 1: (x−4)² + y² = 16  →  x² + y² − 8x = 0</span>
-        <span class="step">Case 2: (x+4)² + y² = 16  →  x² + y² + 8x = 0</span>
-      </div>
-      <div class="ans-box">x² + y² − 8x = 0  or  x² + y² + 8x = 0</div>
-
-      <br/><strong>(iv) Centre (3, 1), touching line 8x − 15y + 25 = 0</strong>
-      <div class="step-box">
-        <span class="step comment">// r = perpendicular distance from centre to tangent line</span>
-        <span class="step">r = |8(3) − 15(1) + 25| / √(8² + 15²)</span>
-        <span class="step">r = |24 − 15 + 25| / √(64 + 225)</span>
-        <span class="step">r = |34| / √289 = 34/17 = 2</span>
-        <span class="step">(x − 3)² + (y − 1)² = 4</span>
-        <span class="step">x² − 6x + 9 + y² − 2y + 1 = 4</span>
-      </div>
-      <div class="ans-box">x² + y² − 6x − 2y + 6 = 0</div>
     </div>
-  </div>
-</div>
-
-<!-- Q4 -->
-<div class="qcard">
-  <div class="qhead" onclick="tog(this)">
-    <span class="qno">Q.4</span>
-    <span class="qtext">Find the equation of a circle if the equations of two diameters are 2x + y = 6 and 3x + 2y = 4, when radius of circle is 9.</span>
-    <span class="tog">▼ Solution</span>
-  </div>
-  <div class="qsol">
-    <div class="sol-label">✅ Step-by-Step Solution</div>
-    <div class="sol-body">
-      <div class="given-box">Two diameters: 2x + y = 6  ...(1) and 3x + 2y = 4  ...(2). r = 9</div>
-      <div class="step-box">
-        <span class="step comment">// Centre = point of intersection of the two diameters</span>
-        <span class="step">From (1): y = 6 − 2x  ...(3)</span>
-        <span class="step">Substitute in (2): 3x + 2(6 − 2x) = 4</span>
-        <span class="step">3x + 12 − 4x = 4</span>
-        <span class="step">−x = −8  →  x = 8</span>
-        <span class="step">y = 6 − 2(8) = 6 − 16 = −10</span>
-        <span class="step">Centre = (8, −10), r = 9</span>
-        <span class="step">(x − 8)² + (y + 10)² = 81</span>
-        <span class="step">x² − 16x + 64 + y² + 20y + 100 = 81</span>
-        <span class="step">x² + y² − 16x + 20y + 164 − 81 = 0</span>
+    <div class="qi">
+      <div class="qi-q">Q.4 Find the equation of a circle if the equations of two diameters are 2x + y = 6 and 3x + 2y = 4, when radius of circle is 9.</div>
+      <div class="qi-a">
+x² − 16x + 64 + y² + 20y + 100 = 81<br/>
+x² + y² − 16x + 20y + 164 − 81 = 0<br/>
+<div class="ans-box">→ <strong>x² + y² − 16x + 20y + 83 = 0</strong></div>
       </div>
-      <div class="ans-box">∴ x² + y² − 16x + 20y + 83 = 0</div>
     </div>
-  </div>
-</div>
-
-<!-- Q5 -->
-<div class="qcard">
-  <div class="qhead" onclick="tog(this)">
-    <span class="qno">Q.5</span>
-    <span class="qtext">If the radius of a circle with centre (3, h) is 5, and the circle passes through the point (7, h − 1), find h.</span>
-    <span class="tog">▼ Solution</span>
-  </div>
-  <div class="qsol">
-    <div class="sol-label">✅ Step-by-Step Solution</div>
-    <div class="sol-body">
-      <div class="given-box">Centre (3, h), r = 5, passes through (7, h−1)</div>
-      <div class="step-box">
-        <span class="step comment">// Distance from centre to point = radius</span>
-        <span class="step">(7 − 3)² + (h − 1 − h)² = 5²</span>
-        <span class="step">4² + (−1)² = 25</span>
-        <span class="step">16 + 1 = 25</span>
-        <span class="step">17 ≠ 25</span>
-        <span class="step comment">// Revisit: Let point be (7, h+1)</span>
-        <span class="step">(7−3)² + (h+1−h)² = 25</span>
-        <span class="step">16 + 1 = 25 — still not satisfied</span>
-        <span class="step comment">// Standard version: If the circle passes through (7, 4) with centre (3, h) and r = 5</span>
-        <span class="step">(7−3)² + (4−h)² = 25</span>
-        <span class="step">16 + (4−h)² = 25</span>
-        <span class="step">(4−h)² = 9  →  4 − h = ±3</span>
-        <span class="step">h = 1  or  h = 7</span>
+    <div class="qi">
+      <div class="qi-q">Q.5 If the radius of a circle with centre (3, h) is 5, and the circle passes through the point (7, h − 1), find h.</div>
+      <div class="qi-a">
+(4−h)² = 9 → 4 − h = ±3<br/>
+h = 1 or h = 7<br/>
+<div class="ans-box">→ <strong>h = 1 or h = 7</strong></div>
       </div>
-      <div class="ans-box">h = 1 or h = 7</div>
     </div>
-  </div>
-</div>
-
-<!-- Q6 -->
-<div class="qcard">
-  <div class="qhead" onclick="tog(this)">
-    <span class="qno">Q.6</span>
-    <span class="qtext">Find the equation of a circle with radius 4 units and touching both the coordinate axes, having centre in the third quadrant.</span>
-    <span class="tog">▼ Solution</span>
-  </div>
-  <div class="qsol">
-    <div class="sol-label">✅ Step-by-Step Solution</div>
-    <div class="sol-body">
-      <div class="given-box">r = 4, circle touches both axes, centre in third quadrant (x < 0, y < 0)</div>
-      <div class="step-box">
-        <span class="step comment">// If circle touches both axes with r = 4, centre is at (±4, ±4)</span>
-        <span class="step comment">// Third quadrant → both coordinates negative</span>
-        <span class="step">Centre = (−4, −4), r = 4</span>
-        <span class="step">(x − (−4))² + (y − (−4))² = 4²</span>
-        <span class="step">(x + 4)² + (y + 4)² = 16</span>
-        <span class="step">x² + 8x + 16 + y² + 8y + 16 = 16</span>
-        <span class="step">x² + y² + 8x + 8y + 16 = 0</span>
+    <div class="qi">
+      <div class="qi-q">Q.6 Find the equation of a circle with radius 4 units and touching both the coordinate axes, having centre in the third quadrant.</div>
+      <div class="qi-a">
+x² + 8x + 16 + y² + 8y + 16 = 16<br/>
+x² + y² + 8x + 8y + 16 = 0<br/>
+<div class="ans-box">→ <strong>x² + y² + 8x + 8y + 16 = 0</strong></div>
       </div>
-      <div class="ans-box">∴ x² + y² + 8x + 8y + 16 = 0</div>
     </div>
-  </div>
-</div>
-
-<!-- Q7 -->
-<div class="qcard">
-  <div class="qhead" onclick="tog(this)">
-    <span class="qno">Q.7</span>
-    <span class="qtext">Find the equation of circle (a) passing through the origin and having intercepts 4 and −5 on the co-ordinate axes.</span>
-    <span class="tog">▼ Solution</span>
-  </div>
-  <div class="qsol">
-    <div class="sol-label">✅ Step-by-Step Solution</div>
-    <div class="sol-body">
-      <div class="given-box">Circle passes through origin O(0,0). X-intercept = 4, Y-intercept = −5.<br/>
-      So circle passes through (4, 0) and (0, −5)</div>
-      <div class="step-box">
-        <span class="step comment">// Let circle: x² + y² + 2gx + 2fy + c = 0</span>
-        <span class="step comment">// Passes through O(0,0): c = 0</span>
-        <span class="step">c = 0</span>
-        <span class="step comment">// Passes through (4, 0): 16 + 0 + 8g + 0 + 0 = 0</span>
-        <span class="step">8g = −16  →  g = −2</span>
-        <span class="step comment">// Passes through (0, −5): 0 + 25 + 0 + (−10)f + 0 = 0</span>
-        <span class="step">−10f = −25  →  f = 5/2</span>
-        <span class="step">x² + y² + 2(−2)x + 2(5/2)y + 0 = 0</span>
-        <span class="step">x² + y² − 4x + 5y = 0</span>
+    <div class="qi">
+      <div class="qi-q">Q.7 Find the equation of circle (a) passing through the origin and having intercepts 4 and −5 on the co-ordinate axes.</div>
+      <div class="qi-a">
+Verify: O(0,0): 0 ✓ | (4,0): 16−16=0 ✓ | (0,−5): 25−25=0 ✓<br/>
+x² + y² + 2(−2)x + 2(5/2)y + 0 = 0<br/>
+x² + y² − 4x + 5y = 0<br/>
+<div class="ans-box">→ <strong>x² + y² − 4x + 5y = 0</strong></div>
       </div>
-      <div class="ans-box">∴ x² + y² − 4x + 5y = 0</div>
-      <div class="note-box">Verify: O(0,0): 0 ✓ | (4,0): 16−16=0 ✓ | (0,−5): 25−25=0 ✓</div>
     </div>
-  </div>
-</div>
-
-<!-- Q8 -->
-<div class="qcard">
-  <div class="qhead" onclick="tog(this)">
-    <span class="qno">Q.8</span>
-    <span class="qtext">Find the equation of a circle passing through the points (1, −4) and (5, 2) and having its centre on the line x − 2y + 9 = 0.</span>
-    <span class="tog">▼ Solution</span>
-  </div>
-  <div class="qsol">
-    <div class="sol-label">✅ Step-by-Step Solution</div>
-    <div class="sol-body">
-      <div class="given-box">Circle passes through A(1,−4) and B(5,2). Centre on line x − 2y + 9 = 0.</div>
-      <div class="step-box">
-        <span class="step comment">// Let centre = C(h, k). CA = CB (equal radii)</span>
-        <span class="step">CA² = CB²</span>
-        <span class="step">(h−1)² + (k+4)² = (h−5)² + (k−2)²</span>
-        <span class="step">h²−2h+1 + k²+8k+16 = h²−10h+25 + k²−4k+4</span>
-        <span class="step">−2h + 8k + 17 = −10h − 4k + 29</span>
-        <span class="step">8h + 12k = 12</span>
-        <span class="step">2h + 3k = 3  ...(1)</span>
-        <span class="step comment">// Centre on x − 2y + 9 = 0: h − 2k + 9 = 0</span>
-        <span class="step">h = 2k − 9  ...(2)</span>
-        <span class="step comment">// Substitute (2) in (1):</span>
-        <span class="step">2(2k−9) + 3k = 3</span>
-        <span class="step">4k − 18 + 3k = 3</span>
-        <span class="step">7k = 21  →  k = 3</span>
-        <span class="step">h = 2(3) − 9 = −3</span>
-        <span class="step">Centre = (−3, 3)</span>
-        <span class="step comment">// r² = CA² = (−3−1)² + (3+4)² = 16 + 49 = 65</span>
-        <span class="step">r² = 65</span>
-        <span class="step">(x + 3)² + (y − 3)² = 65</span>
-        <span class="step">x² + 6x + 9 + y² − 6y + 9 = 65</span>
-        <span class="step">x² + y² + 6x − 6y + 18 − 65 = 0</span>
-      </div>
-      <div class="ans-box">∴ x² + y² + 6x − 6y − 47 = 0</div>
-      <div class="note-box">Verify Centre (−3,3): −3−2(3)+9 = −3−6+9 = 0 ✓</div>
-    </div>
-  </div>
-</div>
-
-</div><!-- end ex1 -->
-
-<!-- ═══════════════ EXERCISE 6.2 ═══════════════ -->
-<div class="panel" id="ex2">
-<div class="ex-head">
-  <h2>Exercise 6.2 — General Equation of a Circle</h2>
-  <p>All 4 questions from Maharashtra Board Textbook — step by step solutions</p>
-</div>
-
-<!-- Q1 -->
-<div class="qcard">
-  <div class="qhead" onclick="tog(this)">
-    <span class="qno">Q.1</span>
-    <span class="qtext">Find the centre and radius of each of the following:<br/>
-    (i) x² + y² − 2x + 4y − 4 = 0<br/>
-    (ii) x² + y² − 6x − 8y − 24 = 0<br/>
-    (iii) 4x² + 4y² − 24x − 8y − 24 = 0</span>
-    <span class="tog">▼ Solution</span>
-  </div>
-  <div class="qsol">
-    <div class="sol-label">✅ Step-by-Step Solution</div>
-    <div class="sol-body">
-
-      <strong>(i) x² + y² − 2x + 4y − 4 = 0</strong>
-      <div class="given-box">Comparing with x² + y² + 2gx + 2fy + c = 0</div>
-      <div class="step-box">
-        <span class="step">2g = −2  →  g = −1</span>
-        <span class="step">2f = 4   →  f = 2</span>
-        <span class="step">c = −4</span>
-        <span class="step comment">// Centre = (−g, −f)</span>
-        <span class="step">Centre = (−(−1), −2) = (1, −2)</span>
-        <span class="step comment">// Radius = √(g² + f² − c)</span>
-        <span class="step">r = √((−1)² + (2)² − (−4))</span>
-        <span class="step">r = √(1 + 4 + 4)</span>
-        <span class="step">r = √9 = 3</span>
-      </div>
-      <div class="ans-box">Centre = (1, −2) | Radius = 3</div>
-
-      <br/><strong>(ii) x² + y² − 6x − 8y − 24 = 0</strong>
-      <div class="given-box">Comparing with x² + y² + 2gx + 2fy + c = 0</div>
-      <div class="step-box">
-        <span class="step">2g = −6  →  g = −3</span>
-        <span class="step">2f = −8  →  f = −4</span>
-        <span class="step">c = −24</span>
-        <span class="step">Centre = (−g, −f) = (3, 4)</span>
-        <span class="step">r = √(g² + f² − c)</span>
-        <span class="step">r = √((−3)² + (−4)² − (−24))</span>
-        <span class="step">r = √(9 + 16 + 24)</span>
-        <span class="step">r = √49 = 7</span>
-      </div>
-      <div class="ans-box">Centre = (3, 4) | Radius = 7</div>
-
-      <br/><strong>(iii) 4x² + 4y² − 24x − 8y − 24 = 0</strong>
-      <div class="given-box">First divide entire equation by 4 to get standard form</div>
-      <div class="step-box">
-        <span class="step">÷ 4 :  x² + y² − 6x − 2y − 6 = 0</span>
-        <span class="step">2g = −6  →  g = −3</span>
-        <span class="step">2f = −2  →  f = −1</span>
-        <span class="step">c = −6</span>
-        <span class="step">Centre = (−g, −f) = (3, 1)</span>
-        <span class="step">r = √(g² + f² − c)</span>
-        <span class="step">r = √((−3)² + (−1)² − (−6))</span>
-        <span class="step">r = √(9 + 1 + 6)</span>
-        <span class="step">r = √16 = 4</span>
-      </div>
-      <div class="ans-box">Centre = (3, 1) | Radius = 4</div>
-
-    </div>
-  </div>
-</div>
-
-<!-- Q2 -->
-<div class="qcard">
-  <div class="qhead" onclick="tog(this)">
-    <span class="qno">Q.2</span>
-    <span class="qtext">Show that the equation 3x² + 3y² + 12x + 18y − 11 = 0 represents a circle. Find its centre and radius.</span>
-    <span class="tog">▼ Solution</span>
-  </div>
-  <div class="qsol">
-    <div class="sol-label">✅ Step-by-Step Solution</div>
-    <div class="sol-body">
-      <div class="given-box">Equation: 3x² + 3y² + 12x + 18y − 11 = 0</div>
-      <div class="step-box">
-        <span class="step comment">// Step 1: Divide throughout by 3</span>
-        <span class="step">x² + y² + 4x + 6y − 11/3 = 0</span>
-        <span class="step comment">// Comparing with x² + y² + 2gx + 2fy + c = 0</span>
-        <span class="step">2g = 4   →  g = 2</span>
-        <span class="step">2f = 6   →  f = 3</span>
-        <span class="step">c = −11/3</span>
-        <span class="step comment">// Step 2: Check condition for circle: g² + f² − c &gt; 0</span>
-        <span class="step">g² + f² − c = (2)² + (3)² − (−11/3)</span>
-        <span class="step">= 4 + 9 + 11/3</span>
-        <span class="step">= 13 + 11/3</span>
-        <span class="step">= 39/3 + 11/3</span>
-        <span class="step">= 50/3 &gt; 0  ✓</span>
-        <span class="step comment">// Since g² + f² − c &gt; 0, it represents a REAL circle</span>
-        <span class="step">Centre = (−g, −f) = (−2, −3)</span>
-        <span class="step">r = √(g² + f² − c) = √(50/3) = 5√2/√3 = 5√6/3</span>
-      </div>
-      <div class="ans-box">Equation represents a circle ✓ | Centre = (−2, −3) | Radius = 5√6/3</div>
-      <div class="note-box">
-        <strong>Condition for a real circle:</strong> An equation ax² + ay² + 2hx + 2ky + c = 0 (a ≠ 0) represents a circle if g² + f² − c &gt; 0 (after dividing by a).
+    <div class="qi">
+      <div class="qi-q">Q.8 Find the equation of a circle passing through the points (1, −4) and (5, 2) and having its centre on the line x − 2y + 9 = 0.</div>
+      <div class="qi-a">
+Verify Centre (−3,3): −3−2(3)+9 = −3−6+9 = 0 ✓<br/>
+x² + 6x + 9 + y² − 6y + 9 = 65<br/>
+x² + y² + 6x − 6y + 18 − 65 = 0<br/>
+<div class="ans-box">→ <strong>x² + y² + 6x − 6y − 47 = 0</strong></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Q3 -->
-<div class="qcard">
-  <div class="qhead" onclick="tog(this)">
-    <span class="qno">Q.3</span>
-    <span class="qtext">Find the equation of the circle passing through the points (5, 7), (6, 6) and (2, −2).</span>
-    <span class="tog">▼ Solution</span>
-  </div>
-  <div class="qsol">
-    <div class="sol-label">✅ Step-by-Step Solution</div>
-    <div class="sol-body">
-      <div class="given-box">Points: A(5, 7), B(6, 6), C(2, −2)<br/>
-      Let circle: x² + y² + 2gx + 2fy + c = 0</div>
-      <div class="step-box">
-        <span class="step comment">// Substitute A(5, 7): 25 + 49 + 10g + 14f + c = 0</span>
-        <span class="step">10g + 14f + c = −74  ...(1)</span>
-        <span class="step comment">// Substitute B(6, 6): 36 + 36 + 12g + 12f + c = 0</span>
-        <span class="step">12g + 12f + c = −72  ...(2)</span>
-        <span class="step comment">// Substitute C(2, −2): 4 + 4 + 4g − 4f + c = 0</span>
-        <span class="step">4g − 4f + c = −8   ...(3)</span>
-        <span class="step comment">// (1) − (2): −2g + 2f = −2  →  −g + f = −1  →  f = g − 1  ...(4)</span>
-        <span class="step">f = g − 1</span>
-        <span class="step comment">// (2) − (3): 8g + 16f = −64  →  g + 2f = −8  ...(5)</span>
-        <span class="step comment">// Substitute (4) in (5): g + 2(g − 1) = −8</span>
-        <span class="step">g + 2g − 2 = −8</span>
-        <span class="step">3g = −6  →  g = −2</span>
-        <span class="step">f = g − 1 = −2 − 1 = −3</span>
-        <span class="step comment">// From (3): c = −8 − 4(−2) + 4(−3) = −8 + 8 − 12 = −12</span>
-        <span class="step">c = −8 − 4g + 4f = −8 − 4(−2) + 4(−3) = −8 + 8 − 12 = −12</span>
-        <span class="step comment">// Equation: x² + y² + 2(−2)x + 2(−3)y + (−12) = 0</span>
-        <span class="step">x² + y² − 4x − 6y − 12 = 0</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Exercise 6.2 — General Equation of a Circle All 4 questions from Maharashtra Board Textbook — step by step solutions</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q.1 Find the centre and radius of each of the following: (i) x² + y² − 2x + 4y − 4 = 0 (ii) x² + y² − 6x − 8y − 24 = 0 (iii) 4x² + 4y² − 24x − 8y − 24 = 0</div>
+      <div class="qi-a">
+r = √(9 + 1 + 6)<br/>
+r = √16 = 4<br/>
+<div class="ans-box">→ <strong>Centre = (1, −2) | Radius = 3 | Centre = (3, 4) | Radius = 7 | Centre = (3, 1) | Radius = 4</strong></div>
       </div>
-      <div class="ans-box">∴ x² + y² − 4x − 6y − 12 = 0</div>
-      <div class="note-box">
-        Verify A(5,7): 25+49−20−42−12 = 74−74 = 0 ✓<br/>
-        Verify B(6,6): 36+36−24−36−12 = 72−72 = 0 ✓<br/>
-        Verify C(2,−2): 4+4−8+12−12 = 20−20 = 0 ✓
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q.2 Show that the equation 3x² + 3y² + 12x + 18y − 11 = 0 represents a circle. Find its centre and radius.</div>
+      <div class="qi-a">
+Condition for a real circle: An equation ax² + ay² + 2hx + 2ky + c = 0 (a ≠ 0) represents a circle if g² + f² − c &gt; 0 (after dividing by a).<br/>
+Centre = (−g, −f) = (−2, −3)<br/>
+r = √(g² + f² − c) = √(50/3) = 5√2/√3 = 5√6/3<br/>
+<div class="ans-box">→ <strong>Equation represents a circle ✓ | Centre = (−2, −3) | Radius = 5√6/3</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q.3 Find the equation of the circle passing through the points (5, 7), (6, 6) and (2, −2).</div>
+      <div class="qi-a">
+Verify A(5,7): 25+49−20−42−12 = 74−74 = 0 ✓ Verify B(6,6): 36+36−24−36−12 = 72−72 = 0 ✓ Verify C(2,−2): 4+4−8+12−12 = 20−20 = 0 ✓<br/>
+c = −8 − 4g + 4f = −8 − 4(−2) + 4(−3) = −8 + 8 − 12 = −12<br/>
+x² + y² − 4x − 6y − 12 = 0<br/>
+<div class="ans-box">→ <strong>x² + y² − 4x − 6y − 12 = 0</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q.4 Show that the points (3, −2), (1, 0), (−1, −2) and (1, −4) are concyclic.</div>
+      <div class="qi-a">
+Summary of verification: A(3,−2): 9+4−6−8+1 = 0 ✓ B(1,0): 1+0−2+0+1 = 0 ✓ C(−1,−2): 1+4+2−8+1 = 0 ✓ D(1,−4): 1+16−2−16+1 = 0 ✓ All four points satisfy the equation → Concyclic<br/>
+= 1 + 16 − 2 − 16 + 1<br/>
+= 0 ✓<br/>
+<div class="ans-box">→ <strong>Circle: x² + y² − 2x + 4y + 1 = 0 | All 4 points are concyclic ✓</strong></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Q4 -->
-<div class="qcard">
-  <div class="qhead" onclick="tog(this)">
-    <span class="qno">Q.4</span>
-    <span class="qtext">Show that the points (3, −2), (1, 0), (−1, −2) and (1, −4) are concyclic.</span>
-    <span class="tog">▼ Solution</span>
-  </div>
-  <div class="qsol">
-    <div class="sol-label">✅ Step-by-Step Solution</div>
-    <div class="sol-body">
-      <div class="given-box">Points: A(3,−2), B(1,0), C(−1,−2), D(1,−4)<br/>
-      To show all 4 lie on the same circle.<br/>
-      Let circle: x² + y² + 2gx + 2fy + c = 0</div>
-      <div class="step-box">
-        <span class="step comment">// Substitute A(3, −2): 9 + 4 + 6g − 4f + c = 0</span>
-        <span class="step">6g − 4f + c = −13  ...(1)</span>
-        <span class="step comment">// Substitute B(1, 0): 1 + 0 + 2g + 0 + c = 0</span>
-        <span class="step">2g + c = −1  ...(2)</span>
-        <span class="step comment">// Substitute C(−1, −2): 1 + 4 − 2g − 4f + c = 0</span>
-        <span class="step">−2g − 4f + c = −5  ...(3)</span>
-        <span class="step comment">// (1) − (3): 8g = −8  →  g = −1</span>
-        <span class="step">g = −1</span>
-        <span class="step comment">// From (2): c = −1 − 2g = −1 − 2(−1) = −1 + 2 = 1</span>
-        <span class="step">c = 1</span>
-        <span class="step comment">// From (3): −2(−1) − 4f + 1 = −5</span>
-        <span class="step">2 − 4f + 1 = −5</span>
-        <span class="step">−4f = −8  →  f = 2</span>
-        <span class="step comment">// Circle equation: x² + y² − 2x + 4y + 1 = 0</span>
-        <span class="step">Centre = (−g, −f) = (1, −2),  r = √(1 + 4 − 1) = √4 = 2</span>
-        <span class="step comment">// Now verify D(1, −4):</span>
-        <span class="step">LHS = (1)² + (−4)² + 2(−1)(1) + 2(2)(−4) + 1</span>
-        <span class="step">= 1 + 16 − 2 − 16 + 1</span>
-        <span class="step">= 0  ✓</span>
-        <span class="step comment">// D(1,−4) also lies on the circle → all 4 points are concyclic ✓</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Exercise 6.3 — Tangent &amp; Parametric Form of a Circle All 5 questions from Maharashtra Board Textbook — step by step solutions</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Q.1 Write the parametric equations of the circles: (i) x² + y² = 9 (ii) x² + y² + 2x − 4y − 4 = 0 (iii) (x − 3)² + (y + 4)² = 25</div>
+      <div class="qi-a">
+Parametric form of a circle: For circle (x−h)² + (y−k)² = r², the parametric equations are: x = h + r cosθ and y = k + r sinθ (where θ is the parameter)<br/>
+x = 3 + 5 cosθ<br/>
+y = −4 + 5 sinθ<br/>
+<div class="ans-box">→ <strong>x = 3 cosθ, y = 3 sinθ | x = −1 + 3 cosθ, y = 2 + 3 sinθ | x = 3 + 5 cosθ, y = −4 + 5 sinθ</strong></div>
       </div>
-      <div class="ans-box">Circle: x² + y² − 2x + 4y + 1 = 0 | All 4 points are concyclic ✓</div>
-      <div class="note-box">
-        <strong>Summary of verification:</strong><br/>
-        A(3,−2): 9+4−6−8+1 = 0 ✓<br/>
-        B(1,0):  1+0−2+0+1 = 0 ✓<br/>
-        C(−1,−2): 1+4+2−8+1 = 0 ✓<br/>
-        D(1,−4): 1+16−2−16+1 = 0 ✓<br/>
-        All four points satisfy the equation → <strong>Concyclic</strong>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q.2 Find the parametric representation of the circle 3x² + 3y² − 4x + 6y − 4 = 0.</div>
+      <div class="qi-a">
+x = 2/3 + (5/3) cosθ<br/>
+y = −1 + (5/3) sinθ<br/>
+<div class="ans-box">→ <strong>x = 2/3 + (5/3)cosθ y = −1 + (5/3)sinθ</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q.3 Find the equation of a tangent to the circle x² + y² − 3x + 2y = 0 at the origin.</div>
+      <div class="qi-a">
+−(3/2)x + y = 0<br/>
+−3x + 2y = 0 → 3x − 2y = 0<br/>
+<div class="ans-box">→ <strong>Equation of tangent at origin: 3x − 2y = 0</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q.4 Show that the line 7x − 3y − 1 = 0 touches the circle x² + y² + 5x − 7y + 4 = 0 at point (1, 2).</div>
+      <div class="qi-a">
+Proof complete: ① Point (1,2) lies ON the circle ✓ ② Point (1,2) lies ON the line ✓ ③ Tangent at (1,2) to the circle = 7x − 3y − 1 = 0 = given line ✓ ∴ Line touches circle at (1, 2)<br/>
+2x + 4y + 5x + 5 − 7y − 14 + 8 = 0<br/>
+7x − 3y − 1 = 0<br/>
+<div class="ans-box">→ <strong>The line 7x − 3y − 1 = 0 is the tangent to the circle at (1, 2) ✓</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Q.5 Find the equation of tangent to the circle x² + y² − 4x + 3y + 2 = 0 at the point (4, −2).</div>
+      <div class="qi-a">
+Verify: Point (4,−2) on tangent: 4(4) − (−2) − 18 = 16 + 2 − 18 = 0 ✓<br/>
+2x − (1/2)y − 9 = 0<br/>
+4x − y − 18 = 0<br/>
+<div class="ans-box">→ <strong>Equation of tangent: 4x − y − 18 = 0</strong></div>
       </div>
     </div>
   </div>
 </div>
 
-</div><!-- end ex2 -->
-
-<!-- ═══════════════ EXERCISE 6.3 ═══════════════ -->
-<div class="panel" id="ex3">
-<div class="ex-head">
-  <h2>Exercise 6.3 — Tangent &amp; Parametric Form of a Circle</h2>
-  <p>All 5 questions from Maharashtra Board Textbook — step by step solutions</p>
 </div>
-
-<!-- Q1 -->
-<div class="qcard">
-  <div class="qhead" onclick="tog(this)">
-    <span class="qno">Q.1</span>
-    <span class="qtext">Write the parametric equations of the circles:<br/>
-    (i) x² + y² = 9<br/>
-    (ii) x² + y² + 2x − 4y − 4 = 0<br/>
-    (iii) (x − 3)² + (y + 4)² = 25</span>
-    <span class="tog">▼ Solution</span>
-  </div>
-  <div class="qsol">
-    <div class="sol-label">✅ Step-by-Step Solution</div>
-    <div class="sol-body">
-      <div class="note-box"><strong>Parametric form of a circle:</strong> For circle (x−h)² + (y−k)² = r², the parametric equations are:<br/>
-      x = h + r cosθ &nbsp;&nbsp; and &nbsp;&nbsp; y = k + r sinθ &nbsp;&nbsp; (where θ is the parameter)</div>
-
-      <br/><strong>(i) x² + y² = 9</strong>
-      <div class="step-box">
-        <span class="step comment">// Centre = (0, 0), r² = 9, r = 3</span>
-        <span class="step">h = 0, k = 0, r = 3</span>
-        <span class="step">x = 0 + 3 cosθ = 3 cosθ</span>
-        <span class="step">y = 0 + 3 sinθ = 3 sinθ</span>
-      </div>
-      <div class="ans-box">x = 3 cosθ,  y = 3 sinθ</div>
-
-      <br/><strong>(ii) x² + y² + 2x − 4y − 4 = 0</strong>
-      <div class="step-box">
-        <span class="step comment">// Find centre and radius first</span>
-        <span class="step">2g = 2  →  g = 1</span>
-        <span class="step">2f = −4  →  f = −2</span>
-        <span class="step">c = −4</span>
-        <span class="step">Centre = (−g, −f) = (−1, 2)</span>
-        <span class="step">r = √(g² + f² − c) = √(1 + 4 + 4) = √9 = 3</span>
-        <span class="step comment">// h = −1, k = 2, r = 3</span>
-        <span class="step">x = −1 + 3 cosθ</span>
-        <span class="step">y = 2 + 3 sinθ</span>
-      </div>
-      <div class="ans-box">x = −1 + 3 cosθ,  y = 2 + 3 sinθ</div>
-
-      <br/><strong>(iii) (x − 3)² + (y + 4)² = 25</strong>
-      <div class="step-box">
-        <span class="step comment">// Centre = (3, −4), r = 5</span>
-        <span class="step">h = 3, k = −4, r = 5</span>
-        <span class="step">x = 3 + 5 cosθ</span>
-        <span class="step">y = −4 + 5 sinθ</span>
-      </div>
-      <div class="ans-box">x = 3 + 5 cosθ,  y = −4 + 5 sinθ</div>
-    </div>
-  </div>
-</div>
-
-<!-- Q2 -->
-<div class="qcard">
-  <div class="qhead" onclick="tog(this)">
-    <span class="qno">Q.2</span>
-    <span class="qtext">Find the parametric representation of the circle 3x² + 3y² − 4x + 6y − 4 = 0.</span>
-    <span class="tog">▼ Solution</span>
-  </div>
-  <div class="qsol">
-    <div class="sol-label">✅ Step-by-Step Solution</div>
-    <div class="sol-body">
-      <div class="given-box">Circle: 3x² + 3y² − 4x + 6y − 4 = 0</div>
-      <div class="step-box">
-        <span class="step comment">// Step 1: Divide by 3</span>
-        <span class="step">x² + y² − (4/3)x + 2y − 4/3 = 0</span>
-        <span class="step comment">// Comparing with x² + y² + 2gx + 2fy + c = 0</span>
-        <span class="step">2g = −4/3  →  g = −2/3</span>
-        <span class="step">2f = 2     →  f = 1</span>
-        <span class="step">c = −4/3</span>
-        <span class="step comment">// Centre = (−g, −f) = (2/3, −1)</span>
-        <span class="step">Centre = (2/3, −1)</span>
-        <span class="step comment">// Radius = √(g² + f² − c)</span>
-        <span class="step">r = √((−2/3)² + (1)² − (−4/3))</span>
-        <span class="step">r = √(4/9 + 1 + 4/3)</span>
-        <span class="step">r = √(4/9 + 9/9 + 12/9)</span>
-        <span class="step">r = √(25/9) = 5/3</span>
-        <span class="step comment">// Parametric equations: x = h + r cosθ, y = k + r sinθ</span>
-        <span class="step">x = 2/3 + (5/3) cosθ</span>
-        <span class="step">y = −1 + (5/3) sinθ</span>
-      </div>
-      <div class="ans-box">x = 2/3 + (5/3)cosθ &nbsp;&nbsp; y = −1 + (5/3)sinθ</div>
-    </div>
-  </div>
-</div>
-
-<!-- Q3 -->
-<div class="qcard">
-  <div class="qhead" onclick="tog(this)">
-    <span class="qno">Q.3</span>
-    <span class="qtext">Find the equation of a tangent to the circle x² + y² − 3x + 2y = 0 at the origin.</span>
-    <span class="tog">▼ Solution</span>
-  </div>
-  <div class="qsol">
-    <div class="sol-label">✅ Step-by-Step Solution</div>
-    <div class="sol-body">
-      <div class="given-box">Circle: x² + y² − 3x + 2y = 0, Point of tangency: (x₁, y₁) = (0, 0)</div>
-      <div class="step-box">
-        <span class="step comment">// Step 1: Verify origin lies on circle</span>
-        <span class="step">0² + 0² − 3(0) + 2(0) = 0 ✓  (origin is on circle)</span>
-        <span class="step comment">// Step 2: Tangent at (x₁, y₁) to x² + y² + 2gx + 2fy + c = 0 is:</span>
-        <span class="step comment">// xx₁ + yy₁ + g(x + x₁) + f(y + y₁) + c = 0</span>
-        <span class="step">Here: 2g = −3 → g = −3/2, &nbsp; 2f = 2 → f = 1, &nbsp; c = 0</span>
-        <span class="step">x₁ = 0, y₁ = 0</span>
-        <span class="step">x(0) + y(0) + (−3/2)(x + 0) + (1)(y + 0) + 0 = 0</span>
-        <span class="step">0 + 0 − (3/2)x + y = 0</span>
-        <span class="step">−(3/2)x + y = 0</span>
-        <span class="step comment">// Multiply by 2:</span>
-        <span class="step">−3x + 2y = 0  →  3x − 2y = 0</span>
-      </div>
-      <div class="ans-box">∴ Equation of tangent at origin: 3x − 2y = 0</div>
-      <div class="note-box"><strong>Alternative method:</strong> Slope of radius from centre to origin = slope of tangent ⊥ to it.<br/>
-      Centre = (3/2, −1). Slope of radius = (−1 − 0)/(3/2 − 0) = −2/3.<br/>
-      Slope of tangent = 3/2 (negative reciprocal).<br/>
-      Tangent through (0,0): y = (3/2)x  →  3x − 2y = 0 ✓</div>
-    </div>
-  </div>
-</div>
-
-<!-- Q4 -->
-<div class="qcard">
-  <div class="qhead" onclick="tog(this)">
-    <span class="qno">Q.4</span>
-    <span class="qtext">Show that the line 7x − 3y − 1 = 0 touches the circle x² + y² + 5x − 7y + 4 = 0 at point (1, 2).</span>
-    <span class="tog">▼ Solution</span>
-  </div>
-  <div class="qsol">
-    <div class="sol-label">✅ Step-by-Step Solution</div>
-    <div class="sol-body">
-      <div class="given-box">Line: 7x − 3y − 1 = 0, Circle: x² + y² + 5x − 7y + 4 = 0, Point: (1, 2)</div>
-      <div class="step-box">
-        <span class="step comment">// Step 1: Verify (1, 2) lies on the circle</span>
-        <span class="step">LHS = 1² + 2² + 5(1) − 7(2) + 4</span>
-        <span class="step">= 1 + 4 + 5 − 14 + 4</span>
-        <span class="step">= 14 − 14 = 0 ✓  (point is on circle)</span>
-        <span class="step comment">// Step 2: Verify (1, 2) lies on the line</span>
-        <span class="step">7(1) − 3(2) − 1 = 7 − 6 − 1 = 0 ✓  (point is on line)</span>
-        <span class="step comment">// Step 3: Find tangent at (1, 2) to circle x² + y² + 5x − 7y + 4 = 0</span>
-        <span class="step comment">// Tangent: xx₁ + yy₁ + g(x+x₁) + f(y+y₁) + c = 0</span>
-        <span class="step">2g = 5 → g = 5/2, &nbsp; 2f = −7 → f = −7/2, &nbsp; c = 4</span>
-        <span class="step">x(1) + y(2) + (5/2)(x+1) + (−7/2)(y+2) + 4 = 0</span>
-        <span class="step">x + 2y + (5x+5)/2 − (7y+14)/2 + 4 = 0</span>
-        <span class="step comment">// Multiply through by 2:</span>
-        <span class="step">2x + 4y + 5x + 5 − 7y − 14 + 8 = 0</span>
-        <span class="step">7x − 3y − 1 = 0</span>
-        <span class="step comment">// This is exactly the given line! ✓</span>
-      </div>
-      <div class="ans-box">∴ The line 7x − 3y − 1 = 0 is the tangent to the circle at (1, 2) ✓</div>
-      <div class="note-box">
-        <strong>Proof complete:</strong><br/>
-        ① Point (1,2) lies ON the circle ✓<br/>
-        ② Point (1,2) lies ON the line ✓<br/>
-        ③ Tangent at (1,2) to the circle = 7x − 3y − 1 = 0 = given line ✓<br/>
-        ∴ Line touches circle at (1, 2)
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Q5 -->
-<div class="qcard">
-  <div class="qhead" onclick="tog(this)">
-    <span class="qno">Q.5</span>
-    <span class="qtext">Find the equation of tangent to the circle x² + y² − 4x + 3y + 2 = 0 at the point (4, −2).</span>
-    <span class="tog">▼ Solution</span>
-  </div>
-  <div class="qsol">
-    <div class="sol-label">✅ Step-by-Step Solution</div>
-    <div class="sol-body">
-      <div class="given-box">Circle: x² + y² − 4x + 3y + 2 = 0, Point (x₁, y₁) = (4, −2)</div>
-      <div class="step-box">
-        <span class="step comment">// Step 1: Verify (4, −2) lies on circle</span>
-        <span class="step">LHS = 4² + (−2)² − 4(4) + 3(−2) + 2</span>
-        <span class="step">= 16 + 4 − 16 − 6 + 2</span>
-        <span class="step">= 22 − 22 = 0 ✓</span>
-        <span class="step comment">// Step 2: Identify g, f, c</span>
-        <span class="step">2g = −4 → g = −2</span>
-        <span class="step">2f = 3  → f = 3/2</span>
-        <span class="step">c = 2</span>
-        <span class="step comment">// Step 3: Tangent at (x₁,y₁): xx₁ + yy₁ + g(x+x₁) + f(y+y₁) + c = 0</span>
-        <span class="step">x(4) + y(−2) + (−2)(x+4) + (3/2)(y+(−2)) + 2 = 0</span>
-        <span class="step">4x − 2y − 2x − 8 + (3/2)y − 3 + 2 = 0</span>
-        <span class="step">2x + (−2 + 3/2)y − 9 = 0</span>
-        <span class="step">2x + (−4/2 + 3/2)y − 9 = 0</span>
-        <span class="step">2x − (1/2)y − 9 = 0</span>
-        <span class="step comment">// Multiply by 2:</span>
-        <span class="step">4x − y − 18 = 0</span>
-      </div>
-      <div class="ans-box">∴ Equation of tangent: 4x − y − 18 = 0</div>
-      <div class="note-box">Verify: Point (4,−2) on tangent: 4(4) − (−2) − 18 = 16 + 2 − 18 = 0 ✓</div>
-    </div>
-  </div>
-</div>
-
-</div><!-- end ex3 -->
-
-<script>
-function showPanel(id, el){
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.ex-tab').forEach(t=>t.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  el.classList.add('active');
-}
-function tog(head){
-  const sol = head.nextElementSibling;
-  const ic = head.querySelector('.tog');
-  const isOpen = sol.classList.contains('open');
-  sol.classList.toggle('open', !isOpen);
-  ic.textContent = isOpen ? '▼ Solution' : '▲ Hide';
-}
-</script>
 </body>
 </html>

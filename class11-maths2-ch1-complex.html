@@ -1,1096 +1,699 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Class 11 Maths 2 – Chapter 1: Complex Numbers</title>
-  <style>
-    *{box-sizing:border-box;margin:0;padding:0;}
-    body{font-family:'Segoe UI',sans-serif;background:#f8f8fc;color:#1a1a2e;line-height:1.9;}
-
-    header{background:linear-gradient(135deg,#880e4f,#ad1457,#c2185b);color:#fff;text-align:center;padding:36px 20px 26px;}
-    header h1{font-size:1.85rem;letter-spacing:.5px;}
-    header p{font-size:0.9rem;opacity:.85;margin-top:5px;}
-    .badge-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;}
-    .hbadge{background:rgba(255,255,255,.18);border-radius:20px;padding:4px 13px;font-size:.78rem;}
-
-    nav{position:sticky;top:0;z-index:100;background:#880e4f;display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding:9px 14px;}
-    nav a{color:#fce4ec;text-decoration:none;font-size:.78rem;padding:4px 11px;border-radius:14px;border:1px solid rgba(255,255,255,.2);white-space:nowrap;}
-    nav a:hover{background:#c2185b;color:#fff;}
-
-    .wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px;}
-
-    /* ── Section heading ── */
-    .sec{background:linear-gradient(135deg,#880e4f,#c2185b);color:#fff;padding:12px 20px;border-radius:9px;margin:34px 0 14px;font-size:1.1rem;font-weight:700;}
-    .sub{background:#fce4ec;color:#880e4f;padding:8px 16px;border-radius:7px;margin:18px 0 10px;font-size:.97rem;font-weight:700;border-left:5px solid #c2185b;}
-
-    /* ── Theory card ── */
-    .tcard{background:#fff;border-radius:10px;padding:17px 20px;margin-bottom:13px;box-shadow:0 2px 8px rgba(0,0,0,.07);border-left:4px solid #c2185b;}
-    .tcard h4{color:#880e4f;font-size:.95rem;margin-bottom:7px;}
-    .tcard ul{padding-left:18px;}
-    .tcard li,.tcard p{font-size:.9rem;color:#374151;}
-    .tcard li{margin-bottom:3px;}
-    .box{background:#fff8e1;border:1px solid #f59e0b;border-radius:6px;padding:9px 14px;margin:8px 0;font-family:'Courier New',monospace;font-size:.91rem;color:#5d4037;}
-    .tip{background:#fce4ec;border-left:4px solid #e91e63;border-radius:5px;padding:8px 13px;margin:8px 0;font-size:.85rem;color:#880e4f;}
-
-    /* ── Question Block ── */
-    .qb{background:#fff;border-radius:10px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.08);overflow:hidden;}
-
-    /* Question heading */
-    .qh{background:#880e4f;color:#fff;padding:10px 16px;font-size:.91rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:6px;}
-    .qh .qtag{background:rgba(255,255,255,.2);border-radius:14px;padding:2px 9px;font-size:.72rem;white-space:nowrap;}
-
-    /* Solution body */
-    .qbody{padding:0;}
-
-    /* Vertical solution line — each row */
-    .sol-row{display:flex;align-items:flex-start;padding:7px 16px;border-bottom:1px solid #fce4ec;font-size:.89rem;color:#374151;gap:10px;}
-    .sol-row:last-child{border-bottom:none;}
-    .sol-row.step-line{background:#fff;}
-    .sol-row.eq-line{background:#fff9fb;}
-
-    /* Prefix label */
-    .pre{min-width:100px;font-weight:600;color:#880e4f;flex-shrink:0;padding-top:1px;}
-    .pre.given{color:#1565c0;}
-    .pre.step{color:#880e4f;}
-    .pre.eqn{color:#2e7d32;}
-    .pre.ans{color:#1b5e20;font-size:.88rem;}
-    .pre.note{color:#e65100;}
-
-    /* Answer highlight */
-    .ans-row{background:#e8f5e9;border-top:2px solid #43a047;padding:9px 16px;font-weight:700;color:#1b5e20;font-size:.9rem;}
-
-    /* Table */
-    table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.85rem;}
-    th{background:#880e4f;color:#fff;padding:8px 10px;text-align:center;}
-    td{padding:7px 10px;border-bottom:1px solid #f0c0d0;text-align:center;}
-    tr:nth-child(even) td{background:#fdf5f8;}
-
-    .badge{display:inline-block;background:#e53935;color:#fff;font-size:.67rem;padding:2px 6px;border-radius:9px;margin-left:5px;font-weight:700;vertical-align:middle;}
-    footer{text-align:center;padding:20px;color:#777;font-size:.82rem;border-top:1px solid #eee;margin-top:40px;}
-    .vl-print-wm .wm-main span { color: rgba(192,57,43,0.30); }
-    .vl-print-wm .wm-sub {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: rgba(26,26,46,0.18);
-      text-transform: uppercase;
-      margin-top: 6px;
-    }
-    .vl-print-wm .wm-circle {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 4px solid rgba(26,26,46,0.15);
-    }
-    .vl-print-wm .wm-circle2 {
-      position: absolute;
-      inset: 12px;
-      border-radius: 50%;
-      border: 2px dashed rgba(192,57,43,0.22);
-    }
-    
-      body { position: relative; }
-    }
-    
-    
-    }
-
-    
-    
-    /* Screen watermark */
-    .vl-wm-screen {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100vw; height: 100vh;
-      pointer-events: none;
-      z-index: 9999;
-      overflow: hidden;
-    }
-    .vl-wm-screen svg {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-    }
-    /* Print watermark container - absolute, spans full doc */
-    .vl-wm-print {
-      display: none;
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%;
-      pointer-events: none;
-      z-index: 9999;
-    }
-    .vl-wm-print-page {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 300px;
-      height: 300px;
-    }
-      body { position: relative !important; }
-    }
-
-    
-    /* ── VISIONS CLASSES WATERMARK (screen only) ── */
-    #vlScreenLayer { display: block; }
-    #vlPrintLayer  { display: none; }
-    @media print {
-      #vlScreenLayer { display: none !important; }
-      #vlPrintLayer  { display: block !important; }
-      body { position: relative !important; }
-    }
-
-    </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Class 11 Maths 2 Ch 1 — Complex Numbers | Visions Classes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;}
+.hero{background:linear-gradient(135deg,#064e3b,#065f46,#047857);padding:22px 16px 16px;text-align:center;border-bottom:3px solid #f59e0b;}
+.chip{display:inline-block;background:#f59e0b;color:#1a0a00;font-size:.68rem;font-weight:900;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.hero h1{font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.hero p{font-size:.82rem;color:#a7f3d0;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#a7f3d0;padding:7px 14px;border-radius:8px;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:10px;}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px;}
+.qsec{background:#1e293b;border-radius:14px;margin-bottom:16px;overflow:hidden;border:1px solid #334155;}
+.qsec-head{background:linear-gradient(135deg,#065f46,#047857);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.qsec-head h2{font-size:.92rem;font-weight:900;color:#fff;}
+.mbadge{background:#f59e0b;color:#1a0a00;font-size:.7rem;font-weight:900;padding:3px 10px;border-radius:10px;}
+.qsec-body{padding:14px 16px;}
+.qi{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #334155;}
+.qi:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.qi-q{font-size:.86rem;font-weight:700;color:#fde68a;margin-bottom:6px;line-height:1.5;}
+.qi-a{font-size:.85rem;color:#cbd5e1;line-height:1.7;}
+.qi-a strong{color:#6ee7b7;}
+.qi-a ul{padding-left:16px;margin:4px 0;}
+.qi-a li{margin-bottom:3px;}
+.ans-box{background:#0d1b2e;border-left:3px solid #10b981;border-radius:0 8px 8px 0;padding:7px 12px;margin:5px 0;font-size:.84rem;color:#6ee7b7;}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.82rem;}
+.tbl th{background:#065f46;color:#fff;padding:8px 10px;text-align:left;}
+.tbl td{padding:7px 10px;border-bottom:1px solid #334155;vertical-align:top;}
+.tbl tr:nth-child(even) td{background:#1a2240;}
+.tbl td.hi{color:#6ee7b7;font-weight:700;}
+.tree-wrap{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px;margin:8px 0;}
+</style>
 </head>
 <body>
 
+<div class="hero">
+  <a href="notes-class11.html" class="back-btn">← Class 11 Notes</a>
+  <div class="chip">Class 11 · Maths 2 · Chapter 1</div>
+  <h1>🔢 Complex Numbers — Notes &amp; Exercises</h1>
+  <p>Theory, powers of i, operations, modulus–argument and all exercises</p>
 </div>
-
-</script>
-
-<div class="wm-circle2"></div>
-  <div class="wm-main"><span>VISIONS</span><br/>CLASSES</div>
-  <div class="wm-sub">visionslearning.in</div>
-</div>
-
-
-<header>
-  <h1>🔢 Class 11 Maths Paper 2 – Chapter 1</h1>
-  <p>Complex Numbers | Maharashtra Board | Complete Notes + All Exercises</p>
-  <div class="badge-row">
-    <span class="hbadge">📖 Theory</span>
-    <span class="hbadge">✏️ Exercise 1.1</span>
-    <span class="hbadge">✏️ Exercise 1.2</span>
-    <span class="hbadge">✏️ Exercise 1.3</span>
-  </div>
-</header>
-
-<nav>
-  <a href="#theory">Theory</a>
-  <a href="#powers">Powers of i</a>
-  <a href="#ops">Operations</a>
-  <a href="#sqroot">Square Root</a>
-  <a href="#quad">Quadratic</a>
-  <a href="#argand">Modulus/Arg</a>
-  <a href="#ex11">Exercise 1.1</a>
-  <a href="#ex12">Exercise 1.2</a>
-  <a href="#ex13">Exercise 1.3</a>
-</nav>
 
 <div class="wrap">
 
-<!-- ═══════════════════════════════ THEORY ═══════════════════════════════ -->
-<div class="sec" id="theory">📚 Theory – Key Concepts &amp; Formulas</div>
-
-<div class="sub" id="powers">Powers of i</div>
-<div class="tcard">
-  <h4>Cycle of Powers of i</h4>
-  <div class="box">
-    i¹ = i &nbsp;&nbsp; i² = −1 &nbsp;&nbsp; i³ = −i &nbsp;&nbsp; i⁴ = 1<br>
-    i⁵ = i &nbsp;&nbsp; i⁶ = −1 &nbsp;&nbsp; i⁷ = −i &nbsp;&nbsp; i⁸ = 1 ...(repeats every 4)
-  </div>
-  <h4 style="margin-top:10px;">Shortcut for iⁿ</h4>
-  <table>
-    <tr><th>Divide n by 4 — Remainder</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
-    <tr><td><b>iⁿ =</b></td><td>1</td><td>i</td><td>−1</td><td>−i</td></tr>
-  </table>
-  <div class="tip">💡 For negative power: i⁻ⁿ = 1/iⁿ = conjugate method</div>
-</div>
-
-<div class="sub" id="ops">Operations on Complex Numbers</div>
-<div class="tcard">
-  <h4>Basic Rules</h4>
-  <ul>
-    <li><b>Equality:</b> a+ib = c+id ⟺ a=c and b=d</li>
-    <li><b>Addition:</b> (a+ib)+(c+id) = (a+c) + i(b+d)</li>
-    <li><b>Multiplication:</b> (a+ib)(c+id) = (ac−bd) + i(ad+bc)</li>
-    <li><b>Conjugate:</b> If z=a+ib, then z̄ = a−ib</li>
-  </ul>
-  <h4 style="margin-top:10px;">Division (Rationalising)</h4>
-  <div class="box">
-    a+ib / c+id = (a+ib)(c−id) / (c²+d²)<br>
-    Multiply numerator &amp; denominator by conjugate of denominator
+<div class="qsec">
+  <div class="qsec-head"><h2>Powers of i</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Cycle of Powers of i</div>
+      <div class="qi-a">
+<table class="tbl">
+  <tr><th>Divide n by 4 — Remainder</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+  <tr><td>iⁿ =</td><td>1</td><td>i</td><td>−1</td><td>−i</td></tr>
+</table>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="sub" id="sqroot">Square Root of Complex Number</div>
-<div class="tcard">
-  <h4>Method</h4>
-  <div class="box">
-    Let √(x+iy) = a+ib<br>
-    Square both sides: x+iy = (a²−b²) + 2abi<br>
-    Equate real: x = a²−b²<br>
-    Equate imaginary: y = 2ab<br>
-    Use: a²+b² = √(x²+y²)<br>
-    Then solve for a and b
+<div class="qsec">
+  <div class="qsec-head"><h2>Operations on Complex Numbers</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Basic Rules</div>
+      <div class="qi-a">
+• Equality: a+ib = c+id ⟺ a=c and b=d<br/>
+• Addition: (a+ib)+(c+id) = (a+c) + i(b+d)<br/>
+• Multiplication: (a+ib)(c+id) = (ac−bd) + i(ad+bc)<br/>
+• Conjugate: If z=a+ib, then z̄ = a−ib<br/>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="sub" id="quad">Quadratic Equations</div>
-<div class="tcard">
-  <h4>Formula</h4>
-  <div class="box">
-    ax²+bx+c = 0 &nbsp;→ &nbsp;x = [−b ± √(b²−4ac)] / 2a<br>
-    D = b²−4ac &nbsp;|&nbsp; If D &lt; 0 → complex roots (conjugate pairs)
-  </div>
-  <div class="tip">💡 If a,b,c ∈ R and p+iq is a root, then p−iq is also a root</div>
-</div>
-
-<div class="sub" id="argand">Modulus, Argument &amp; Polar Form</div>
-<div class="tcard">
-  <h4>Formulas</h4>
-  <div class="box">
-    Modulus: |z| = r = √(a²+b²)<br>
-    Argument: θ = tan⁻¹(b/a)  [adjust for quadrant]<br>
-    Polar form: z = r(cosθ + i sinθ)<br>
-    Exponential form: z = r·e^(iθ)
-  </div>
-  <h4 style="margin-top:10px;">Argument by Quadrant</h4>
-  <table>
-    <tr><th>Condition</th><th>Quadrant/Axis</th><th>arg(z)</th></tr>
-    <tr><td>a&gt;0, b=0</td><td>+X axis</td><td>0</td></tr>
-    <tr><td>a&gt;0, b&gt;0</td><td>Q I</td><td>tan⁻¹(b/a)</td></tr>
-    <tr><td>a=0, b&gt;0</td><td>+Y axis</td><td>π/2</td></tr>
-    <tr><td>a&lt;0, b&gt;0</td><td>Q II</td><td>tan⁻¹(b/a) + π</td></tr>
-    <tr><td>a&lt;0, b=0</td><td>−X axis</td><td>π</td></tr>
-    <tr><td>a&lt;0, b&lt;0</td><td>Q III</td><td>tan⁻¹(b/a) + π</td></tr>
-    <tr><td>a=0, b&lt;0</td><td>−Y axis</td><td>3π/2</td></tr>
-    <tr><td>a&gt;0, b&lt;0</td><td>Q IV</td><td>tan⁻¹(b/a) + 2π</td></tr>
-  </table>
-</div>
-
-<!-- ═══════════════════════════ SOLVED EXAMPLES ═══════════════════════════ -->
-<div class="sec">🏆 Solved Examples (Textbook)</div>
-
-<!-- EXAMPLE 1 -->
-<div class="qb">
-  <div class="qh">Ex. 1 &nbsp;– Write (1+2i)(1+3i)(2+i)⁻¹ in the form a+ib <span class="qtag">Solved Example</span></div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">Given :</span><span>(1+2i)(1+3i)(2+i)⁻¹</span></div>
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>(1+2i)(1+3i) = 1+3i+2i+6i² = 1+5i+6(−1) = −5+5i</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>= (−5+5i) / (2+i)</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>Multiply by conjugate (2−i)/(2−i) :</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (−5+5i)(2−i) / [(2+i)(2−i)]</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (−10+5i+10i−5i²) / (4+1)</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (−10+15i+5) / 5 &nbsp;&nbsp;&nbsp; [∵ i² = −1]</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (−5+15i) / 5</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= −1 + 3i</span></div>
-    <div class="ans-row">∴ a = −1,  b = 3 &nbsp;→ &nbsp;z = −1 + 3i</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Square Root of Complex Number</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Method</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>Let √(x+iy) = a+ib</strong></div>
+<div class="ans-box">→ <strong>Square both sides: x+iy = (a²−b²) + 2abi</strong></div>
+<div class="ans-box">→ <strong>Equate real: x = a²−b²</strong></div>
+<div class="ans-box">→ <strong>Equate imaginary: y = 2ab</strong></div>
+<div class="ans-box">→ <strong>Use: a²+b² = √(x²+y²)</strong></div>
+Then solve for a and b<br/>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- EXAMPLE 2 : Activity -->
-<div class="qb">
-  <div class="qh">Ex. 2 &nbsp;– Express 1/i + 2/i² + 3/i³ + 5/i⁴ in the form a+ib <span class="qtag">Activity</span></div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">Known :</span><span>i² = −1,  i³ = −i,  i⁴ = 1</span></div>
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>1/i = i/i² = i/(−1) = −i</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>1/i² = 1/(−1) = −1</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>1/i³ = 1/(−i) = i (multiply by i/i → i/1 = i)</span></div>
-    <div class="sol-row"><span class="pre step">Step 4 :</span><span>1/i⁴ = 1/1 = 1</span></div>
-    <div class="sol-row"><span class="pre eqn">∴ Sum :</span><span>= 1(−i) + 2(−1) + 3(i) + 5(1)</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= −i − 2 + 3i + 5</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (5−2) + (3−1)i</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= 3 + 2i</span></div>
-    <div class="ans-row">∴ a = 3,  b = 2</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Quadratic Equations</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Formula</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>ax²+bx+c = 0 → x = [−b ± √(b²−4ac)] / 2a</strong></div>
+<div class="ans-box">→ <strong>D = b²−4ac | If D &lt; 0 → complex roots (conjugate pairs)</strong></div>
+💡 If a,b,c ∈ R and p+iq is a root, then p−iq is also a root<br/>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- EXAMPLE 3 -->
-<div class="qb">
-  <div class="qh">Ex. 3 &nbsp;– If a,b ∈ R and (i⁴+3i)a + (i−1)b + 5i³ = 0, find a and b <span class="qtag">Solved Example</span></div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">Given :</span><span>(i⁴+3i)a + (i−1)b + 5i³ = 0+0i</span></div>
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Simplify powers: i⁴ = 1,  i³ = −i</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>(1+3i)a + (i−1)b − 5i = 0+0i</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Expand:</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>a + 3ai + bi − b − 5i = 0+0i</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>(a−b) + (3a+b−5)i = 0+0i</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>Equating real parts: a − b = 0  ∴ a = b</span></div>
-    <div class="sol-row"><span class="pre step">Step 4 :</span><span>Equating imaginary parts: 3a + b − 5 = 0</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>∴ 3a + a = 5  (since a = b)</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>∴ 4a = 5</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>∴ a = 5/4</span></div>
-    <div class="ans-row">∴ a = b = 5/4</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Modulus, Argument &amp; Polar Form</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Formulas</div>
+      <div class="qi-a">
+<table class="tbl">
+  <tr><th>Condition</th><th>Quadrant/Axis</th><th>arg(z)</th></tr>
+  <tr><td>a&gt;0, b=0</td><td>+X axis</td><td>0</td></tr>
+  <tr><td>a&gt;0, b&gt;0</td><td>Q I</td><td>tan⁻¹(b/a)</td></tr>
+  <tr><td>a=0, b&gt;0</td><td>+Y axis</td><td>π/2</td></tr>
+  <tr><td>a&lt;0, b&gt;0</td><td>Q II</td><td>tan⁻¹(b/a) + π</td></tr>
+  <tr><td>a&lt;0, b=0</td><td>−X axis</td><td>π</td></tr>
+  <tr><td>a&lt;0, b&lt;0</td><td>Q III</td><td>tan⁻¹(b/a) + π</td></tr>
+  <tr><td>a=0, b&lt;0</td><td>−Y axis</td><td>3π/2</td></tr>
+  <tr><td>a&gt;0, b&lt;0</td><td>Q IV</td><td>tan⁻¹(b/a) + 2π</td></tr>
+</table>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- EXAMPLE 4 -->
-<div class="qb">
-  <div class="qh">Ex. 4 &nbsp;– x + 2i + 15i⁶y = 7x + i³(y+4). Find x+y, x,y ∈ R <span class="qtag">Solved Example</span></div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">Given :</span><span>x + 2i + 15i⁶y = 7x + i³(y+4)</span></div>
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Simplify: i⁶ = −1,  i³ = −i</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>∴ x + 2i − 15y = 7x − (y+4)i</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>∴ (x−15y) + 2i = 7x − (y+4)i</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Equating real parts:</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>x − 15y = 7x</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>∴ −6x − 15y = 0  ... (i)</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>Equating imaginary parts:</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>2 = −(y+4)</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>∴ y + 6 = 0</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>∴ y = −6  ... (ii)</span></div>
-    <div class="sol-row"><span class="pre step">Step 4 :</span><span>Substituting y = −6 in (i):</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>−6x − 15(−6) = 0</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>−6x + 90 = 0  ∴ x = 15</span></div>
-    <div class="ans-row">∴ x = 15,  y = −6  &nbsp;→ &nbsp;x + y = 15 + (−6) = 9</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Solved Examples (Textbook)</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Ex. 1 – Write (1+2i)(1+3i)(2+i)⁻¹ in the form a+ib</div>
+      <div class="qi-a">
+Multiply by conjugate (2−i)/(2−i) :<br/>
+= (−5+15i) / 5<br/>
+= −1 + 3i<br/>
+<div class="ans-box">→ <strong>a = −1, b = 3 → z = −1 + 3i</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Ex. 2 – Express 1/i + 2/i² + 3/i³ + 5/i⁴ in the form a+ib</div>
+      <div class="qi-a">
+1/i⁴ = 1/1 = 1<br/>
+= (5−2) + (3−1)i<br/>
+= 3 + 2i<br/>
+<div class="ans-box">→ <strong>a = 3, b = 2</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Ex. 3 – If a,b ∈ R and (i⁴+3i)a + (i−1)b + 5i³ = 0, find a and b</div>
+      <div class="qi-a">
+Equating imaginary parts: 3a + b − 5 = 0<br/>
+∴ 4a = 5<br/>
+∴ a = 5/4<br/>
+<div class="ans-box">→ <strong>a = b = 5/4</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Ex. 4 – x + 2i + 15i⁶y = 7x + i³(y+4). Find x+y, x,y ∈ R</div>
+      <div class="qi-a">
+Substituting y = −6 in (i):<br/>
+−6x − 15(−6) = 0<br/>
+−6x + 90 = 0 ∴ x = 15<br/>
+<div class="ans-box">→ <strong>x = 15, y = −6 → x + y = 15 + (−6) = 9</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Ex. 5 – Show that (√3/2 + i/2)³ = i</div>
+      <div class="qi-a">
+∴ (√3+i)³ / 8 = 8i / 8 = i = R.H.S.<br/>
+= (3√3 − 3√3) + (9i − i)<br/>
+= 0 + 8i = 8i<br/>
+<div class="ans-box">→ <strong>L.H.S. = i = R.H.S. Proved ✓</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Sq. Root Ex. 1 – Find √(6+8i)</div>
+      <div class="qi-a">
+For b = √2 : a = 4/√2 = 2√2<br/>
+∴ b² = 2 ∴ b = ±√2<br/>
+For b = −√2 : a = 4/(−√2) = −2√2<br/>
+<div class="ans-box">→ <strong>√(6+8i) = 2√2 + √2·i or −2√2 − √2·i = ±√2(2+i)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">Sq. Root Ex. 2 – Find √(3−4i)</div>
+      <div class="qi-a">
+For a = 2 : b = −4/(2×2) = −1<br/>
+2a² = 8 ∴ a² = 4 ∴ a = ±2<br/>
+For a = −2 : b = −4/(2×−2) = 1<br/>
+<div class="ans-box">→ <strong>√(3−4i) = 2−i or −2+i = ±(2−i)</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- EXAMPLE 5 -->
-<div class="qb">
-  <div class="qh">Ex. 5 &nbsp;– Show that (√3/2 + i/2)³ = i <span class="qtag">Proof</span></div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">To prove :</span><span>(√3/2 + i/2)³ = i</span></div>
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Write as ((√3+i)/2)³ = (√3+i)³ / 8</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Expand (√3+i)³ using (a+b)³ = a³+3a²b+3ab²+b³:</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (√3)³ + 3(√3)²(i) + 3(√3)(i²) + i³</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= 3√3 + 9i + 3√3(−1) + (−i)</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= 3√3 + 9i − 3√3 − i</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (3√3 − 3√3) + (9i − i)</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= 0 + 8i = 8i</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>∴ (√3+i)³ / 8 = 8i / 8 = i = R.H.S.</span></div>
-    <div class="ans-row">∴ L.H.S. = i = R.H.S.  &nbsp;&nbsp; Proved ✓</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.1 – Simplify</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">i) √(−16) + 3√(−25) + √(−36) − √(−625)</div>
+      <div class="qi-a">
+√(−16) = 4i, 3√(−25) = 3×5i = 15i, √(−36) = 6i, √(−625) = 25i<br/>
+= (4+15+6−25)i<br/>
+= 0·i<br/>
+<div class="ans-box">→ <strong>Answer: 0</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">ii) 4√(−4) + 5√(−9) − 3√(−16)</div>
+      <div class="qi-a">
+4√(−4) = 4×2i = 8i, 5√(−9) = 5×3i = 15i, 3√(−16) = 3×4i = 12i<br/>
+= 8i + 15i − 12i = 11i<br/>
+<div class="ans-box">→ <strong>Answer: 11i (a=0, b=11)</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- SQUARE ROOT EX 1 -->
-<div class="qb">
-  <div class="qh">Sq. Root Ex. 1 &nbsp;– Find √(6+8i) <span class="qtag">Square Root</span></div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">Let :</span><span>√(6+8i) = a+ib,  a,b ∈ R</span></div>
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Squaring both sides:</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>6 + 8i = (a+ib)² = (a²−b²) + 2abi</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Equating real parts:  a² − b² = 6  ... (1)</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>Equating imaginary parts: 2ab = 8  ∴ ab = 4  ∴ a = 4/b  ... (2)</span></div>
-    <div class="sol-row"><span class="pre step">Step 4 :</span><span>Substituting (2) in (1):</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>(4/b)² − b² = 6</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>16/b² − b² = 6</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>∴ b⁴ + 6b² − 16 = 0</span></div>
-    <div class="sol-row"><span class="pre step">Step 5 :</span><span>Put m = b²:</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>m² + 6m − 16 = 0</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>(m+8)(m−2) = 0</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>∴ m = −8  or  m = 2</span></div>
-    <div class="sol-row"><span class="pre step">Step 6 :</span><span>Since b is real, b² ≠ −8</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>∴ b² = 2  ∴ b = ±√2</span></div>
-    <div class="sol-row"><span class="pre step">Step 7 :</span><span>For b = √2 : a = 4/√2 = 2√2</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>For b = −√2 : a = 4/(−√2) = −2√2</span></div>
-    <div class="ans-row">∴ √(6+8i) = 2√2 + √2·i &nbsp; or &nbsp; −2√2 − √2·i &nbsp;= ±√2(2+i)</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.3 – Find a and b</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">i) a + 2b + 2ai = 4 + 6i</div>
+      <div class="qi-a">
+Substitute in (1): 3 + 2b = 4 ∴ b = 1/2<br/>
+<div class="ans-box">→ <strong>a = 3, b = 1/2</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">ii) (a−b) + (a+b)i = a + 5i</div>
+      <div class="qi-a">
+Equate real parts: a − b = a ∴ −b = 0 ∴ b = 0<br/>
+Equate imaginary parts: a + b = 5 ∴ a + 0 = 5 ∴ a = 5<br/>
+<div class="ans-box">→ <strong>a = 5, b = 0</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">iii) (a+b)(2+i) = b+1 + (10+2a)i</div>
+      <div class="qi-a">
+Substitute (2) in (1):<br/>
+2a + (a+10) = 1 ∴ 3a = −9 ∴ a = −3<br/>
+b = −3 + 10 = 7<br/>
+<div class="ans-box">→ <strong>a = −3, b = 7</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">iv) abi = 3a − b + 12i</div>
+      <div class="qi-a">
+Substitute (1) in (2): a(3a) = 12 ∴ 3a² = 12 ∴ a² = 4 ∴ a = ±2<br/>
+For a = 2 : b = 6 For a = −2 : b = −6<br/>
+<div class="ans-box">→ <strong>a = 2, b = 6 OR a = −2, b = −6</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">v) 1/(a+ib) = 3−2i</div>
+      <div class="qi-a">
+a + ib = 1/(3−2i)<br/>
+Rationalise: = (3+2i) / [(3−2i)(3+2i)] = (3+2i) / (9+4) = (3+2i) / 13<br/>
+= 3/13 + (2/13)i<br/>
+<div class="ans-box">→ <strong>a = 3/13, b = 2/13</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">vi) (a+ib)(1+i) = 2+i</div>
+      <div class="qi-a">
+a + ib = (2+i) / (1+i)<br/>
+Rationalise by (1−i)/(1−i):<br/>
+= (2+i)(1−i) / (1+1) = (2−2i+i−i²) / 2<br/>
+= (2 − i + 1) / 2 = (3−i) / 2 = 3/2 − (1/2)i<br/>
+<div class="ans-box">→ <strong>a = 3/2, b = −1/2</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- SQUARE ROOT EX 2 -->
-<div class="qb">
-  <div class="qh">Sq. Root Ex. 2 &nbsp;– Find √(3−4i) <span class="qtag">Square Root</span></div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">Let :</span><span>√(3−4i) = a+ib,  a,b ∈ R</span></div>
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Squaring: (a+ib)² = (a²−b²) + 2abi</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>∴ a²−b² = 3  ... (1) &nbsp; and &nbsp; 2ab = −4  ∴ ab = −2  ... (2)</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Use (a²+b²)² = (a²−b²)² + (2ab)²</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= 9 + 16 = 25</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>∴ a² + b² = 5  ... (3)</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>Adding (1) and (3):</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>2a² = 8  ∴ a² = 4  ∴ a = ±2</span></div>
-    <div class="sol-row"><span class="pre step">Step 4 :</span><span>For a = 2 :  b = −4/(2×2) = −1</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>For a = −2 :  b = −4/(2×−2) = 1</span></div>
-    <div class="ans-row">∴ √(3−4i) = 2−i &nbsp; or &nbsp; −2+i &nbsp;= ±(2−i)</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.4 – Express in a+ib form</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">i) (1+2i)(−2i)</div>
+      <div class="qi-a">
+= −2i − 4(−1)<br/>
+= 4 − 2i<br/>
+<div class="ans-box">→ <strong>a = 4, b = −2</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">ii) (1+i)(1−i)⁻¹</div>
+      <div class="qi-a">
+= (1+i) / (1−i)<br/>
+Multiply by (1+i)/(1+i):<br/>
+= (1+i)² / (1+1) = (1 + 2i + i²) / 2<br/>
+= (1 + 2i − 1) / 2 = 2i / 2 = i<br/>
+<div class="ans-box">→ <strong>a = 0, b = 1</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">iii) −i(4+3i) / (1−i)</div>
+      <div class="qi-a">
+Numerator: −i(4+3i) = −4i − 3i² = −4i + 3 = 3 − 4i<br/>
+= (3−4i) / (1−i). Multiply by (1+i)/(1+i):<br/>
+= (3 − i + 4) / 2 = (7−i) / 2<br/>
+= 7/2 − (1/2)i<br/>
+<div class="ans-box">→ <strong>a = 7/2, b = −1/2</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">iv) (2+i) / [(3−i)(1+2i)]</div>
+      <div class="qi-a">
+Denominator: (3−i)(1+2i) = 3+6i−i−2i² = 3+5i+2 = 5+5i<br/>
+= (2+i) / (5+5i). Multiply by (5−5i)/(5−5i):<br/>
+= (10 − 5i + 5) / 50 = (15−5i) / 50<br/>
+= 3/10 − (1/10)i<br/>
+<div class="ans-box">→ <strong>a = 3/10, b = −1/10</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">v) [(1+i)/(1−i)]²</div>
+      <div class="qi-a">
+(1+i)/(1−i) = (1+i)²/[(1−i)(1+i)] = (1+2i+i²)/2 = (1+2i−1)/2 = 2i/2 = i<br/>
+∴ [(1+i)/(1−i)]² = i² = −1<br/>
+<div class="ans-box">→ <strong>−1 + 0i (a = −1, b = 0)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">vi) (3+2i)/(2−5i) + (−2i)/(2+5i)</div>
+      <div class="qi-a">
+Sum = (−4+19i−10−4i) / 29 = (−14+15i) / 29<br/>
+= (6+15i+4i+10i²) / (4+25) = (6+19i−10) / 29 = (−4+19i) / 29<br/>
+= (−4i+10i²) / 29 = (−10−4i) / 29<br/>
+<div class="ans-box">→ <strong>−14/29 + (15/29)i</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">vii) (1+i)⁻³</div>
+      <div class="qi-a">
+(1+i)⁻³ = 1/(−2+2i). Multiply by (−2−2i)/(−2−2i):<br/>
+= (−2−2i) / (4+4) = (−2−2i) / 8 = −1/4 − (1/4)i<br/>
+<div class="ans-box">→ <strong>a = −1/4, b = −1/4</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">x) (2+3i)(2−3i)</div>
+      <div class="qi-a">
+= 4 − 9(−1)<br/>
+= 4 + 9 = 13<br/>
+<div class="ans-box">→ <strong>13 + 0i (a = 13, b = 0)</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- ═══════════════════════════ EXERCISE 1.1 ═══════════════════════════ -->
-<div class="sec" id="ex11">✏️ Exercise 1.1 – Complete Solutions</div>
-
-<div class="sub">Q.1 – Simplify</div>
-
-<div class="qb">
-  <div class="qh">i) √(−16) + 3√(−25) + √(−36) − √(−625)</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>√(−16) = 4i,  3√(−25) = 3×5i = 15i,  √(−36) = 6i,  √(−625) = 25i</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= 4i + 15i + 6i − 25i</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (4+15+6−25)i</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= 0·i</span></div>
-    <div class="ans-row">Answer: 0</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.7 – Evaluate Powers of i</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">All parts — Shortcut: divide power by 4, use remainder</div>
+      <div class="qi-a">
+rem 2,0,2,0 → −1+1+(−1)+1 = 0<br/>
+<div class="ans-box">→ <strong>Answers: −i, 1, i, 1, −i, −1, 1, 0</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qb">
-  <div class="qh">ii) 4√(−4) + 5√(−9) − 3√(−16)</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>4√(−4) = 4×2i = 8i,  5√(−9) = 5×3i = 15i,  3√(−16) = 3×4i = 12i</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= 8i + 15i − 12i = 11i</span></div>
-    <div class="ans-row">Answer: 11i &nbsp;(a=0, b=11)</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.9 – Find Values</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">i) i⁴⁹ + i⁶⁸ + i⁸⁹ + i¹¹⁰</div>
+      <div class="qi-a">
+110 ÷ 4 = 27 rem 2 ∴ i¹¹⁰ = −1<br/>
+= i + 1 + i + (−1) = 2i<br/>
+<div class="ans-box">→ <strong>Answer: 2i</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">ii) i + i² + i³ + i⁴</div>
+      <div class="qi-a">
+= i + (−1) + (−i) + 1<br/>
+= (i − i) + (−1 + 1) = 0<br/>
+<div class="ans-box">→ <strong>Answer: 0</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="sub">Q.3 – Find a and b</div>
-
-<div class="qb">
-  <div class="qh">i) a + 2b + 2ai = 4 + 6i</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Equate real parts:   a + 2b = 4  ... (1)</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Equate imaginary parts: 2a = 6  ∴ a = 3</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>Substitute in (1): 3 + 2b = 4  ∴ b = 1/2</span></div>
-    <div class="ans-row">∴ a = 3,  b = 1/2</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.14 – Evaluate (i³⁷ + 1/i⁶⁷)</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">i³⁷ + 1/i⁶⁷</div>
+      <div class="qi-a">
+= 1/(−i) = (−i)/(−i×−i) = −i/(i²) ... or multiply by (i/i): = i/(−i²) = i/1 = i<br/>
+= i + i = 2i<br/>
+<div class="ans-box">→ <strong>Answer: 2i</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qb">
-  <div class="qh">ii) (a−b) + (a+b)i = a + 5i</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Equate real parts:   a − b = a  ∴ −b = 0  ∴ b = 0</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Equate imaginary parts: a + b = 5  ∴ a + 0 = 5  ∴ a = 5</span></div>
-    <div class="ans-row">∴ a = 5,  b = 0</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.24 – Find x and y, x,y ∈ R</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">i) (x+2y) + (2x−y)i + 4i = 5</div>
+      <div class="qi-a">
+From (2): y = 2x+4. Substitute in (1):<br/>
+x + 2(2x+4) = 5 ∴ 5x + 8 = 5 ∴ x = −3/5<br/>
+y = 2(−3/5)+4 = −6/5 + 20/5 = 14/5<br/>
+<div class="ans-box">→ <strong>x = −3/5, y = 14/5</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">v) If x + 2i + 15i⁶y = 7x + i³(y+4), find x+y</div>
+      <div class="qi-a">
+−6x = 15(−6) = −90 ∴ x = 15<br/>
+x + 2i − 15y = 7x − (y+4)i<br/>
+(x−15y) + 2i = 7x − (y+4)i<br/>
+<div class="ans-box">→ <strong>x = 15, y = −6 → x + y = 9</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qb">
-  <div class="qh">iii) (a+b)(2+i) = b+1 + (10+2a)i</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Expand LHS: 2(a+b) + (a+b)i</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Equate real: 2(a+b) = b+1</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>∴ 2a + 2b = b + 1  ∴ 2a + b = 1  ... (1)</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>Equate imaginary: a + b = 10 + 2a</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>∴ b − a = 10  ∴ b = a + 10  ... (2)</span></div>
-    <div class="sol-row"><span class="pre step">Step 4 :</span><span>Substitute (2) in (1):</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>2a + (a+10) = 1  ∴ 3a = −9  ∴ a = −3</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>b = −3 + 10 = 7</span></div>
-    <div class="ans-row">∴ a = −3,  b = 7</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.1 – Find Square Roots</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">i) √(−8−6i)</div>
+      <div class="qi-a">
+For a = 1 : b = −3/1 = −3<br/>
+∴ a² + b² = 10 ... (3)<br/>
+For a = −1 : b = −3/(−1) = 3<br/>
+<div class="ans-box">→ <strong>√(−8−6i) = 1−3i or −1+3i = ±(1−3i)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">ii) √(7+24i)</div>
+      <div class="qi-a">
+For a = 4 : b = 12/4 = 3<br/>
+For a = −4 : b = 12/(−4) = −3<br/>
+<div class="ans-box">→ <strong>√(7+24i) = 4+3i or −4−3i = ±(4+3i)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">iii) √(1+4√3·i)</div>
+      <div class="qi-a">
+For a = 2 : b = 2√3/2 = √3<br/>
+For a = −2 : b = −√3<br/>
+<div class="ans-box">→ <strong>±(2+√3·i)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">iv) √(3+2√10·i)</div>
+      <div class="qi-a">
+For a=√5 : b = √10/√5 = √2 | For a=−√5 : b = −√2<br/>
+<div class="ans-box">→ <strong>±(√5 + √2·i)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">v) √[2(1−√3·i)]</div>
+      <div class="qi-a">
+For a=√3 : b=−1 | For a=−√3 : b=1<br/>
+<div class="ans-box">→ <strong>±(√3 − i)</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qb">
-  <div class="qh">iv) abi = 3a − b + 12i</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>LHS = 0 + abi.  Equate real: 0 = 3a − b  ∴ b = 3a  ... (1)</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Equate imaginary: ab = 12  ... (2)</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>Substitute (1) in (2): a(3a) = 12  ∴ 3a² = 12  ∴ a² = 4  ∴ a = ±2</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>For a = 2 : b = 6 &nbsp;&nbsp; For a = −2 : b = −6</span></div>
-    <div class="ans-row">∴ a = 2, b = 6 &nbsp; OR &nbsp; a = −2, b = −6</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.2 – Solve Quadratic (Real Coefficients)</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">i) 8x² + 2x + 1 = 0</div>
+      <div class="qi-a">
+D = b²−4ac = 4 − 32 = −28 &lt; 0<br/>
+x = (−2 ± √(−28)) / 16 = (−2 ± 2√7·i) / 16 = (−1 ± √7·i) / 8<br/>
+<div class="ans-box">→ <strong>x = (−1+√7·i)/8 and (−1−√7·i)/8</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">ii) 2x² − √3·x + 1 = 0</div>
+      <div class="qi-a">
+D = 3 − 8 = −5<br/>
+x = (√3 ± √(−5)) / 4 = (√3 ± √5·i) / 4<br/>
+<div class="ans-box">→ <strong>x = (√3+√5·i)/4 and (√3−√5·i)/4</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">iii) 3x² − 7x + 5 = 0</div>
+      <div class="qi-a">
+D = 49 − 60 = −11<br/>
+x = (7 ± √(−11)) / 6 = (7 ± √11·i) / 6<br/>
+<div class="ans-box">→ <strong>x = (7+√11·i)/6 and (7−√11·i)/6</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">iv) x² − 4x + 13 = 0</div>
+      <div class="qi-a">
+D = 16 − 52 = −36<br/>
+x = (4 ± √(−36)) / 2 = (4 ± 6i) / 2 = 2 ± 3i<br/>
+<div class="ans-box">→ <strong>x = 2+3i and 2−3i</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qb">
-  <div class="qh">v) 1/(a+ib) = 3−2i</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>a + ib = 1/(3−2i)</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Rationalise: = (3+2i) / [(3−2i)(3+2i)] = (3+2i) / (9+4) = (3+2i) / 13</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= 3/13 + (2/13)i</span></div>
-    <div class="ans-row">∴ a = 3/13,  b = 2/13</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.3 – Solve Quadratic (Complex Coefficients)</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">i) x² + 3ix + 10 = 0</div>
+      <div class="qi-a">
+x = (−3i ± 7i) / 2<br/>
+x = (−3i+7i)/2 = 4i/2 = 2i or x = (−3i−7i)/2 = −10i/2 = −5i<br/>
+<div class="ans-box">→ <strong>x = 2i and −5i</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">ii) 2x² + 3ix + 2 = 0</div>
+      <div class="qi-a">
+x = (−3i ± 5i) / 4<br/>
+x = 2i/4 = i/2 or x = −8i/4 = −2i<br/>
+<div class="ans-box">→ <strong>x = i/2 and −2i</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">iii) x² + 4ix − 4 = 0</div>
+      <div class="qi-a">
+D = (4i)² − 4(1)(−4) = −16 + 16 = 0<br/>
+x = −4i / 2 = −2i (repeated root)<br/>
+<div class="ans-box">→ <strong>x = −2i (repeated)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">iv) ix² − 4x − 4i = 0</div>
+      <div class="qi-a">
+Multiply throughout by i: i²x² − 4ix − 4i² = 0<br/>
+D = (4i)² + 16 = −16+16 = 0 ∴ x = −4i/2 = −2i<br/>
+→ −x² − 4ix + 4 = 0 → x² + 4ix − 4 = 0<br/>
+<div class="ans-box">→ <strong>x = −2i (repeated)</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qb">
-  <div class="qh">vi) (a+ib)(1+i) = 2+i</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>a + ib = (2+i) / (1+i)</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Rationalise by (1−i)/(1−i):</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (2+i)(1−i) / (1+1) = (2−2i+i−i²) / 2</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (2 − i + 1) / 2 = (3−i) / 2 = 3/2 − (1/2)i</span></div>
-    <div class="ans-row">∴ a = 3/2,  b = −1/2</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.4 – Solve (Mixed Complex Coefficients)</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">i) x² − (2+i)x − (1−7i) = 0</div>
+      <div class="qi-a">
+x = [(2+i) ± (4−3i)] / 2<br/>
+For a=4: b = −12/4 = −3 ∴ √(7−24i) = 4−3i<br/>
+x = (6−2i)/2 = 3−i or x = (−2+4i)/2 = −1+2i<br/>
+<div class="ans-box">→ <strong>x = 3−i and −1+2i</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">iii) x² − (5−i)x + (18+i) = 0</div>
+      <div class="qi-a">
+x = [(5−i) ± (1−7i)] / 2<br/>
+2a² = 2 ∴ a = ±1. For a=1: b = −7 ∴ √(−48−14i) = 1−7i<br/>
+x = (6−8i)/2 = 3−4i or x = (4+6i)/2 = 2+3i<br/>
+<div class="ans-box">→ <strong>x = 3−4i and 2+3i</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="sub">Q.4 – Express in a+ib form <span class="badge">IMP</span></div>
-
-<div class="qb">
-  <div class="qh">i) (1+2i)(−2i)</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= −2i − 4i²</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= −2i − 4(−1)</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= 4 − 2i</span></div>
-    <div class="ans-row">∴ a = 4,  b = −2</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.1 – Modulus and Amplitude</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">i) z = 7−5i</div>
+      <div class="qi-a">
+= √(7²+(−5)²) = √(49+25) = √74<br/>
+Q IV → θ = tan⁻¹(−5/7) + 2π<br/>
+<div class="ans-box">→ <strong>|z| = √74 | arg(z) = tan⁻¹(5/7) measured from +X clockwise (Q IV)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">iii) z = −8+15i</div>
+      <div class="qi-a">
+= √(64+225) = √289 = 17<br/>
+Q II → θ = tan⁻¹(15/−8) + π<br/>
+<div class="ans-box">→ <strong>|z| = 17 | arg(z) = π − tan⁻¹(15/8)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">v) z = −4−4i</div>
+      <div class="qi-a">
+= √(16+16) = √32 = 4√2<br/>
+Q III → θ = tan⁻¹(−4/−4) + π = tan⁻¹(1) + π = π/4 + π = 5π/4<br/>
+<div class="ans-box">→ <strong>|z| = 4√2 | arg(z) = 5π/4</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">vi) z = √3 − i</div>
+      <div class="qi-a">
+= √(3+1) = √4 = 2<br/>
+Q IV → θ = tan⁻¹(−1/√3) + 2π = −π/6 + 2π = 11π/6<br/>
+<div class="ans-box">→ <strong>|z| = 2 | arg(z) = 11π/6 (or −π/6)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">ix) z = 1 + i√3</div>
+      <div class="qi-a">
+= √(1+3) = √4 = 2<br/>
+Q I → θ = tan⁻¹(√3/1) = tan⁻¹(√3) = π/3<br/>
+<div class="ans-box">→ <strong>|z| = 2 | arg(z) = π/3</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qb">
-  <div class="qh">ii) (1+i)(1−i)⁻¹</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>= (1+i) / (1−i)</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Multiply by (1+i)/(1+i):</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (1+i)² / (1+1) = (1 + 2i + i²) / 2</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (1 + 2i − 1) / 2 = 2i / 2 = i</span></div>
-    <div class="ans-row">∴ a = 0,  b = 1</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.4 – Polar and Exponential Form</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">i) z = −1 + √3·i</div>
+      <div class="qi-a">
+= √(1+3) = √4 = 2<br/>
+Q II → tan⁻¹(√3/−1) + π = −π/3 + π = 2π/3<br/>
+z = 2(cos 2π/3 + i sin 2π/3)<br/>
+z = 2·e^(2πi/3)<br/>
+<div class="ans-box">→ <strong>Polar: 2(cos 2π/3 + i sin 2π/3) | Exp: 2e^(i·2π/3)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">ii) z = −i</div>
+      <div class="qi-a">
+= √(0+1) = 1<br/>
+On negative imaginary axis → θ = 3π/2<br/>
+z = 1(cos 3π/2 + i sin 3π/2)<br/>
+z = e^(3πi/2)<br/>
+<div class="ans-box">→ <strong>Polar: cos 3π/2 + i sin 3π/2 | Exp: e^(i·3π/2)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">iii) z = −1</div>
+      <div class="qi-a">
+= √(1+0) = 1<br/>
+On negative real axis → θ = π<br/>
+z = 1(cos π + i sin π)<br/>
+z = e^(iπ)<br/>
+<div class="ans-box">→ <strong>Polar: cos π + i sin π | Exp: e^(iπ)</strong></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">iv) z = 1/(1+i)</div>
+      <div class="qi-a">
+Q IV → tan⁻¹(−1/2 ÷ 1/2) + 2π = tan⁻¹(−1) + 2π = −π/4 + 2π = 7π/4<br/>
+z = (1/√2)(cos 7π/4 + i sin 7π/4)<br/>
+z = (1/√2)·e^(7πi/4)<br/>
+<div class="ans-box">→ <strong>Polar: (1/√2)(cos 7π/4 + i sin 7π/4) | Exp: (1/√2)e^(i·7π/4)</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qb">
-  <div class="qh">iii) −i(4+3i) / (1−i)</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Numerator: −i(4+3i) = −4i − 3i² = −4i + 3 = 3 − 4i</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>= (3−4i) / (1−i).  Multiply by (1+i)/(1+i):</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (3−4i)(1+i) / (1+1)</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (3 + 3i − 4i − 4i²) / 2</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (3 − i + 4) / 2 = (7−i) / 2</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= 7/2 − (1/2)i</span></div>
-    <div class="ans-row">∴ a = 7/2,  b = −1/2</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.6 – Modulus and Argument of (1+2i)/(1−3i)</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Find modulus and argument of z = (1+2i)/(1−3i)</div>
+      <div class="qi-a">
+Q II → tan⁻¹(1/2 ÷ −1/2) + π = tan⁻¹(−1) + π = −π/4 + π = 3π/4<br/>
+= (1+3i+2i+6i²) / (1+9)<br/>
+= (1+5i−6) / 10 = (−5+5i) / 10 = −1/2 + (1/2)i<br/>
+<div class="ans-box">→ <strong>|z| = 1/√2 | arg(z) = 3π/4</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="qb">
-  <div class="qh">iv) (2+i) / [(3−i)(1+2i)]</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Denominator: (3−i)(1+2i) = 3+6i−i−2i² = 3+5i+2 = 5+5i</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>= (2+i) / (5+5i).  Multiply by (5−5i)/(5−5i):</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (2+i)(5−5i) / (25+25)</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (10−10i+5i−5i²) / 50</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (10 − 5i + 5) / 50 = (15−5i) / 50</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= 3/10 − (1/10)i</span></div>
-    <div class="ans-row">∴ a = 3/10,  b = −1/10</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">v) [(1+i)/(1−i)]²</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>(1+i)/(1−i) = (1+i)²/[(1−i)(1+i)] = (1+2i+i²)/2 = (1+2i−1)/2 = 2i/2 = i</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>∴ [(1+i)/(1−i)]² = i² = −1</span></div>
-    <div class="ans-row">∴ −1 + 0i &nbsp;(a = −1,  b = 0)</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">vi) (3+2i)/(2−5i) + (−2i)/(2+5i)</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Part 1: (3+2i)(2+5i) / [(2−5i)(2+5i)]</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (6+15i+4i+10i²) / (4+25) = (6+19i−10) / 29 = (−4+19i) / 29</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Part 2: (−2i)(2−5i) / [(2+5i)(2−5i)]</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (−4i+10i²) / 29 = (−10−4i) / 29</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>Sum = (−4+19i−10−4i) / 29 = (−14+15i) / 29</span></div>
-    <div class="ans-row">∴ −14/29 + (15/29)i</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">vii) (1+i)⁻³</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>(1+i)² = 1+2i+i² = 1+2i−1 = 2i</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>(1+i)³ = (1+i)(2i) = 2i+2i² = 2i−2 = −2+2i</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>(1+i)⁻³ = 1/(−2+2i).  Multiply by (−2−2i)/(−2−2i):</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (−2−2i) / (4+4) = (−2−2i) / 8 = −1/4 − (1/4)i</span></div>
-    <div class="ans-row">∴ a = −1/4,  b = −1/4</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">x) (2+3i)(2−3i)</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= 4 − 6i + 6i − 9i²</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= 4 − 9(−1)</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= 4 + 9 = 13</span></div>
-    <div class="ans-row">∴ 13 + 0i &nbsp;(a = 13,  b = 0)</div>
-  </div>
-</div>
-
-<div class="sub">Q.7 – Evaluate Powers of i <span class="badge">IMP</span></div>
-<div class="qb">
-  <div class="qh">All parts — Shortcut: divide power by 4, use remainder</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">Rule :</span><span>rem 0 → 1 &nbsp;|&nbsp; rem 1 → i &nbsp;|&nbsp; rem 2 → −1 &nbsp;|&nbsp; rem 3 → −i</span></div>
-    <div class="sol-row"><span class="pre step">i) i³⁵</span><span>: 35 ÷ 4 = 8 rem 3  ∴ i³⁵ = −i</span></div>
-    <div class="sol-row"><span class="pre step">ii) i⁸⁸⁸</span><span>: 888 ÷ 4 = 222 rem 0  ∴ i⁸⁸⁸ = 1</span></div>
-    <div class="sol-row"><span class="pre step">iii) i⁹³</span><span>: 93 ÷ 4 = 23 rem 1  ∴ i⁹³ = i</span></div>
-    <div class="sol-row"><span class="pre step">iv) i¹¹⁶</span><span>: 116 ÷ 4 = 29 rem 0  ∴ i¹¹⁶ = 1</span></div>
-    <div class="sol-row"><span class="pre step">v) i⁴⁰³</span><span>: 403 ÷ 4 = 100 rem 3  ∴ i⁴⁰³ = −i</span></div>
-    <div class="sol-row"><span class="pre step">vi) 1/i⁵⁸</span><span>: 58 ÷ 4 = 14 rem 2  ∴ i⁵⁸ = −1  ∴ 1/i⁵⁸ = 1/(−1) = −1</span></div>
-    <div class="sol-row"><span class="pre step">vii) i⁻⁸⁸⁸</span><span>: 888 rem 0  ∴ i⁸⁸⁸ = 1  ∴ i⁻⁸⁸⁸ = 1/1 = 1</span></div>
-    <div class="sol-row"><span class="pre step">viii) i³⁰+i⁴⁰+i⁵⁰+i⁶⁰</span><span>: rem 2,0,2,0 → −1+1+(−1)+1 = 0</span></div>
-    <div class="ans-row">Answers: −i, 1, i, 1, −i, −1, 1, 0</div>
-  </div>
-</div>
-
-<div class="sub">Q.9 – Find Values <span class="badge">IMP</span></div>
-
-<div class="qb">
-  <div class="qh">i) i⁴⁹ + i⁶⁸ + i⁸⁹ + i¹¹⁰</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">i⁴⁹ :</span><span>49 ÷ 4 = 12 rem 1  ∴ i⁴⁹ = i</span></div>
-    <div class="sol-row"><span class="pre step">i⁶⁸ :</span><span>68 ÷ 4 = 17 rem 0  ∴ i⁶⁸ = 1</span></div>
-    <div class="sol-row"><span class="pre step">i⁸⁹ :</span><span>89 ÷ 4 = 22 rem 1  ∴ i⁸⁹ = i</span></div>
-    <div class="sol-row"><span class="pre step">i¹¹⁰ :</span><span>110 ÷ 4 = 27 rem 2  ∴ i¹¹⁰ = −1</span></div>
-    <div class="sol-row"><span class="pre eqn">Sum :</span><span>= i + 1 + i + (−1) = 2i</span></div>
-    <div class="ans-row">Answer: 2i</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">ii) i + i² + i³ + i⁴</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= i + (−1) + (−i) + 1</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (i − i) + (−1 + 1) = 0</span></div>
-    <div class="ans-row">Answer: 0</div>
-  </div>
-</div>
-
-<div class="sub">Q.14 – Evaluate (i³⁷ + 1/i⁶⁷) <span class="badge">IMP</span></div>
-<div class="qb">
-  <div class="qh">i³⁷ + 1/i⁶⁷</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">i³⁷ :</span><span>37 ÷ 4 = 9 rem 1  ∴ i³⁷ = i</span></div>
-    <div class="sol-row"><span class="pre step">i⁶⁷ :</span><span>67 ÷ 4 = 16 rem 3  ∴ i⁶⁷ = −i</span></div>
-    <div class="sol-row"><span class="pre step">1/i⁶⁷ :</span><span>= 1/(−i) = (−i)/(−i×−i) = −i/(i²) ... or multiply by (i/i): = i/(−i²) = i/1 = i</span></div>
-    <div class="sol-row"><span class="pre eqn">Sum :</span><span>= i + i = 2i</span></div>
-    <div class="ans-row">Answer: 2i</div>
-  </div>
-</div>
-
-<div class="sub">Q.24 – Find x and y, x,y ∈ R <span class="badge">IMP</span></div>
-
-<div class="qb">
-  <div class="qh">i) (x+2y) + (2x−y)i + 4i = 5</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Group: (x+2y) + (2x−y+4)i = 5 + 0i</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Equate real: x + 2y = 5  ... (1)</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>Equate imaginary: 2x − y + 4 = 0  ∴ 2x − y = −4  ... (2)</span></div>
-    <div class="sol-row"><span class="pre step">Step 4 :</span><span>From (2): y = 2x+4.  Substitute in (1):</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>x + 2(2x+4) = 5  ∴ 5x + 8 = 5  ∴ x = −3/5</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>y = 2(−3/5)+4 = −6/5 + 20/5 = 14/5</span></div>
-    <div class="ans-row">∴ x = −3/5,  y = 14/5</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">v) If x + 2i + 15i⁶y = 7x + i³(y+4), find x+y</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Simplify: i⁶ = −1, i³ = −i</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>x + 2i − 15y = 7x − (y+4)i</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>(x−15y) + 2i = 7x − (y+4)i</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Equate real: x − 15y = 7x  ∴ −6x = 15y  ... (i)</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>Equate imaginary: 2 = −(y+4)  ∴ y = −6</span></div>
-    <div class="sol-row"><span class="pre step">Step 4 :</span><span>−6x = 15(−6) = −90  ∴ x = 15</span></div>
-    <div class="ans-row">∴ x = 15,  y = −6  &nbsp;→ &nbsp;x + y = 9</div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════ EXERCISE 1.2 ═══════════════════════════ -->
-<div class="sec" id="ex12">✏️ Exercise 1.2 – Square Roots &amp; Quadratic Equations</div>
-
-<div class="sub">Q.1 – Find Square Roots <span class="badge">IMP</span></div>
-
-<div class="qb">
-  <div class="qh">i) √(−8−6i)</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">Let :</span><span>√(−8−6i) = a+ib</span></div>
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Squaring: a²−b² = −8  ... (1) &nbsp; and &nbsp; 2ab = −6  ∴ ab = −3  ... (2)</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>(a²+b²)² = (a²−b²)² + (2ab)² = 64 + 36 = 100</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>∴ a² + b² = 10  ... (3)</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>Adding (1) and (3):  2a² = 2  ∴ a = ±1</span></div>
-    <div class="sol-row"><span class="pre step">Step 4 :</span><span>For a = 1 : b = −3/1 = −3</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>For a = −1 : b = −3/(−1) = 3</span></div>
-    <div class="ans-row">∴ √(−8−6i) = 1−3i &nbsp; or &nbsp; −1+3i &nbsp;= ±(1−3i)</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">ii) √(7+24i)</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">Let :</span><span>√(7+24i) = a+ib</span></div>
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>a²−b² = 7  ... (1) &nbsp; and &nbsp; 2ab = 24  ∴ ab = 12  ... (2)</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>(a²+b²)² = 49 + 576 = 625  ∴ a²+b² = 25  ... (3)</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>Adding (1) and (3): 2a² = 32  ∴ a² = 16  ∴ a = ±4</span></div>
-    <div class="sol-row"><span class="pre step">Step 4 :</span><span>For a = 4 : b = 12/4 = 3</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>For a = −4 : b = 12/(−4) = −3</span></div>
-    <div class="ans-row">∴ √(7+24i) = 4+3i &nbsp; or &nbsp; −4−3i &nbsp;= ±(4+3i)</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">iii) √(1+4√3·i)</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">Let :</span><span>√(1+4√3·i) = a+ib</span></div>
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>a²−b² = 1  and  2ab = 4√3  ∴ ab = 2√3</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>(a²+b²)² = 1 + 48 = 49  ∴ a²+b² = 7  ... (3)</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>2a² = 8  ∴ a = ±2</span></div>
-    <div class="sol-row"><span class="pre step">Step 4 :</span><span>For a = 2 : b = 2√3/2 = √3</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>For a = −2 : b = −√3</span></div>
-    <div class="ans-row">∴ ±(2+√3·i)</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">iv) √(3+2√10·i)</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>a²−b² = 3,  ab = √10</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>(a²+b²)² = 9+40 = 49  ∴ a²+b² = 7</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>2a² = 10  ∴ a = ±√5</span></div>
-    <div class="sol-row"><span class="pre step">Step 4 :</span><span>For a=√5 : b = √10/√5 = √2  &nbsp;|&nbsp;  For a=−√5 : b = −√2</span></div>
-    <div class="ans-row">∴ ±(√5 + √2·i)</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">v) √[2(1−√3·i)]</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>= √(2−2√3·i)</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>a²−b² = 2,  ab = −√3</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>(a²+b²)² = 4+12 = 16  ∴ a²+b² = 4</span></div>
-    <div class="sol-row"><span class="pre step">Step 4 :</span><span>2a² = 6  ∴ a = ±√3</span></div>
-    <div class="sol-row"><span class="pre step">Step 5 :</span><span>For a=√3 : b=−1  &nbsp;|&nbsp;  For a=−√3 : b=1</span></div>
-    <div class="ans-row">∴ ±(√3 − i)</div>
-  </div>
-</div>
-
-<div class="sub">Q.2 – Solve Quadratic (Real Coefficients)</div>
-
-<div class="qb">
-  <div class="qh">i) 8x² + 2x + 1 = 0</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">a=8, b=2, c=1</span><span></span></div>
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>D = b²−4ac = 4 − 32 = −28  &lt; 0</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>x = (−2 ± √(−28)) / 16 = (−2 ± 2√7·i) / 16 = (−1 ± √7·i) / 8</span></div>
-    <div class="ans-row">∴ x = (−1+√7·i)/8 &nbsp; and &nbsp; (−1−√7·i)/8</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">ii) 2x² − √3·x + 1 = 0</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">a=2, b=−√3, c=1</span><span></span></div>
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>D = 3 − 8 = −5</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>x = (√3 ± √(−5)) / 4 = (√3 ± √5·i) / 4</span></div>
-    <div class="ans-row">∴ x = (√3+√5·i)/4 &nbsp; and &nbsp; (√3−√5·i)/4</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">iii) 3x² − 7x + 5 = 0</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>D = 49 − 60 = −11</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>x = (7 ± √(−11)) / 6 = (7 ± √11·i) / 6</span></div>
-    <div class="ans-row">∴ x = (7+√11·i)/6 &nbsp; and &nbsp; (7−√11·i)/6</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">iv) x² − 4x + 13 = 0</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>D = 16 − 52 = −36</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>x = (4 ± √(−36)) / 2 = (4 ± 6i) / 2 = 2 ± 3i</span></div>
-    <div class="ans-row">∴ x = 2+3i &nbsp; and &nbsp; 2−3i</div>
-  </div>
-</div>
-
-<div class="sub">Q.3 – Solve Quadratic (Complex Coefficients)</div>
-
-<div class="qb">
-  <div class="qh">i) x² + 3ix + 10 = 0</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>D = (3i)² − 4(10) = −9 − 40 = −49</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>√(−49) = 7i</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>x = (−3i ± 7i) / 2</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>x = (−3i+7i)/2 = 4i/2 = 2i &nbsp; or &nbsp; x = (−3i−7i)/2 = −10i/2 = −5i</span></div>
-    <div class="ans-row">∴ x = 2i &nbsp; and &nbsp; −5i</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">ii) 2x² + 3ix + 2 = 0</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>D = (3i)² − 4(2)(2) = −9 − 16 = −25</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>√(−25) = 5i</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>x = (−3i ± 5i) / 4</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>x = 2i/4 = i/2 &nbsp; or &nbsp; x = −8i/4 = −2i</span></div>
-    <div class="ans-row">∴ x = i/2 &nbsp; and &nbsp; −2i</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">iii) x² + 4ix − 4 = 0</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>D = (4i)² − 4(1)(−4) = −16 + 16 = 0</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>x = −4i / 2 = −2i &nbsp; (repeated root)</span></div>
-    <div class="ans-row">∴ x = −2i (repeated)</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">iv) ix² − 4x − 4i = 0</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Multiply throughout by i: i²x² − 4ix − 4i² = 0</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>→ −x² − 4ix + 4 = 0  →  x² + 4ix − 4 = 0</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>D = (4i)² + 16 = −16+16 = 0  ∴ x = −4i/2 = −2i</span></div>
-    <div class="ans-row">∴ x = −2i (repeated)</div>
-  </div>
-</div>
-
-<div class="sub">Q.4 – Solve (Mixed Complex Coefficients)</div>
-
-<div class="qb">
-  <div class="qh">i) x² − (2+i)x − (1−7i) = 0</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>D = (2+i)² + 4(1−7i)</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= 4+4i+i² + 4−28i = 4+4i−1+4−28i = 7−24i</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Find √(7−24i) = a+ib:</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>a²−b² = 7,  ab = −12</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>(a²+b²)² = 49+576 = 625  ∴ a²+b² = 25</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>2a² = 32  ∴ a = ±4</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>For a=4: b = −12/4 = −3  ∴ √(7−24i) = 4−3i</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>x = [(2+i) ± (4−3i)] / 2</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>x = (6−2i)/2 = 3−i &nbsp; or &nbsp; x = (−2+4i)/2 = −1+2i</span></div>
-    <div class="ans-row">∴ x = 3−i &nbsp; and &nbsp; −1+2i</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">iii) x² − (5−i)x + (18+i) = 0</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>D = (5−i)² − 4(18+i)</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= 25−10i+i² − 72−4i = 25−10i−1−72−4i = −48−14i</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Find √(−48−14i):</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>a²−b² = −48,  ab = −7</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>(a²+b²)² = 2304+196 = 2500  ∴ a²+b² = 50</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>2a² = 2  ∴ a = ±1.  For a=1: b = −7  ∴ √(−48−14i) = 1−7i</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>x = [(5−i) ± (1−7i)] / 2</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>x = (6−8i)/2 = 3−4i &nbsp; or &nbsp; x = (4+6i)/2 = 2+3i</span></div>
-    <div class="ans-row">∴ x = 3−4i &nbsp; and &nbsp; 2+3i</div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════ EXERCISE 1.3 ═══════════════════════════ -->
-<div class="sec" id="ex13">✏️ Exercise 1.3 – Modulus, Argument, Polar Form</div>
-
-<div class="sub">Q.1 – Modulus and Amplitude <span class="badge">IMP</span></div>
-
-<div class="qb">
-  <div class="qh">i) z = 7−5i</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">a = 7,  b = −5  (Q IV)</span><span></span></div>
-    <div class="sol-row"><span class="pre step">|z| :</span><span>= √(7²+(−5)²) = √(49+25) = √74</span></div>
-    <div class="sol-row"><span class="pre step">arg(z) :</span><span>Q IV → θ = tan⁻¹(−5/7) + 2π</span></div>
-    <div class="ans-row">|z| = √74  &nbsp;|&nbsp;  arg(z) = tan⁻¹(5/7) measured from +X clockwise (Q IV)</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">iii) z = −8+15i</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">a = −8,  b = 15  (Q II)</span><span></span></div>
-    <div class="sol-row"><span class="pre step">|z| :</span><span>= √(64+225) = √289 = 17</span></div>
-    <div class="sol-row"><span class="pre step">arg(z) :</span><span>Q II → θ = tan⁻¹(15/−8) + π</span></div>
-    <div class="ans-row">|z| = 17  &nbsp;|&nbsp;  arg(z) = π − tan⁻¹(15/8)</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">v) z = −4−4i</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">a = −4,  b = −4  (Q III)</span><span></span></div>
-    <div class="sol-row"><span class="pre step">|z| :</span><span>= √(16+16) = √32 = 4√2</span></div>
-    <div class="sol-row"><span class="pre step">arg(z) :</span><span>Q III → θ = tan⁻¹(−4/−4) + π = tan⁻¹(1) + π = π/4 + π = 5π/4</span></div>
-    <div class="ans-row">|z| = 4√2  &nbsp;|&nbsp;  arg(z) = 5π/4</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">vi) z = √3 − i</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">a = √3,  b = −1  (Q IV)</span><span></span></div>
-    <div class="sol-row"><span class="pre step">|z| :</span><span>= √(3+1) = √4 = 2</span></div>
-    <div class="sol-row"><span class="pre step">arg(z) :</span><span>Q IV → θ = tan⁻¹(−1/√3) + 2π = −π/6 + 2π = 11π/6</span></div>
-    <div class="ans-row">|z| = 2  &nbsp;|&nbsp;  arg(z) = 11π/6 (or −π/6)</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">ix) z = 1 + i√3</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">a = 1,  b = √3  (Q I)</span><span></span></div>
-    <div class="sol-row"><span class="pre step">|z| :</span><span>= √(1+3) = √4 = 2</span></div>
-    <div class="sol-row"><span class="pre step">arg(z) :</span><span>Q I → θ = tan⁻¹(√3/1) = tan⁻¹(√3) = π/3</span></div>
-    <div class="ans-row">|z| = 2  &nbsp;|&nbsp;  arg(z) = π/3</div>
-  </div>
-</div>
-
-<div class="sub">Q.4 – Polar and Exponential Form <span class="badge">IMP</span></div>
-
-<div class="qb">
-  <div class="qh">i) z = −1 + √3·i</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">a = −1,  b = √3  (Q II)</span><span></span></div>
-    <div class="sol-row"><span class="pre step">r :</span><span>= √(1+3) = √4 = 2</span></div>
-    <div class="sol-row"><span class="pre step">θ :</span><span>Q II → tan⁻¹(√3/−1) + π = −π/3 + π = 2π/3</span></div>
-    <div class="sol-row"><span class="pre eqn">Polar :</span><span>z = 2(cos 2π/3 + i sin 2π/3)</span></div>
-    <div class="sol-row"><span class="pre eqn">Exponential :</span><span>z = 2·e^(2πi/3)</span></div>
-    <div class="ans-row">Polar: 2(cos 2π/3 + i sin 2π/3)  &nbsp;|&nbsp;  Exp: 2e^(i·2π/3)</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">ii) z = −i</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">a = 0,  b = −1  (−Y axis)</span><span></span></div>
-    <div class="sol-row"><span class="pre step">r :</span><span>= √(0+1) = 1</span></div>
-    <div class="sol-row"><span class="pre step">θ :</span><span>On negative imaginary axis → θ = 3π/2</span></div>
-    <div class="sol-row"><span class="pre eqn">Polar :</span><span>z = 1(cos 3π/2 + i sin 3π/2)</span></div>
-    <div class="sol-row"><span class="pre eqn">Exponential :</span><span>z = e^(3πi/2)</span></div>
-    <div class="ans-row">Polar: cos 3π/2 + i sin 3π/2  &nbsp;|&nbsp;  Exp: e^(i·3π/2)</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">iii) z = −1</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre given">a = −1,  b = 0  (−X axis)</span><span></span></div>
-    <div class="sol-row"><span class="pre step">r :</span><span>= √(1+0) = 1</span></div>
-    <div class="sol-row"><span class="pre step">θ :</span><span>On negative real axis → θ = π</span></div>
-    <div class="sol-row"><span class="pre eqn">Polar :</span><span>z = 1(cos π + i sin π)</span></div>
-    <div class="sol-row"><span class="pre eqn">Exponential :</span><span>z = e^(iπ)</span></div>
-    <div class="ans-row">Polar: cos π + i sin π  &nbsp;|&nbsp;  Exp: e^(iπ)</div>
-  </div>
-</div>
-
-<div class="qb">
-  <div class="qh">iv) z = 1/(1+i)</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Rationalise: (1−i)/[(1+i)(1−i)] = (1−i)/2 = 1/2 − (1/2)i</span></div>
-    <div class="sol-row"><span class="pre given">Now: a = 1/2,  b = −1/2  (Q IV)</span><span></span></div>
-    <div class="sol-row"><span class="pre step">r :</span><span>= √(1/4+1/4) = √(1/2) = 1/√2</span></div>
-    <div class="sol-row"><span class="pre step">θ :</span><span>Q IV → tan⁻¹(−1/2 ÷ 1/2) + 2π = tan⁻¹(−1) + 2π = −π/4 + 2π = 7π/4</span></div>
-    <div class="sol-row"><span class="pre eqn">Polar :</span><span>z = (1/√2)(cos 7π/4 + i sin 7π/4)</span></div>
-    <div class="sol-row"><span class="pre eqn">Exponential :</span><span>z = (1/√2)·e^(7πi/4)</span></div>
-    <div class="ans-row">Polar: (1/√2)(cos 7π/4 + i sin 7π/4)  &nbsp;|&nbsp;  Exp: (1/√2)e^(i·7π/4)</div>
-  </div>
-</div>
-
-<div class="sub">Q.6 – Modulus and Argument of (1+2i)/(1−3i) <span class="badge">IMP</span></div>
-<div class="qb">
-  <div class="qh">Find modulus and argument of z = (1+2i)/(1−3i)</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Rationalise: multiply by (1+3i)/(1+3i)</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (1+2i)(1+3i) / [(1−3i)(1+3i)]</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (1+3i+2i+6i²) / (1+9)</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= (1+5i−6) / 10 = (−5+5i) / 10 = −1/2 + (1/2)i</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>a = −1/2,  b = 1/2  (Q II)</span></div>
-    <div class="sol-row"><span class="pre step">|z| :</span><span>= √(1/4+1/4) = √(1/2) = 1/√2</span></div>
-    <div class="sol-row"><span class="pre step">arg(z) :</span><span>Q II → tan⁻¹(1/2 ÷ −1/2) + π = tan⁻¹(−1) + π = −π/4 + π = 3π/4</span></div>
-    <div class="ans-row">|z| = 1/√2  &nbsp;|&nbsp;  arg(z) = 3π/4</div>
-  </div>
-</div>
-
-<div class="sub">Q.7 – Convert to Polar Form: z = (i−1) / (cos π/3 + i sin π/3)</div>
-<div class="qb">
-  <div class="qh">z = (i−1) / (cos π/3 + i sin π/3)</div>
-  <div class="qbody">
-    <div class="sol-row"><span class="pre step">Step 1 :</span><span>Denominator = e^(iπ/3)</span></div>
-    <div class="sol-row"><span class="pre step">Step 2 :</span><span>Numerator: i−1 = −1+i.  r=√2, θ=3π/4 → = √2·e^(i·3π/4)</span></div>
-    <div class="sol-row"><span class="pre step">Step 3 :</span><span>z = √2·e^(i·3π/4) / e^(iπ/3) = √2·e^(i(3π/4 − π/3))</span></div>
-    <div class="sol-row"><span class="pre eqn">&nbsp;</span><span>= √2·e^(i(9π/12 − 4π/12)) = √2·e^(i·5π/12)</span></div>
-    <div class="sol-row"><span class="pre eqn">Polar :</span><span>z = √2(cos 5π/12 + i sin 5π/12)</span></div>
-    <div class="ans-row">z = √2(cos 5π/12 + i sin 5π/12)</div>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.7 – Convert to Polar Form: z = (i−1) / (cos π/3 + i sin π/3)</h2><span class="mbadge">Solutions</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">z = (i−1) / (cos π/3 + i sin π/3)</div>
+      <div class="qi-a">
+z = √2·e^(i·3π/4) / e^(iπ/3) = √2·e^(i(3π/4 − π/3))<br/>
+= √2·e^(i(9π/12 − 4π/12)) = √2·e^(i·5π/12)<br/>
+z = √2(cos 5π/12 + i sin 5π/12)<br/>
+<div class="ans-box">→ <strong>z = √2(cos 5π/12 + i sin 5π/12)</strong></div>
+      </div>
+    </div>
   </div>
 </div>
 
 </div>
-<footer>📐 Class 11 Maths Paper 2 | Chapter 1 – Complex Numbers | All Exercises Solved in Vertical Format ✅</footer>
-
-<script id="vlWmScript">
-(function(){
-  var SVG_W = 300, SVG_H = 300;
-
-  // Build one watermark SVG as data URL (no external resources)
-  function svgDataUrl() {
-    var svg = [
-      '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">',
-      '<g transform="rotate(-30,150,150)">',
-      '<circle cx="150" cy="150" r="140" fill="none" stroke="#c0392b" stroke-opacity="0.30" stroke-width="5"/>',
-      '<circle cx="150" cy="150" r="128" fill="none" stroke="#1a1a2e" stroke-opacity="0.15" stroke-width="2" stroke-dasharray="6,4"/>',
-      '<text x="150" y="135" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="900" letter-spacing="3" fill="#c0392b" fill-opacity="0.30">VISIONS</text>',
-      '<text x="150" y="178" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="900" letter-spacing="3" fill="#1a1a2e" fill-opacity="0.22">CLASSES</text>',
-      '<text x="150" y="202" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#1a1a2e" fill-opacity="0.18">visionslearning.in</text>',
-      '</g></svg>'
-    ].join('');
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  }
-
-  // Create/update the print watermark overlay
-  function buildPrintLayer() {
-    var existing = document.getElementById('vlPrintLayer');
-    if (existing) existing.parentNode.removeChild(existing);
-
-    var totalH = Math.max(
-      document.body.scrollHeight || 0,
-      document.documentElement.scrollHeight || 0
-    );
-    if (totalH < 100) totalH = 2000; // fallback
-
-    var layer = document.createElement('div');
-    layer.id = 'vlPrintLayer';
-    layer.style.cssText = [
-      'position:absolute',
-      'top:0','left:0',
-      'width:100%',
-      'height:' + totalH + 'px',
-      'pointer-events:none',
-      'z-index:99999',
-      'display:none'
-    ].join(';');
-
-    var A4 = 1123; // A4 at 96dpi
-    var pages = Math.ceil(totalH / A4);
-    var url = svgDataUrl();
-    var html = '';
-    for (var i = 0; i < pages; i++) {
-      var top = Math.round(i * A4 + A4/2 - SVG_H/2);
-      html += '<img src="' + url + '" width="300" height="300" '
-           +  'style="position:absolute;top:' + top + 'px;left:50%;margin-left:-150px;opacity:1;" />';
-    }
-    layer.innerHTML = html;
-
-    // Insert as first child of body so it paints under content
-    document.body.insertBefore(layer, document.body.firstChild);
-    return layer;
-  }
-
-  // Screen watermark: single fixed SVG
-  function buildScreenLayer() {
-    var existing = document.getElementById('vlScreenLayer');
-    if (existing) return;
-    var div = document.createElement('div');
-    div.id = 'vlScreenLayer';
-    div.style.cssText = [
-      'position:fixed','top:50%','left:50%',
-      'transform:translate(-50%,-50%)',
-      'pointer-events:none','z-index:99999'
-    ].join(';');
-    var img = document.createElement('img');
-    img.src = svgDataUrl();
-    img.width = 300; img.height = 300;
-    div.appendChild(img);
-    document.body.appendChild(div);
-  }
-
-  function init() {
-    buildScreenLayer();
-    // Don't build print layer yet — body may be hidden (password pages)
-    // It gets built on beforeprint
-  }
-
-  window.addEventListener('beforeprint', function() {
-    var screen = document.getElementById('vlScreenLayer');
-    if (screen) screen.style.display = 'none';
-    var layer = buildPrintLayer();
-    layer.style.display = 'block';
-  });
-
-  window.addEventListener('afterprint', function() {
-    var screen = document.getElementById('vlScreenLayer');
-    if (screen) screen.style.display = '';
-    var layer = document.getElementById('vlPrintLayer');
-    if (layer) layer.style.display = 'none';
-  });
-
-  // Expose for password-protected pages to call after unlock
-  window.vlInjectWatermark = function() {
-    buildScreenLayer();
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-})();
-</script>
-
 </body>
 </html>

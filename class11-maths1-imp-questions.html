@@ -3,640 +3,295 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Class 11 Maths Part 1 — Important Questions</title>
+<title>Class 11 Maths 1 — Important Questions | Visions Classes</title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f5f5;color:#1a1a1a;font-size:16px;}
-
-  .site-header{background:linear-gradient(135deg,#4a148c,#6a1b9a,#1a237e);padding:14px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 3px 12px rgba(0,0,0,.3);}
-  .site-header a{color:#ce93d8;text-decoration:none;font-size:.85rem;font-weight:600;}
-  .site-header a:hover{color:#fff;}
-  .header-title{color:#fff;font-size:1.05rem;font-weight:800;}
-
-  .hero{background:linear-gradient(135deg,#4a148c,#6a1b9a,#1a237e);padding:28px 20px 22px;text-align:center;color:#fff;}
-  .board-tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 18px;font-size:.73rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
-  .hero h1{font-size:1.5rem;font-weight:900;line-height:1.25;margin-bottom:6px;}
-  .hero .sub{font-size:.88rem;color:rgba(255,255,255,.85);}
-
-  .toc{max-width:900px;margin:14px auto;background:#fff;border-radius:10px;padding:16px 20px;box-shadow:0 2px 8px rgba(0,0,0,.07);}
-  .toc h3{color:#4a148c;margin-bottom:10px;font-size:.9rem;font-weight:800;}
-  .toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:7px;}
-  .toc-a{background:#f3e5f5;border-radius:7px;padding:8px 12px;font-size:.8rem;font-weight:700;color:#4a148c;text-decoration:none;display:block;border-left:3px solid #9c27b0;}
-  .toc-a:hover{background:#e1bee7;}
-
-  .ch-divider{max-width:900px;margin:22px auto 8px;border-radius:10px;padding:13px 22px;display:flex;align-items:center;gap:12px;color:#fff;}
-  .ch-icon{font-size:1.8rem;}
-  .ch-info h2{font-size:1.05rem;font-weight:900;margin-bottom:2px;}
-  .ch-info p{font-size:.8rem;opacity:.9;}
-  .ch1-bg{background:linear-gradient(135deg,#1b5e20,#2e7d32);}
-  .ch2-bg{background:linear-gradient(135deg,#0d47a1,#1565c0);}
-  .ch3-bg{background:linear-gradient(135deg,#880e4f,#c2185b);}
-  .ch4-bg{background:linear-gradient(135deg,#e65100,#f57c00);}
-
-  /* QUESTION CARD */
-  .q-card{max-width:900px;margin:10px auto;background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.09);overflow:hidden;}
-  .q-title-bar{display:flex;align-items:center;gap:10px;padding:12px 20px;background:#fafafa;border-bottom:2px solid #f0f0f0;}
-  .q-num{background:#4a148c;color:#fff;font-size:.8rem;font-weight:900;padding:4px 12px;border-radius:20px;white-space:nowrap;}
-  .q-title{font-size:.95rem;font-weight:700;color:#1a1a1a;flex:1;line-height:1.4;}
-  .q-chip{background:#f3e5f5;color:#4a148c;font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:10px;white-space:nowrap;}
-  .imp-tag{background:#b71c1c;color:#fff;font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:8px;margin-left:6px;}
-
-  /* SUB QUESTION */
-  .sub{border-bottom:1px solid #f0f0f0;padding:18px 24px 22px;}
-  .sub:last-child{border-bottom:none;}
-  .sub-q{font-size:.9rem;font-weight:800;color:#4a148c;background:#f3e5f5;padding:8px 14px;border-radius:7px;margin-bottom:18px;display:block;}
-
-  /* ═══════════════════════════════
-     VERTICAL TEXTBOOK SOLUTION
-     Every line is its own block.
-     Like writing in a notebook.
-  ═══════════════════════════════ */
-  .sol{padding:0;margin:0;}
-
-  /* One line of solution */
-  .sline{
-    display:block;
-    font-size:1rem;
-    line-height:1;
-    padding:10px 0;
-    border-bottom:1px solid #f5f5f5;
-    font-family:'Segoe UI',Arial,sans-serif;
-  }
-  .sline:last-child{border-bottom:none;}
-
-  /* Coloured label tags that appear on each line */
-  .tag{
-    display:inline-block;
-    font-size:.7rem;
-    font-weight:800;
-    text-transform:uppercase;
-    letter-spacing:.8px;
-    padding:2px 9px;
-    border-radius:10px;
-    margin-right:10px;
-    vertical-align:middle;
-  }
-  .tag-given  {background:#dbeafe;color:#1d4ed8;}
-  .tag-tofind {background:#dcfce7;color:#15803d;}
-  .tag-formula{background:#fce7f3;color:#9d174d;}
-  .tag-step   {background:#f3e8ff;color:#6d28d9;}
-  .tag-ans    {background:#fee2e2;color:#b91c1c;}
-  .tag-proof  {background:#fff7ed;color:#c2410c;}
-  .tag-note   {background:#fef9c3;color:#854d0e;}
-  .tag-check  {background:#dcfce7;color:#166534;}
-
-  /* Math content inline */
-  .math{
-    font-family:'Courier New',monospace;
-    font-size:1rem;
-    color:#1a1a1a;
-    vertical-align:middle;
-  }
-
-  /* Answer line — highlighted */
-  .sline-ans{
-    background:#f0fdf4;
-    border-left:4px solid #16a34a;
-    padding:12px 16px;
-    border-radius:0 8px 8px 0;
-    margin-top:6px;
-    font-size:1.05rem;
-    font-weight:700;
-    color:#166534;
-    font-family:'Courier New',monospace;
-  }
-
-  /* Section heading between steps */
-  .sec-head{
-    display:block;
-    font-size:.75rem;
-    font-weight:800;
-    text-transform:uppercase;
-    letter-spacing:1.5px;
-    color:#9ca3af;
-    padding:12px 0 4px;
-    border-bottom:1px dashed #e5e7eb;
-    margin-bottom:4px;
-  }
-
-  /* Determinant box */
-  .det{
-    display:inline-block;
-    font-family:'Courier New',monospace;
-    font-size:.95rem;
-    border-left:2px solid #374151;
-    border-right:2px solid #374151;
-    padding:4px 10px;
-    vertical-align:middle;
-    line-height:1.6;
-  }
-
-  /* Trig table */
-  table.tr{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px;}
-  table.tr th{background:#4a148c;color:#fff;padding:6px 10px;text-align:center;}
-  table.tr td{padding:6px 10px;border-bottom:1px solid #e8edf2;text-align:center;}
-  table.tr tr:nth-child(even) td{background:#f3e5f5;}
-
-  footer{text-align:center;padding:24px 16px;font-size:.8rem;color:#888;}
-  footer a{color:#6a1b9a;text-decoration:none;}
-  @media(max-width:600px){.q-title{font-size:.86rem;}.math{font-size:.9rem;}}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;}
+.hero{background:linear-gradient(135deg,#064e3b,#065f46,#047857);padding:22px 16px 16px;text-align:center;border-bottom:3px solid #f59e0b;}
+.chip{display:inline-block;background:#f59e0b;color:#1a0a00;font-size:.68rem;font-weight:900;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.hero h1{font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.hero p{font-size:.82rem;color:#a7f3d0;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#a7f3d0;padding:7px 14px;border-radius:8px;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:10px;}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px;}
+.qsec{background:#1e293b;border-radius:14px;margin-bottom:16px;overflow:hidden;border:1px solid #334155;}
+.qsec-head{background:linear-gradient(135deg,#065f46,#047857);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.qsec-head h2{font-size:.92rem;font-weight:900;color:#fff;}
+.mbadge{background:#f59e0b;color:#1a0a00;font-size:.7rem;font-weight:900;padding:3px 10px;border-radius:10px;}
+.qsec-body{padding:14px 16px;}
+.qi{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #334155;}
+.qi:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.qi-q{font-size:.86rem;font-weight:700;color:#fde68a;margin-bottom:6px;line-height:1.5;}
+.qi-a{font-size:.85rem;color:#cbd5e1;line-height:1.7;}
+.qi-a strong{color:#6ee7b7;}
+.qi-a ul{padding-left:16px;margin:4px 0;}
+.qi-a li{margin-bottom:3px;}
+.ans-box{background:#0d1b2e;border-left:3px solid #10b981;border-radius:0 8px 8px 0;padding:7px 12px;margin:5px 0;font-size:.84rem;color:#6ee7b7;}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.82rem;}
+.tbl th{background:#065f46;color:#fff;padding:8px 10px;text-align:left;}
+.tbl td{padding:7px 10px;border-bottom:1px solid #334155;vertical-align:top;}
+.tbl tr:nth-child(even) td{background:#1a2240;}
+.tbl td.hi{color:#6ee7b7;font-weight:700;}
+.tree-wrap{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px;margin:8px 0;}
 </style>
 </head>
 <body>
 
-<div class="site-header">
-  <a href="notes-class11.html">← Class 11 Notes</a>
-  <span style="color:rgba(255,255,255,.4);">|</span>
-  <span class="header-title">Class 11 Maths 1 — Important Questions</span>
-</div>
-
 <div class="hero">
-  <div class="board-tag">Maharashtra Board · Class 11 · Maths Part 1</div>
-  <h1>📐 Important Questions — Maths Part 1</h1>
-  <div class="sub">Ch1 Angle · Ch2 Trigonometry-I · Ch3 Trigonometry-II · Ch4 Determinants & Matrices</div>
+  <a href="notes-class11.html" class="back-btn">← Class 11 Notes</a>
+  <div class="chip">Class 11 · Maths 1 · Important Questions</div>
+  <h1>⭐ Maths 1 — Important Questions</h1>
+  <p>Most-repeated questions with short solutions</p>
 </div>
 
-<div class="toc">
-  <h3>📑 Quick Navigation</h3>
-  <div class="toc-grid">
-    <a class="toc-a" href="#ch1">Ch 1 — Angle & Measurement</a>
-    <a class="toc-a" href="#ch1q1">Q1 Degrees ↔ Radians</a>
-    <a class="toc-a" href="#ch1q2">Q2 Arc Length & Area</a>
-    <a class="toc-a" href="#ch2">Ch 2 — Trigonometry I</a>
-    <a class="toc-a" href="#ch2q1">Q4 Trig Ratios</a>
-    <a class="toc-a" href="#ch2q2">Q5 Prove Identities</a>
-    <a class="toc-a" href="#ch3">Ch 3 — Trigonometry II</a>
-    <a class="toc-a" href="#ch3q1">Q7 sin(A+B)·sin(A-B)</a>
-    <a class="toc-a" href="#ch3q2">Q8 Multiple Angles</a>
-    <a class="toc-a" href="#ch4">Ch 4 — Det & Matrices</a>
-    <a class="toc-a" href="#ch4q1">Q10 Determinant</a>
-    <a class="toc-a" href="#ch4q3">Q12 Cramer's Rule</a>
-  </div>
-</div>
+<div class="wrap">
 
-
-<!-- ═══════════════════ CH 1 ═══════════════════ -->
-<div class="ch-divider ch1-bg" id="ch1">
-  <div class="ch-icon">📐</div>
-  <div class="ch-info">
-    <h2>Chapter 1 — Angle and its Measurement</h2>
-    <p>Degree ↔ Radian · Arc Length · Area of Sector</p>
-  </div>
-</div>
-
-<div class="q-card" id="ch1q1">
-  <div class="q-title-bar">
-    <span class="q-num">Q 1</span>
-    <span class="q-title">Convert the following angles. <span class="imp-tag">⭐ Most IMP</span></span>
-    <span class="q-chip">Degree ↔ Radian</span>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(i) Convert 240° into radians</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-given">Given</span> <span class="math">Angle = 240°</span></span>
-      <span class="sline"><span class="tag tag-formula">Formula</span> <span class="math">Radians = Degrees × π/180</span></span>
-      <span class="sline"><span class="tag tag-step">Step 1</span> <span class="math">= 240 × π/180</span></span>
-      <span class="sline"><span class="tag tag-step">Step 2</span> <span class="math">= 4π/3</span></span>
-      <span class="sline-ans">∴ 240° = 4π/3 radians</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Chapter 1 — Angle and its Measurement — Q 1 Convert the following angles. ⭐ Most IMP</h2><span class="mbadge">Degree ↔ Radian</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">(i) Convert 240° into radians</div>
+      <div class="qi-a">
+<strong>Radians = Degrees × π/180</strong><br/>
+<div class="ans-box">→ <strong>240° = 4π/3 radians</strong></div>
+      </div>
     </div>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(ii) Convert 570° into radians</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-given">Given</span> <span class="math">Angle = 570°</span></span>
-      <span class="sline"><span class="tag tag-step">Step 1</span> <span class="math">= 570 × π/180</span></span>
-      <span class="sline"><span class="tag tag-step">Step 2</span> <span class="math">= 19π/6</span></span>
-      <span class="sline-ans">∴ 570° = 19π/6 radians</span>
+    <div class="qi">
+      <div class="qi-q">(ii) Convert 570° into radians</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>570° = 19π/6 radians</strong></div>
+      </div>
     </div>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(iii) Convert 5π/3 radians into degrees</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-given">Given</span> <span class="math">Angle = 5π/3 radians</span></span>
-      <span class="sline"><span class="tag tag-formula">Formula</span> <span class="math">Degrees = Radians × 180/π</span></span>
-      <span class="sline"><span class="tag tag-step">Step 1</span> <span class="math">= (5π/3) × (180/π)</span></span>
-      <span class="sline"><span class="tag tag-step">Step 2</span> <span class="math">= 5 × 60 = 300°</span></span>
-      <span class="sline-ans">∴ 5π/3 radians = 300°</span>
+    <div class="qi">
+      <div class="qi-q">(iii) Convert 5π/3 radians into degrees</div>
+      <div class="qi-a">
+<strong>Degrees = Radians × 180/π</strong><br/>
+<div class="ans-box">→ <strong>5π/3 radians = 300°</strong></div>
+      </div>
     </div>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(iv) Convert −11π/18 radians into degrees</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-step">Step 1</span> <span class="math">= (−11π/18) × (180/π)</span></span>
-      <span class="sline"><span class="tag tag-step">Step 2</span> <span class="math">= −11 × 10 = −110°</span></span>
-      <span class="sline-ans">∴ −11π/18 = −110°</span>
+    <div class="qi">
+      <div class="qi-q">(iv) Convert −11π/18 radians into degrees</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>−11π/18 = −110°</strong></div>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="q-card" id="ch1q2">
-  <div class="q-title-bar">
-    <span class="q-num">Q 2</span>
-    <span class="q-title">Arc Length and Area of Sector. <span class="imp-tag">⭐ Most IMP</span></span>
-    <span class="q-chip">l = rθ · A = ½r²θ</span>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(i) r = 6 cm, arc length l = 5π cm. Find angle θ at centre.</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-given">Given</span> <span class="math">r = 6 cm,&nbsp;&nbsp; l = 5π cm</span></span>
-      <span class="sline"><span class="tag tag-tofind">To Find</span> <span class="math">Angle θ (in degrees)</span></span>
-      <span class="sline"><span class="tag tag-formula">Formula</span> <span class="math">l = rθ &nbsp;&nbsp;(θ in radians)</span></span>
-      <span class="sline"><span class="tag tag-step">Step 1</span> <span class="math">θ = l/r = 5π/6 radians</span></span>
-      <span class="sline"><span class="tag tag-step">Step 2</span> <span class="math">= (5π/6) × (180/π) = 150°</span></span>
-      <span class="sline-ans">∴ θ = 150°</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q 2 Arc Length and Area of Sector. ⭐ Most IMP</h2><span class="mbadge">l = rθ · A = ½r²θ</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">(i) r = 6 cm, arc length l = 5π cm. Find angle θ at centre.</div>
+      <div class="qi-a">
+<strong>l = rθ (θ in radians)</strong><br/>
+To Find: Angle θ (in degrees)<br/>
+<div class="ans-box">→ <strong>θ = 150°</strong></div>
+      </div>
     </div>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(ii) r = 7 cm, θ = 60°. Find area of sector.</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-given">Given</span> <span class="math">r = 7 cm,&nbsp;&nbsp; θ = 60° = π/3 rad</span></span>
-      <span class="sline"><span class="tag tag-formula">Formula</span> <span class="math">Area = ½ r²θ &nbsp;&nbsp;(θ in radians)</span></span>
-      <span class="sline"><span class="tag tag-step">Step 1</span> <span class="math">= ½ × 7² × π/3</span></span>
-      <span class="sline"><span class="tag tag-step">Step 2</span> <span class="math">= ½ × 49 × π/3</span></span>
-      <span class="sline"><span class="tag tag-step">Step 3</span> <span class="math">= 49π/6</span></span>
-      <span class="sline-ans">∴ Area = 49π/6 cm²</span>
+    <div class="qi">
+      <div class="qi-q">(ii) r = 7 cm, θ = 60°. Find area of sector.</div>
+      <div class="qi-a">
+<strong>Area = ½ r²θ (θ in radians)</strong><br/>
+<div class="ans-box">→ <strong>Area = 49π/6 cm²</strong></div>
+      </div>
     </div>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(iii) r = 12 cm, θ = 120°. Find arc length and area of sector.</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-given">Given</span> <span class="math">r = 12 cm,&nbsp;&nbsp; θ = 120° = 2π/3 rad</span></span>
-      <span class="sline"><span class="tag tag-step">Arc l</span> <span class="math">= rθ = 12 × 2π/3 = 8π cm</span></span>
-      <span class="sline"><span class="tag tag-step">Area</span> <span class="math">= ½r²θ = ½ × 144 × 2π/3 = 48π cm²</span></span>
-      <span class="sline-ans">∴ Arc = 8π cm &nbsp;&nbsp;|&nbsp;&nbsp; Area = 48π cm²</span>
+    <div class="qi">
+      <div class="qi-q">(iii) r = 12 cm, θ = 120°. Find arc length and area of sector.</div>
+      <div class="qi-a">
+Arc l: = rθ = 12 × 2π/3 = 8π cm<br/>
+Area: = ½r²θ = ½ × 144 × 2π/3 = 48π cm²<br/>
+<div class="ans-box">→ <strong>Arc = 8π cm | Area = 48π cm²</strong></div>
+      </div>
     </div>
   </div>
 </div>
 
-
-<!-- ═══════════════════ CH 2 ═══════════════════ -->
-<div class="ch-divider ch2-bg" id="ch2">
-  <div class="ch-icon">📊</div>
-  <div class="ch-info">
-    <h2>Chapter 2 — Trigonometry - I</h2>
-    <p>Trig Ratios · Identities · Allied Angles</p>
-  </div>
-</div>
-
-<div class="q-card" id="ch2q1">
-  <div class="q-title-bar">
-    <span class="q-num">Q 4</span>
-    <span class="q-title">sin θ = 3/5, θ in 2nd quadrant. Find all trig ratios. <span class="imp-tag">⭐ Most IMP</span></span>
-    <span class="q-chip">Trig Ratios</span>
-  </div>
-  <div class="sub">
-    <div class="sol">
-      <span class="sline"><span class="tag tag-given">Given</span> <span class="math">sin θ = 3/5,&nbsp;&nbsp; θ ∈ 2nd quadrant</span></span>
-      <span class="sline"><span class="tag tag-tofind">To Find</span> <span class="math">cos θ, tan θ, cot θ, sec θ, cosec θ</span></span>
-      <span class="sline"><span class="tag tag-formula">Identity</span> <span class="math">sin²θ + cos²θ = 1</span></span>
-      <span class="sline"><span class="tag tag-step">Step 1</span> <span class="math">cos²θ = 1 − sin²θ = 1 − 9/25 = 16/25</span></span>
-      <span class="sline"><span class="tag tag-step">Step 2</span> <span class="math">cos θ = ±4/5</span></span>
-      <span class="sline"><span class="tag tag-step">Step 3</span> <span class="math">In 2nd quadrant, cos θ is negative &nbsp;∴ cos θ = −4/5</span></span>
-      <span class="sline"><span class="tag tag-step">Step 4</span> <span class="math">tan θ = sin θ / cos θ = (3/5)/(−4/5) = −3/4</span></span>
-      <span class="sline"><span class="tag tag-step">Step 5</span> <span class="math">cot θ = −4/3 &nbsp;&nbsp; sec θ = −5/4 &nbsp;&nbsp; cosec θ = 5/3</span></span>
-      <span class="sline-ans">∴ cos θ = −4/5 &nbsp;|&nbsp; tan θ = −3/4 &nbsp;|&nbsp; cot θ = −4/3 &nbsp;|&nbsp; sec θ = −5/4 &nbsp;|&nbsp; cosec θ = 5/3</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Chapter 2 — Trigonometry - I — Q 4 sin θ = 3/5, θ in 2nd quadrant. Find all trig ratios. ⭐ Most IMP</h2><span class="mbadge">Trig Ratios</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Givensin θ = 3/5, θ ∈ 2nd quadrantTo Findcos θ, tan θ, cot θ, sec θ, cosec θIdentitysin²θ + cos²θ = 1Step 1cos²θ = 1 − sin²θ = 1 − 9/25 = 16/25Step 2cos θ = ±4/5Step 3In 2nd quadrant, cos θ is negative ∴ cos θ = −4/5Step 4tan θ = sin θ / cos θ = (3/5)/(−4/5) = −3/4Step 5cot θ = −4/3 sec θ = −5/4 cosec θ = 5/3∴ cos θ = −4/5 | tan θ = −3/4 | cot θ = −4/3 | sec θ = −5/4 | cosec θ = 5/3</div>
+      <div class="qi-a">
+To Find: cos θ, tan θ, cot θ, sec θ, cosec θ<br/>
+Identity: sin²θ + cos²θ = 1<br/>
+<div class="ans-box">→ <strong>cos θ = −4/5 | tan θ = −3/4 | cot θ = −4/3 | sec θ = −5/4 | cosec θ = 5/3</strong></div>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="q-card" id="ch2q2">
-  <div class="q-title-bar">
-    <span class="q-num">Q 5</span>
-    <span class="q-title">Prove the following trigonometric identities. <span class="imp-tag">⭐ Most IMP</span></span>
-    <span class="q-chip">Identities</span>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(i) Prove: (1 − sin²θ) sec²θ = 1</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-proof">LHS</span> <span class="math">= (1 − sin²θ) sec²θ</span></span>
-      <span class="sline"><span class="tag tag-step">Step 1</span> <span class="math">= cos²θ × sec²θ &nbsp;&nbsp;&nbsp; [∵ 1 − sin²θ = cos²θ]</span></span>
-      <span class="sline"><span class="tag tag-step">Step 2</span> <span class="math">= cos²θ × (1/cos²θ) &nbsp;&nbsp;&nbsp; [∵ sec θ = 1/cos θ]</span></span>
-      <span class="sline"><span class="tag tag-step">Step 3</span> <span class="math">= 1 = RHS</span></span>
-      <span class="sline-ans">∴ LHS = RHS &nbsp; Proved ✓</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q 5 Prove the following trigonometric identities. ⭐ Most IMP</h2><span class="mbadge">Identities</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">(i) Prove: (1 − sin²θ) sec²θ = 1</div>
+      <div class="qi-a">
+LHS: = (1 − sin²θ) sec²θ<br/>
+<div class="ans-box">→ <strong>LHS = RHS Proved ✓</strong></div>
+      </div>
     </div>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(ii) Prove: tan θ + cot θ = sec θ · cosec θ</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-proof">LHS</span> <span class="math">= tan θ + cot θ</span></span>
-      <span class="sline"><span class="tag tag-step">Step 1</span> <span class="math">= sin θ/cos θ + cos θ/sin θ</span></span>
-      <span class="sline"><span class="tag tag-step">Step 2</span> <span class="math">= (sin²θ + cos²θ) / (cos θ · sin θ)</span></span>
-      <span class="sline"><span class="tag tag-step">Step 3</span> <span class="math">= 1 / (cos θ · sin θ) &nbsp;&nbsp;&nbsp; [∵ sin²θ + cos²θ = 1]</span></span>
-      <span class="sline"><span class="tag tag-step">Step 4</span> <span class="math">= sec θ · cosec θ = RHS</span></span>
-      <span class="sline-ans">∴ LHS = RHS &nbsp; Proved ✓</span>
+    <div class="qi">
+      <div class="qi-q">(ii) Prove: tan θ + cot θ = sec θ · cosec θ</div>
+      <div class="qi-a">
+LHS: = tan θ + cot θ<br/>
+<div class="ans-box">→ <strong>LHS = RHS Proved ✓</strong></div>
+      </div>
     </div>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(iii) Prove: (sec θ − tan θ)² = (1 − sin θ)/(1 + sin θ)</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-proof">LHS</span> <span class="math">= (sec θ − tan θ)²</span></span>
-      <span class="sline"><span class="tag tag-step">Step 1</span> <span class="math">= (1/cos θ − sin θ/cos θ)²</span></span>
-      <span class="sline"><span class="tag tag-step">Step 2</span> <span class="math">= ((1 − sin θ)/cos θ)²</span></span>
-      <span class="sline"><span class="tag tag-step">Step 3</span> <span class="math">= (1 − sin θ)² / cos²θ</span></span>
-      <span class="sline"><span class="tag tag-step">Step 4</span> <span class="math">= (1 − sin θ)² / (1 − sin²θ) &nbsp;&nbsp;&nbsp; [∵ cos²θ = 1 − sin²θ]</span></span>
-      <span class="sline"><span class="tag tag-step">Step 5</span> <span class="math">= (1 − sin θ)² / [(1 − sin θ)(1 + sin θ)]</span></span>
-      <span class="sline"><span class="tag tag-step">Step 6</span> <span class="math">= (1 − sin θ) / (1 + sin θ) = RHS</span></span>
-      <span class="sline-ans">∴ LHS = RHS &nbsp; Proved ✓</span>
+    <div class="qi">
+      <div class="qi-q">(iii) Prove: (sec θ − tan θ)² = (1 − sin θ)/(1 + sin θ)</div>
+      <div class="qi-a">
+LHS: = (sec θ − tan θ)²<br/>
+<div class="ans-box">→ <strong>LHS = RHS Proved ✓</strong></div>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="q-card" id="ch2q3">
-  <div class="q-title-bar">
-    <span class="q-num">Q 6</span>
-    <span class="q-title">Evaluate using allied angles. <span class="imp-tag">⭐ IMP</span></span>
-    <span class="q-chip">Allied Angles</span>
-  </div>
-  <div class="sub">
-    <span class="sub-q">(i) sin 150° + cos 300° − tan 135°</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-step">sin 150°</span> <span class="math">= sin(180°−30°) = sin 30° = 1/2</span></span>
-      <span class="sline"><span class="tag tag-step">cos 300°</span> <span class="math">= cos(360°−60°) = cos 60° = 1/2</span></span>
-      <span class="sline"><span class="tag tag-step">tan 135°</span> <span class="math">= tan(180°−45°) = −tan 45° = −1</span></span>
-      <span class="sline"><span class="tag tag-step">Sum</span> <span class="math">= 1/2 + 1/2 − (−1) = 1 + 1 = 2</span></span>
-      <span class="sline-ans">∴ = 2</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q 6 Evaluate using allied angles. ⭐ IMP</h2><span class="mbadge">Allied Angles</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">(i) sin 150° + cos 300° − tan 135°</div>
+      <div class="qi-a">
+sin 150°: = sin(180°−30°) = sin 30° = 1/2<br/>
+cos 300°: = cos(360°−60°) = cos 60° = 1/2<br/>
+tan 135°: = tan(180°−45°) = −tan 45° = −1<br/>
+Sum: = 1/2 + 1/2 − (−1) = 1 + 1 = 2<br/>
+<div class="ans-box">→ <strong>2</strong></div>
+      </div>
     </div>
   </div>
 </div>
 
-
-<!-- ═══════════════════ CH 3 ═══════════════════ -->
-<div class="ch-divider ch3-bg" id="ch3">
-  <div class="ch-icon">🔢</div>
-  <div class="ch-info">
-    <h2>Chapter 3 — Trigonometry - II</h2>
-    <p>Sum Formulae · Multiple Angles · sin 3A · sin 75°</p>
-  </div>
-</div>
-
-<div class="q-card" id="ch3q1">
-  <div class="q-title-bar">
-    <span class="q-num">Q 7</span>
-    <span class="q-title">Prove: sin(A+B)·sin(A−B) = sin²A − sin²B. <span class="imp-tag">⭐ Most IMP</span></span>
-    <span class="q-chip">Sum Formula</span>
-  </div>
-  <div class="sub">
-    <div class="sol">
-      <span class="sline"><span class="tag tag-formula">Formulae</span> <span class="math">sin(A+B) = sinA cosB + cosA sinB</span></span>
-      <span class="sline" style="padding-left:120px;"><span class="math">sin(A−B) = sinA cosB − cosA sinB</span></span>
-      <span class="sline"><span class="tag tag-proof">LHS</span> <span class="math">= sin(A+B) · sin(A−B)</span></span>
-      <span class="sline"><span class="tag tag-step">Step 1</span> <span class="math">= (sinA cosB + cosA sinB)(sinA cosB − cosA sinB)</span></span>
-      <span class="sline"><span class="tag tag-step">Step 2</span> <span class="math">= (sinA cosB)² − (cosA sinB)² &nbsp;&nbsp; [∵ (a+b)(a−b) = a²−b²]</span></span>
-      <span class="sline"><span class="tag tag-step">Step 3</span> <span class="math">= sin²A cos²B − cos²A sin²B</span></span>
-      <span class="sline"><span class="tag tag-step">Step 4</span> <span class="math">= sin²A(1−sin²B) − (1−sin²A)sin²B</span></span>
-      <span class="sline"><span class="tag tag-step">Step 5</span> <span class="math">= sin²A − sin²A sin²B − sin²B + sin²A sin²B</span></span>
-      <span class="sline"><span class="tag tag-step">Step 6</span> <span class="math">= sin²A − sin²B = RHS</span></span>
-      <span class="sline-ans">∴ LHS = RHS &nbsp; Proved ✓</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Chapter 3 — Trigonometry - II — Q 7 Prove: sin(A+B)·sin(A−B) = sin²A − sin²B. ⭐ Most IMP</h2><span class="mbadge">Sum Formula</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">Formulaesin(A+B) = sinA cosB + cosA sinBsin(A−B) = sinA cosB − cosA sinBLHS= sin(A+B) · sin(A−B)Step 1= (sinA cosB + cosA sinB)(sinA cosB − cosA sinB)Step 2= (sinA cosB)² − (cosA sinB)² [∵ (a+b)(a−b) = a²−b²]Step 3= sin²A cos²B − cos²A sin²BStep 4= sin²A(1−sin²B) − (1−sin²A)sin²BStep 5= sin²A − sin²A sin²B − sin²B + sin²A sin²BStep 6= sin²A − sin²B = RHS∴ LHS = RHS Proved ✓</div>
+      <div class="qi-a">
+<strong>sin(A+B) = sinA cosB + cosA sinB</strong><br/>
+LHS: = sin(A+B) · sin(A−B)<br/>
+sin(A−B) = sinA cosB − cosA sinB<br/>
+<div class="ans-box">→ <strong>LHS = RHS Proved ✓</strong></div>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="q-card" id="ch3q2">
-  <div class="q-title-bar">
-    <span class="q-num">Q 8</span>
-    <span class="q-title">Multiple angle formulae. <span class="imp-tag">⭐ Most IMP</span></span>
-    <span class="q-chip">Multiple Angles</span>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(i) sin A = 3/5, A in 1st quadrant. Find sin 2A, cos 2A, tan 2A.</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-given">Given</span> <span class="math">sin A = 3/5 &nbsp;&nbsp; ∴ cos A = 4/5 &nbsp;&nbsp; (1st quadrant)</span></span>
-      <span class="sline"><span class="tag tag-step">sin 2A</span> <span class="math">= 2 sinA cosA = 2 × (3/5) × (4/5) = 24/25</span></span>
-      <span class="sline"><span class="tag tag-step">cos 2A</span> <span class="math">= 1 − 2sin²A = 1 − 2(9/25) = 1 − 18/25 = 7/25</span></span>
-      <span class="sline"><span class="tag tag-step">tan 2A</span> <span class="math">= sin2A / cos2A = (24/25) / (7/25) = 24/7</span></span>
-      <span class="sline-ans">∴ sin 2A = 24/25 &nbsp;|&nbsp; cos 2A = 7/25 &nbsp;|&nbsp; tan 2A = 24/7</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q 8 Multiple angle formulae. ⭐ Most IMP</h2><span class="mbadge">Multiple Angles</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">(i) sin A = 3/5, A in 1st quadrant. Find sin 2A, cos 2A, tan 2A.</div>
+      <div class="qi-a">
+sin 2A: = 2 sinA cosA = 2 × (3/5) × (4/5) = 24/25<br/>
+cos 2A: = 1 − 2sin²A = 1 − 2(9/25) = 1 − 18/25 = 7/25<br/>
+tan 2A: = sin2A / cos2A = (24/25) / (7/25) = 24/7<br/>
+<div class="ans-box">→ <strong>sin 2A = 24/25 | cos 2A = 7/25 | tan 2A = 24/7</strong></div>
+      </div>
     </div>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(ii) Prove: sin 3A = 3 sinA − 4 sin³A</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-proof">LHS</span> <span class="math">= sin 3A = sin(2A + A)</span></span>
-      <span class="sline"><span class="tag tag-step">Step 1</span> <span class="math">= sin2A cosA + cos2A sinA</span></span>
-      <span class="sline"><span class="tag tag-step">Step 2</span> <span class="math">= (2 sinA cosA) cosA + (1 − 2sin²A) sinA</span></span>
-      <span class="sline"><span class="tag tag-step">Step 3</span> <span class="math">= 2 sinA cos²A + sinA − 2sin³A</span></span>
-      <span class="sline"><span class="tag tag-step">Step 4</span> <span class="math">= 2 sinA(1 − sin²A) + sinA − 2sin³A</span></span>
-      <span class="sline"><span class="tag tag-step">Step 5</span> <span class="math">= 2 sinA − 2sin³A + sinA − 2sin³A</span></span>
-      <span class="sline"><span class="tag tag-step">Step 6</span> <span class="math">= 3 sinA − 4sin³A = RHS</span></span>
-      <span class="sline-ans">∴ LHS = RHS &nbsp; Proved ✓</span>
+    <div class="qi">
+      <div class="qi-q">(ii) Prove: sin 3A = 3 sinA − 4 sin³A</div>
+      <div class="qi-a">
+LHS: = sin 3A = sin(2A + A)<br/>
+<div class="ans-box">→ <strong>LHS = RHS Proved ✓</strong></div>
+      </div>
     </div>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(iii) Find sin 75° and cos 75° using compound angle formula.</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-given">Given</span> <span class="math">75° = 45° + 30°</span></span>
-      <span class="sline"><span class="tag tag-step">sin 75°</span> <span class="math">= sin(45°+30°)</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= sin45° cos30° + cos45° sin30°</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= (1/√2)(√3/2) + (1/√2)(1/2)</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= (√3+1)/(2√2) = (√6+√2)/4</span></span>
-      <span class="sline"><span class="tag tag-step">cos 75°</span> <span class="math">= cos(45°+30°)</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= cos45° cos30° − sin45° sin30°</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= (1/√2)(√3/2) − (1/√2)(1/2)</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= (√3−1)/(2√2) = (√6−√2)/4</span></span>
-      <span class="sline-ans">∴ sin 75° = (√6+√2)/4 &nbsp;&nbsp;&nbsp; cos 75° = (√6−√2)/4</span>
+    <div class="qi">
+      <div class="qi-q">(iii) Find sin 75° and cos 75° using compound angle formula.</div>
+      <div class="qi-a">
+sin 75°: = sin(45°+30°)<br/>
+cos 75°: = cos(45°+30°)<br/>
+= (1/√2)(√3/2) − (1/√2)(1/2)<br/>
+= (√3−1)/(2√2) = (√6−√2)/4<br/>
+<div class="ans-box">→ <strong>sin 75° = (√6+√2)/4 cos 75° = (√6−√2)/4</strong></div>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="q-card" id="ch3q3">
-  <div class="q-title-bar">
-    <span class="q-num">Q 9</span>
-    <span class="q-title">Prove: sin 20° sin 40° sin 80° = √3/8. <span class="imp-tag">⭐ IMP</span></span>
-    <span class="q-chip">Product Formula</span>
-  </div>
-  <div class="sub">
-    <div class="sol">
-      <span class="sline"><span class="tag tag-formula">Formula</span> <span class="math">sinA · sin(60°−A) · sin(60°+A) = ¼ sin 3A</span></span>
-      <span class="sline"><span class="tag tag-step">Step 1</span> <span class="math">sin20° · sin40° · sin80°</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= sin20° · sin(60°−20°) · sin(60°+20°)</span></span>
-      <span class="sline"><span class="tag tag-step">Step 2</span> <span class="math">= ¼ sin(3×20°) = ¼ sin 60°</span></span>
-      <span class="sline"><span class="tag tag-step">Step 3</span> <span class="math">= ¼ × (√3/2) = √3/8</span></span>
-      <span class="sline-ans">∴ sin 20° sin 40° sin 80° = √3/8 &nbsp; Proved ✓</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q 9 Prove: sin 20° sin 40° sin 80° = √3/8. ⭐ IMP</h2><span class="mbadge">Product Formula</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">FormulasinA · sin(60°−A) · sin(60°+A) = ¼ sin 3AStep 1sin20° · sin40° · sin80°= sin20° · sin(60°−20°) · sin(60°+20°)Step 2= ¼ sin(3×20°) = ¼ sin 60°Step 3= ¼ × (√3/2) = √3/8∴ sin 20° sin 40° sin 80° = √3/8 Proved ✓</div>
+      <div class="qi-a">
+<strong>sinA · sin(60°−A) · sin(60°+A) = ¼ sin 3A</strong><br/>
+= sin20° · sin(60°−20°) · sin(60°+20°)<br/>
+<div class="ans-box">→ <strong>sin 20° sin 40° sin 80° = √3/8 Proved ✓</strong></div>
+      </div>
     </div>
   </div>
 </div>
 
-
-<!-- ═══════════════════ CH 4 ═══════════════════ -->
-<div class="ch-divider ch4-bg" id="ch4">
-  <div class="ch-icon">🔣</div>
-  <div class="ch-info">
-    <h2>Chapter 4 — Determinants and Matrices</h2>
-    <p>Determinant · Matrix Operations · Inverse · Cramer's Rule</p>
-  </div>
-</div>
-
-<div class="q-card" id="ch4q1">
-  <div class="q-title-bar">
-    <span class="q-num">Q 10</span>
-    <span class="q-title">Evaluate the following determinants. <span class="imp-tag">⭐ Most IMP</span></span>
-    <span class="q-chip">Determinants</span>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(i) |3  −1; 4  2|</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-formula">Formula</span> <span class="math">|a  b; c  d| = ad − bc</span></span>
-      <span class="sline"><span class="tag tag-step">Step 1</span> <span class="math">= (3)(2) − (−1)(4)</span></span>
-      <span class="sline"><span class="tag tag-step">Step 2</span> <span class="math">= 6 + 4 = 10</span></span>
-      <span class="sline-ans">∴ D = 10</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Chapter 4 — Determinants and Matrices — Q 10 Evaluate the following determinants. ⭐ Most IMP</h2><span class="mbadge">Determinants</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">(i) |3 −1; 4 2|</div>
+      <div class="qi-a">
+<strong>|a b; c d| = ad − bc</strong><br/>
+<div class="ans-box">→ <strong>D = 10</strong></div>
+      </div>
     </div>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(ii) |1  2  3; 2  −1  1; 3  1  −2| — expand along R₁</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-step">Step 1</span> <span class="math">D = 1·|−1  1; 1  −2| − 2·|2  1; 3  −2| + 3·|2  −1; 3  1|</span></span>
-      <span class="sline"><span class="tag tag-step">Step 2</span> <span class="math">= 1·[(−1)(−2)−(1)(1)] − 2·[(2)(−2)−(1)(3)] + 3·[(2)(1)−(−1)(3)]</span></span>
-      <span class="sline"><span class="tag tag-step">Step 3</span> <span class="math">= 1·[2−1] − 2·[−4−3] + 3·[2+3]</span></span>
-      <span class="sline"><span class="tag tag-step">Step 4</span> <span class="math">= 1(1) − 2(−7) + 3(5)</span></span>
-      <span class="sline"><span class="tag tag-step">Step 5</span> <span class="math">= 1 + 14 + 15 = 30</span></span>
-      <span class="sline-ans">∴ D = 30</span>
+    <div class="qi">
+      <div class="qi-q">(ii) |1 2 3; 2 −1 1; 3 1 −2| — expand along R₁</div>
+      <div class="qi-a">
+<div class="ans-box">→ <strong>D = 30</strong></div>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="q-card" id="ch4q2">
-  <div class="q-title-bar">
-    <span class="q-num">Q 11</span>
-    <span class="q-title">Matrix Operations. <span class="imp-tag">⭐ Most IMP</span></span>
-    <span class="q-chip">Matrices</span>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(i) A = [1  2; 3  4],&nbsp; B = [5  6; 7  8]. Find A+B, A−B, 2A.</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-step">A + B</span> <span class="math">= [1+5  2+6; 3+7  4+8] = [6  8; 10  12]</span></span>
-      <span class="sline"><span class="tag tag-step">A − B</span> <span class="math">= [1−5  2−6; 3−7  4−8] = [−4  −4; −4  −4]</span></span>
-      <span class="sline"><span class="tag tag-step">2A</span> <span class="math">= [2×1  2×2; 2×3  2×4] = [2  4; 6  8]</span></span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q 11 Matrix Operations. ⭐ Most IMP</h2><span class="mbadge">Matrices</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">(i) A = [1 2; 3 4], B = [5 6; 7 8]. Find A+B, A−B, 2A.</div>
+      <div class="qi-a">
+A + B: = [1+5 2+6; 3+7 4+8] = [6 8; 10 12]<br/>
+A − B: = [1−5 2−6; 3−7 4−8] = [−4 −4; −4 −4]<br/>
+2A: = [2×1 2×2; 2×3 2×4] = [2 4; 6 8]<br/>
+      </div>
     </div>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(ii) Find inverse of A = [2  1; 5  3]</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-formula">Formula</span> <span class="math">A⁻¹ = (1/det A) × adj A</span></span>
-      <span class="sline"><span class="tag tag-step">det A</span> <span class="math">= (2)(3) − (1)(5) = 6 − 5 = 1</span></span>
-      <span class="sline"><span class="tag tag-step">adj A</span> <span class="math">= [3  −1; −5  2]</span></span>
-      <span class="sline"><span class="tag tag-step">A⁻¹</span> <span class="math">= (1/1) × [3  −1; −5  2] = [3  −1; −5  2]</span></span>
-      <span class="sline-ans">∴ A⁻¹ = [3  −1; −5  2]</span>
-      <span class="sline" style="margin-top:6px;"><span class="tag tag-check">Check</span> <span class="math">A × A⁻¹ = [6−5  −2+2; 15−15  −5+6] = [1  0; 0  1] = I ✓</span></span>
+    <div class="qi">
+      <div class="qi-q">(ii) Find inverse of A = [2 1; 5 3]</div>
+      <div class="qi-a">
+<strong>A⁻¹ = (1/det A) × adj A</strong><br/>
+det A: = (2)(3) − (1)(5) = 6 − 5 = 1<br/>
+adj A: = [3 −1; −5 2]<br/>
+A⁻¹: = (1/1) × [3 −1; −5 2] = [3 −1; −5 2]<br/>
+Check: A × A⁻¹ = [6−5 −2+2; 15−15 −5+6] = [1 0; 0 1] = I ✓<br/>
+<div class="ans-box">→ <strong>A⁻¹ = [3 −1; −5 2]</strong></div>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="q-card" id="ch4q3">
-  <div class="q-title-bar">
-    <span class="q-num">Q 12</span>
-    <span class="q-title">Solve using Cramer's Rule. <span class="imp-tag">⭐ Most IMP</span></span>
-    <span class="q-chip">Cramer's Rule</span>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(i) 3x − y = 5 &nbsp;&nbsp;&nbsp; 2x + 3y = 12</span>
-    <div class="sol">
-      <span class="sline"><span class="tag tag-given">Given</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">3x − y = 5 &nbsp;&nbsp;&nbsp; ...(1)</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">2x + 3y = 12 &nbsp;&nbsp; ...(2)</span></span>
-      <span class="sline"><span class="tag tag-formula">Formula</span> <span class="math">x = Dx/D &nbsp;&nbsp;&nbsp; y = Dy/D</span></span>
-
-      <span class="sec-head">Find D</span>
-      <span class="sline"><span class="math">D = |3  −1; 2  3|</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= (3)(3) − (−1)(2)</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= 9 + 2</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= 11</span></span>
-
-      <span class="sec-head">Find Dx</span>
-      <span class="sline"><span class="math">Dx = |5  −1; 12  3|</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= (5)(3) − (−1)(12)</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= 15 + 12</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= 27</span></span>
-
-      <span class="sec-head">Find Dy</span>
-      <span class="sline"><span class="math">Dy = |3  5; 2  12|</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= (3)(12) − (5)(2)</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= 36 − 10</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= 26</span></span>
-
-      <span class="sec-head">Apply Cramer's Rule</span>
-      <span class="sline"><span class="math">x = Dx/D = 27/11</span></span>
-      <span class="sline"><span class="math">y = Dy/D = 26/11</span></span>
-      <span class="sline-ans">∴ x = 27/11 &nbsp;&nbsp;&nbsp; y = 26/11</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q 12 Solve using Cramer's Rule. ⭐ Most IMP</h2><span class="mbadge">Cramer's Rule</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">(i) 3x − y = 5 2x + 3y = 12</div>
+      <div class="qi-a">
+<strong>x = Dx/D y = Dy/D</strong><br/>
+x = Dx/D = 27/11<br/>
+y = Dy/D = 26/11<br/>
+<div class="ans-box">→ <strong>x = 27/11 y = 26/11</strong></div>
+      </div>
     </div>
-  </div>
-
-  <div class="sub">
-    <span class="sub-q">(ii) 2x + 3y + 3z = 5 &nbsp;&nbsp; x − 2y + z = −4 &nbsp;&nbsp; 3x − y − 2z = 3</span>
-    <div class="sol">
-      <span class="sec-head">Find D</span>
-      <span class="sline"><span class="math">D = |2  3  3; 1  −2  1; 3  −1  −2|</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= 2[(−2)(−2)−(1)(−1)] − 3[(1)(−2)−(1)(3)] + 3[(1)(−1)−(−2)(3)]</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= 2[4+1] − 3[−2−3] + 3[−1+6]</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= 2(5) − 3(−5) + 3(5)</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= 10 + 15 + 15 = 40</span></span>
-
-      <span class="sec-head">Find Dx</span>
-      <span class="sline"><span class="math">Dx = |5  3  3; −4  −2  1; 3  −1  −2|</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= 5[4+1] − 3[8−3] + 3[4+6]</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= 25 − 15 + 30 = 40</span></span>
-      <span class="sline"><span class="math">x = Dx/D = 40/40 = 1</span></span>
-
-      <span class="sec-head">Find Dy</span>
-      <span class="sline"><span class="math">Dy = |2  5  3; 1  −4  1; 3  3  −2|</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= 2(8−3) − 5(−2−3) + 3(3+12)</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= 10 + 25 + 45 = 80</span></span>
-      <span class="sline"><span class="math">y = Dy/D = 80/40 = 2</span></span>
-
-      <span class="sec-head">Find Dz</span>
-      <span class="sline"><span class="math">Dz = |2  3  5; 1  −2  −4; 3  −1  3|</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= 2(−6−4) − 3(3+12) + 5(−1+6)</span></span>
-      <span class="sline" style="padding-left:20px;"><span class="math">= −20 − 45 + 25 = −40</span></span>
-      <span class="sline"><span class="math">z = Dz/D = −40/40 = −1</span></span>
-
-      <span class="sline-ans">∴ x = 1 &nbsp;&nbsp;&nbsp; y = 2 &nbsp;&nbsp;&nbsp; z = −1</span>
-      <span class="sline" style="margin-top:6px;"><span class="tag tag-check">Check</span> <span class="math">2(1)+3(2)+3(−1) = 2+6−3 = 5 ✓ &nbsp;|&nbsp; 1−4+(−1) = −4 ✓</span></span>
+    <div class="qi">
+      <div class="qi-q">(ii) 2x + 3y + 3z = 5 x − 2y + z = −4 3x − y − 2z = 3</div>
+      <div class="qi-a">
+Check: 2(1)+3(2)+3(−1) = 2+6−3 = 5 ✓ | 1−4+(−1) = −4 ✓<br/>
+= −20 − 45 + 25 = −40<br/>
+z = Dz/D = −40/40 = −1<br/>
+<div class="ans-box">→ <strong>x = 1 y = 2 z = −1</strong></div>
+      </div>
     </div>
   </div>
 </div>
 
-
-<div style="max-width:900px;margin:16px auto;background:#fff;border-radius:10px;padding:16px 20px;box-shadow:0 2px 8px rgba(0,0,0,.07);">
-  <h3 style="color:#4a148c;margin-bottom:12px;font-size:.9rem;font-weight:800;">📐 Standard Trigonometric Values</h3>
-  <table class="tr">
-    <tr><th>θ</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>120°</th><th>180°</th><th>270°</th><th>360°</th></tr>
-    <tr><td><b>sin</b></td><td>0</td><td>½</td><td>1/√2</td><td>√3/2</td><td>1</td><td>√3/2</td><td>0</td><td>−1</td><td>0</td></tr>
-    <tr><td><b>cos</b></td><td>1</td><td>√3/2</td><td>1/√2</td><td>½</td><td>0</td><td>−½</td><td>−1</td><td>0</td><td>1</td></tr>
-    <tr><td><b>tan</b></td><td>0</td><td>1/√3</td><td>1</td><td>√3</td><td>∞</td><td>−√3</td><td>0</td><td>∞</td><td>0</td></tr>
-  </table>
-  <p style="font-size:.8rem;color:#666;margin-top:8px;"><b>Signs:</b> Q1 all+ &nbsp;|&nbsp; Q2 sin/cosec+ &nbsp;|&nbsp; Q3 tan/cot+ &nbsp;|&nbsp; Q4 cos/sec+</p>
-</div>
-
-<footer><p>Visions Classes · visionslearning.in · <a href="notes-class11.html">← Back to Class 11 Notes</a></p></footer>
-
-<div style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:9999;opacity:0.07;user-select:none;">
-  <svg width="320" height="320" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="160" cy="160" r="145" fill="none" stroke="#4a148c" stroke-width="6"/>
-    <circle cx="160" cy="160" r="130" fill="none" stroke="#4a148c" stroke-width="2"/>
-    <path id="tm1" fill="none" d="M 30,160 a130,130 0 1,1 260,0"/>
-    <path id="bm1" fill="none" d="M 30,160 a130,130 0 0,0 260,0"/>
-    <text font-size="18" font-weight="900" fill="#4a148c" font-family="Arial,sans-serif" letter-spacing="4"><textPath href="#tm1" startOffset="8%">VISIONS CLASSES · VISIONSLEARNING.IN ·</textPath></text>
-    <text font-size="15" font-weight="900" fill="#4a148c" font-family="Arial,sans-serif" letter-spacing="3"><textPath href="#bm1" startOffset="8%">MATHS 1 · CLASS 11 · MAHARASHTRA BOARD</textPath></text>
-    <text x="160" y="150" text-anchor="middle" font-size="22" font-weight="900" fill="#4a148c" font-family="Arial,sans-serif">VISIONS</text>
-    <text x="160" y="178" text-anchor="middle" font-size="22" font-weight="900" fill="#4a148c" font-family="Arial,sans-serif">CLASSES</text>
-    <text x="160" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="#4a148c" font-family="Arial,sans-serif" letter-spacing="1">★ MATHS PART 1 ★</text>
-  </svg>
 </div>
 </body>
 </html>
