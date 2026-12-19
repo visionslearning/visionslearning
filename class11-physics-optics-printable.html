@@ -6,332 +6,146 @@
 <title>Class 11 Physics — Optics Test (20 Marks) | Visions Classes</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Times New Roman',Times,serif;background:#fff;color:#000;font-size:13pt;line-height:1.45;}
-
-/* PRINT BUTTON — hidden on print */
-.print-bar{background:#1a237e;padding:10px 20px;text-align:center;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;}
-.print-btn{background:#f59e0b;color:#000;border:none;padding:9px 24px;border-radius:8px;font-size:14px;font-weight:900;cursor:pointer;letter-spacing:.5px;}
-.print-btn:hover{background:#fbbf24;}
-.ans-btn{background:#22c55e;color:#000;border:none;padding:9px 24px;border-radius:8px;font-size:14px;font-weight:900;cursor:pointer;}
-.print-bar span{color:#fff;font-size:13px;font-family:sans-serif;}
-
-/* PAGE */
-.page{max-width:800px;margin:0 auto;padding:16px 24px;}
-
-/* HEADER */
-.school-header{text-align:center;border-bottom:3px double #000;padding-bottom:10px;margin-bottom:8px;}
-.school-name{font-size:18pt;font-weight:900;letter-spacing:1px;}
-.school-sub{font-size:10pt;color:#333;margin-top:2px;}
-.paper-title{font-size:14pt;font-weight:900;margin-top:8px;text-transform:uppercase;letter-spacing:1px;}
-.paper-info{display:flex;justify-content:space-between;margin-top:10px;font-size:11pt;border:1px solid #000;padding:7px 12px;border-radius:4px;}
-.paper-info span{font-weight:700;}
-
-/* STUDENT INFO */
-
-
-
-
-/* INSTRUCTIONS */
-.instr-box{border:1.5px solid #000;padding:8px 14px;margin:8px 0;border-radius:3px;}
-.instr-box h4{font-size:11pt;font-weight:900;margin-bottom:5px;text-decoration:underline;}
-.instr-box ol{padding-left:20px;font-size:10.5pt;}
-.instr-box li{margin-bottom:3px;}
-
-/* SECTIONS */
-.sec-title{background:#000;color:#fff;padding:5px 12px;font-size:11pt;font-weight:900;margin:10px 0 6px;letter-spacing:.5px;}
-.sec-marks{float:right;}
-.attempt-note{font-size:10pt;font-style:italic;margin-bottom:8px;color:#333;}
-
-/* QUESTIONS */
-.q{margin-bottom:5px;}
-.q-row{display:flex;align-items:flex-start;gap:8px;}
-.q-num{font-weight:900;min-width:60px;font-size:12pt;}
-.q-text{flex:1;font-size:12pt;line-height:1.45;}
-.q-marks{font-size:10.5pt;font-weight:700;color:#333;white-space:nowrap;margin-left:8px;}
-
-/* MCQ OPTIONS */
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:3px 20px;margin:5px 0 5px 60px;font-size:11.5pt;}
-.opts span{display:block;}
-
-/* ANSWER LINES */
-
-
-
-/* OR divider */
-.or-div{text-align:center;font-weight:900;margin:8px 0;font-size:11pt;position:relative;}
-.or-div::before,.or-div::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:#999;}
-.or-div::before{left:0;}
-.or-div::after{right:0;}
-
-/* PAGE BREAK */
-.pg-break{page-break-after:always;border-top:1px dashed #ccc;margin:20px 0;}
-
-/* FOOTER */
-.footer{text-align:center;font-size:9.5pt;color:#555;margin-top:20px;border-top:1px solid #ccc;padding-top:8px;}
-
-/* ===== PRINT STYLES ===== */
-@media print {
-  .print-bar{display:none !important;}
-  body{font-size:12pt;}
-  .page{padding:15px 20px;max-width:100%;}
-  .school-name{font-size:16pt;}
-}
+body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;}
+.hero{background:linear-gradient(135deg,#064e3b,#065f46,#047857);padding:22px 16px 16px;text-align:center;border-bottom:3px solid #f59e0b;}
+.chip{display:inline-block;background:#f59e0b;color:#1a0a00;font-size:.68rem;font-weight:900;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.hero h1{font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.hero p{font-size:.82rem;color:#a7f3d0;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#a7f3d0;padding:7px 14px;border-radius:8px;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:10px;}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px;}
+.qsec{background:#1e293b;border-radius:14px;margin-bottom:16px;overflow:hidden;border:1px solid #334155;}
+.qsec-head{background:linear-gradient(135deg,#065f46,#047857);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.qsec-head h2{font-size:.92rem;font-weight:900;color:#fff;}
+.mbadge{background:#f59e0b;color:#1a0a00;font-size:.7rem;font-weight:900;padding:3px 10px;border-radius:10px;}
+.qsec-body{padding:14px 16px;}
+.qi{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #334155;}
+.qi:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.qi-q{font-size:.86rem;font-weight:700;color:#fde68a;margin-bottom:6px;line-height:1.5;}
+.qi-a{font-size:.85rem;color:#cbd5e1;line-height:1.7;}
+.qi-a strong{color:#6ee7b7;}
+.qi-a ul{padding-left:16px;margin:4px 0;}
+.qi-a li{margin-bottom:3px;}
+.ans-box{background:#0d1b2e;border-left:3px solid #10b981;border-radius:0 8px 8px 0;padding:7px 12px;margin:5px 0;font-size:.84rem;color:#6ee7b7;}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.82rem;}
+.tbl th{background:#065f46;color:#fff;padding:8px 10px;text-align:left;}
+.tbl td{padding:7px 10px;border-bottom:1px solid #334155;vertical-align:top;}
+.tbl tr:nth-child(even) td{background:#1a2240;}
+.tbl td.hi{color:#6ee7b7;font-weight:700;}
+.tree-wrap{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px;margin:8px 0;}
 </style>
 </head>
 <body>
 
-<!-- PRINT BAR -->
-<div class="print-bar">
-  <span>🖨️ Visions Classes — Class Test Paper</span>
-  <button class="print-btn" onclick="window.print()">🖨️ Print Paper</button>
-  <a href="class11-physics-optics-test.html" style="background:#3b82f6;color:#fff;border:none;padding:9px 24px;border-radius:8px;font-size:14px;font-weight:900;text-decoration:none;">✅ View with Answers</a>
-  <a href="notes-class11.html" style="background:rgba(255,255,255,.2);color:#fff;border:none;padding:9px 24px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;">← Back to Notes</a>
+<div class="hero">
+  <a href="notes-class11.html" class="back-btn">← Class 11 Notes</a>
+  <div class="chip">Class 11 · Physics · Chapter 9</div>
+  <h1>🔭 Optics — Class Test Paper</h1>
+  <p>Class XI · Physics · Chapter 9 — Optics · 20 Marks · 45 Minutes</p>
 </div>
 
-<div class="page">
+<div class="wrap">
 
-  <!-- SCHOOL HEADER -->
-  <div class="school-header">
-    <div class="school-name">🎓 VISIONS CLASSES</div>
-    <div class="school-sub">Ambarnath · Shashikant Sir · visionslearning.in</div>
-    <div class="paper-title">Class Test — Physics (Chapter 9: Optics)</div>
-    <div class="paper-info">
-      <span>Class: XI &nbsp;&nbsp; Subject: Physics</span>
-      <span>Chapter: 9 — Optics</span>
-      <span>Total Marks: 20</span>
-      <span>Time: 45 Minutes</span>
-    </div>
-  </div>
-&nbsp;</div>
-    <div class="student-field"><div class="student-label">Marks Obtained:</div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/ 20</div>
-    <div class="student-field"><div class="student-label">Teacher Sign:</div>&nbsp;</div>
-  </div>
-
-  <!-- INSTRUCTIONS -->
-  <div class="instr-box">
-    <h4>General Instructions:</h4>
-    <ol>
-      <li>Q.1: 4 MCQs × 1M — All compulsory. Write correct option letter AND the answer.</li>
-      <li>Q.2: 4 Very Short Answer × 1M — All compulsory.</li>
-      <li>Q.3: Short Answer 2M — Attempt any <strong>TWO</strong> from three questions (A, B, C).</li>
-      <li>Q.4: Short Answer 3M — Attempt any <strong>TWO</strong> from three questions (A, B, C).</li>
-      <li>Q.5: Numerical — Compulsory (2M). Show all steps clearly.</li>
+<div class="qsec">
+  <div class="qsec-head"><h2>General Instructions</h2><span class="mbadge">Paper</span></div>
+  <div class="qsec-body">
+    <ul>
+      <li>Q.1: 4 MCQs × 1M — all compulsory; write the correct option letter and the answer.</li>
+      <li>Q.2: 4 Very Short Answer × 1M — all compulsory.</li>
+      <li>Q.3: Short Answer 2M — attempt any TWO of (A), (B), (C).</li>
+      <li>Q.4: Short Answer 3M — attempt any TWO of (A), (B), (C).</li>
+      <li>Q.5: Numerical — compulsory; show all steps.</li>
       <li>Neat diagrams carry marks wherever applicable.</li>
-    </ol>
+    </ul>
+    <table class="tbl">
+      <tr><th>Question</th><th>Type</th><th>Marks</th></tr>
+      <tr><td>Q.1</td><td>MCQs — all compulsory</td><td class="hi">4</td></tr>
+      <tr><td>Q.2</td><td>Very Short Answer — all compulsory</td><td class="hi">4</td></tr>
+      <tr><td>Q.3</td><td>Short Answer — attempt any 2 of 3</td><td class="hi">4</td></tr>
+      <tr><td>Q.4</td><td>Short Answer — attempt any 2 of 3</td><td class="hi">6</td></tr>
+      <tr><td>Q.5</td><td>Numerical — compulsory</td><td class="hi">2</td></tr>
+    </table>
   </div>
-
-  <!-- ======= Q.1 MCQ ======= -->
-  <div class="sec-title">Q.1 — Select and write the correct answer &nbsp;&nbsp;<span class="sec-marks">[4 Marks — 1M each]</span></div>
-
-  <div class="q">
-    <div class="q-row">
-      <span class="q-num">(i)</span>
-      <span class="q-text">Which mirror is used as a rear-view mirror in vehicles?</span>
-      <span class="q-marks">[1]</span>
-    </div>
-    <div class="opts">
-      <span>(A) Concave mirror</span>
-      <span>(B) Convex mirror</span>
-      <span>(C) Plane mirror</span>
-      <span>(D) Parabolic mirror</span>
-    </div>
 </div>
-  </div>
 
-  <div class="q">
-    <div class="q-row">
-      <span class="q-num">(ii)</span>
-      <span class="q-text">The critical angle for a glass-air interface is 42°. The refractive index of glass is ______.</span>
-      <span class="q-marks">[1]</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.1 — Select and write the correct answer</h2><span class="mbadge">4 Marks</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">(i) Which mirror is used as a rear-view mirror in vehicles? [1]</div>
+      <div class="qi-a">(A) Concave mirror &nbsp; (B) Convex mirror &nbsp; (C) Plane mirror &nbsp; (D) Parabolic mirror</div>
     </div>
-    <div class="opts">
-      <span>(A) 1.33</span>
-      <span>(B) 1.49</span>
-      <span>(C) 1.60</span>
-      <span>(D) 2.00</span>
+    <div class="qi">
+      <div class="qi-q">(ii) The critical angle for a glass-air interface is 42°. The refractive index of glass is ______. [1]</div>
+      <div class="qi-a">(A) 1.33 &nbsp; (B) 1.49 &nbsp; (C) 1.60 &nbsp; (D) 2.00</div>
     </div>
+    <div class="qi">
+      <div class="qi-q">(iii) A convex lens has power +2 D and a concave lens has power −1 D. The power of their combination is ______. [1]</div>
+      <div class="qi-a">(A) +1 D &nbsp; (B) −1 D &nbsp; (C) +3 D &nbsp; (D) +2 D</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">(iv) Total internal reflection occurs when light travels from ______. [1]</div>
+      <div class="qi-a">(A) rarer to denser at any angle &nbsp; (B) denser to rarer at any angle &nbsp; (C) rarer to denser at i &gt; θ_c &nbsp; (D) denser to rarer at i &gt; θ_c</div>
+    </div>
+  </div>
 </div>
-  </div>
 
-  <div class="q">
-    <div class="q-row">
-      <span class="q-num">(iii)</span>
-      <span class="q-text">A convex lens has power +2 D and a concave lens has power −1 D. The power of their combination is ______.</span>
-      <span class="q-marks">[1]</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.2 — Answer the following</h2><span class="mbadge">4 Marks</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">(i) Write the mirror formula. [1]</div>
     </div>
-    <div class="opts">
-      <span>(A) +1 D</span>
-      <span>(B) −1 D</span>
-      <span>(C) +3 D</span>
-      <span>(D) +2 D</span>
+    <div class="qi">
+      <div class="qi-q">(ii) State any two applications of total internal reflection. [1]</div>
     </div>
+    <div class="qi">
+      <div class="qi-q">(iii) Define power of a lens. Write its SI unit. [1]</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">(iv) What is the angle of deviation in a prism? Write its formula. [1]</div>
+    </div>
+  </div>
 </div>
-  </div>
 
-  <div class="q">
-    <div class="q-row">
-      <span class="q-num">(iv)</span>
-      <span class="q-text">Total internal reflection occurs when light travels from ______.</span>
-      <span class="q-marks">[1]</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.3 — Short Answer I (2M each)</h2><span class="mbadge">4 Marks</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">(A) State Snell's law of refraction. A ray of light passes from air into glass (n = 1.5) at an angle of incidence of 30°. Find the angle of refraction. [2]</div>
     </div>
-    <div class="opts">
-      <span>(A) rarer to denser at any angle</span>
-      <span>(B) denser to rarer at any angle</span>
-      <span>(C) rarer to denser at i &gt; θ_c</span>
-      <span>(D) denser to rarer at i &gt; θ_c</span>
+    <div class="qi">
+      <div class="qi-q">(B) Distinguish between a concave mirror and a convex mirror. (Any two points each) [2]</div>
     </div>
+    <div class="qi">
+      <div class="qi-q">(C) What is total internal reflection? State the two conditions for TIR to occur. Give one application. [2]</div>
+    </div>
+  </div>
 </div>
-  </div>
 
-  <!-- ======= Q.2 VERY SHORT ======= -->
-  <div class="sec-title">Q.2 — Answer the following &nbsp;&nbsp;<span class="sec-marks">[4 Marks — 1M each]</span></div>
-
-  <div class="q">
-    <div class="q-row">
-      <span class="q-num">(i)</span>
-      <span class="q-text">Write the mirror formula.</span>
-      <span class="q-marks">[1]</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.4 — Short Answer II (3M each)</h2><span class="mbadge">6 Marks</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">(A) State the Lens Maker's formula. A convex lens (n = 1.5) has radii of curvature R₁ = 20 cm and R₂ = −20 cm. Find its focal length and power. [3]</div>
     </div>
+    <div class="qi">
+      <div class="qi-q">(B) Derive the formula for the refractive index of a prism in terms of angle of prism A and angle of minimum deviation D<sub>m</sub>. [3]</div>
+    </div>
+    <div class="qi">
+      <div class="qi-q">(C) Derive the mirror formula: 1/f = 1/v + 1/u for a concave mirror. Draw a neat labelled diagram. [3]</div>
+    </div>
+  </div>
 </div>
-  </div>
 
-  <div class="q">
-    <div class="q-row">
-      <span class="q-num">(ii)</span>
-      <span class="q-text">State any two applications of total internal reflection.</span>
-      <span class="q-marks">[1]</span>
+<div class="qsec">
+  <div class="qsec-head"><h2>Q.5 — Solve the following (Compulsory)</h2><span class="mbadge">2 Marks</span></div>
+  <div class="qsec-body">
+    <div class="qi">
+      <div class="qi-q">An object is placed 30 cm in front of a concave mirror of focal length 10 cm. Find the position and nature of the image. Also find the magnification. [2]</div>
     </div>
+  </div>
 </div>
-  </div>
 
-  <div class="q">
-    <div class="q-row">
-      <span class="q-num">(iii)</span>
-      <span class="q-text">Define power of a lens. Write its SI unit.</span>
-      <span class="q-marks">[1]</span>
-    </div>
 </div>
-  </div>
-
-  <div class="q">
-    <div class="q-row">
-      <span class="q-num">(iv)</span>
-      <span class="q-text">What is the angle of deviation in a prism? Write its formula.</span>
-      <span class="q-marks">[1]</span>
-    </div>
-</div>
-  </div>
-
-  
-
-  <!-- ======= Q.3 SHORT 2M ======= -->
-  <div class="sec-title">Q.3 — Short Answer I (2M each) &nbsp;&nbsp;<span class="sec-marks">[4 Marks — Attempt any TWO]</span></div>
-  <div class="attempt-note">Attempt any TWO of the following (A), (B), (C).</div>
-
-  <div class="q">
-    <div class="q-row">
-      <span class="q-num">(A)</span>
-      <span class="q-text">State Snell's law of refraction. A ray of light passes from air into glass (n = 1.5) at an angle of incidence of 30°. Find the angle of refraction.</span>
-      <span class="q-marks">[2]</span>
-    </div>
-
-      
-    </div>
-  </div>
-
-  <div class="or-div">— OR —</div>
-
-  <div class="q">
-    <div class="q-row">
-      <span class="q-num">(B)</span>
-      <span class="q-text">Distinguish between a concave mirror and a convex mirror. (Any two points each)</span>
-      <span class="q-marks">[2]</span>
-    </div>
-
-      
-    </div>
-  </div>
-
-  <div class="or-div">— OR —</div>
-
-  <div class="q">
-    <div class="q-row">
-      <span class="q-num">(C)</span>
-      <span class="q-text">What is total internal reflection? State the two conditions for TIR to occur. Give one application.</span>
-      <span class="q-marks">[2]</span>
-    </div>
-
-      
-    </div>
-  </div>
-
-  <!-- ======= Q.4 SHORT 3M ======= -->
-  <div class="sec-title">Q.4 — Short Answer II (3M each) &nbsp;&nbsp;<span class="sec-marks">[6 Marks — Attempt any TWO]</span></div>
-  <div class="attempt-note">Attempt any TWO of the following (A), (B), (C).</div>
-
-  <div class="q">
-    <div class="q-row">
-      <span class="q-num">(A)</span>
-      <span class="q-text">State the Lens Maker's formula. A convex lens (n = 1.5) has radii of curvature R₁ = 20 cm and R₂ = −20 cm. Find its focal length and power.</span>
-      <span class="q-marks">[3]</span>
-    </div>
-
-      
-      
-    </div>
-  </div>
-
-  <div class="or-div">— OR —</div>
-
-  <div class="q">
-    <div class="q-row">
-      <span class="q-num">(B)</span>
-      <span class="q-text">Derive the formula for the refractive index of a prism in terms of angle of prism A and angle of minimum deviation D<sub>m</sub>.</span>
-      <span class="q-marks">[3]</span>
-    </div>
-
-      
-      
-    </div>
-  </div>
-
-  <div class="or-div">— OR —</div>
-
-  <div class="q">
-    <div class="q-row">
-      <span class="q-num">(C)</span>
-      <span class="q-text">Derive the mirror formula: 1/f = 1/v + 1/u for a concave mirror. Draw a neat labelled diagram.</span>
-      <span class="q-marks">[3]</span>
-    </div>
-
-      
-      
-    </div>
-  </div>
-
-  
-
-  <!-- ======= Q.5 NUMERICAL ======= -->
-  <div class="sec-title">Q.5 — Solve the following (Compulsory) &nbsp;&nbsp;<span class="sec-marks">[2 Marks]</span></div>
-
-  <div class="q">
-    <div class="q-row">
-      <span class="q-num">Q.5</span>
-      <span class="q-text">An object is placed 30 cm in front of a concave mirror of focal length 10 cm. Find the position and nature of the image. Also find the magnification.</span>
-      <span class="q-marks">[2]</span>
-    </div>
-
-      
-      
-    </div>
-  </div>
-
-  <!-- FOOTER -->
-  <div class="footer">
-    ✦ Visions Classes, Ambarnath · Shashikant Sir · visionslearning.in ✦<br/>
-    "Hard work beats talent when talent doesn't work hard."
-  </div>
-
-</div><!-- end page -->
 </body>
 </html>
