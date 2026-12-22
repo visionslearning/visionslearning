@@ -8,8 +8,6 @@
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Arial',sans-serif;background:#f0f0f0;padding:30px 10px;color:#111;}
 .page{background:#fff;max-width:820px;margin:0 auto;padding:36px 50px;border:2px solid #333;box-shadow:0 4px 20px rgba(0,0,0,0.15);}
-
-/* HEADER */
 .vh{text-align:center;padding-bottom:12px;border-bottom:4px double #1a1a2e;margin-bottom:14px;}
 .vh .vname{font-size:30px;font-weight:900;letter-spacing:4px;color:#1a1a2e;text-transform:uppercase;}
 .vh .vname span{color:#c0392b;}
@@ -21,46 +19,54 @@ body{font-family:'Arial',sans-serif;background:#f0f0f0;padding:30px 10px;color:#
 .hdr h3{font-size:13px;font-weight:normal;color:#666;}
 .meta{display:flex;justify-content:space-between;font-size:13.5px;padding:9px 0;border-bottom:1px solid #aaa;margin-bottom:14px;}
 .meta span{font-weight:bold;}
-
-/* MARKS TABLE */
 .mtbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:16px;}
 .mtbl th{background:#1a1a2e;color:#fff;padding:7px 10px;text-align:center;}
 .mtbl td{padding:6px 10px;border:1px solid #ccc;text-align:center;}
 .mtbl tr:nth-child(even) td{background:#f5f5f5;}
 .mtbl .tot td{background:#e8f5e9;font-weight:bold;}
-
-/* INSTRUCTIONS */
 .instr{background:#fafafa;border:1px solid #ccc;padding:10px 16px;margin-bottom:20px;font-size:13px;}
 .instr p{font-weight:bold;margin-bottom:5px;font-size:13.5px;}
 .instr ol{padding-left:20px;}
 .instr ol li{margin-bottom:3px;line-height:1.8;}
-
-/* SECTION BAR */
 .sec{background:#1a1a2e;color:#fff;padding:7px 14px;font-size:13.5px;font-weight:bold;margin:22px 0 12px;display:flex;justify-content:space-between;align-items:center;}
 .sec .mk{background:#fff;color:#1a1a2e;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:bold;}
-
-/* MCQ */
-.mcq{margin-bottom:14px;font-size:13.5px;line-height:1.9;padding-left:2px;}
+.mcq{margin-bottom:14px;font-size:13.5px;line-height:1.9;}
 .mcq .qn{font-weight:bold;margin-right:5px;}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 30px;margin:7px 0 4px 24px;font-size:13px;}
-
-/* NUMBERED LIST */
 .qlist{list-style:none;padding:0;margin:0;}
 .qlist li{margin-bottom:9px;font-size:13.5px;line-height:1.85;}
 .qlist li .qn{font-weight:bold;margin-right:5px;}
 .qlist li .mr{float:right;font-size:12px;color:#666;font-style:italic;}
-
-/* FOOTER */
+.divider{border:none;border-top:3px double #1a1a2e;margin:40px 0 20px;}
+.ak-banner{background:#1a3a1a;color:#fff;text-align:center;padding:14px;font-size:16px;font-weight:900;letter-spacing:2px;border-radius:4px;margin-bottom:20px;}
+/* ACCORDION */
+.acc-item{margin-bottom:8px;border:1px solid #ccc;border-radius:6px;overflow:hidden;}
+.acc-q{background:#f4f9fd;padding:11px 14px;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;}
+.acc-q:hover{background:#e8f4fd;}
+.acc-q .qno{color:#1a5276;margin-right:6px;}
+.acc-q .arrow{font-size:12px;color:#888;transition:transform 0.2s;}
+.acc-q.open .arrow{transform:rotate(180deg);}
+.acc-a{display:none;padding:12px 16px;font-size:13px;line-height:1.85;background:#fff;border-top:1px solid #ddd;color:#222;}
+.acc-a.show{display:block;}
+.acc-a strong{color:#1a5276;}
+.acc-a .ans-box{background:#e8f5e9;border-left:3px solid #27ae60;padding:6px 12px;margin:5px 0;border-radius:0 6px 6px 0;font-weight:700;color:#1e8449;}
+.acc-a ul{padding-left:18px;margin:5px 0;}
+.acc-a li{margin-bottom:4px;}
+.acc-a .tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px;}
+.acc-a .tbl th{background:#1a1a2e;color:#fff;padding:6px 10px;text-align:left;}
+.acc-a .tbl td{padding:6px 10px;border:1px solid #ccc;}
+.acc-a .tbl tr:nth-child(even) td{background:#f5f5f5;}
+/* MCQ correct badge */
+.correct{display:inline-block;background:#27ae60;color:#fff;padding:1px 10px;border-radius:8px;font-size:12px;font-weight:bold;margin-left:8px;}
 .footer{text-align:center;margin-top:28px;font-size:12px;color:#555;border-top:2px double #333;padding-top:10px;}
 .print-btn{display:block;margin:20px auto 0;padding:10px 38px;background:#1a1a2e;color:#fff;border:none;font-size:14px;border-radius:5px;cursor:pointer;letter-spacing:1px;}
 .print-btn:hover{background:#333;}
-
 @media print{
   body{background:#fff;padding:0;}
   .page{box-shadow:none;border:none;padding:20px 30px;}
   .no-print{display:none;}
-  .mcq{break-inside:avoid;}
-  .qlist li{break-inside:avoid;}
+  .acc-a{display:block!important;}
+  .acc-q .arrow{display:none;}
 }
 </style>
 </head>
@@ -72,101 +78,74 @@ body{font-family:'Arial',sans-serif;background:#f0f0f0;padding:30px 10px;color:#
   <div class="vname">Visions <span>Classes</span></div>
   <div class="vtag">✦ &nbsp; Learn Today, Lead Tomorrow &nbsp; ✦</div>
 </div>
-
 <div class="hdr">
   <div class="board">Maharashtra State Board of Secondary &amp; Higher Secondary Education, Pune</div>
   <h1>HIGHER SECONDARY CERTIFICATE (HSC) EXAMINATION 2024–25</h1>
   <h2>BIOLOGY (64) &nbsp;|&nbsp; Class XII &nbsp;|&nbsp; Science</h2>
   <h3>Chapter : Human Reproduction &amp; Reproductive Health</h3>
 </div>
-
 <div class="meta">
   <div>Time : <span>3 Hours</span></div>
   <div>Max. Marks : <span>80</span></div>
 </div>
 
-<!-- MARKS SCHEME TABLE -->
 <table class="mtbl">
-  <tr><th>Section</th><th>Question Type</th><th>No. of Questions</th><th>Marks Each</th><th>Total Marks</th></tr>
-  <tr><td>Q.1</td><td>Multiple Choice Questions (MCQ) — All compulsory</td><td>10</td><td>1</td><td>10</td></tr>
-  <tr><td>Q.2</td><td>Answer in one sentence — Attempt any 5 of 8</td><td>8</td><td>1</td><td>5</td></tr>
-  <tr><td>Q.3</td><td>Fill in the blanks — Attempt any 5 of 7</td><td>7</td><td>1</td><td>5</td></tr>
-  <tr><td>Q.4</td><td>Short answer questions — Attempt any 8 of 10</td><td>10</td><td>2</td><td>16</td></tr>
-  <tr><td>Q.5</td><td>Answer the following — Attempt any 8 of 10</td><td>10</td><td>3</td><td>24</td></tr>
-  <tr><td>Q.6</td><td>Long answer questions — Attempt any 2 of 4</td><td>4</td><td>10</td><td>20</td></tr>
+  <tr><th>Section</th><th>Question Type</th><th>Questions</th><th>Marks Each</th><th>Total</th></tr>
+  <tr><td>Q.1</td><td>MCQ — All compulsory</td><td>10</td><td>1</td><td>10</td></tr>
+  <tr><td>Q.2</td><td>Answer in one sentence — Any 5 of 8</td><td>8</td><td>1</td><td>5</td></tr>
+  <tr><td>Q.3</td><td>Fill in the blanks — Any 5 of 7</td><td>7</td><td>1</td><td>5</td></tr>
+  <tr><td>Q.4</td><td>Short answer — Any 8 of 10</td><td>10</td><td>2</td><td>16</td></tr>
+  <tr><td>Q.5</td><td>Answer the following — Any 8 of 10</td><td>10</td><td>3</td><td>24</td></tr>
+  <tr><td>Q.6</td><td>Long answer — Any 2 of 4</td><td>4</td><td>10</td><td>20</td></tr>
   <tr class="tot"><td colspan="4">Grand Total</td><td>80</td></tr>
 </table>
 
-<!-- INSTRUCTIONS -->
 <div class="instr">
   <p>General Instructions :</p>
   <ol>
     <li>All questions in Q.1 are compulsory.</li>
-    <li>For Q.2 to Q.6, attempt only the number of questions specified in each section.</li>
+    <li>For Q.2 to Q.6, attempt only the number of questions specified.</li>
     <li>Figures to the right indicate full marks.</li>
     <li>Draw neat labelled diagrams wherever necessary.</li>
     <li>Write answers in your own words wherever asked.</li>
   </ol>
 </div>
 
-<!-- ══════════════════════════════
-     Q.1 — MCQ  (10 × 1 = 10)
-══════════════════════════════ -->
+<!-- Q1 MCQ -->
 <div class="sec">Q.1 &nbsp; Select the most correct alternative &nbsp;<span class="mk">10 × 1 = 10 Marks</span></div>
 
-<div class="mcq">
-  <span class="qn">(i)</span> The number of nuclei present in a zygote is —
+<div class="mcq"><span class="qn">(i)</span> The number of nuclei present in a zygote is —
   <div class="opts"><div>(a) two</div><div>(b) three</div><div>(c) four</div><div>(d) eight</div></div>
 </div>
-
-<div class="mcq">
-  <span class="qn">(ii)</span> Which of these is the male reproductive organ in humans?
+<div class="mcq"><span class="qn">(ii)</span> Which of these is the male reproductive organ in humans?
   <div class="opts"><div>(a) sperm</div><div>(b) testes</div><div>(c) seminal fluid</div><div>(d) ovary</div></div>
 </div>
-
-<div class="mcq">
-  <span class="qn">(iii)</span> Attachment of embryo to the wall of the uterus is known as —
+<div class="mcq"><span class="qn">(iii)</span> Attachment of embryo to the wall of the uterus is known as —
   <div class="opts"><div>(a) fertilization</div><div>(b) gestation</div><div>(c) cleavage</div><div>(d) implantation</div></div>
 </div>
-
-<div class="mcq">
-  <span class="qn">(iv)</span> Rupturing of follicles and discharge of ovum is known as —
+<div class="mcq"><span class="qn">(iv)</span> Rupturing of follicles and discharge of ovum is known as —
   <div class="opts"><div>(a) ovulation</div><div>(b) gestation</div><div>(c) capacitation</div><div>(d) copulation</div></div>
 </div>
-
-<div class="mcq">
-  <span class="qn">(v)</span> In human female, the fertilized egg gets implanted in uterus —
+<div class="mcq"><span class="qn">(v)</span> In human female, the fertilized egg gets implanted in uterus —
   <div class="opts"><div>(a) about 7 days after fertilization</div><div>(b) immediately after fertilization</div><div>(c) after about 6 months of fertilization</div><div>(d) after about 7 weeks of fertilization</div></div>
 </div>
-
-<div class="mcq">
-  <span class="qn">(vi)</span> Test-tube baby technique is called —
+<div class="mcq"><span class="qn">(vi)</span> Test-tube baby technique is called —
   <div class="opts"><div>(a) in vivo fertilization</div><div>(b) in vitro fertilization</div><div>(c) in situ fertilization</div><div>(d) Artificial insemination</div></div>
 </div>
-
-<div class="mcq">
-  <span class="qn">(vii)</span> The given figure shows a human uterus with parts labelled as A, B, C and D. Which labelled part represents the <strong>perimetrium</strong> layer?
+<div class="mcq"><span class="qn">(vii)</span> The given figure shows a human uterus with parts labelled A, B, C and D. Which labelled part represents the <strong>perimetrium</strong> layer?
   <div class="opts"><div>(a) A</div><div>(b) B</div><div>(c) C</div><div>(d) D</div></div>
 </div>
-
-<div class="mcq">
-  <span class="qn">(viii)</span> The primary sex organ in human male is —
+<div class="mcq"><span class="qn">(viii)</span> The primary sex organ in human male is —
   <div class="opts"><div>(a) penis</div><div>(b) epididymis</div><div>(c) testes</div><div>(d) seminal vesicle</div></div>
 </div>
-
-<div class="mcq">
-  <span class="qn">(ix)</span> Which hormone is responsible for maintenance of pregnancy?
+<div class="mcq"><span class="qn">(ix)</span> Which hormone is responsible for maintenance of pregnancy?
   <div class="opts"><div>(a) Estrogen</div><div>(b) Progesterone</div><div>(c) LH</div><div>(d) FSH</div></div>
 </div>
-
-<div class="mcq">
-  <span class="qn">(x)</span> Syphilis is caused by —
+<div class="mcq"><span class="qn">(x)</span> Syphilis is caused by —
   <div class="opts"><div>(a) Treponema pallidum</div><div>(b) Neisseria gonorrhoeae</div><div>(c) HIV</div><div>(d) Trichomonas vaginalis</div></div>
 </div>
 
-<!-- ══════════════════════════════
-     Q.2 — One Sentence  (5 × 1 = 5)
-══════════════════════════════ -->
+<!-- Q2 -->
 <div class="sec">Q.2 &nbsp; Answer in one sentence &nbsp;(Attempt any <u>FIVE</u>) &nbsp;<span class="mk">5 × 1 = 5 Marks</span></div>
 <ul class="qlist">
   <li><span class="qn">(i)</span> What is the difference between a foetus and an embryo?</li>
@@ -179,23 +158,19 @@ body{font-family:'Arial',sans-serif;background:#f0f0f0;padding:30px 10px;color:#
   <li><span class="qn">(viii)</span> What is the difference between embryonic and foetal development?</li>
 </ul>
 
-<!-- ══════════════════════════════
-     Q.3 — Fill in the Blanks  (5 × 1 = 5)
-══════════════════════════════ -->
+<!-- Q3 -->
 <div class="sec">Q.3 &nbsp; Fill in the Blanks &nbsp;(Attempt any <u>FIVE</u>) &nbsp;<span class="mk">5 × 1 = 5 Marks</span></div>
 <ul class="qlist">
   <li><span class="qn">(i)</span> The primary sex organ in human male is ___________.</li>
   <li><span class="qn">(ii)</span> ___________ is also called the womb.</li>
   <li><span class="qn">(iii)</span> Semen fertilizes ovum in the ___________ of fallopian tube.</li>
-  <li><span class="qn">(iv)</span> The disc-like structure which helps in the exchange of substances to and from the foetus's body is called ___________.</li>
+  <li><span class="qn">(iv)</span> The disc-like structure which helps in exchange of substances to and from the foetus's body is called ___________.</li>
   <li><span class="qn">(v)</span> Gonorrhoea is caused by ___________.</li>
   <li><span class="qn">(vi)</span> The hormone produced by the testes is ___________.</li>
   <li><span class="qn">(vii)</span> The process by which a mature follicle ruptures and releases the ovum is called ___________.</li>
 </ul>
 
-<!-- ══════════════════════════════
-     Q.4 — Short Answer  (8 × 2 = 16)
-══════════════════════════════ -->
+<!-- Q4 -->
 <div class="sec">Q.4 &nbsp; Short Answer Questions &nbsp;(Attempt any <u>EIGHT</u>) &nbsp;<span class="mk">8 × 2 = 16 Marks</span></div>
 <ul class="qlist">
   <li><span class="qn">(i)</span> Write a note on budding in Hydra. <span class="mr">(2)</span></li>
@@ -210,9 +185,7 @@ body{font-family:'Arial',sans-serif;background:#f0f0f0;padding:30px 10px;color:#
   <li><span class="qn">(x)</span> What is capacitation? Where does it occur? <span class="mr">(2)</span></li>
 </ul>
 
-<!-- ══════════════════════════════
-     Q.5 — Answer the Following  (8 × 3 = 24)
-══════════════════════════════ -->
+<!-- Q5 -->
 <div class="sec">Q.5 &nbsp; Answer the Following &nbsp;(Attempt any <u>EIGHT</u>) &nbsp;<span class="mk">8 × 3 = 24 Marks</span></div>
 <ul class="qlist">
   <li><span class="qn">(i)</span> Describe the phases of menstrual cycle and their hormonal control. <span class="mr">(3)</span></li>
@@ -227,16 +200,264 @@ body{font-family:'Arial',sans-serif;background:#f0f0f0;padding:30px 10px;color:#
   <li><span class="qn">(x)</span> What is capacitation? Give its importance. <span class="mr">(3)</span></li>
 </ul>
 
-<!-- ══════════════════════════════
-     Q.6 — Long Answer  (2 × 10 = 20)
-══════════════════════════════ -->
+<!-- Q6 -->
 <div class="sec">Q.6 &nbsp; Long Answer Questions &nbsp;(Attempt any <u>TWO</u>) &nbsp;<span class="mk">2 × 10 = 20 Marks</span></div>
 <ul class="qlist">
-  <li><span class="qn">(i)</span> Explain the male reproductive system with a neat labelled diagram. Label the following parts: testes, vas deferens, epididymis, seminal vesicle, prostate gland and bulbourethral gland. <span class="mr">(10)</span></li>
+  <li><span class="qn">(i)</span> Explain the male reproductive system with a neat labelled diagram. Label: testes, vas deferens, epididymis, seminal vesicle, prostate gland and bulbourethral gland. <span class="mr">(10)</span></li>
   <li><span class="qn">(ii)</span> Describe the female reproductive system with a neat labelled diagram. <span class="mr">(10)</span></li>
-  <li><span class="qn">(iii)</span> Describe the process of fertilization in humans. Draw a neat labelled diagram. <span class="mr">(10)</span></li>
+  <li><span class="qn">(iii)</span> Describe the process of fertilization in humans. <span class="mr">(10)</span></li>
   <li><span class="qn">(iv)</span> Explain the process by which the zygote divides and subdivides to form the morula. Draw neat labelled diagrams of morula, blastula and gastrula. <span class="mr">(10)</span></li>
 </ul>
+
+<!-- ══════════════════════════════════════════════
+     ANSWER KEY (DROPDOWN)
+══════════════════════════════════════════════ -->
+<div class="divider"></div>
+<div class="ak-banner no-print">📋 &nbsp; ANSWER KEY &nbsp; — Click each question to reveal answer</div>
+
+<!-- Q1 MCQ Answers -->
+<div class="sec no-print" style="margin-top:0;">Q.1 — MCQ Answer Key <span class="mk">Click to expand</span></div>
+
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.1(i)</span> The number of nuclei present in a zygote is —</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><div class="ans-box">✔ Correct Answer: (a) two</div>A zygote is formed by fusion of one sperm and one ovum, so it has <strong>2 nuclei</strong> at the time of formation (which then fuse to form a diploid nucleus).</div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.1(ii)</span> Male reproductive organ in humans —</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><div class="ans-box">✔ Correct Answer: (b) testes</div>Testes are the primary male sex organs (gonads). They produce sperms and male hormone testosterone.</div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.1(iii)</span> Attachment of embryo to uterus wall —</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><div class="ans-box">✔ Correct Answer: (d) implantation</div>Implantation is the process by which the blastocyst embeds itself into the endometrium (inner lining) of the uterus, about 7 days after fertilization.</div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.1(iv)</span> Rupturing of follicles and discharge of ovum —</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><div class="ans-box">✔ Correct Answer: (a) ovulation</div>Ovulation is the process of rupture of the mature Graafian follicle and release of ovum. It occurs around Day 14 of the menstrual cycle due to LH surge.</div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.1(v)</span> Fertilized egg gets implanted —</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><div class="ans-box">✔ Correct Answer: (a) about 7 days after fertilization</div>After fertilization, the zygote undergoes cleavage and becomes a blastocyst, which reaches the uterus and implants approximately 7 days after fertilization.</div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.1(vi)</span> Test-tube baby technique —</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><div class="ans-box">✔ Correct Answer: (b) in vitro fertilization</div>IVF (In Vitro Fertilization) = fertilization outside the body in a lab dish. The embryo is then transferred to the uterus (Embryo Transfer — ET).</div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.1(vii)</span> Perimetrium layer of uterus —</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><div class="ans-box">✔ Correct Answer: (a) A</div>The uterine wall has 3 layers — Perimetrium (outermost), Myometrium (middle, muscular), Endometrium (inner). Label A = Perimetrium.</div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.1(viii)</span> Primary sex organ in human male —</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><div class="ans-box">✔ Correct Answer: (c) testes</div>Testes are the primary/essential male sex organs that produce spermatozoa and testosterone.</div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.1(ix)</span> Hormone for maintenance of pregnancy —</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><div class="ans-box">✔ Correct Answer: (b) Progesterone</div>Progesterone is secreted by the corpus luteum. It maintains the endometrium for implantation and sustains pregnancy. During pregnancy, placenta also secretes progesterone.</div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.1(x)</span> Syphilis is caused by —</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><div class="ans-box">✔ Correct Answer: (a) Treponema pallidum</div>Syphilis is a sexually transmitted disease (STD) caused by the bacterium <em>Treponema pallidum</em>. Gonorrhoea is caused by <em>Neisseria gonorrhoeae</em>.</div>
+</div>
+
+<!-- Q2 Answers -->
+<div class="sec no-print">Q.2 — One Sentence Answers <span class="mk">Click to expand</span></div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.2(i)</span> Difference between foetus and embryo</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><strong>Embryo:</strong> The developing organism from fertilization up to 8 weeks. Major organs are still forming.<br/><strong>Foetus:</strong> From 9th week onwards until birth. All major organs are formed; growth and development continues.</div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.2(ii)</span> Path of sperm upto urethra</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><div class="ans-box">Seminiferous tubules → Rete testis → Vasa efferentia → Epididymis → Vas deferens → Ejaculatory duct → Urethra</div></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.2(iii)</span> Glands contributing to seminal plasma</span><span class="arrow">▼</span></div>
+  <div class="acc-a">Three accessory glands contribute fluids to seminal plasma:<ul><li><strong>Seminal vesicles</strong> — fructose-rich fluid (energy for sperm)</li><li><strong>Prostate gland</strong> — alkaline fluid (neutralizes vaginal acidity)</li><li><strong>Bulbourethral glands (Cowper's glands)</strong> — lubricating fluid</li></ul></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.2(iv)</span> Endocrine glands for male sex characteristics</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><strong>Testes</strong> — secrete testosterone (androgens) which are responsible for maintaining primary and secondary sex characteristics in males such as deep voice, facial hair, muscle development.</div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.2(v)</span> Where does fertilization and implantation occur?</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><strong>Fertilization</strong> occurs in the <strong>ampulla</strong> (outer 1/3) of the fallopian tube (oviduct).<br/><strong>Implantation</strong> occurs in the <strong>endometrium</strong> (inner lining) of the uterus.</div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.2(vi)</span> External genital organs in female</span><span class="arrow">▼</span></div>
+  <div class="acc-a">The external female genitalia (vulva) includes: <strong>mons pubis, labia majora, labia minora, clitoris, hymen</strong> and the openings of the vagina and urethra.</div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.2(vii)</span> Oviparous vs Viviparous</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><table class="tbl"><tr><th>Oviparous</th><th>Viviparous</th></tr><tr><td>Lay eggs outside body</td><td>Give birth to young ones</td></tr><tr><td>Development outside mother (e.g. birds, reptiles)</td><td>Development inside mother's uterus (e.g. humans)</td></tr></table></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.2(viii)</span> Embryonic vs Foetal development</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><strong>Embryonic development</strong> (weeks 1–8): rapid cell division, organ formation (organogenesis).<br/><strong>Foetal development</strong> (week 9 – birth): organs grow and mature, body size increases, full organ function develops.</div>
+</div>
+
+<!-- Q3 Answers -->
+<div class="sec no-print">Q.3 — Fill in the Blanks Answers <span class="mk">Click to expand</span></div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.3</span> All answers</span><span class="arrow">▼</span></div>
+  <div class="acc-a">
+    <div class="ans-box">(i) testes</div>
+    <div class="ans-box">(ii) Uterus</div>
+    <div class="ans-box">(iii) ampulla (outer 1/3 / upper part)</div>
+    <div class="ans-box">(iv) placenta</div>
+    <div class="ans-box">(v) Neisseria gonorrhoeae</div>
+    <div class="ans-box">(vi) testosterone</div>
+    <div class="ans-box">(vii) ovulation</div>
+  </div>
+</div>
+
+<!-- Q4 Answers -->
+<div class="sec no-print">Q.4 — Short Answer Key <span class="mk">Click to expand</span></div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.4(i)</span> Budding in Hydra</span><span class="arrow">▼</span></div>
+  <div class="acc-a">Budding is a type of <strong>asexual reproduction</strong> in Hydra.<ul><li>A small outgrowth (bud) develops on the body wall of the parent Hydra.</li><li>The bud grows, develops tentacles and mouth.</li><li>When fully mature, it detaches from the parent and lives independently.</li><li>It is a form of vegetative reproduction — genetically identical offspring are produced.</li></ul></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.4(ii)</span> Reproduction in Sponges</span><span class="arrow">▼</span></div>
+  <div class="acc-a">Sponges reproduce by both asexual and sexual methods:<ul><li><strong>Budding:</strong> Outgrowths from parent that detach and form new sponges.</li><li><strong>Fragmentation:</strong> Body breaks into pieces; each piece grows into new individual.</li><li><strong>Gemmule formation:</strong> Internal buds (gemmules) survive harsh conditions and germinate later.</li><li><strong>Sexual reproduction:</strong> Some are hermaphrodites; eggs and sperm form internally.</li></ul></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.4(iii)</span> IVF — In Vitro Fertilization</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><strong>IVF</strong> (In Vitro Fertilization) is an Assisted Reproductive Technology (ART).<ul><li>Ovum is collected from the female after hormonal stimulation.</li><li>Fertilization is done <em>outside the body</em> in a laboratory dish (in vitro).</li><li>The embryo is cultured for 2–3 days, then transferred to the uterus (Embryo Transfer — ET).</li><li>Results in a "test-tube baby."</li><li>Used to treat infertility in couples.</li></ul></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.4(iv)</span> Coordinated Reproductive Events in Humans</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><ul><li><strong>Gametogenesis + Ovulation:</strong> FSH stimulates follicle growth (spermatogenesis in males); LH surge triggers ovulation in females.</li><li><strong>Fertilization + Implantation:</strong> Sperm meets ovum in fallopian tube → zygote forms → travels to uterus → implants in endometrium — both events are hormonally coordinated.</li></ul></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.4(v)</span> Microsporogenesis</span><span class="arrow">▼</span></div>
+  <div class="acc-a">Microsporogenesis is the process of formation of <strong>microspores (pollen grains)</strong> from <strong>microspore mother cells (MMC)</strong> inside the anther.<ul><li>MMC undergoes meiosis → 4 haploid microspores (tetrad)</li><li>Each microspore develops into a mature pollen grain with 2 cells: vegetative cell and generative cell.</li><li>Pollen wall: outer exine (sporopollenin) and inner intine (cellulose).</li></ul></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.4(vi)</span> Syphilis — Organism and Symptoms</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><strong>Causative organism:</strong> <em>Treponema pallidum</em> (bacterium)<br/><br/><strong>Symptoms:</strong><ul><li>Primary stage: painless sore (chancre) at infection site</li><li>Secondary stage: skin rash, fever, swollen lymph nodes</li><li>Tertiary stage: damage to heart, brain, bones and nervous system</li><li>Can be transmitted from mother to foetus (congenital syphilis)</li></ul><strong>Treatment:</strong> Penicillin antibiotics.</div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.4(vii)</span> Colostrum and its importance</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><strong>Colostrum</strong> is the first milk secreted by the mammary glands after childbirth (for first 2–3 days).<br/><strong>Importance:</strong><ul><li>Rich in <strong>proteins and antibodies (IgA)</strong> — provides passive immunity to newborn.</li><li>Contains nutrients vital for the newborn's growth.</li><li>Helps establish gut microbiota.</li><li>Has laxative effect — helps expel meconium (first stool).</li></ul></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.4(viii)</span> Spermatogenesis vs Oogenesis</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><table class="tbl"><tr><th>Spermatogenesis</th><th>Oogenesis</th></tr><tr><td>Occurs in testes</td><td>Occurs in ovaries</td></tr><tr><td>Produces 4 functional sperms per MMC</td><td>Produces 1 ovum + 3 polar bodies per oogonium</td></tr><tr><td>Continuous process from puberty</td><td>Cyclic process (monthly); begins before birth</td></tr></table></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.4(ix)</span> Significance of Meiosis in Reproduction</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><ul><li>Meiosis reduces chromosome number by half (haploid gametes) — maintains the <strong>diploid number</strong> after fertilization across generations.</li><li>Crossing over during meiosis I creates <strong>genetic variation</strong> in offspring.</li><li>Ensures sexual reproduction produces genetically diverse individuals.</li><li>Prevents doubling of chromosomes in each generation.</li></ul></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.4(x)</span> Capacitation</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><strong>Capacitation</strong> is the process by which sperms acquire the ability to fertilize an ovum after spending time in the female reproductive tract.<ul><li>Occurs in the <strong>fallopian tube</strong>.</li><li>Involves removal of cholesterol from sperm membrane, changes in motility pattern.</li><li>Enables the sperm to undergo the <strong>acrosome reaction</strong> needed to penetrate the zona pellucida of the ovum.</li></ul></div>
+</div>
+
+<!-- Q5 Answers -->
+<div class="sec no-print">Q.5 — 3-Mark Answers <span class="mk">Click to expand</span></div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.5(i)</span> Phases of Menstrual Cycle</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><strong>Menstrual cycle:</strong> ~28 days. Four phases:<ul><li><strong>Menstrual phase (Day 1–5):</strong> Shedding of endometrium. Estrogen and progesterone levels fall.</li><li><strong>Follicular phase (Day 6–13):</strong> FSH stimulates follicle growth. Rising estrogen rebuilds endometrium.</li><li><strong>Ovulatory phase (Day 14):</strong> LH surge triggers ovulation — Graafian follicle ruptures, ovum released.</li><li><strong>Luteal phase (Day 15–28):</strong> Corpus luteum secretes progesterone. Endometrium thickens. If no fertilization, corpus luteum degenerates → cycle restarts.</li></ul></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.5(ii)</span> Steps of Parturition</span><span class="arrow">▼</span></div>
+  <div class="acc-a">Parturition = childbirth. Triggered by oxytocin.<ul><li><strong>Signal:</strong> Fully developed foetus and placenta release signals → pituitary releases <strong>oxytocin</strong>.</li><li><strong>Uterine contractions begin</strong> — mild initially, then stronger (positive feedback loop).</li><li><strong>Dilation of cervix</strong> — cervix widens to allow passage of baby.</li><li><strong>Expulsion:</strong> Baby is pushed out through the birth canal (vagina).</li><li><strong>Placental expulsion:</strong> Placenta (afterbirth) expelled within 30 minutes.</li></ul></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.5(iii)</span> Histological Structure of Testis</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><ul><li>Covered by fibrous capsule called <strong>tunica albuginea</strong>.</li><li>Divided into lobules; each lobule has 1–3 <strong>seminiferous tubules</strong>.</li><li>Seminiferous tubules lined by <strong>spermatogonia</strong> (sperm-producing cells) and <strong>Sertoli cells</strong> (nurse cells — provide nutrition).</li><li><strong>Leydig (interstitial) cells</strong> present between tubules — secrete <strong>testosterone</strong>.</li><li>Tubules join to form <strong>rete testis → vasa efferentia → epididymis</strong>.</li></ul></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.5(iv)</span> Structure of Stamens</span><span class="arrow">▼</span></div>
+  <div class="acc-a">A stamen is the male reproductive organ of a flower.<ul><li><strong>Filament:</strong> Thin stalk that supports the anther.</li><li><strong>Anther:</strong> Bilobed structure at the top of filament. Each lobe has 2 <strong>microsporangia (pollen sacs)</strong>.</li><li>Microsporangia are separated by a <strong>connective</strong> tissue.</li><li>Microsporangia contain <strong>pollen mother cells</strong> which undergo meiosis to form pollen grains.</li><li>Pollen grains have outer <strong>exine</strong> (sporopollenin) and inner <strong>intine</strong> (cellulose) walls.</li></ul></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.5(v)</span> Histological Structure of Ovary</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><ul><li>Covered by <strong>germinal epithelium</strong> and inner fibrous <strong>tunica albuginea</strong>.</li><li>Two regions: outer <strong>cortex</strong> (contains follicles) and inner <strong>medulla</strong> (connective tissue, blood vessels).</li><li>Cortex contains follicles at different stages:<br/>— <strong>Primordial follicle</strong> → Primary follicle → Secondary follicle → <strong>Graafian follicle</strong></li><li>After ovulation, Graafian follicle becomes <strong>corpus luteum</strong> (secretes progesterone).</li><li>If not fertilized, corpus luteum degenerates to <strong>corpus albicans</strong>.</li></ul></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.5(vi)</span> Methods of Birth Control</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><ul><li><strong>Natural methods:</strong> Periodic abstinence (rhythm method), lactational amenorrhoea.</li><li><strong>Barrier methods:</strong> Condoms (male/female), diaphragm, cervical cap — prevent sperm from reaching ovum.</li><li><strong>IUDs (Intrauterine Devices):</strong> Copper-T, LNG-20 — placed in uterus; prevent implantation.</li><li><strong>Oral contraceptives:</strong> Pills containing estrogen + progesterone — inhibit ovulation.</li><li><strong>Surgical methods:</strong> Vasectomy (male) — cutting vas deferens; Tubectomy (female) — cutting/tying fallopian tubes.</li><li><strong>Emergency contraceptives:</strong> Morning-after pills taken within 72 hours.</li></ul></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.5(vii)</span> Goals of RCH Programme</span><span class="arrow">▼</span></div>
+  <div class="acc-a">RCH = Reproductive and Child Health Care Programme:<ul><li>Create awareness about reproduction-related aspects.</li><li>Provide facilities for maternal and child health care.</li><li>Reduce maternal and infant mortality rates.</li><li>Promote family planning and population control.</li><li>Control spread of STIs and reproductive tract infections.</li><li>Educate about safe sex practices and contraception.</li></ul></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.5(viii)</span> Hormones involved in Parturition</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><ul><li><strong>Oxytocin (from posterior pituitary):</strong> Main hormone — stimulates uterine contractions. Positive feedback loop intensifies contractions.</li><li><strong>Relaxin:</strong> Relaxes pelvic ligaments and softens cervix.</li><li><strong>Prostaglandins:</strong> Help soften cervix and stimulate uterine contractions.</li><li><strong>Estrogen:</strong> Increases sensitivity of uterus to oxytocin near term.</li><li><strong>Corticosteroids (from foetal adrenal cortex):</strong> Signal foetal maturity and trigger parturition.</li></ul></div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.5(ix)</span> Functions of Male Accessory Glands</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><ul><li><strong>Seminal vesicles:</strong> Secrete fructose-rich fluid — provides energy to sperms; forms ~60% of semen volume.</li><li><strong>Prostate gland:</strong> Secretes alkaline fluid — neutralizes acidity of vagina; activates sperms.</li><li><strong>Bulbourethral glands (Cowper's glands):</strong> Secrete lubricating mucus — cleans urethra; reduces friction during intercourse.</li></ul>Together, these fluids form <strong>seminal plasma</strong> which nourishes and transports spermatozoa.</div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.5(x)</span> Capacitation and its importance</span><span class="arrow">▼</span></div>
+  <div class="acc-a"><strong>Capacitation</strong> is the physiological maturation of sperm inside the female reproductive tract (fallopian tube).<ul><li>Removal of cholesterol from sperm membrane increases fluidity.</li><li>Hyperpolarization followed by rapid Ca²⁺ influx changes swimming pattern.</li><li><strong>Importance:</strong> Only capacitated sperm can undergo the <em>acrosome reaction</em> — release of acrosomal enzymes (hyaluronidase, acrosin) to penetrate the zona pellucida of the ovum, enabling fertilization.</li></ul></div>
+</div>
+
+<!-- Q6 Answers -->
+<div class="sec no-print">Q.6 — Long Answer Key (10 marks each) <span class="mk">Click to expand</span></div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.6(i)</span> Male Reproductive System</span><span class="arrow">▼</span></div>
+  <div class="acc-a">
+    <strong>Male Reproductive System</strong> consists of:<br/><br/>
+    <strong>1. Testes (Primary sex organs):</strong> Paired oval organs in scrotum. Produce sperms (spermatogenesis) and testosterone. Contain seminiferous tubules and Leydig cells.<br/><br/>
+    <strong>2. Epididymis:</strong> Coiled tube where sperms mature and are stored temporarily. Site of capacitation.<br/><br/>
+    <strong>3. Vas deferens:</strong> Muscular duct that carries sperms from epididymis to ejaculatory duct.<br/><br/>
+    <strong>4. Seminal vesicles:</strong> Secrete fructose-rich fluid forming ~60% of semen. Provides energy to sperms.<br/><br/>
+    <strong>5. Prostate gland:</strong> Secretes alkaline fluid (~30% of semen). Neutralizes vaginal acidity and activates sperms.<br/><br/>
+    <strong>6. Bulbourethral glands (Cowper's glands):</strong> Secrete mucus for lubrication.<br/><br/>
+    <strong>7. Urethra:</strong> Common passage for urine and semen.<br/><br/>
+    <strong>8. Penis:</strong> Male copulatory organ containing erectile tissue (corpus cavernosum, corpus spongiosum).<br/><br/>
+    <div class="ans-box">Draw diagram: testes → epididymis → vas deferens → ejaculatory duct → urethra → penis; label seminal vesicle, prostate, bulbourethral glands, urinary bladder.</div>
+  </div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.6(ii)</span> Female Reproductive System</span><span class="arrow">▼</span></div>
+  <div class="acc-a">
+    <strong>Female Reproductive System</strong> consists of:<br/><br/>
+    <strong>1. Ovaries (Primary sex organs):</strong> Paired almond-shaped organs. Produce ova (oogenesis) and hormones (estrogen, progesterone). Contain follicles at various stages.<br/><br/>
+    <strong>2. Fallopian tubes (Oviducts):</strong> Two tubes; each has: Infundibulum (funnel with fimbriae — catches released ovum) → Ampulla (site of fertilization) → Isthmus → Uterus.<br/><br/>
+    <strong>3. Uterus (Womb):</strong> Muscular pear-shaped organ. Wall has 3 layers — Perimetrium (outer), Myometrium (middle, muscular), Endometrium (inner, shed during menstruation).<br/><br/>
+    <strong>4. Cervix:</strong> Lower narrow part of uterus opening into vagina.<br/><br/>
+    <strong>5. Vagina:</strong> Fibromuscular tube — birth canal; receives penis during copulation.<br/><br/>
+    <strong>6. External genitalia (Vulva):</strong> Mons pubis, labia majora, labia minora, clitoris, hymen.<br/><br/>
+    <strong>7. Mammary glands:</strong> Accessory reproductive organs; produce milk after childbirth.<br/><br/>
+    <div class="ans-box">Draw diagram: ovaries → fallopian tubes → uterus → cervix → vagina; label all parts including fimbriae, endometrium, myometrium.</div>
+  </div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.6(iii)</span> Process of Fertilization</span><span class="arrow">▼</span></div>
+  <div class="acc-a">
+    <strong>Fertilization</strong> is the fusion of male gamete (sperm) with female gamete (ovum) to form a zygote.<br/><br/>
+    <strong>Steps:</strong><br/>
+    <strong>1. Insemination:</strong> Sperms are deposited in the vagina during copulation (~300 million sperms).<br/><br/>
+    <strong>2. Sperm transport:</strong> Sperms travel through cervix, uterus to the fallopian tube. Most sperms die; only a few hundred reach the ovum.<br/><br/>
+    <strong>3. Capacitation:</strong> Sperm undergo physiological changes in fallopian tube → acquire fertilizing ability.<br/><br/>
+    <strong>4. Acrosome reaction:</strong> On contact with zona pellucida, sperm releases acrosomal enzymes (hyaluronidase, acrosin) → dissolves zona pellucida.<br/><br/>
+    <strong>5. Penetration:</strong> One sperm penetrates ovum membrane. Cortical reaction occurs → prevents polyspermy (block to other sperms).<br/><br/>
+    <strong>6. Fusion of nuclei (syngamy):</strong> Sperm nucleus (haploid) fuses with ovum nucleus (haploid) → diploid <strong>zygote</strong> is formed.<br/><br/>
+    <strong>7. Completion of meiosis II:</strong> Fertilization triggers completion of meiosis II in secondary oocyte → mature ovum.<br/><br/>
+    <div class="ans-box">Site of fertilization: Ampulla of fallopian tube. Result: Diploid zygote (46 chromosomes).</div>
+  </div>
+</div>
+<div class="acc-item no-print">
+  <div class="acc-q" onclick="tog(this)"><span><span class="qno">Q.6(iv)</span> Zygote → Morula → Blastula → Gastrula</span><span class="arrow">▼</span></div>
+  <div class="acc-a">
+    <strong>Cleavage and Early Development:</strong><br/><br/>
+    <strong>1. Cleavage:</strong> Zygote undergoes rapid mitotic divisions (without growth) called cleavage. Cells formed are called blastomeres.<br/><br/>
+    <strong>2. Morula (16–32 cells):</strong> Solid ball of blastomeres. Resembles a mulberry. Still enclosed in zona pellucida. Travels through fallopian tube toward uterus.<br/><br/>
+    <strong>3. Blastula / Blastocyst:</strong> Morula develops a fluid-filled cavity (<strong>blastocoel</strong>). Cells arrange into:<br/>
+    — <strong>Trophoblast</strong> (outer layer) — forms placenta<br/>
+    — <strong>Inner cell mass (embryoblast)</strong> — forms the embryo<br/>
+    Zona pellucida dissolves → blastocyst implants in endometrium (~7 days after fertilization).<br/><br/>
+    <strong>4. Gastrula:</strong> Inner cell mass forms 3 primary germ layers (gastrulation):<br/>
+    — <strong>Ectoderm</strong> (outer) → skin, nervous system<br/>
+    — <strong>Mesoderm</strong> (middle) → muscles, bones, circulatory system<br/>
+    — <strong>Endoderm</strong> (inner) → digestive system, respiratory system<br/><br/>
+    <div class="ans-box">Zygote → 2-cell → 4-cell → 8-cell → Morula (16–32 cells) → Blastula → Gastrula</div>
+  </div>
+</div>
 
 <div style="border-top:1px dashed #bbb;margin:20px 0 0;"></div>
 <div class="footer">
@@ -246,5 +467,13 @@ body{font-family:'Arial',sans-serif;background:#f0f0f0;padding:30px 10px;color:#
 <button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
 
 </div>
+
+<script>
+function tog(el){
+  el.classList.toggle('open');
+  var ans = el.nextElementSibling;
+  ans.classList.toggle('show');
+}
+</script>
 </body>
 </html>
