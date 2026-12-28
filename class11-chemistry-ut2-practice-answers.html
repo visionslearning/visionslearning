@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Class XI Chemistry – UT-2 Practice Q&A | Visions Classes</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Arial',sans-serif;background:#f0f0f0;padding:30px 10px;color:#111;}
+    .page{background:#fff;max-width:840px;margin:0 auto;padding:36px 50px;border:2px solid #333;box-shadow:0 4px 20px rgba(0,0,0,0.15);}
+
+    .visions-header{text-align:center;padding-bottom:12px;border-bottom:4px double #1a237e;margin-bottom:14px;}
+    .visions-header .inst-name{font-size:30px;font-weight:bold;letter-spacing:4px;text-transform:uppercase;color:#1a237e;}
+    .visions-header .inst-name span{color:#c0392b;}
+    .visions-header .tagline{font-size:12.5px;font-style:italic;letter-spacing:2px;color:#555;margin-top:4px;}
+
+    .header{text-align:center;border-bottom:2px solid #333;padding-bottom:12px;margin-bottom:14px;}
+    .header .board{font-size:12px;color:#555;margin-bottom:4px;letter-spacing:1px;text-transform:uppercase;}
+    .header h1{font-size:17px;font-weight:bold;margin:5px 0 2px;}
+    .header h2{font-size:14.5px;font-weight:normal;color:#333;margin-bottom:4px;}
+    .header .sub-tag{font-size:13px;font-style:italic;color:#1a237e;font-weight:bold;}
+    .ak-badge{display:inline-block;background:#c0392b;color:#fff;padding:3px 14px;border-radius:12px;font-size:12px;font-weight:bold;margin-top:6px;letter-spacing:1px;}
+
+    .meta{display:flex;justify-content:space-between;font-size:13px;padding:9px 0;border-bottom:1px solid #aaa;margin-bottom:14px;}
+
+    /* Toggle bar */
+    .toggle-bar{display:flex;gap:10px;margin-bottom:16px;align-items:center;flex-wrap:wrap;}
+    .toggle-bar span{font-size:13px;color:#555;}
+    .btn-showall{padding:6px 18px;background:#2e7d32;color:#fff;border:none;border-radius:20px;font-size:13px;cursor:pointer;font-weight:bold;}
+    .btn-hideall{padding:6px 18px;background:#c62828;color:#fff;border:none;border-radius:20px;font-size:13px;cursor:pointer;font-weight:bold;}
+
+    /* Section */
+    .section-title{background:#1a237e;color:#fff;padding:7px 14px;font-size:14px;font-weight:bold;margin:22px 0 12px;border-radius:4px;}
+
+    /* Question block */
+    .qwrap{margin-bottom:12px;border:1px solid #e0e0e0;border-radius:6px;overflow:hidden;}
+    .qbody{padding:10px 14px;font-size:13.5px;line-height:1.9;background:#fff;}
+    .qnum{font-weight:bold;color:#1a237e;margin-right:4px;}
+
+    /* Toggle button */
+    .ans-toggle-btn{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:5px 14px;background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7;border-radius:20px;font-size:12px;font-weight:bold;cursor:pointer;user-select:none;transition:background 0.2s;}
+    .ans-toggle-btn:hover{background:#c8e6c9;}
+    .ans-toggle-btn.open{background:#fce4ec;color:#880e4f;border-color:#f48fb1;}
+
+    /* Answer panel */
+    .ans-panel{display:none;background:#fffde7;border-top:2px dashed #f9a825;padding:12px 14px;font-size:13.2px;line-height:1.9;}
+    .ans-panel.visible{display:block;}
+    .ans-label{font-size:11px;font-weight:bold;color:#f57f17;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+
+    .formula-line{font-family:'Courier New',monospace;background:#f5f5f5;padding:2px 8px;border-radius:3px;display:inline-block;margin:2px 0;font-size:12.8px;}
+    .final-ans{background:#e3f2fd;border:1px solid #90caf9;padding:6px 12px;border-radius:4px;font-weight:bold;margin-top:7px;font-size:13px;color:#0d47a1;}
+    .pt-list{padding-left:18px;margin:5px 0;}
+    .pt-list li{margin-bottom:5px;line-height:1.85;font-size:13px;}
+    .num-step{margin:4px 0 4px 12px;font-size:13px;line-height:1.85;}
+    .diff-table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.8px;}
+    .diff-table th{background:#1a237e;color:#fff;padding:6px 10px;text-align:left;}
+    .diff-table td{border:1px solid #ccc;padding:6px 10px;vertical-align:top;}
+    .diff-table tr:nth-child(even){background:#f5f5f5;}
+
+    .sub-badge{display:inline-block;font-size:10px;font-weight:bold;padding:1px 7px;border-radius:8px;margin-left:4px;vertical-align:middle;}
+    .states{background:#e3f2fd;color:#0d47a1;}
+    .periodic{background:#fce4ec;color:#880e4f;}
+    .redox{background:#e8f5e9;color:#1b5e20;}
+    .bonding{background:#fff3e0;color:#e65100;}
+    .gases{background:#f3e5f5;color:#6a1b9a;}
+
+    .footer{text-align:center;margin-top:28px;font-size:12.5px;color:#555;border-top:2px double #333;padding-top:10px;}
+    .print-btn{display:block;margin:16px auto 0;padding:10px 38px;background:#1a237e;color:#fff;border:none;font-size:15px;border-radius:5px;cursor:pointer;}
+    .wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);font-size:72px;font-weight:900;color:rgba(26,35,126,0.055);pointer-events:none;z-index:9999;white-space:nowrap;letter-spacing:6px;text-transform:uppercase;}
+
+    @media print{
+      body{background:#fff;padding:0;}
+      .page{box-shadow:none;border:none;padding:20px 30px;}
+      .no-print{display:none;}
+      .ans-panel{display:none!important;}
+    }
+  </style>
+</head>
+<body>
+<div class="wm">VISIONS CLASSES</div>
+<div class="page">
+
+  <div class="visions-header">
+    <div class="inst-name">Visions <span>Classes</span></div>
+    <div class="tagline">"Learn Today, Lead Tomorrow" &nbsp;|&nbsp; Ambernath</div>
+  </div>
+
+  <div class="header">
+    <div class="board">Maharashtra State Board – HSC | Standard XI</div>
+    <h1>CHEMISTRY — UT-2 Practice Questions</h1>
+    <h2>Question Bank with Complete Answers</h2>
+    <div class="sub-tag">States of Matter · Periodic Table · Redox · Chemical Bonding · Gases</div>
+    <div><span class="ak-badge">COMPLETE ANSWER KEY</span></div>
+  </div>
+
+  <div class="meta">
+    <span>Class : XI</span><span>Subject : Chemistry</span><span>Unit Test – 2</span>
+  </div>
+
+  <!-- Toggle All Controls -->
+  <div class="toggle-bar no-print">
+    <span>👁️ Answer Toggle :</span>
+    <button class="btn-showall" onclick="showAll()">▼ Show All Answers</button>
+    <button class="btn-hideall" onclick="hideAll()">▲ Hide All Answers</button>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       Q1 — Define/State and Explain
+  ══════════════════════════════════════ -->
+  <div class="section-title">Q.1 — Define / State and Explain</div>
+
+  <!-- 1a Viscosity -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">1(a)</span><span class="sub-badge states">States of Matter</span>
+    Define and explain <b>Viscosity</b>.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <b>Definition:</b> Viscosity is the property of a fluid (liquid or gas) by virtue of which it opposes the relative motion between its adjacent layers. It is a measure of internal resistance to flow.<br/><br/>
+      <b>Explanation:</b><br/>
+      When a liquid flows, different layers move at different velocities. The layer in contact with the wall is stationary (velocity = 0), while the top layer moves the fastest. The force required to maintain a unit velocity gradient between two layers separated by unit distance is called the <b>coefficient of viscosity (η)</b>.<br/><br/>
+      <span class="formula-line">F = η × A × (dv/dx)</span><br/>
+      where A = area of layer, dv/dx = velocity gradient.<br/><br/>
+      <b>Factors affecting viscosity:</b>
+      <ul class="pt-list">
+        <li>Viscosity <b>decreases</b> with increase of temperature (liquids).</li>
+        <li>Stronger intermolecular forces → higher viscosity.</li>
+        <li>Larger molecular size → higher viscosity.</li>
+      </ul>
+      <div class="final-ans">Unit of viscosity: <b>Poise (P)</b> or <b>N s m⁻²</b> (SI unit: Pa·s)</div>
+    </div>
+  </div></div>
+
+  <!-- 1b Vapour Pressure -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">1(b)</span><span class="sub-badge states">States of Matter</span>
+    Define and explain <b>Vapour Pressure</b>.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <b>Definition:</b> When a liquid is kept in a closed container, it evaporates and an equilibrium is established between the liquid and its vapour. The pressure exerted by the vapour on the liquid surface at this equilibrium is called <b>vapour pressure</b> of the liquid at that temperature.<br/><br/>
+      <b>Explanation:</b><br/>
+      At a given temperature, some surface molecules of liquid have sufficient kinetic energy to overcome intermolecular attractions and escape into the vapour phase. As evaporation continues, the pressure of vapour increases. Eventually the rate of evaporation equals the rate of condensation — this is the state of dynamic equilibrium. The pressure of vapour at this stage is called vapour pressure.<br/><br/>
+      <b>Factors affecting vapour pressure:</b>
+      <ul class="pt-list">
+        <li><b>Temperature:</b> VP increases with rise in temperature.</li>
+        <li><b>Nature of liquid:</b> Liquids with weaker intermolecular forces have higher VP (e.g. ether &gt; water).</li>
+        <li><b>Addition of solute:</b> Non-volatile solute decreases VP of solvent (Raoult's law).</li>
+      </ul>
+      <div class="final-ans">Unit: <b>mm Hg</b> or <b>Pa</b> (SI) or <b>bar</b></div>
+    </div>
+  </div></div>
+
+  <!-- 1c Surface Tension -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">1(c)</span><span class="sub-badge states">States of Matter</span>
+    Define and explain <b>Surface Tension</b>.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <b>Definition:</b> Surface tension is defined as the force acting per unit length on the surface of a liquid in a direction perpendicular to the imaginary line drawn on the surface. It is also defined as the energy required to increase the surface area of a liquid by unit amount.<br/><br/>
+      <b>Explanation:</b><br/>
+      A molecule in the <b>interior</b> of a liquid is surrounded by other molecules on all sides, so net intermolecular force = 0. A molecule on the <b>surface</b> has molecules only on one side (below), so it experiences a net inward pull. This inward pull causes the surface to contract to minimum area — this is surface tension.<br/><br/>
+      <b>Examples:</b> Spherical shape of water drops, insects walking on water, formation of bubbles.<br/><br/>
+      <b>Effect of temperature:</b> Surface tension <b>decreases</b> with increase of temperature (molecules get more kinetic energy, reducing effective intermolecular attraction).
+      <div class="final-ans">Unit: <b>N m⁻¹</b> or <b>J m⁻²</b> (SI)</div>
+    </div>
+  </div></div>
+
+  <!-- 1d Boyle's Law -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">1(d)</span><span class="sub-badge gases">Gases</span>
+    State and explain <b>Boyle's Law</b>.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <b>Statement:</b> At constant temperature, the pressure of a fixed amount of gas is inversely proportional to its volume.<br/><br/>
+      <b>Mathematical Expression:</b><br/>
+      <span class="formula-line">P ∝ 1/V (at constant T and n)</span><br/>
+      <span class="formula-line">P = k/V &nbsp; or &nbsp; PV = k (constant)</span><br/>
+      <span class="formula-line">∴ P₁V₁ = P₂V₂</span><br/><br/>
+      <b>Graphical Representation:</b><br/>
+      • P vs V → Rectangular hyperbola<br/>
+      • P vs 1/V → Straight line through origin<br/>
+      • PV vs P → Horizontal straight line<br/><br/>
+      <b>Explanation:</b> When pressure increases, gas molecules get compressed into smaller volume. At smaller volume, molecules collide with the walls more frequently → higher pressure. Temperature is constant so average KE of molecules is unchanged.
+      <div class="final-ans">PV = constant (at constant T and n)</div>
+    </div>
+  </div></div>
+
+  <!-- 1e Charles Law -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">1(e)</span><span class="sub-badge gases">Gases</span>
+    State and explain <b>Charles' Law</b>.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <b>Statement:</b> At constant pressure, the volume of a fixed amount of gas is directly proportional to its absolute temperature (temperature in Kelvin).<br/><br/>
+      <b>Mathematical Expression:</b><br/>
+      <span class="formula-line">V ∝ T (at constant P and n)</span><br/>
+      <span class="formula-line">V/T = k (constant)</span><br/>
+      <span class="formula-line">∴ V₁/T₁ = V₂/T₂</span><br/><br/>
+      <b>Explanation:</b> When temperature increases, kinetic energy of gas molecules increases. Molecules exert more pressure on the walls. To keep pressure constant (movable piston), the volume increases. When temperature decreases, volume decreases.<br/><br/>
+      <b>Absolute Zero:</b> At T = 0 K (−273.15°C), theoretically volume of gas becomes zero. This is called absolute zero temperature.
+      <div class="final-ans">V/T = constant (at constant P and n)</div>
+    </div>
+  </div></div>
+
+  <!-- 1f Avogadro Law -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">1(f)</span><span class="sub-badge gases">Gases</span>
+    State and explain <b>Avogadro's Law</b>.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <b>Statement:</b> Equal volumes of all gases, under the same conditions of temperature and pressure, contain equal number of molecules.<br/><br/>
+      <b>Mathematical Expression:</b><br/>
+      <span class="formula-line">V ∝ n (at constant T and P)</span><br/>
+      <span class="formula-line">V/n = k (constant)</span><br/><br/>
+      <b>Explanation:</b> Since all ideal gas molecules are point masses with negligible volume and no intermolecular forces, the volume occupied depends only on the number of molecules (not their size or nature). At STP, 1 mole of any ideal gas occupies <b>22.4 L</b> (molar volume).<br/><br/>
+      <b>Application:</b> Avogadro's law is the basis for the concept of <b>molar volume</b> and helps in the determination of molecular formulas from gas volumes.
+      <div class="final-ans">V/n = constant (at constant T and P) &nbsp;|&nbsp; Molar volume at STP = <b>22.4 L mol⁻¹</b></div>
+    </div>
+  </div></div>
+
+  <!-- ══════════════════════════════════════
+       Q2 — Define the Term
+  ══════════════════════════════════════ -->
+  <div class="section-title">Q.2 — Define the Term</div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">2(a)</span><span class="sub-badge periodic">Periodic Table</span>
+    Define <b>Ionic Radius</b>.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <b>Ionic Radius:</b> The ionic radius is defined as the distance from the nucleus of an ion to the point where it exerts its influence on the electron cloud in an ionic bond.<br/><br/>
+      <b>Key Points:</b>
+      <ul class="pt-list">
+        <li><b>Cation</b> (positive ion) is always <b>smaller</b> than its parent atom — loss of electrons increases nuclear attraction on remaining electrons. Example: Na &gt; Na⁺ (Na = 186 pm, Na⁺ = 95 pm)</li>
+        <li><b>Anion</b> (negative ion) is always <b>larger</b> than its parent atom — gain of electrons increases electron-electron repulsion. Example: Cl &lt; Cl⁻ (Cl = 99 pm, Cl⁻ = 181 pm)</li>
+        <li>Ionic radii increase down a group (more shells added).</li>
+      </ul>
+    </div>
+  </div></div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">2(b)</span><span class="sub-badge periodic">Periodic Table</span>
+    Define <b>Atomic Radius</b>.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <b>Atomic Radius:</b> The atomic radius is defined as the distance from the centre of the nucleus to the outermost shell of electrons. Since the electron cloud has no sharp boundary, atomic radius is usually defined in terms of:<br/><br/>
+      <ul class="pt-list">
+        <li><b>Covalent Radius:</b> Half the internuclear distance between two identical atoms joined by a single covalent bond. Example: Cl—Cl bond length = 198 pm → Covalent radius of Cl = 99 pm.</li>
+        <li><b>van der Waals Radius:</b> Half the internuclear distance between two adjacent non-bonded atoms in contact. Always larger than covalent radius.</li>
+        <li><b>Metallic Radius:</b> Half the internuclear distance between two adjacent atoms in a metallic crystal.</li>
+      </ul>
+      <b>Trend:</b> Atomic radius <b>decreases</b> across a period (increasing nuclear charge, same shell) and <b>increases</b> down a group (addition of new shells).
+    </div>
+  </div></div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">2(c)</span><span class="sub-badge periodic">Periodic Table</span>
+    Define <b>Ionization Enthalpy</b>.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <b>Ionization Enthalpy (IE):</b> The ionization enthalpy is defined as the minimum amount of energy required to remove the most loosely bound electron from an isolated gaseous atom in its ground state to produce a gaseous cation.<br/><br/>
+      <span class="formula-line">M(g) + Energy → M⁺(g) + e⁻ &nbsp; (1st IE)</span><br/>
+      <span class="formula-line">M⁺(g) + Energy → M²⁺(g) + e⁻ &nbsp; (2nd IE)</span><br/><br/>
+      <b>Trend:</b>
+      <ul class="pt-list">
+        <li>IE <b>increases</b> across a period (increasing nuclear charge, decreasing atomic size).</li>
+        <li>IE <b>decreases</b> down a group (increasing atomic size, increasing shielding effect).</li>
+        <li>Always: 1st IE &lt; 2nd IE &lt; 3rd IE...</li>
+      </ul>
+      <b>Unit:</b> kJ mol⁻¹
+    </div>
+  </div></div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">2(d)</span><span class="sub-badge periodic">Periodic Table</span>
+    Define <b>Electron Gain Enthalpy</b>.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <b>Electron Gain Enthalpy (EGE):</b> The electron gain enthalpy is defined as the enthalpy change when an isolated gaseous atom accepts an electron to form a gaseous anion.<br/><br/>
+      <span class="formula-line">X(g) + e⁻ → X⁻(g) + ΔH (electron gain enthalpy)</span><br/><br/>
+      <b>Key Points:</b>
+      <ul class="pt-list">
+        <li>If energy is <b>released</b> during electron gain, EGE is <b>negative</b> (exothermic). Example: Halogens (Cl has highest negative EGE = −349 kJ mol⁻¹).</li>
+        <li>If energy is <b>absorbed</b>, EGE is <b>positive</b> (endothermic). Example: Noble gases, alkaline earth metals.</li>
+        <li>EGE becomes <b>more negative</b> across a period (more nuclear charge attracts electron more strongly).</li>
+        <li>EGE becomes <b>less negative</b> down a group (larger atomic size, electron added to farther shell).</li>
+      </ul>
+      <b>Note:</b> F has less negative EGE than Cl due to smaller size (electron-electron repulsion in compact 2p orbital).
+    </div>
+  </div></div>
+
+  <!-- ══════════════════════════════════════
+       Q3 — Distinguish Between
+  ══════════════════════════════════════ -->
+  <div class="section-title">Q.3 — Distinguish Between</div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">3(a)</span><span class="sub-badge redox">Redox</span>
+    Distinguish between <b>Oxidation and Reduction</b>.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <table class="diff-table">
+        <tr><th>Oxidation</th><th>Reduction</th></tr>
+        <tr><td>Loss of electrons</td><td>Gain of electrons</td></tr>
+        <tr><td>Increase in oxidation number</td><td>Decrease in oxidation number</td></tr>
+        <tr><td>Addition of oxygen or removal of hydrogen</td><td>Removal of oxygen or addition of hydrogen</td></tr>
+        <tr><td>Example: Fe²⁺ → Fe³⁺ + e⁻</td><td>Example: Cu²⁺ + 2e⁻ → Cu</td></tr>
+        <tr><td>Substance undergoing oxidation is the reducing agent</td><td>Substance undergoing reduction is the oxidising agent</td></tr>
+      </table>
+      <div class="final-ans">Oxidation and reduction always occur simultaneously in a <b>redox reaction</b>.</div>
+    </div>
+  </div></div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">3(b)</span><span class="sub-badge redox">Redox</span>
+    Distinguish between <b>Oxidising Agent and Reducing Agent</b>.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <table class="diff-table">
+        <tr><th>Oxidising Agent</th><th>Reducing Agent</th></tr>
+        <tr><td>A substance that oxidises another substance</td><td>A substance that reduces another substance</td></tr>
+        <tr><td>Itself gets <b>reduced</b> (gains electrons)</td><td>Itself gets <b>oxidised</b> (loses electrons)</td></tr>
+        <tr><td>Oxidation number of its element <b>decreases</b></td><td>Oxidation number of its element <b>increases</b></td></tr>
+        <tr><td>Examples: KMnO₄, K₂Cr₂O₇, O₂, Cl₂, HNO₃, H₂SO₄</td><td>Examples: H₂, CO, C, Na, Zn, Fe, SO₂</td></tr>
+        <tr><td>Also called electron acceptor</td><td>Also called electron donor</td></tr>
+      </table>
+    </div>
+  </div></div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">3(c)</span><span class="sub-badge gases">Gases</span>
+    Distinguish between <b>Ideal Gas and Real Gas</b>.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <table class="diff-table">
+        <tr><th>Ideal Gas</th><th>Real Gas</th></tr>
+        <tr><td>Obeys PV = nRT at all conditions</td><td>Deviates from PV = nRT at high pressure and low temperature</td></tr>
+        <tr><td>Molecules have no volume (point masses)</td><td>Molecules have finite (non-zero) volume</td></tr>
+        <tr><td>No intermolecular forces between molecules</td><td>Intermolecular forces of attraction exist</td></tr>
+        <tr><td>Compressibility factor Z = PV/nRT = 1</td><td>Z ≠ 1 (Z &gt; 1 or Z &lt; 1 depending on conditions)</td></tr>
+        <tr><td>Does not liquefy</td><td>Can be liquefied by applying pressure or lowering temperature</td></tr>
+        <tr><td>No real gas is truly ideal</td><td>All gases are real gases. H₂, He behave nearly ideally</td></tr>
+      </table>
+      <div class="final-ans">Real gases obey van der Waals equation: (P + an²/V²)(V − nb) = nRT</div>
+    </div>
+  </div></div>
+
+  <!-- ══════════════════════════════════════
+       Q4 — Explain
+  ══════════════════════════════════════ -->
+  <div class="section-title">Q.4 — Explain</div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">4(a)</span><span class="sub-badge periodic">Periodic Table</span>
+    Why do <b>alkali metals have low ionization energies</b>?
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      Alkali metals (Group 1: Li, Na, K, Rb, Cs) have low ionization enthalpies due to the following reasons:<br/><br/>
+      <ul class="pt-list">
+        <li><b>Large atomic size:</b> Alkali metals have the largest atomic radii in their respective periods. The outermost electron is far from the nucleus.</li>
+        <li><b>High shielding effect:</b> The inner core electrons effectively shield the outermost electron from the nuclear attraction.</li>
+        <li><b>Low effective nuclear charge:</b> Due to high shielding and large size, the effective nuclear charge experienced by the outermost electron is very low.</li>
+        <li><b>Single valence electron:</b> They have only one electron in the outermost s-orbital, which is easily removed.</li>
+      </ul>
+      <div class="final-ans">∴ Alkali metals can easily lose their outermost electron → they are strong <b>reducing agents</b> and highly reactive metals.</div>
+    </div>
+  </div></div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">4(b)</span><span class="sub-badge periodic">Periodic Table</span>
+    Why is the <b>second ionization enthalpy greater than the first</b>?
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      After the first ionization, the atom loses one electron to become a <b>cation (M⁺)</b>. In M⁺:<br/><br/>
+      <ul class="pt-list">
+        <li>The number of electrons <b>decreases</b> by one, but the nuclear charge (number of protons) remains the same.</li>
+        <li>The same nuclear charge now attracts <b>fewer electrons</b> → effective nuclear charge per electron <b>increases</b>.</li>
+        <li>The ionic radius of M⁺ is <b>smaller</b> than the atomic radius of M → remaining electrons are held more tightly.</li>
+        <li>Electron-electron repulsion <b>decreases</b> → electrons are more stable.</li>
+      </ul>
+      <div class="final-ans">∴ More energy is required to remove the second electron from M⁺ than the first from M. Hence <b>2nd IE &gt; 1st IE</b>. Similarly, 3rd IE &gt; 2nd IE and so on.</div>
+    </div>
+  </div></div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">4(c)</span><span class="sub-badge bonding">Bonding</span>
+    Why is <b>BF₃ planar</b> but <b>NH₃ pyramidal</b>?
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer (VSEPR Theory)</div>
+      <b>BF₃ — Trigonal Planar:</b><br/>
+      B has 3 bond pairs and <b>no lone pair</b> around it. Electronic configuration: 2s²2p¹ → after hybridization: sp² hybrid. The 3 bond pairs arrange themselves at <b>120°</b> (maximum repulsion minimized) in the same plane.<br/>
+      Geometry: <b>Trigonal planar</b>; Bond angle = <b>120°</b><br/><br/>
+      <b>NH₃ — Pyramidal:</b><br/>
+      N has 3 bond pairs + <b>1 lone pair</b> (sp³ hybridized). The lone pair repels the bond pairs more strongly than bond pair–bond pair repulsion. This compresses the H–N–H bond angle below the ideal tetrahedral angle.<br/>
+      Geometry: <b>Trigonal pyramidal</b>; Bond angle = <b>107°</b><br/><br/>
+      <div class="final-ans">BF₃: no lone pair → planar (120°) | NH₃: 1 lone pair → pyramidal (107°)</div>
+    </div>
+  </div></div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">4(d)</span><span class="sub-badge bonding">Bonding</span>
+    Why is <b>F–Be–F linear</b> but <b>H–O–H angular</b>?
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer (VSEPR Theory)</div>
+      <b>BeF₂ — Linear:</b><br/>
+      Be has 2 bond pairs and <b>no lone pair</b> (sp hybridized). The two bond pairs arrange themselves as far apart as possible — at <b>180°</b> to each other → linear geometry.<br/>
+      Bond angle = <b>180°</b><br/><br/>
+      <b>H₂O — Angular (Bent):</b><br/>
+      O has 2 bond pairs + <b>2 lone pairs</b> (sp³ hybridized). The two lone pairs exert greater repulsion on the bond pairs than bond pair–bond pair repulsion. This pushes the O–H bonds closer together, reducing the bond angle.<br/>
+      Bond angle = <b>104.5°</b> (less than tetrahedral 109.5°)<br/><br/>
+      <div class="final-ans">BeF₂: 2 BP, 0 LP → Linear (180°) | H₂O: 2 BP, 2 LP → Angular/Bent (104.5°)</div>
+    </div>
+  </div></div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">4(e)</span><span class="sub-badge gases">Gases</span>
+    Why do <b>hot air balloons float</b> in air?
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer (Charles' Law)</div>
+      Hot air balloons float because of the <b>low density of hot air inside the balloon</b>.<br/><br/>
+      <b>Explanation using Charles' Law:</b><br/>
+      By Charles' law: <span class="formula-line">V ∝ T (at constant P)</span><br/>
+      When air inside the balloon is heated, its temperature increases → volume increases → the same mass of air now occupies a larger volume → <b>density decreases</b> (density = mass/volume).<br/><br/>
+      Since density of hot air inside &lt; density of cooler air outside, buoyancy force (upthrust) acts upward. When this upthrust exceeds the weight of the balloon system, the balloon rises.<br/><br/>
+      This is the same principle as Archimedes' principle applied to gases.
+      <div class="final-ans">Hot air → lower density → buoyancy &gt; weight → balloon floats upward.</div>
+    </div>
+  </div></div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">4(f)</span><span class="sub-badge bonding">Bonding</span>
+    Explain <b>sp³ hybridisation</b> with example of Methane (CH₄). Give geometry, bond types, bond angle.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <b>sp³ Hybridisation:</b> When one s-orbital and three p-orbitals of the same atom intermix and reorganize to form four equivalent hybrid orbitals, it is called sp³ hybridisation.<br/><br/>
+      <b>Formation of Methane (CH₄):</b><br/>
+      Ground state of C: 1s² 2s² 2p² (only 2 unpaired electrons → can form only 2 bonds)<br/>
+      Excited state of C: 1s² 2s¹ 2p³ (4 unpaired electrons)<br/>
+      One 2s and three 2p orbitals mix → <b>4 sp³ hybrid orbitals</b> (each with 1 electron)<br/>
+      Each sp³ orbital overlaps with 1s orbital of H → 4 C–H sigma bonds.<br/><br/>
+      <ul class="pt-list">
+        <li><b>Geometry:</b> Regular Tetrahedron</li>
+        <li><b>Type of bonds:</b> 4 C–H sigma (σ) bonds</li>
+        <li><b>Bond angle:</b> H–C–H = <b>109.5°</b></li>
+        <li><b>All bonds are equivalent</b> in length and strength</li>
+      </ul>
+      <div class="final-ans">CH₄: sp³ | Tetrahedral | 4 σ bonds | Bond angle = <b>109.5°</b></div>
+    </div>
+  </div></div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">4(g)</span><span class="sub-badge bonding">Bonding</span>
+    Explain <b>sp² hybridisation</b> with example of Ethene (C₂H₄). Give geometry, bond types, bond angle.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <b>sp² Hybridisation:</b> When one s-orbital and two p-orbitals of the same atom intermix to form three equivalent hybrid orbitals, it is called sp² hybridisation. One p-orbital remains unhybridised.<br/><br/>
+      <b>Formation of Ethene (C₂H₄):</b><br/>
+      Each C atom: 1s² 2s¹ 2p³ (excited state)<br/>
+      One 2s + two 2p orbitals → 3 sp² hybrid orbitals (in a plane at 120°)<br/>
+      One 2p orbital remains unhybridised (perpendicular to the plane).<br/><br/>
+      Bonds formed:<br/>
+      <ul class="pt-list">
+        <li>Each C forms 2 C–H sigma bonds (sp²–s overlap)</li>
+        <li>C–C sigma bond (sp²–sp² overlap)</li>
+        <li>C–C pi (π) bond: lateral overlap of unhybridised p-orbitals of both C atoms</li>
+      </ul>
+      <ul class="pt-list">
+        <li><b>Geometry:</b> Planar (all 6 atoms in same plane)</li>
+        <li><b>Type of bonds:</b> 5 σ bonds + 1 π bond</li>
+        <li><b>Bond angle:</b> H–C–H = H–C–C = <b>120°</b></li>
+        <li><b>C=C is a double bond</b> (1 σ + 1 π)</li>
+      </ul>
+      <div class="final-ans">C₂H₄: sp² | Planar | 5σ + 1π | Bond angle = <b>120°</b></div>
+    </div>
+  </div></div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">4(i)</span><span class="sub-badge states">States of Matter</span>
+    Explain the <b>Factors Affecting Vapour Pressure</b>.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      The vapour pressure of a liquid depends on the following factors:<br/><br/>
+      <b>1. Nature of Liquid:</b><br/>
+      Liquids with <b>weaker intermolecular forces</b> (non-polar, small molecules) have higher vapour pressure. Example: Ether (VP = 442 mm Hg) &gt; Water (VP = 17.5 mm Hg) at 20°C. Liquids with strong hydrogen bonding (water, alcohol) have lower VP.<br/><br/>
+      <b>2. Temperature:</b><br/>
+      Vapour pressure <b>increases</b> with rise in temperature. At higher temperature, more molecules have sufficient kinetic energy to escape the liquid surface into the vapour phase → higher VP. This follows the Clausius-Clapeyron equation.<br/><br/>
+      <b>3. Addition of Solute:</b><br/>
+      When a <b>non-volatile solute</b> is dissolved in a liquid, the vapour pressure <b>decreases</b> (Raoult's Law). Solute molecules occupy the surface and reduce the number of solvent molecules available for vaporization.<br/>
+      <span class="formula-line">ΔP = P⁰ × x₂ (Raoult's Law)</span>
+      <div class="final-ans">VP increases with temperature; decreases with stronger intermolecular forces and addition of non-volatile solute.</div>
+    </div>
+  </div></div>
+
+  <!-- ══════════════════════════════════════
+       Q5 — Electronic Configuration
+  ══════════════════════════════════════ -->
+  <div class="section-title">Q.5 — General Electronic Configuration of Groups 1–3 and 13–18</div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">Q.5</span><span class="sub-badge periodic">Periodic Table</span>
+    Write the general electronic configuration for Groups 1 to 3 and Groups 13 to 18.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <table class="diff-table">
+        <tr><th>Group</th><th>General Electronic Config.</th><th>Block</th><th>Valence Electrons</th><th>Examples</th></tr>
+        <tr><td><b>1</b> (Alkali metals)</td><td>ns¹</td><td>s-block</td><td>1</td><td>Li, Na, K, Rb, Cs</td></tr>
+        <tr><td><b>2</b> (Alkaline earth metals)</td><td>ns²</td><td>s-block</td><td>2</td><td>Be, Mg, Ca, Sr, Ba</td></tr>
+        <tr><td><b>3</b> (Transition metals start)</td><td>(n-1)d¹ns²</td><td>d-block</td><td>3</td><td>Sc, Y, La</td></tr>
+        <tr><td><b>13</b> (Boron group)</td><td>ns²np¹</td><td>p-block</td><td>3</td><td>B, Al, Ga, In, Tl</td></tr>
+        <tr><td><b>14</b> (Carbon group)</td><td>ns²np²</td><td>p-block</td><td>4</td><td>C, Si, Ge, Sn, Pb</td></tr>
+        <tr><td><b>15</b> (Nitrogen group)</td><td>ns²np³</td><td>p-block</td><td>5</td><td>N, P, As, Sb, Bi</td></tr>
+        <tr><td><b>16</b> (Oxygen/Chalcogens)</td><td>ns²np⁴</td><td>p-block</td><td>6</td><td>O, S, Se, Te, Po</td></tr>
+        <tr><td><b>17</b> (Halogens)</td><td>ns²np⁵</td><td>p-block</td><td>7</td><td>F, Cl, Br, I, At</td></tr>
+        <tr><td><b>18</b> (Noble gases)</td><td>ns²np⁶</td><td>p-block</td><td>8 (He: 2)</td><td>He, Ne, Ar, Kr, Xe, Rn</td></tr>
+      </table>
+      <div class="final-ans">Here <b>n</b> = principal quantum number of the outermost shell (period number for s and p blocks)</div>
+    </div>
+  </div></div>
+
+  <!-- ══════════════════════════════════════
+       Q6 — Rules for Oxidation Number
+  ══════════════════════════════════════ -->
+  <div class="section-title">Q.6 — Rules to Assign Oxidation Number</div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">Q.6</span><span class="sub-badge redox">Redox</span>
+    Write the rules to assign the oxidation number.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer — Rules for Oxidation Number</div>
+      <ul class="pt-list">
+        <li><b>Rule 1:</b> The oxidation number of an element in its <b>free/uncombined state</b> is always <b>zero</b>. Example: Na⁰, O₂⁰, Cl₂⁰, Fe⁰.</li>
+        <li><b>Rule 2:</b> The oxidation number of a <b>monoatomic ion</b> equals the <b>charge on the ion</b>. Example: Na⁺ = +1, Fe³⁺ = +3, Cl⁻ = −1.</li>
+        <li><b>Rule 3:</b> The oxidation number of <b>oxygen</b> in compounds is usually <b>−2</b>. Exception: In peroxides (H₂O₂, Na₂O₂) it is <b>−1</b>; in OF₂ it is <b>+2</b>; in superoxides it is −1/2.</li>
+        <li><b>Rule 4:</b> The oxidation number of <b>hydrogen</b> in compounds is usually <b>+1</b>. Exception: In metal hydrides (NaH, CaH₂), it is <b>−1</b>.</li>
+        <li><b>Rule 5:</b> The <b>sum of oxidation numbers</b> of all atoms in a <b>neutral molecule = 0</b>. Example: In H₂SO₄: 2(+1) + x + 4(−2) = 0 → x = +6.</li>
+        <li><b>Rule 6:</b> The <b>sum of oxidation numbers</b> of all atoms in a <b>polyatomic ion = charge on the ion</b>. Example: In SO₄²⁻: x + 4(−2) = −2 → x = +6.</li>
+        <li><b>Rule 7:</b> Oxidation number of <b>fluorine</b> is always <b>−1</b> in all compounds (most electronegative element).</li>
+        <li><b>Rule 8:</b> In a compound, the more <b>electronegative element</b> gets a negative oxidation number and the less electronegative gets a positive one.</li>
+      </ul>
+      <div class="final-ans">Use these rules systematically to find unknown oxidation numbers in any compound or ion.</div>
+    </div>
+  </div></div>
+
+  <!-- ══════════════════════════════════════
+       Q7 — Shell for Last Electron
+  ══════════════════════════════════════ -->
+  <div class="section-title">Q.7 — In Which Shell Does the Last Electron Enter?</div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">Q.7</span><span class="sub-badge periodic">Periodic Table</span>
+    In which shell does the last electron enter for elements in: (a) 1st period (b) 5th period (c) 6th period?
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <table class="diff-table">
+        <tr><th>Period</th><th>Shell (n)</th><th>Orbitals Filled</th><th>Elements</th></tr>
+        <tr><td><b>(a) 1st Period</b></td><td>n = 1 (K shell)</td><td>1s</td><td>H (1s¹) and He (1s²)</td></tr>
+        <tr><td><b>(b) 5th Period</b></td><td>n = 5 (O shell)</td><td>5s, 4d, 5p</td><td>Rb to Xe (18 elements). Last electron enters 5p for noble gas Xe.</td></tr>
+        <tr><td><b>(c) 6th Period</b></td><td>n = 6 (P shell)</td><td>6s, 4f, 5d, 6p</td><td>Cs to Rn (32 elements). Last electron enters 6p for Rn. 4f (lanthanides) is filled in this period.</td></tr>
+      </table>
+      <div class="final-ans">(a) K shell (n=1) | (b) O shell (n=5) | (c) P shell (n=6)</div>
+    </div>
+  </div></div>
+
+  <!-- ══════════════════════════════════════
+       Q8 — Units
+  ══════════════════════════════════════ -->
+  <div class="section-title">Q.8 — Units</div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">Q.8</span>
+    Write the units for: (a) Viscosity &nbsp; (b) Surface Tension &nbsp; (c) Vapour Pressure
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      <table class="diff-table">
+        <tr><th>Property</th><th>CGS Unit</th><th>SI Unit</th></tr>
+        <tr><td><b>(a) Viscosity</b></td><td>Poise (P) = g cm⁻¹ s⁻¹</td><td>Pa·s = N s m⁻² = kg m⁻¹ s⁻¹</td></tr>
+        <tr><td><b>(b) Surface Tension</b></td><td>dyne cm⁻¹ = erg cm⁻²</td><td>N m⁻¹ = J m⁻²</td></tr>
+        <tr><td><b>(c) Vapour Pressure</b></td><td>mm Hg (Torr) or atm</td><td>Pa (Pascal) or bar (1 bar = 10⁵ Pa)</td></tr>
+      </table>
+    </div>
+  </div></div>
+
+  <!-- ══════════════════════════════════════
+       Q9 — Ideal Gas Equation Derivation
+  ══════════════════════════════════════ -->
+  <div class="section-title">Q.9 — Derivation of Ideal Gas Equation</div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">Q.9</span><span class="sub-badge gases">Gases</span>
+    Derive the Ideal Gas Equation.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Derivation</div>
+      The ideal gas equation is derived by combining Boyle's Law, Charles' Law, and Avogadro's Law.<br/><br/>
+      <b>Step 1 — Boyle's Law</b> (at constant T and n):<br/>
+      <span class="formula-line">V ∝ 1/P &nbsp; ...(i)</span><br/><br/>
+      <b>Step 2 — Charles' Law</b> (at constant P and n):<br/>
+      <span class="formula-line">V ∝ T &nbsp; ...(ii)</span><br/><br/>
+      <b>Step 3 — Avogadro's Law</b> (at constant T and P):<br/>
+      <span class="formula-line">V ∝ n &nbsp; ...(iii)</span><br/><br/>
+      <b>Step 4 — Combining (i), (ii), (iii):</b><br/>
+      <span class="formula-line">V ∝ nT/P</span><br/>
+      <span class="formula-line">V = R × nT/P</span><br/>
+      where R = universal gas constant (proportionality constant)<br/><br/>
+      Rearranging:<br/>
+      <div class="final-ans" style="font-size:16px;text-align:center;"><b>PV = nRT</b></div><br/>
+      <b>Value of R:</b><br/>
+      <span class="formula-line">R = 8.314 J mol⁻¹ K⁻¹ = 8.314 Pa m³ mol⁻¹ K⁻¹</span><br/>
+      <span class="formula-line">R = 0.0821 L atm mol⁻¹ K⁻¹ = 0.0831 L bar mol⁻¹ K⁻¹</span><br/><br/>
+      <b>For 1 mole:</b> PV = RT<br/>
+      <b>Units:</b> P in Pa, V in m³, n in mol, T in K, R in J mol⁻¹ K⁻¹
+    </div>
+  </div></div>
+
+  <!-- ══════════════════════════════════════
+       Q10 — Graph Based
+  ══════════════════════════════════════ -->
+  <div class="section-title">Q.10 — Graph Based Question (P vs 1/V at Constant Temperature)</div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">Q.10</span><span class="sub-badge gases">Gases</span>
+    At constant temperature, a graph shows relation between pressure (P) and 1/V.<br/>
+    (a) Represent the relation mathematically. &nbsp; (b) Identify the law. &nbsp; (c) Write the statement.
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer</div>
+      The graph shows P on y-axis and 1/V on x-axis — a <b>straight line passing through the origin</b> at constant temperature.<br/><br/>
+      <b>(a) Mathematical Relation:</b><br/>
+      <span class="formula-line">P ∝ 1/V &nbsp; (at constant T and n)</span><br/>
+      <span class="formula-line">P = k × (1/V) &nbsp; or &nbsp; PV = k (constant)</span><br/>
+      The slope of the straight line = k = PV = constant.<br/><br/>
+      <b>(b) Law Identified:</b><br/>
+      This is <b>Boyle's Law</b>.<br/><br/>
+      <b>(c) Statement of Boyle's Law:</b><br/>
+      At constant temperature, the pressure of a fixed amount of gas is inversely proportional to its volume.
+      <div class="final-ans">P ∝ 1/V → P vs 1/V is a straight line → <b>Boyle's Law</b> → PV = constant</div>
+    </div>
+  </div></div>
+
+  <!-- ══════════════════════════════════════
+       Q11 — Movable Piston
+  ══════════════════════════════════════ -->
+  <div class="section-title">Q.11 — Gas in Cylinder with Movable Piston</div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">11(a)</span><span class="sub-badge gases">Gases</span>
+    Pressure increased from <b>1.0 bar to 2.0 bar</b> at constant temperature. What happens to piston?
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer — Boyle's Law</div>
+      <b>Law Applied:</b> Boyle's Law (P₁V₁ = P₂V₂ at constant T)<br/><br/>
+      <div class="num-step">P₁ = 1.0 bar, P₂ = 2.0 bar</div>
+      <div class="num-step"><span class="formula-line">V₂ = P₁V₁/P₂ = (1.0 × V₁)/2.0 = V₁/2</span></div>
+      Volume becomes <b>half</b> the original volume.<br/><br/>
+      <div class="final-ans">∴ Piston moves <b>inward (downward)</b> — volume decreases to half. Piston compresses the gas.</div>
+    </div>
+  </div></div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">11(b)</span><span class="sub-badge gases">Gases</span>
+    Temperature decreased from <b>300 K to 150 K</b> at constant pressure. What happens to piston?
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer — Charles' Law</div>
+      <b>Law Applied:</b> Charles' Law (V₁/T₁ = V₂/T₂ at constant P)<br/><br/>
+      <div class="num-step">T₁ = 300 K, T₂ = 150 K</div>
+      <div class="num-step"><span class="formula-line">V₂ = V₁ × T₂/T₁ = V₁ × 150/300 = V₁/2</span></div>
+      Volume becomes <b>half</b> the original volume.<br/><br/>
+      <div class="final-ans">∴ Piston moves <b>inward (downward)</b> — volume decreases to half as temperature is halved.</div>
+    </div>
+  </div></div>
+
+  <div class="qwrap"><div class="qbody">
+    <span class="qnum">11(c)</span><span class="sub-badge gases">Gases</span>
+    Temperature: 400 K → 300 K; Pressure: 4 bar → 3 bar. What happens to piston?
+    <br/><button class="ans-toggle-btn no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="ans-panel">
+      <div class="ans-label">Answer — Combined Gas Law</div>
+      <b>Law Applied:</b> Combined Gas Law: P₁V₁/T₁ = P₂V₂/T₂<br/><br/>
+      <div class="num-step">P₁ = 4 bar, T₁ = 400 K, V₁ = V₁</div>
+      <div class="num-step">P₂ = 3 bar, T₂ = 300 K, V₂ = ?</div>
+      <div class="num-step"><span class="formula-line">V₂ = V₁ × (P₁/P₂) × (T₂/T₁) = V₁ × (4/3) × (300/400)</span></div>
+      <div class="num-step"><span class="formula-line">V₂ = V₁ × (4/3) × (3/4) = V₁ × 1 = V₁</span></div>
+      <div class="final-ans">∴ Volume <b>remains the same</b>! The piston does not move — the effect of temperature decrease and pressure decrease cancel each other out.</div>
+    </div>
+  </div></div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>All answers in textbook language as per Maharashtra HSC Board Class XI standard</p>
+    <p style="margin-top:6px;">📍 Visions Classes, Javsai Gaon, Thakre Nagar, Ambernath &nbsp;|&nbsp; 📞 +91 87671 44200</p>
+    <p style="margin-top:4px;color:#c0392b;font-weight:bold;">© Visions Classes — For student use only</p>
+  </div>
+
+  <button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+</div>
+
+<script>
+  function toggle(btn) {
+    const panel = btn.nextElementSibling;
+    const isOpen = panel.classList.contains('visible');
+    if (isOpen) {
+      panel.classList.remove('visible');
+      btn.textContent = '▼ Show Answer';
+      btn.classList.remove('open');
+    } else {
+      panel.classList.add('visible');
+      btn.textContent = '▲ Hide Answer';
+      btn.classList.add('open');
+    }
+  }
+  function showAll() {
+    document.querySelectorAll('.ans-panel').forEach(p => p.classList.add('visible'));
+    document.querySelectorAll('.ans-toggle-btn').forEach(b => { b.textContent = '▲ Hide Answer'; b.classList.add('open'); });
+  }
+  function hideAll() {
+    document.querySelectorAll('.ans-panel').forEach(p => p.classList.remove('visible'));
+    document.querySelectorAll('.ans-toggle-btn').forEach(b => { b.textContent = '▼ Show Answer'; b.classList.remove('open'); });
+  }
+</script>
+</body>
+</html>
