@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Class XII Chemistry – Ch. 4 &amp; 12 Question Paper | Visions Classes</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Arial',sans-serif;background:#f0f0f0;padding:30px 10px;color:#111;}
+    .page{background:#fff;max-width:840px;margin:0 auto;padding:38px 52px;border:2px solid #333;box-shadow:0 4px 20px rgba(0,0,0,0.15);}
+
+    .visions-header{text-align:center;padding-bottom:11px;border-bottom:4px double #1a237e;margin-bottom:13px;}
+    .inst-name{font-size:29px;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:#1a237e;}
+    .inst-name span{color:#c0392b;}
+    .tagline{font-size:11.5px;font-style:italic;letter-spacing:2px;color:#555;margin-top:3px;}
+
+    .paper-header{text-align:center;border-bottom:2px solid #333;padding-bottom:10px;margin-bottom:12px;}
+    .paper-header .board-line{font-size:11.5px;color:#555;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px;}
+    .paper-header h1{font-size:18px;font-weight:bold;margin:4px 0 2px;}
+    .paper-header h2{font-size:13.5px;font-weight:normal;color:#333;margin-bottom:3px;}
+    .paper-header .ch-line{font-size:12.5px;font-style:italic;color:#1a237e;font-weight:bold;}
+
+    .meta{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid #aaa;margin-bottom:6px;}
+    .meta span{font-weight:bold;}
+
+    .student-row{display:flex;gap:30px;margin:10px 0 16px;font-size:13px;}
+    .student-row .field{flex:1;border-bottom:1px solid #333;padding-bottom:2px;}
+    .student-row .field label{font-size:11px;color:#555;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:12px;}
+
+    .instructions{background:#fafafa;border:1px solid #ccc;padding:9px 15px;margin-bottom:16px;font-size:12.5px;}
+    .instructions p{font-weight:bold;margin-bottom:5px;font-size:13px;}
+    .instructions ol{padding-left:18px;}
+    .instructions ol li{margin-bottom:3px;line-height:1.75;}
+
+    /* Toggle bar */
+    .toggle-bar{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap;}
+    .toggle-bar span{font-size:13px;color:#555;}
+    .btn-showall{padding:6px 18px;background:#2e7d32;color:#fff;border:none;border-radius:20px;font-size:13px;cursor:pointer;font-weight:bold;}
+    .btn-hideall{padding:6px 18px;background:#c62828;color:#fff;border:none;border-radius:20px;font-size:13px;cursor:pointer;font-weight:bold;}
+
+    .sec-head{background:#1a237e;color:#fff;padding:6px 14px;font-size:13.5px;font-weight:bold;margin:20px 0 10px;display:flex;justify-content:space-between;align-items:center;border-radius:3px;}
+    .sec-head .mbadge{background:#fff;color:#1a237e;padding:2px 9px;border-radius:10px;font-size:11.5px;font-weight:bold;}
+    .sec-note{font-size:12px;font-style:italic;margin-bottom:10px;color:#333;}
+
+    /* Question wrapper */
+    .qwrap{margin-bottom:11px;border:1px solid #e8eaf6;border-radius:5px;overflow:hidden;}
+    .qbody{padding:9px 13px;font-size:13.2px;line-height:1.9;background:#fff;}
+    .qn{font-weight:bold;color:#1a237e;margin-right:3px;}
+    .qm{float:right;font-weight:bold;color:#c0392b;font-size:12.5px;}
+    .opts{display:grid;grid-template-columns:1fr 1fr;gap:3px 24px;margin:7px 0 4px 22px;font-size:12.8px;}
+
+    /* sub-list */
+    .sub{list-style:none;padding:0;margin:0;}
+    .sub li{margin-bottom:9px;}
+    .sub-q{padding:9px 13px;border:1px solid #e8eaf6;border-radius:5px;background:#fff;font-size:13.1px;line-height:1.9;}
+
+    /* long answer */
+    .la-q{margin-bottom:11px;padding:9px 13px;border:1px solid #e8eaf6;border-radius:5px;background:#fff;font-size:13.1px;line-height:1.9;}
+    .la-q .sub-part{margin:4px 0 4px 14px;font-size:13px;line-height:1.85;}
+
+    /* Toggle answer button */
+    .atb{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:5px 14px;background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7;border-radius:20px;font-size:11.5px;font-weight:bold;cursor:pointer;user-select:none;transition:background 0.2s;}
+    .atb:hover{background:#c8e6c9;}
+    .atb.open{background:#fce4ec;color:#880e4f;border-color:#f48fb1;}
+
+    /* Answer panel */
+    .apanel{display:none;background:#fffde7;border-top:2px dashed #f9a825;padding:11px 14px;font-size:13px;line-height:1.9;}
+    .apanel.visible{display:block;}
+    .alabel{font-size:10.5px;font-weight:bold;color:#f57f17;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+    .correct-opt{color:#1b5e20;font-weight:bold;font-size:13.3px;}
+    .fline{font-family:'Courier New',monospace;background:#f5f5f5;padding:2px 8px;border-radius:3px;display:inline-block;margin:2px 0;font-size:12.5px;}
+    .fans{background:#e3f2fd;border:1px solid #90caf9;padding:6px 12px;border-radius:4px;font-weight:bold;margin-top:7px;font-size:13px;color:#0d47a1;}
+    .pt{padding-left:18px;margin:5px 0;}
+    .pt li{margin-bottom:4px;line-height:1.85;font-size:12.8px;}
+    .nstep{margin:4px 0 4px 12px;font-size:12.8px;line-height:1.85;}
+    .dtbl{width:100%;border-collapse:collapse;margin:7px 0;font-size:12.3px;}
+    .dtbl th{background:#1a237e;color:#fff;padding:5px 9px;text-align:left;}
+    .dtbl td{border:1px solid #ccc;padding:5px 9px;vertical-align:top;}
+    .dtbl tr:nth-child(even){background:#f5f5f5;}
+
+    /* chapter badges */
+    .ch4{display:inline-block;font-size:9.5px;font-weight:bold;padding:1px 6px;border-radius:7px;background:#e8f5e9;color:#1b5e20;margin-left:3px;vertical-align:middle;}
+    .ch12{display:inline-block;font-size:9.5px;font-weight:bold;padding:1px 6px;border-radius:7px;background:#fff3e0;color:#e65100;margin-left:3px;vertical-align:middle;}
+    .imp{color:#c0392b;font-weight:bold;}
+    .qdiv{border:none;border-top:1px dashed #d0d0d0;margin:7px 0;}
+
+    /* Marks table */
+    .mtbl{width:100%;border-collapse:collapse;margin-top:20px;font-size:12.8px;}
+    .mtbl th{background:#1a237e;color:#fff;padding:6px 10px;text-align:left;}
+    .mtbl td{border:1px solid #ccc;padding:6px 10px;}
+    .mtbl tr:nth-child(even){background:#f5f5f5;}
+    .mtbl .trow{background:#1a237e;color:#fff;font-weight:bold;}
+
+    .footer{text-align:center;margin-top:24px;font-size:12px;color:#555;border-top:2px double #333;padding-top:10px;}
+    .print-btn{display:block;margin:16px auto 0;padding:10px 38px;background:#1a237e;color:#fff;border:none;font-size:15px;border-radius:5px;cursor:pointer;}
+    .wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);font-size:68px;font-weight:900;color:rgba(26,35,126,0.055);pointer-events:none;z-index:9999;white-space:nowrap;letter-spacing:6px;text-transform:uppercase;}
+
+    @media print{
+      body{background:#fff;padding:0;}
+      .page{box-shadow:none;border:1px solid #aaa;padding:18px 28px;margin:0;max-width:100%;}
+      .no-print{display:none;}
+      .apanel{display:none!important;}
+    }
+  </style>
+</head>
+<body>
+<div class="wm">VISIONS CLASSES</div>
+<div class="page">
+
+  <div class="visions-header">
+    <div class="inst-name">Visions <span>Classes</span></div>
+    <div class="tagline">"Learn Today, Lead Tomorrow" &nbsp;|&nbsp; Ambernath &nbsp;|&nbsp; +91 87671 44200</div>
+  </div>
+
+  <div class="paper-header">
+    <div class="board-line">Maharashtra State Board &nbsp;|&nbsp; HSC &nbsp;|&nbsp; Standard XII &nbsp;|&nbsp; Chemistry</div>
+    <h1>QUESTION PAPER — CHEMISTRY</h1>
+    <h2>Chapter 4 : Chemical Thermodynamics &nbsp;&amp;&nbsp; Chapter 12 : Aldehydes, Ketones and Carboxylic Acids</h2>
+    <div class="ch-line">HSC Board Pattern &nbsp;|&nbsp; 80 Marks &nbsp;|&nbsp; Toggle Answers Available</div>
+  </div>
+
+  <div class="meta">
+    <span>Time : 3 Hours</span>
+    <span>Maximum Marks : 80</span>
+    <span>Date : ___________</span>
+  </div>
+
+  <div class="student-row">
+    <div class="field"><label>Student Name</label></div>
+    <div class="field"><label>Roll No.</label></div>
+    <div class="field"><label>Marks Obtained</label></div>
+  </div>
+
+  <div class="instructions">
+    <p>General Instructions :</p>
+    <ol>
+      <li>All questions are compulsory.</li>
+      <li>Figures to the right indicate full marks.</li>
+      <li>Use of log table is allowed. Calculator is <b>not</b> allowed.</li>
+      <li>For numericals, show all working steps and formulae used.</li>
+      <li>Draw neat and labelled diagrams wherever necessary.</li>
+      <li>Write chemical equations wherever required.</li>
+    </ol>
+  </div>
+
+  <!-- Toggle All Controls -->
+  <div class="toggle-bar no-print">
+    <span>👁️ Answer Toggle :</span>
+    <button class="btn-showall" onclick="showAll()">▼ Show All Answers</button>
+    <button class="btn-hideall" onclick="hideAll()">▲ Hide All Answers</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION A — MCQ 1 × 16 = 16 marks
+  ══════════════════════════════════════════════ -->
+  <div class="sec-head">Section A — Multiple Choice Questions <span class="mbadge">1 mark each | 16 Marks</span></div>
+  <p class="sec-note">Q.1 to Q.16 — Select the most correct option. All questions compulsory.</p>
+
+  <!-- Q1 -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qn">Q.1</span><span class="ch4">Ch.4</span><span class="qm">[1]</span>
+    The correct thermodynamic conditions for a spontaneous reaction at all temperatures are :
+    <div class="opts"><span>(a) ΔH &lt; 0 and ΔS &gt; 0</span><span>(b) ΔH &gt; 0 and ΔS &lt; 0</span><span>(c) ΔH &lt; 0 and ΔS &lt; 0</span><span>(d) ΔH &lt; 0 and ΔS = 0</span></div>
+    <button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Answer</div>
+      <div class="correct-opt">✔ (a) ΔH &lt; 0 and ΔS &gt; 0</div>
+      From ΔG = ΔH − TΔS: when ΔH is negative and ΔS is positive, ΔG is <b>always negative</b> regardless of temperature. ∴ Reaction is spontaneous at all temperatures.
+    </div>
+  </div></div>
+
+  <!-- Q2 -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qn">Q.2</span><span class="ch4">Ch.4</span><span class="qm">[1]</span>
+    A gas expands in a well-insulated container against a constant external pressure of 2.5 bar from 2.5 L to 4.5 L. The change in internal energy ΔU is :
+    <div class="opts"><span>(a) −500 J</span><span>(b) +500 J</span><span>(c) −1013 J</span><span>(d) +1013 J</span></div>
+    <button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Answer</div>
+      <div class="correct-opt">✔ (a) −500 J</div>
+      <div class="nstep">Well-insulated → adiabatic → Q = 0. By first law: ΔU = Q + W = 0 + W</div>
+      <div class="nstep">W = −Pext × ΔV = −2.5 bar × (4.5 − 2.5) L = −2.5 × 2 = −5 dm³ bar</div>
+      <div class="nstep"><span class="fline">−5 dm³ bar × 100 J/dm³ bar = −500 J</span></div>
+      <div class="fans">∴ ΔU = <b>−500 J</b></div>
+    </div>
+  </div></div>
+
+  <!-- Q3 -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qn">Q.3</span><span class="ch4">Ch.4</span><span class="qm">[1]</span>
+    In which of the following does entropy of the system decrease?
+    <div class="opts"><span>(a) Crystallization of liquid into solid</span><span>(b) Temperature of crystalline solid increased from 0 K to 115 K</span><span>(c) H₂(g) → 2H(g)</span><span>(d) 2NaHCO₃(s) → Na₂CO₃(s) + CO₂(g) + H₂O(g)</span></div>
+    <button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Answer</div>
+      <div class="correct-opt">✔ (a) Crystallization of liquid into solid</div>
+      Crystallization converts a disordered liquid into an ordered solid → disorder <b>decreases</b> → ΔS is <b>negative</b>. All other options increase disorder (more particles, higher temperature, gas formation).
+    </div>
+  </div></div>
+
+  <!-- Q4 -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qn">Q.4</span><span class="ch4">Ch.4</span><span class="qm">[1]</span>
+    The enthalpy of formation for all elements in their standard states is :
+    <div class="opts"><span>(a) Unity</span><span>(b) Zero</span><span>(c) Less than zero</span><span>(d) Different for each element</span></div>
+    <button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Answer</div>
+      <div class="correct-opt">✔ (b) Zero</div>
+      By convention, the standard enthalpy of formation of an element in its most stable form (standard state) is defined as <b>zero</b>. e.g. ΔfH⁰(H₂) = ΔfH⁰(Cl₂) = ΔfH⁰(C, graphite) = 0.
+    </div>
+  </div></div>
+
+  <!-- Q5 -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qn">Q.5</span><span class="ch4">Ch.4</span><span class="qm">[1]</span>
+    Which of the following reactions is exothermic?
+    <div class="opts"><span>(a) H₂(g) → 2H(g)</span><span>(b) C(s) → C(g)</span><span>(c) 2Cl(g) → Cl₂(g)</span><span>(d) H₂O(s) → H₂O(l)</span></div>
+    <button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Answer</div>
+      <div class="correct-opt">✔ (c) 2Cl(g) → Cl₂(g)</div>
+      Bond <b>formation</b> is exothermic (releases energy). 2Cl(g) → Cl₂(g) involves formation of Cl–Cl bond → releases 242 kJ/mol → exothermic. All other options involve bond breaking (endothermic).
+    </div>
+  </div></div>
+
+  <!-- Q6 -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qn">Q.6</span><span class="ch4">Ch.4</span><span class="qm">[1]</span>
+    6.24 g of ethanol are vaporized by supplying 5.89 kJ of heat. Enthalpy of vaporization of ethanol will be: (Molar mass of ethanol = 46 g/mol)
+    <div class="opts"><span>(a) 43.4 kJ mol⁻¹</span><span>(b) 60.2 kJ mol⁻¹</span><span>(c) 38.9 kJ mol⁻¹</span><span>(d) 20.4 kJ mol⁻¹</span></div>
+    <button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Answer</div>
+      <div class="correct-opt">✔ (a) 43.4 kJ mol⁻¹</div>
+      <div class="nstep">n = 6.24/46 = 0.1356 mol</div>
+      <div class="nstep"><span class="fline">ΔvapH = 5.89 kJ / 0.1356 mol = 43.4 kJ mol⁻¹</span></div>
+    </div>
+  </div></div>
+
+  <!-- Q7 -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qn">Q.7</span><span class="ch4">Ch.4</span><span class="qm">[1]</span>
+    Which of the following are NOT state functions?
+    <div class="opts"><span>(a) Q + W</span><span>(b) Q and W</span><span>(c) Q + W and H − TS</span><span>(d) Q, W and H − TS</span></div>
+    <button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Answer</div>
+      <div class="correct-opt">✔ (b) Q and W are NOT state functions</div>
+      Q (heat) and W (work) are <b>path functions</b> — they depend on the path taken. Q + W = ΔU (which IS a state function). H − TS = G (also a state function). Only Q and W individually are path functions.
+    </div>
+  </div></div>
+
+  <!-- Q8 -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qn">Q.8</span><span class="ch4">Ch.4</span><span class="qm">[1]</span>
+    For vaporization of water at 1 bar, ΔH = 40.63 kJ mol⁻¹ and ΔS = 108.8 J K⁻¹ mol⁻¹. At what temperature is ΔG = 0?
+    <div class="opts"><span>(a) 273.4 K</span><span>(b) 393.4 K</span><span>(c) 373.4 K</span><span>(d) 293.4 K</span></div>
+    <button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Answer</div>
+      <div class="correct-opt">✔ (c) 373.4 K</div>
+      At ΔG = 0: T = ΔH/ΔS = 40630 J mol⁻¹ / 108.8 J K⁻¹ mol⁻¹ = <b>373.4 K ≈ 100°C</b> (boiling point of water). ✔
+    </div>
+  </div></div>
+
+  <!-- Q9 -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qn">Q.9</span><span class="ch12">Ch.12</span><span class="qm">[1]</span>
+    In Wolf-Kishner reduction, alkyl aryl ketones are reduced to alkyl benzenes. During this change, ketones are first converted into :
+    <div class="opts"><span>(a) Acids</span><span>(b) Alcohols</span><span>(c) Hydrazones</span><span>(d) Alkenes</span></div>
+    <button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Answer</div>
+      <div class="correct-opt">✔ (c) Hydrazones</div>
+      In Wolf-Kishner reduction: Ketone + H₂N−NH₂ → <b>Hydrazone</b> (−C=N−NH₂) → KOH/ethylene glycol/Δ → −CH₂− + N₂. The hydrazone is the intermediate.
+    </div>
+  </div></div>
+
+  <!-- Q10 -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qn">Q.10</span><span class="ch12">Ch.12</span><span class="qm">[1]</span>
+    Aldol condensation is :
+    <div class="opts"><span>(a) Electrophilic substitution reaction</span><span>(b) Nucleophilic substitution reaction</span><span>(c) Elimination reaction</span><span>(d) Addition-elimination reaction</span></div>
+    <button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Answer</div>
+      <div class="correct-opt">✔ (d) Addition-elimination reaction</div>
+      Aldol condensation involves: (i) nucleophilic <b>addition</b> to form aldol (β-hydroxy aldehyde/ketone), followed by (ii) <b>elimination</b> of water on warming to give α,β-unsaturated carbonyl compound. Hence it is an addition-elimination reaction.
+    </div>
+  </div></div>
+
+  <!-- Q11 -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qn">Q.11</span><span class="ch12">Ch.12</span><span class="qm">[1]</span>
+    Which one of the following carboxylic acids has the lowest acidity?
+    <div class="opts"><span>(a) p-Nitrobenzoic acid</span><span>(b) p-Chlorobenzoic acid</span><span>(c) Benzoic acid</span><span>(d) p-Methoxybenzoic acid (p-Anisic acid)</span></div>
+    <button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Answer</div>
+      <div class="correct-opt">✔ (d) p-Methoxybenzoic acid (lowest acidity)</div>
+      The –OCH₃ group is an electron-<b>donating</b> group (+M effect) which <b>destabilizes</b> the carboxylate ion → lowers acid strength → highest pKa → lowest acidity. Electron-withdrawing groups (–NO₂, –Cl) increase acidity.
+    </div>
+  </div></div>
+
+  <!-- Q12 -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qn">Q.12</span><span class="ch12">Ch.12</span><span class="qm">[1]</span>
+    Benzaldehyde does NOT show positive test with :
+    <div class="opts"><span>(a) Schiff's reagent</span><span>(b) Tollens' reagent</span><span>(c) Sodium bisulphite solution</span><span>(d) Fehling solution</span></div>
+    <button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Answer</div>
+      <div class="correct-opt">✔ (d) Fehling solution</div>
+      Fehling solution is reduced by <b>aliphatic aldehydes</b> (and α-hydroxy ketones), but <b>NOT</b> by aromatic aldehydes like benzaldehyde. This is because the aromatic ring's resonance effect reduces the electrophilicity of the carbonyl carbon, making it resistant to the Cu²⁺ complex oxidant.
+    </div>
+  </div></div>
+
+  <!-- Q13 -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qn">Q.13</span><span class="ch12">Ch.12</span><span class="qm">[1]</span>
+    Which reagent is used in Rosenmund reduction to convert acyl chloride to aldehyde?
+    <div class="opts"><span>(a) Zn–Hg / conc. HCl</span><span>(b) H₂ / Pd–BaSO₄</span><span>(c) LiAlH₄ / dry ether</span><span>(d) NaBH₄</span></div>
+    <button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Answer</div>
+      <div class="correct-opt">✔ (b) H₂ / Pd–BaSO₄</div>
+      <b>Rosenmund reduction:</b> R–COCl + H₂ → R–CHO + HCl (using Pd catalyst <b>poisoned</b> with BaSO₄). The poisoned catalyst prevents over-reduction of aldehyde to alcohol.
+    </div>
+  </div></div>
+
+  <!-- Q14 -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qn">Q.14</span><span class="ch12">Ch.12</span><span class="qm">[1]</span>
+    The reaction of carboxylic acid with SOCl₂ produces :
+    <div class="opts"><span>(a) Acid anhydride</span><span>(b) Ester</span><span>(c) Acyl chloride</span><span>(d) Amide</span></div>
+    <button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Answer</div>
+      <div class="correct-opt">✔ (c) Acyl chloride</div>
+      <span class="fline">R–COOH + SOCl₂ → R–COCl + SO₂↑ + HCl↑</span><br/>
+      Thionyl chloride (SOCl₂) is preferred because byproducts (SO₂ and HCl) are <b>gaseous</b> and escape easily, giving pure acyl chloride.
+    </div>
+  </div></div>
+
+  <!-- Q15 -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qn">Q.15</span><span class="ch12">Ch.12</span><span class="qm">[1]</span>
+    Which test distinguishes carboxylic acid from phenol?
+    <div class="opts"><span>(a) Litmus test</span><span>(b) Ester test</span><span>(c) Sodium bicarbonate test</span><span>(d) Iodoform test</span></div>
+    <button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Answer</div>
+      <div class="correct-opt">✔ (c) Sodium bicarbonate test</div>
+      <b>Carboxylic acid + NaHCO₃ → brisk effervescence of CO₂</b><br/>
+      Phenol does NOT react with NaHCO₃ (too weak an acid to liberate CO₂). Both turn blue litmus red, so litmus test does not distinguish them.
+    </div>
+  </div></div>
+
+  <!-- Q16 -->
+  <div class="qwrap"><div class="qbody">
+    <span class="qn">Q.16</span><span class="ch4">Ch.4</span><span class="qm">[1]</span>
+    Bond enthalpies of H–H, Cl–Cl and H–Cl bonds are 434, 242 and 431 kJ mol⁻¹ respectively. Enthalpy of formation of HCl is :
+    <div class="opts"><span>(a) 245 kJ mol⁻¹</span><span>(b) −93 kJ mol⁻¹</span><span>(c) −245 kJ mol⁻¹</span><span>(d) 93 kJ mol⁻¹</span></div>
+    <button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Answer</div>
+      <div class="correct-opt">✔ (b) −93 kJ mol⁻¹</div>
+      H₂(g) + Cl₂(g) → 2HCl(g)<br/>
+      <div class="nstep">ΔrH⁰ = Σ bond enthalpies (reactants) − Σ bond enthalpies (products)</div>
+      <div class="nstep">= [ΔH(H–H) + ΔH(Cl–Cl)] − [2×ΔH(H–Cl)]</div>
+      <div class="nstep">= [434 + 242] − [2 × 431] = 676 − 862 = −186 kJ</div>
+      <div class="nstep">For 1 mole HCl: ΔfH⁰(HCl) = −186/2 = <b>−93 kJ mol⁻¹</b></div>
+    </div>
+  </div></div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION B — Very Short Answer 2 × 8 = 16 marks
+  ══════════════════════════════════════════════ -->
+  <div class="sec-head">Section B — Very Short Answer Questions <span class="mbadge">2 marks each | 16 Marks</span></div>
+  <p class="sec-note">Attempt any <b>EIGHT</b> out of the following twelve.</p>
+
+  <ul class="sub">
+    <li><div class="sub-q"><span class="qn">Q.17</span><span class="ch4">Ch.4</span><span class="qm">[2]</span>
+      State the First Law of Thermodynamics. Write its mathematical expression and explain each term.
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        <b>Statement:</b> The total energy of a system and surroundings remains constant when the system changes from an initial state to a final state. Energy is neither created nor destroyed; it can only be converted from one form to another.<br/><br/>
+        <b>Mathematical Expression:</b> <span class="fline">ΔU = Q + W</span><br/>
+        where ΔU = change in internal energy of the system, Q = heat supplied to the system, W = work done on the system by the surroundings.<br/>
+        (+Q = heat absorbed; −Q = heat released; +W = work done on system; −W = work done by system)
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.18</span><span class="ch4">Ch.4</span><span class="qm">[2]</span>
+      What is enthalpy of fusion? Give an example with thermochemical equation.
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        <b>Enthalpy of Fusion (ΔfusH):</b> The enthalpy change that occurs when one mole of a solid is converted into liquid without change in temperature at constant pressure is called enthalpy of fusion.<br/><br/>
+        <b>Example:</b><br/>
+        <span class="fline">H₂O(s) → H₂O(l) ; ΔfusH = +6.01 kJ mol⁻¹ at 0°C</span><br/>
+        When 1 mole of solid ice melts at 0°C and 1 atm, 6.01 kJ of heat is absorbed. The reverse process (freezing) releases 6.01 kJ mol⁻¹.
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.19</span><span class="ch4">Ch.4</span><span class="qm">[2]</span>
+      What is standard state of a substance? Give two examples of standard states.
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        <b>Standard State:</b> The standard state of a substance is the form in which it is most stable at a pressure of 1 bar and at temperature 298 K (25°C). If the reaction involves species in solution, the standard state refers to 1 M concentration.<br/><br/>
+        <b>Examples:</b>
+        <ul class="pt">
+          <li>Standard state of carbon = C(graphite)</li>
+          <li>Standard state of water = H₂O(l) at 1 bar, 298 K</li>
+          <li>Standard state of sodium = Na(s)</li>
+        </ul>
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.20</span><span class="ch4">Ch.4</span><span class="qm">[2]</span>
+      State whether ΔS is positive, negative or zero for the reaction 2H(g) → H₂(g). Explain.
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        <b>ΔS is negative</b> for 2H(g) → H₂(g).<br/><br/>
+        <b>Explanation:</b> Two separate hydrogen atoms (high disorder) combine to form one H₂ molecule. The number of moles of gas <b>decreases</b> from 2 to 1. Fewer gas molecules mean less randomness and disorder. Hence entropy of the system <b>decreases</b> → ΔS is <b>negative</b>.
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.21</span><span class="ch4">Ch.4</span><span class="qm">[2]</span>
+      Comment on spontaneity of reactions for which ΔH is positive and ΔS is negative.
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        From ΔG = ΔH − TΔS:<br/>
+        When ΔH = positive (+) and ΔS = negative (−):<br/>
+        <span class="fline">ΔG = (+) − T(−) = (+) + T(+) = always positive</span><br/><br/>
+        ΔG is <b>always positive</b> regardless of temperature. This means the reaction is <b>non-spontaneous at all temperatures</b>. Such reactions never occur on their own.
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.22</span><span class="ch4">Ch.4</span><span class="qm">[2]</span>
+      Define: (i) Extensive property &nbsp; (ii) Intensive property. Give two examples of each.
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        <b>(i) Extensive Property:</b> A property which depends on the amount of matter present in a system.<br/>
+        Examples: Mass, volume, internal energy, heat capacity, number of moles.<br/><br/>
+        <b>(ii) Intensive Property:</b> A property which is independent of the amount of matter in a system.<br/>
+        Examples: Pressure, temperature, density, surface tension, melting point, boiling point, specific heat.
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.23</span><span class="ch12">Ch.12</span><span class="qm">[2]</span>
+      Give the IUPAC names of: (i) CH₃–CO–CH₂–CH₃ &nbsp; (ii) C₆H₅–CHO &nbsp; (iii) CH₃–CH₂–COOH
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Answer</div>
+        <ul class="pt">
+          <li>(i) CH₃–CO–CH₂–CH₃ → <b>Butanone</b> (Ethyl methyl ketone)</li>
+          <li>(ii) C₆H₅–CHO → <b>Benzaldehyde</b> (Benzenecarbaldehyde)</li>
+          <li>(iii) CH₃–CH₂–COOH → <b>Propanoic acid</b> (Propionic acid)</li>
+        </ul>
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.24</span><span class="ch12">Ch.12</span><span class="qm">[2]</span>
+      Distinguish between aldehyde and ketone — give laboratory tests for each.
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        <table class="dtbl">
+          <tr><th>Property</th><th>Aldehyde</th><th>Ketone</th></tr>
+          <tr><td>Structure</td><td>R–CHO (H on carbonyl C)</td><td>R–CO–R' (no H on carbonyl C)</td></tr>
+          <tr><td>Tollens' test</td><td>Silver mirror formed ✔</td><td>No reaction ✗</td></tr>
+          <tr><td>Fehling test</td><td>Red ppt. of Cu₂O ✔</td><td>No reaction ✗ (except α-hydroxy ketones)</td></tr>
+          <tr><td>Schiff's test</td><td>Pink/red colour ✔</td><td>No colour ✗</td></tr>
+          <tr><td>Sodium nitroprusside</td><td>No red colour</td><td>Red colour ✔</td></tr>
+        </table>
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.25</span><span class="ch12">Ch.12</span><span class="qm">[2]</span>
+      What is Cannizzaro reaction? Give one example.
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        <b>Cannizzaro Reaction:</b> Aldehydes having <b>no α-hydrogen</b> atom undergo self-oxidation and reduction (disproportionation) on heating with concentrated alkali. One molecule is oxidized to carboxylic acid salt and another is reduced to alcohol.<br/><br/>
+        <b>Example (Formaldehyde):</b><br/>
+        <span class="fline">2H–CHO + NaOH → H–COO⁻Na⁺ + CH₃OH</span><br/>
+        (Sodium formate) + (Methanol)
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.26</span><span class="ch12">Ch.12</span><span class="qm">[2]</span>
+      Why are aldehydes more reactive than ketones towards nucleophilic addition? Explain with electronic and steric effects.
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        <b>1. Electronic Effect:</b> Alkyl groups have electron-donating inductive effect (+I). Ketones have <b>two</b> alkyl groups bonded to carbonyl carbon → they reduce the positive polarity and electrophilicity of carbonyl carbon. Aldehydes have only <b>one</b> alkyl group → carbonyl carbon is more electrophilic → more susceptible to nucleophilic attack.<br/><br/>
+        <b>2. Steric Effect:</b> Two bulky alkyl groups in ketones create steric hindrance — the incoming nucleophile is blocked. Aldehydes have only one alkyl group and are less crowded → nucleophile can attack more easily.
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.27</span><span class="ch12">Ch.12</span><span class="qm">[2]</span>
+      Define bond enthalpy. What is the average bond enthalpy of O–H bond in H₂O molecule?
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        <b>Bond Enthalpy:</b> The enthalpy change required to break a particular covalent bond in one mole of gaseous molecules to produce gaseous atoms and/or radicals is called bond enthalpy.<br/><br/>
+        <b>Average O–H bond enthalpy in H₂O:</b><br/>
+        Breaking bonds in H₂O occurs in two steps:<br/>
+        (i) H₂O(g) → OH(g) + H(g) ; ΔrH⁰ = 499 kJ<br/>
+        (ii) OH(g) → O(g) + H(g) ; ΔrH⁰ = 428 kJ<br/>
+        Total = 927 kJ for 2 O–H bonds<br/>
+        <div class="fans">Average ΔH⁰(O–H) = 927/2 = <b>463.5 kJ mol⁻¹</b></div>
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.28</span><span class="ch12">Ch.12</span><span class="qm">[2]</span>
+      What is Haloform reaction? Which compounds give a positive iodoform test?
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        <b>Haloform Reaction:</b> When an alcohol or methyl ketone is warmed with NaOH and iodine (sodium hypoiodite formed in situ), a yellow precipitate of iodoform (CHI₃) is formed and a sodium salt of carboxylic acid with one less carbon is produced.<br/><br/>
+        <b>Compounds giving positive iodoform test:</b>
+        <ul class="pt">
+          <li>Acetaldehyde (CH₃CHO)</li>
+          <li>All methyl ketones (CH₃–CO–R)</li>
+          <li>Ethanol and secondary alcohols with CH₃–CHOH– group (e.g. propan-2-ol)</li>
+        </ul>
+        Example: CH₃COCH₃ + 3NaOI → CHI₃↓ + CH₃COONa + 2NaOH
+      </div>
+    </div></li>
+  </ul>
+
+  <!-- ══════════════════════════════════════════
+       SECTION C — Short Answer 3 × 8 = 24 marks
+  ══════════════════════════════════════════════ -->
+  <div class="sec-head">Section C — Short Answer Questions <span class="mbadge">3 marks each | 24 Marks</span></div>
+  <p class="sec-note">Attempt any <b>EIGHT</b> out of the following twelve.</p>
+
+  <ul class="sub">
+    <li><div class="sub-q"><span class="qn">Q.29</span><span class="ch4">Ch.4</span><span class="qm">[3]</span>
+      <span class="imp">★</span> Three moles of an ideal gas are expanded isothermally from 15 dm³ to 20 dm³ at constant external pressure of 1.2 bar. Calculate work done in dm³ bar and joules.
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Solution</div>
+        <div class="nstep"><b>Formula:</b> <span class="fline">W = −Pext × ΔV = −Pext(V₂ − V₁)</span></div>
+        <div class="nstep">Pext = 1.2 bar, V₁ = 15 dm³, V₂ = 20 dm³</div>
+        <div class="nstep"><span class="fline">W = −1.2 bar × (20 − 15) dm³ = −1.2 × 5 = −6 dm³ bar</span></div>
+        <div class="nstep">Converting: 1 dm³ bar = 100 J</div>
+        <div class="nstep"><span class="fline">W = −6 × 100 = −600 J</span></div>
+        <div class="fans">W = <b>−6 dm³ bar = −600 J</b> (negative → work done BY the system)</div>
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.30</span><span class="ch4">Ch.4</span><span class="qm">[3]</span>
+      Explain the types of systems in thermodynamics with examples: Open, Closed and Isolated.
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        <b>(i) Open System:</b> A system that exchanges both energy and matter with the surroundings.<br/>
+        Example: Hot coffee in an open cup — loses heat (energy) and water vapour (matter) to surroundings.<br/><br/>
+        <b>(ii) Closed System:</b> A system that exchanges energy but NOT matter with the surroundings.<br/>
+        Example: Hot coffee in a covered cup — loses heat (energy) but no vapour escapes (no matter exchange).<br/><br/>
+        <b>(iii) Isolated System:</b> A system that does NOT allow exchange of either energy or matter with the surroundings.<br/>
+        Example: Hot coffee in an insulated thermos flask — no heat and no vapour exchange.
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.31</span><span class="ch4">Ch.4</span><span class="qm">[3]</span>
+      <span class="imp">★</span> ΔH for the reaction 2C(s) + 3H₂(g) → C₂H₆(g) is −84.4 kJ at 25°C. Calculate ΔU for the reaction. (R = 8.314 J K⁻¹ mol⁻¹)
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Solution</div>
+        <div class="nstep"><b>Formula:</b> <span class="fline">ΔH = ΔU + Δng × RT</span></div>
+        <div class="nstep">Δng = moles of gaseous products − moles of gaseous reactants = 1 − 3 = <b>−2 mol</b></div>
+        <div class="nstep">ΔH = −84.4 kJ, R = 8.314 × 10⁻³ kJ K⁻¹ mol⁻¹, T = 298 K</div>
+        <div class="nstep"><span class="fline">−84.4 = ΔU + (−2) × 8.314 × 10⁻³ × 298</span></div>
+        <div class="nstep"><span class="fline">−84.4 = ΔU − 4.955</span></div>
+        <div class="nstep"><span class="fline">ΔU = −84.4 + 4.955 = −79.44 kJ</span></div>
+        <div class="fans">∴ ΔU = <b>−79.44 kJ</b></div>
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.32</span><span class="ch4">Ch.4</span><span class="qm">[3]</span>
+      <span class="imp">★</span> State whether the following reactions are spontaneous or non-spontaneous and exothermic or endothermic:<br/>
+      (a) ΔH = −110 kJ, ΔS = +40 J K⁻¹ at 400 K &nbsp;&nbsp; (b) ΔH = +50 kJ, ΔS = −130 J K⁻¹ at 250 K
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Solution</div>
+        <b>(a)</b>
+        <div class="nstep"><span class="fline">ΔG = ΔH − TΔS = −110 − 400 × 40×10⁻³ = −110 − 16 = −126 kJ</span></div>
+        <div class="fans">(a) ΔG = −126 kJ → <b>Spontaneous</b> ; ΔH = −110 kJ → <b>Exothermic</b></div>
+        <b>(b)</b>
+        <div class="nstep"><span class="fline">ΔG = +50 − 250 × (−130×10⁻³) = +50 + 32.5 = +82.5 kJ</span></div>
+        <div class="fans">(b) ΔG = +82.5 kJ → <b>Non-spontaneous</b> ; ΔH = +50 kJ → <b>Endothermic</b></div>
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.33</span><span class="ch4">Ch.4</span><span class="qm">[3]</span>
+      State and explain Hess's Law of constant heat summation. State its application.
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        <b>Hess's Law:</b> "The overall enthalpy change for a reaction is equal to the sum of enthalpy changes of the individual steps in the reaction."<br/>
+        The enthalpy change is the same regardless of the path by which the reaction occurs. Hess's law is a consequence of enthalpy being a state function.<br/><br/>
+        <b>Example (Synthesis of NH₃):</b><br/>
+        (i) 2H₂(g) + N₂(g) → N₂H₄(g) ; ΔrH₁⁰ = +95.4 kJ<br/>
+        (ii) N₂H₄(g) + H₂(g) → 2NH₃(g) ; ΔrH₂⁰ = −187.6 kJ<br/>
+        Overall: 3H₂(g) + N₂(g) → 2NH₃(g) ; ΔrH⁰ = −92.2 kJ<br/><br/>
+        <b>Application:</b> Hess's law is used to calculate enthalpy changes for reactions whose enthalpies cannot be determined experimentally (e.g. enthalpy of formation of compounds that cannot be directly synthesized).
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.34</span><span class="ch4">Ch.4</span><span class="qm">[3]</span>
+      <span class="imp">★</span> Calculate standard enthalpy of reaction: 2C₂H₆(g) + 7O₂(g) → 4CO₂(g) + 6H₂O(l)<br/>
+      Given: ΔfH⁰(CO₂) = −393.5 kJ mol⁻¹, ΔfH⁰(H₂O) = −285.8 kJ mol⁻¹, ΔfH⁰(C₂H₆) = −84.9 kJ mol⁻¹
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Solution</div>
+        <div class="nstep"><span class="fline">ΔrH⁰ = Σ ΔfH⁰(products) − Σ ΔfH⁰(reactants)</span></div>
+        <div class="nstep">= [4×ΔfH⁰(CO₂) + 6×ΔfH⁰(H₂O)] − [2×ΔfH⁰(C₂H₆) + 7×ΔfH⁰(O₂)]</div>
+        <div class="nstep">= [4×(−393.5) + 6×(−285.8)] − [2×(−84.9) + 0]</div>
+        <div class="nstep">= [−1574 + (−1714.8)] − [−169.8]</div>
+        <div class="nstep">= −3288.8 + 169.8 = −3119 kJ</div>
+        <div class="fans">∴ ΔrH⁰ = <b>−3119 kJ</b></div>
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.35</span><span class="ch12">Ch.12</span><span class="qm">[3]</span>
+      Explain preparation of aldehyde by: (i) Rosenmund reduction &nbsp; (ii) Etard reaction &nbsp; (iii) Stephen reaction
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        <b>(i) Rosenmund Reduction:</b> Acyl chloride is reduced to aldehyde using H₂ with Pd–BaSO₄ catalyst (poisoned).<br/>
+        <span class="fline">R–COCl + H₂ → R–CHO + HCl (Pd–BaSO₄)</span><br/><br/>
+        <b>(ii) Etard Reaction:</b> Methyl group on benzene ring is oxidized by chromyl chloride (CrO₂Cl₂) in CS₂ to form a chromium complex, which on acid hydrolysis gives benzaldehyde.<br/>
+        <span class="fline">C₆H₅CH₃ + CrO₂Cl₂ → [chromium complex] → C₆H₅CHO</span><br/><br/>
+        <b>(iii) Stephen Reaction:</b> Nitrile (R–C≡N) is reduced by SnCl₂/HCl to imine hydrochloride, which on hydrolysis gives aldehyde.<br/>
+        <span class="fline">R–C≡N + 2[H] → R–CH=NH·HCl → R–CHO + NH₄Cl</span>
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.36</span><span class="ch12">Ch.12</span><span class="qm">[3]</span>
+      Explain aldol condensation with the example of ethanal. What type of reaction is it?
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        <b>Aldol Condensation:</b> Aldehydes (and ketones) containing at least one α-hydrogen undergo reaction in presence of dilute alkali (dil. NaOH) to form β-hydroxy aldehydes (aldol). On warming, elimination of water gives α,β-unsaturated aldehyde.<br/><br/>
+        <b>Example with Ethanal:</b><br/>
+        <span class="fline">2CH₃CHO → dil. NaOH → CH₃–CH(OH)–CH₂–CHO</span> (3-Hydroxybutanal — an Aldol)<br/>
+        <span class="fline">CH₃–CH(OH)–CH₂–CHO → Δ/−H₂O → CH₃–CH=CH–CHO</span> (But-2-enal)<br/><br/>
+        <b>Type:</b> It is a <b>nucleophilic addition-elimination reaction</b>. (Addition → forms aldol; Elimination → loses water on heating)
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.37</span><span class="ch12">Ch.12</span><span class="qm">[3]</span>
+      Explain the acidic character of carboxylic acids. Why are carboxylic acids stronger acids than alcohols and phenols?
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        <b>Acidic Character:</b> The carboxyl group (–COOH) imparts acidic character. In aqueous solution, the H of –OH dissociates as a proton:<br/>
+        <span class="fline">R–COOH + H₂O ⇌ R–COO⁻ + H₃O⁺</span><br/><br/>
+        The <b>carboxylate ion</b> is <b>resonance stabilized</b> by two equivalent resonance structures (both C–O bonds are equal). This excellent stabilization of the conjugate base is responsible for the strong acidic character.<br/><br/>
+        <b>Comparison (pKa values): Alcohol (16) &gt; Phenol (10) &gt; Carboxylic acid (4.5)</b><br/>
+        • Alcohol: +I effect of R group destabilizes conjugate base (R–O⁻) → weakest acid<br/>
+        • Phenol: Ar group stabilizes Ar–O⁻ moderately (non-equivalent resonance structures)<br/>
+        • Carboxylic acid: both resonance structures of R–COO⁻ are equivalent → best stabilized → strongest acid
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.38</span><span class="ch12">Ch.12</span><span class="qm">[3]</span>
+      <span class="imp">★</span> Calculate standard enthalpy of combustion of CH₄(g). Given: ΔfH⁰(CH₄) = −74.8 kJ mol⁻¹, ΔfH⁰(CO₂) = −393.5 kJ mol⁻¹, ΔfH⁰(H₂O) = −285.8 kJ mol⁻¹
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Solution</div>
+        <div class="nstep"><b>Reaction:</b> <span class="fline">CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l)</span></div>
+        <div class="nstep">ΔrH⁰ = [ΔfH⁰(CO₂) + 2×ΔfH⁰(H₂O)] − [ΔfH⁰(CH₄) + 2×ΔfH⁰(O₂)]</div>
+        <div class="nstep">= [1×(−393.5) + 2×(−285.8)] − [1×(−74.8) + 2×0]</div>
+        <div class="nstep">= [−393.5 − 571.6] − [−74.8]</div>
+        <div class="nstep">= −965.1 + 74.8 = −890.3 kJ</div>
+        <div class="fans">∴ ΔcH⁰(CH₄) = <b>−890.3 kJ mol⁻¹</b></div>
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.39</span><span class="ch12">Ch.12</span><span class="qm">[3]</span>
+      Explain: (i) Clemmensen reduction (ii) Wolf-Kishner reduction with equations.
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        <b>Both reactions reduce the carbonyl group (C=O) to methylene group (–CH₂–).</b><br/><br/>
+        <b>(i) Clemmensen Reduction:</b> Carbonyl group of aldehydes/ketones is reduced to –CH₂– by Zn–Hg amalgam and concentrated HCl at reflux.<br/>
+        <span class="fline">C=O + 4[H] → –CH₂– + H₂O (Zn–Hg, conc. HCl, Δ)</span><br/>
+        Example: CH₃–CO–CH₃ → CH₃–CH₂–CH₃ (propane)<br/><br/>
+        <b>(ii) Wolf-Kishner Reduction:</b> Carbonyl group is first converted to hydrazone (with hydrazine), then the hydrazone is heated with KOH in high boiling ethylene glycol → gives methylene group + N₂.<br/>
+        <span class="fline">C=O + H₂N–NH₂ → C=N–NH₂ → –CH₂– + N₂ (KOH, Δ)</span><br/>
+        Example: C₆H₅–CO–C₂H₅ → C₆H₅–CH₂–C₂H₅ (n-propylbenzene)
+      </div>
+    </div></li>
+
+    <li><div class="sub-q"><span class="qn">Q.40</span><span class="ch12">Ch.12</span><span class="qm">[3]</span>
+      Explain preparation of carboxylic acid from: (i) Grignard reagent (ii) Alkyl benzene oxidation.
+      <br/><button class="atb no-print" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="apanel"><div class="alabel">Textbook Answer</div>
+        <b>(i) From Grignard Reagent:</b> Grignard reagent in dry ether is added to solid CO₂ (dry ice) to give a complex, which on acid hydrolysis gives carboxylic acid.<br/>
+        <span class="fline">R–MgX + CO₂ → R–COOMgX → R–COOH + Mg(X)OH</span><br/>
+        Example: CH₃MgBr + CO₂ → CH₃COOMgBr → CH₃COOH (Acetic acid)<br/><br/>
+        <b>(ii) From Alkyl Benzene:</b> Aromatic carboxylic acids are prepared by oxidation of alkyl benzene with dilute HNO₃ or alkaline/acidic KMnO₄. The entire alkyl chain (regardless of length) is converted to –COOH.<br/>
+        <span class="fline">C₆H₅–CH₃ → KMnO₄/KOH → C₆H₅–COOK → H₃O⁺ → C₆H₅–COOH</span><br/>
+        (Toluene → Potassium benzoate → Benzoic acid)
+      </div>
+    </div></li>
+  </ul>
+
+  <!-- ══════════════════════════════════════════
+       SECTION D — Long Answer 4 × 6 = 24 marks
+  ══════════════════════════════════════════════ -->
+  <div class="sec-head">Section D — Long Answer Questions <span class="mbadge">4 marks each | 24 Marks</span></div>
+  <p class="sec-note">Attempt any <b>SIX</b> out of the following nine.</p>
+
+  <!-- Q41 -->
+  <div class="la-q">
+    <span class="qn">Q.41</span><span class="ch4">Ch.4</span><span class="qm">[4]</span>
+    <b>Derive the expression for PV work (W = −Pext ΔV).</b> With the help of this expression, explain: (i) Free expansion &nbsp; (ii) Sign convention for work done by and on the system.
+    <button class="atb no-print" onclick="toggle(this)" style="margin-top:8px;">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Textbook Derivation</div>
+      Consider gas at constant pressure P enclosed in a cylinder with frictionless piston of area A.<br/>
+      Force exerted by gas: <span class="fline">f = −Pext × A</span> (opposite to external pressure)<br/>
+      If piston moves distance d: <span class="fline">W = f × d = −Pext × A × d</span><br/>
+      Since A × d = ΔV (volume change):<br/>
+      <div class="fans" style="font-size:15px;"><b>W = −Pext × ΔV = −Pext(V₂ − V₁)</b></div><br/>
+      <b>(i) Free Expansion:</b> Expansion against zero opposing force (in vacuum). Pext = 0 ∴ <b>W = 0</b>. No work is done when gas expands freely in vacuum.<br/><br/>
+      <b>(ii) Sign Conventions:</b>
+      <ul class="pt">
+        <li>During <b>expansion</b>: V₂ &gt; V₁, ΔV &gt; 0 → W is <b>negative</b> (work done BY the system on surroundings)</li>
+        <li>During <b>compression</b>: V₁ &gt; V₂, ΔV &lt; 0 → W is <b>positive</b> (work done ON the system by surroundings)</li>
+      </ul>
+      <b>Marks:</b> Derivation with diagram (2) + Free expansion (1) + Sign conventions (1)
+    </div>
+  </div>
+  <hr class="qdiv"/>
+
+  <!-- Q42 -->
+  <div class="la-q">
+    <span class="qn">Q.42</span><span class="ch4">Ch.4</span><span class="qm">[4]</span>
+    <b>Derive the expression for maximum work (Wmax = −2.303nRT log V₂/V₁) for isothermal reversible expansion of an ideal gas.</b>
+    <button class="atb no-print" onclick="toggle(this)" style="margin-top:8px;">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Textbook Derivation</div>
+      For a reversible process, at each step Pext is infinitesimally less than P (the gas pressure).<br/>
+      Work in one infinitesimal step: <span class="fline">dW = −Pext dV ≈ −P dV</span><br/>
+      Total maximum work by integration from V₁ to V₂:<br/>
+      <span class="fline">Wmax = −∫PdV (limits V₁ to V₂)</span><br/>
+      Using ideal gas law PV = nRT, so P = nRT/V:<br/>
+      <span class="fline">Wmax = −∫(nRT/V)dV = −nRT∫dV/V = −nRT[ln V]V₁V₂</span><br/>
+      <span class="fline">= −nRT(ln V₂ − ln V₁) = −nRT ln(V₂/V₁)</span><br/>
+      <div class="fans"><b>Wmax = −2.303 nRT log₁₀(V₂/V₁)</b></div><br/>
+      Since P₁V₁ = P₂V₂ at constant T: V₂/V₁ = P₁/P₂<br/>
+      <div class="fans"><b>Wmax = −2.303 nRT log₁₀(P₁/P₂)</b></div>
+      <b>Note:</b> Maximum work is obtained in a thermodynamically reversible process where ΔP is smallest (infinitesimal).
+    </div>
+  </div>
+  <hr class="qdiv"/>
+
+  <!-- Q43 -->
+  <div class="la-q">
+    <span class="qn">Q.43</span><span class="ch4">Ch.4</span><span class="qm">[4]</span>
+    <span class="imp">★</span> <b>Numerical:</b>
+    <div class="sub-part">(a) 2 moles of an ideal gas are expanded isothermally and reversibly from 20 L to 30 L at 300 K. Calculate work done. (R = 8.314 J K⁻¹ mol⁻¹)</div>
+    <div class="sub-part">(b) For a certain reaction ΔH⁰ = −224 kJ and ΔS⁰ = −153 J K⁻¹. At what temperature does the change over from spontaneous to non-spontaneous occur?</div>
+    <button class="atb no-print" onclick="toggle(this)" style="margin-top:8px;">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Solution</div>
+      <b>(a)</b>
+      <div class="nstep"><span class="fline">Wmax = −2.303 × n × R × T × log(V₂/V₁)</span></div>
+      <div class="nstep">= −2.303 × 2 × 8.314 × 300 × log(30/20)</div>
+      <div class="nstep">= −2.303 × 2 × 8.314 × 300 × log(1.5)</div>
+      <div class="nstep">= −2.303 × 2 × 8.314 × 300 × 0.1761 = −2023 J</div>
+      <div class="fans">(a) Wmax = <b>−2023 J = −2.023 kJ</b></div>
+      <b>(b)</b>
+      <div class="nstep">At equilibrium/crossover: ΔG = 0 → T = ΔH⁰/ΔS⁰</div>
+      <div class="nstep"><span class="fline">T = −224 kJ / (−0.153 kJ K⁻¹) = +1464 K</span></div>
+      <div class="fans">(b) Crossover temperature = <b>1464 K</b>. Reaction is spontaneous below 1464 K (both ΔH and ΔS negative → spontaneous only at low T).</div>
+    </div>
+  </div>
+  <hr class="qdiv"/>
+
+  <!-- Q44 -->
+  <div class="la-q">
+    <span class="qn">Q.44</span><span class="ch4">Ch.4</span><span class="qm">[4]</span>
+    <b>Obtain the relationship between ΔG and ΔStotal. State the conditions of spontaneity in terms of ΔG and ΔS.</b>
+    <button class="atb no-print" onclick="toggle(this)" style="margin-top:8px;">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Textbook Derivation</div>
+      Total entropy change: <span class="fline">ΔStotal = ΔSsys + ΔSsurr</span><br/>
+      Entropy change of surroundings: <span class="fline">ΔSsurr = −ΔH/T</span> (at constant P and T)<br/>
+      Substituting: <span class="fline">ΔStotal = ΔS − ΔH/T</span><br/>
+      Multiplying by −T: <span class="fline">−T ΔStotal = ΔH − TΔS</span><br/>
+      From Gibbs energy: <span class="fline">ΔG = ΔH − TΔS</span><br/>
+      <div class="fans"><b>∴ ΔG = −T ΔStotal</b></div><br/>
+      <b>Conditions of Spontaneity:</b>
+      <table class="dtbl">
+        <tr><th>Condition</th><th>ΔStotal</th><th>ΔG</th><th>Process</th></tr>
+        <tr><td>ΔStotal &gt; 0</td><td>Positive</td><td>Negative</td><td><b>Spontaneous</b></td></tr>
+        <tr><td>ΔStotal &lt; 0</td><td>Negative</td><td>Positive</td><td><b>Non-spontaneous</b></td></tr>
+        <tr><td>ΔStotal = 0</td><td>Zero</td><td>Zero</td><td><b>Equilibrium</b></td></tr>
+      </table>
+    </div>
+  </div>
+  <hr class="qdiv"/>
+
+  <!-- Q45 -->
+  <div class="la-q">
+    <span class="qn">Q.45</span><span class="ch12">Ch.12</span><span class="qm">[4]</span>
+    <b>Explain the preparation of ketones from:</b>
+    <div class="sub-part">(i) Acyl chloride using dialkyl cadmium (ii) Nitriles using Grignard reagent (iii) Aromatic ketones by Friedel-Crafts acylation</div>
+    Give one example for each with equation.
+    <button class="atb no-print" onclick="toggle(this)" style="margin-top:8px;">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Textbook Answer</div>
+      <b>(i) From Acyl Chloride (Dialkyl Cadmium):</b><br/>
+      Cadmium chloride + Grignard reagent → Dialkyl cadmium<br/>
+      <span class="fline">2R–MgX + CdCl₂ → R₂Cd + 2Mg(X)Cl</span><br/>
+      <span class="fline">2R'–COCl + R₂Cd → 2R'–CO–R + CdCl₂</span><br/>
+      Example: 2CH₃COCl + (CH₃)₂Cd → 2CH₃–CO–CH₃ + CdCl₂ (Acetone)<br/><br/>
+      <b>(ii) From Nitriles (Grignard Reagent):</b><br/>
+      <span class="fline">R–C≡N + R'MgX → [R–C(=NMgX)–R'] → R–CO–R' + NH₃</span><br/>
+      Example: CH₃C≡N + CH₃MgCl → [CH₃–C(=NMgCl)–CH₃] → CH₃–CO–CH₃ (Acetone)<br/><br/>
+      <b>(iii) Friedel-Crafts Acylation:</b><br/>
+      Benzene or substituted benzene + acyl chloride → aromatic ketone (using anhydrous AlCl₃)<br/>
+      <span class="fline">C₆H₆ + CH₃COCl → C₆H₅–CO–CH₃ + HCl (Anhyd. AlCl₃)</span><br/>
+      (Acetophenone — methyl phenyl ketone)
+    </div>
+  </div>
+  <hr class="qdiv"/>
+
+  <!-- Q46 -->
+  <div class="la-q">
+    <span class="qn">Q.46</span><span class="ch12">Ch.12</span><span class="qm">[4]</span>
+    <span class="imp">★</span> <b>Write reactions and explain nucleophilic addition reactions of aldehydes/ketones with:</b>
+    <div class="sub-part">(i) HCN — cyanohydrin formation (ii) NaHSO₃ — sodium bisulphite adduct (iii) Ammonia derivative (NH₂–Z) — imine formation</div>
+    <button class="atb no-print" onclick="toggle(this)" style="margin-top:8px;">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Textbook Answer</div>
+      In all these reactions, the nucleophilic reagent attacks the positively polarized electrophilic carbonyl carbon.<br/><br/>
+      <b>(i) Addition of HCN → Cyanohydrin:</b><br/>
+      The CN⁻ (nucleophile) attacks the electrophilic carbonyl carbon.<br/>
+      <span class="fline">CH₃CHO + HCN → CH₃–CH(OH)–CN</span> (Acetaldehyde cyanohydrin)<br/>
+      Significance: Cyanohydrin formation is a 'step-up' reaction (new C–C bond formed); –CN can be converted to –COOH or –CH₂NH₂.<br/><br/>
+      <b>(ii) Addition of NaHSO₃ → Bisulphite Adduct:</b><br/>
+      <span class="fline">CH₃CHO + NaHSO₃ → CH₃–CH(OH)–SO₃Na</span> (crystalline precipitate)<br/>
+      Used to separate and purify aldehydes/ketones. The adduct regenerates the carbonyl compound with dilute acid or base.<br/><br/>
+      <b>(iii) Addition-Elimination with NH₂–Z → Imine:</b><br/>
+      <span class="fline">R–CHO + H₂N–Z → R–CH=N–Z + H₂O</span><br/>
+      Examples from NH₂–Z derivatives:
+      <ul class="pt">
+        <li>Z = –OH → Oxime (with hydroxylamine)</li>
+        <li>Z = –NH₂ → Hydrazone (with hydrazine)</li>
+        <li>Z = –NHC₆H₅ → Phenylhydrazone</li>
+        <li>Z = –NHCONH₂ → Semicarbazone</li>
+      </ul>
+      Products are crystalline solids used to characterize aldehydes and ketones.
+    </div>
+  </div>
+  <hr class="qdiv"/>
+
+  <!-- Q47 -->
+  <div class="la-q">
+    <span class="qn">Q.47</span><span class="ch4">Ch.4</span><span class="qm">[4]</span>
+    <span class="imp">★</span> <b>Numerical:</b>
+    <div class="sub-part">(a) In a reaction 2 kJ of heat is released by the system and 6 kJ of work is done on the system. Determine ΔH and ΔU.</div>
+    <div class="sub-part">(b) Calculate work done in oxidation of 4 moles of SO₂ at 25°C: 2SO₂(g) + O₂(g) → 2SO₃(g). State whether work is done on or by the system. (R = 8.314 J K⁻¹ mol⁻¹)</div>
+    <button class="atb no-print" onclick="toggle(this)" style="margin-top:8px;">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Solution</div>
+      <b>(a)</b>
+      <div class="nstep">Q = −2 kJ (heat released by system), W = +6 kJ (work done on system)</div>
+      <div class="nstep"><span class="fline">ΔU = Q + W = −2 + 6 = +4 kJ</span></div>
+      <div class="nstep">ΔH = Qp = <b>−2 kJ</b> (heat exchanged at constant pressure)</div>
+      <div class="fans">(a) ΔU = <b>+4 kJ</b> ; ΔH = <b>−2 kJ</b></div>
+      <b>(b)</b>
+      <div class="nstep">For oxidation of 4 moles SO₂: 4SO₂(g) + 2O₂(g) → 4SO₃(g)</div>
+      <div class="nstep">Δng = moles of gaseous products − moles of gaseous reactants = 4 − 6 = −2 mol</div>
+      <div class="nstep"><span class="fline">W = −Δng × R × T = −(−2) × 8.314 × 298 = +4955 J = +4.955 kJ</span></div>
+      <div class="fans">(b) W = <b>+4.955 kJ → Work is done ON the system</b> (W positive means compression)</div>
+    </div>
+  </div>
+  <hr class="qdiv"/>
+
+  <!-- Q48 -->
+  <div class="la-q">
+    <span class="qn">Q.48</span><span class="ch12">Ch.12</span><span class="qm">[4]</span>
+    <b>Explain chemical reactions of carboxylic acids:</b>
+    <div class="sub-part">(i) Formation of acyl chloride with SOCl₂ (ii) Formation of acid anhydride (iii) Decarboxylation (iv) Reduction with LiAlH₄</div>
+    Give equation for each.
+    <button class="atb no-print" onclick="toggle(this)" style="margin-top:8px;">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Textbook Answer</div>
+      <b>(i) Formation of Acyl Chloride (with SOCl₂):</b><br/>
+      <span class="fline">R–COOH + SOCl₂ → R–COCl + SO₂↑ + HCl↑</span><br/>
+      SOCl₂ preferred because gaseous byproducts (SO₂, HCl) escape easily → pure product.<br/><br/>
+      <b>(ii) Formation of Acid Anhydride:</b><br/>
+      Mono carboxylic acids on heating with P₂O₅ (strong dehydrating agent):<br/>
+      <span class="fline">2R–COOH → P₂O₅/Δ → R–CO–O–CO–R + H₂O</span><br/>
+      Better yield: R–COONa + R–COCl → R–CO–O–CO–R + NaCl<br/><br/>
+      <b>(iii) Decarboxylation:</b><br/>
+      Sodium salt of carboxylic acid + soda lime (NaOH/CaO) on heating → alkane (1 carbon less):<br/>
+      <span class="fline">R–COONa + NaOH → CaO/Δ → R–H + Na₂CO₃</span><br/>
+      Example: CH₃COONa + NaOH → CaO/Δ → CH₄ + Na₂CO₃<br/><br/>
+      <b>(iv) Reduction with LiAlH₄:</b><br/>
+      Carboxylic acids are reduced to primary alcohols by LiAlH₄ in dry ether:<br/>
+      <span class="fline">R–COOH + LiAlH₄ → dry ether → R–CH₂OH</span><br/>
+      Note: NaBH₄ does NOT reduce –COOH group.
+    </div>
+  </div>
+  <hr class="qdiv"/>
+
+  <!-- Q49 -->
+  <div class="la-q">
+    <span class="qn">Q.49</span><span class="ch12">Ch.12</span><span class="qm">[4]</span>
+    <span class="imp">★</span> <b>Numerical — Bond Enthalpy:</b>
+    <div class="sub-part">(a) Calculate standard enthalpy of: N₂H₄(g) + H₂(g) → 2NH₃(g). Given: ΔH⁰(N–H) = 389 kJ mol⁻¹, ΔH⁰(H–H) = 435 kJ mol⁻¹, ΔH⁰(N–N) = 159 kJ mol⁻¹</div>
+    <div class="sub-part">(b) The enthalpy change of CH₄(g) + Cl₂(g) → CH₃Cl(g) + HCl(g) is −104 kJ. Calculate C–Cl bond enthalpy. [ΔH⁰(C–H) = 414, ΔH⁰(Cl–Cl) = 243, ΔH⁰(H–Cl) = 431 kJ mol⁻¹]</div>
+    <button class="atb no-print" onclick="toggle(this)" style="margin-top:8px;">▼ Show Answer</button>
+    <div class="apanel"><div class="alabel">Solution</div>
+      <b>(a) N₂H₄ + H₂ → 2NH₃:</b>
+      <div class="nstep">ΔrH⁰ = Σ ΔH⁰(bonds broken in reactants) − Σ ΔH⁰(bonds formed in products)</div>
+      <div class="nstep">Bonds broken: 4(N–H) + 1(N–N) + 1(H–H) in N₂H₄ + H₂</div>
+      <div class="nstep">Bonds formed: 6(N–H) in 2NH₃</div>
+      <div class="nstep">ΔrH⁰ = [4×389 + 159 + 435] − [6×389]</div>
+      <div class="nstep">= [1556 + 159 + 435] − 2334 = 2150 − 2334</div>
+      <div class="fans">(a) ΔrH⁰ = <b>−184 kJ</b></div>
+      <b>(b) C–Cl bond enthalpy:</b>
+      <div class="nstep">ΔrH⁰ = [4ΔH⁰(C–H) + ΔH⁰(Cl–Cl)] − [3ΔH⁰(C–H) + ΔH⁰(C–Cl) + ΔH⁰(H–Cl)]</div>
+      <div class="nstep">−104 = ΔH⁰(C–H) + ΔH⁰(Cl–Cl) − ΔH⁰(C–Cl) − ΔH⁰(H–Cl)</div>
+      <div class="nstep">−104 = 414 + 243 − ΔH⁰(C–Cl) − 431</div>
+      <div class="nstep">−104 = 226 − ΔH⁰(C–Cl)</div>
+      <div class="nstep">ΔH⁰(C–Cl) = 226 + 104</div>
+      <div class="fans">(b) ΔH⁰(C–Cl) = <b>330 kJ mol⁻¹</b></div>
+    </div>
+  </div>
+
+  <!-- Marks Summary Table -->
+  <table class="mtbl">
+    <tr><th>Section</th><th>Type</th><th>Questions</th><th>Marks Each</th><th>Total</th></tr>
+    <tr><td>A</td><td>MCQ</td><td>Q.1–Q.16 (all compulsory)</td><td style="text-align:center;">1</td><td style="text-align:center;font-weight:bold;">16</td></tr>
+    <tr><td>B</td><td>Very Short Answer</td><td>Any 8 out of Q.17–Q.28</td><td style="text-align:center;">2</td><td style="text-align:center;font-weight:bold;">16</td></tr>
+    <tr><td>C</td><td>Short Answer</td><td>Any 8 out of Q.29–Q.40</td><td style="text-align:center;">3</td><td style="text-align:center;font-weight:bold;">24</td></tr>
+    <tr><td>D</td><td>Long Answer</td><td>Any 6 out of Q.41–Q.49</td><td style="text-align:center;">4</td><td style="text-align:center;font-weight:bold;">24</td></tr>
+    <tr class="trow"><td colspan="4" style="text-align:right;padding-right:20px;">Grand Total</td><td style="text-align:center;">80</td></tr>
+  </table>
+
+  <div class="footer">
+    <p><span class="imp">★</span> = Board important | <span style="background:#e8f5e9;color:#1b5e20;padding:1px 6px;border-radius:5px;font-weight:bold;font-size:11px;">Ch.4</span> = Chemical Thermodynamics | <span style="background:#fff3e0;color:#e65100;padding:1px 6px;border-radius:5px;font-weight:bold;font-size:11px;">Ch.12</span> = Aldehydes, Ketones &amp; Carboxylic Acids</p>
+    <p style="margin-top:6px;">📍 Visions Classes, Javsai Gaon, Thakre Nagar, Ambernath &nbsp;|&nbsp; 📞 +91 87671 44200 &nbsp;|&nbsp; visionslearning.in</p>
+    <p style="margin-top:4px;font-weight:bold;color:#1a237e;">✦ Work hard. Stay focused. You've got this! ✦</p>
+  </div>
+
+  <button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+</div>
+
+<script>
+  function toggle(btn){
+    const p=btn.nextElementSibling;
+    const open=p.classList.contains('visible');
+    if(open){p.classList.remove('visible');btn.textContent='▼ Show Answer';btn.classList.remove('open');}
+    else{p.classList.add('visible');btn.textContent='▲ Hide Answer';btn.classList.add('open');}
+  }
+  function showAll(){
+    document.querySelectorAll('.apanel').forEach(p=>p.classList.add('visible'));
+    document.querySelectorAll('.atb').forEach(b=>{b.textContent='▲ Hide Answer';b.classList.add('open');});
+  }
+  function hideAll(){
+    document.querySelectorAll('.apanel').forEach(p=>p.classList.remove('visible'));
+    document.querySelectorAll('.atb').forEach(b=>{b.textContent='▼ Show Answer';b.classList.remove('open');});
+  }
+</script>
+</body>
+</html>
