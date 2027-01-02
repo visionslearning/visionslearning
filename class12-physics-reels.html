@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<title>Physics Reels — Class 12 Derivations | Visions Classes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;font-family:'Segoe UI',sans-serif;background:#000;}
+
+/* ── REEL CONTAINER ── */
+#reels{
+  height:100vh;
+  overflow-y:scroll;
+  scroll-snap-type:y mandatory;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+#reels::-webkit-scrollbar{display:none;}
+
+/* ── ONE REEL SLIDE ── */
+.reel{
+  height:100vh;
+  scroll-snap-align:start;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  cursor:pointer;
+}
+
+/* ── GRADIENT BACKGROUNDS (rotate through topics) ── */
+.reel.mechanics{background:linear-gradient(160deg,#0a0a1a 0%,#0d1b40 40%,#1a0533 100%);}
+.reel.optics   {background:linear-gradient(160deg,#0a0a1a 0%,#1a0040 40%,#0a2800 100%);}
+.reel.thermo   {background:linear-gradient(160deg,#0a0a1a 0%,#2d1100 40%,#1a0014 100%);}
+.reel.modern   {background:linear-gradient(160deg,#0a0a1a 0%,#001a20 40%,#100030 100%);}
+
+/* ── TOP BAR ── */
+.reel-top{
+  position:absolute;top:0;left:0;right:0;
+  padding:14px 16px 0;
+  z-index:10;
+  display:flex;align-items:center;gap:10px;
+}
+.reel-back{
+  background:rgba(255,255,255,.12);
+  border:none;color:#fff;border-radius:50%;
+  width:34px;height:34px;font-size:1rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  text-decoration:none;
+}
+.reel-chip{
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(6px);
+  color:#fff;font-size:.65rem;font-weight:900;
+  padding:4px 12px;border-radius:20px;
+  letter-spacing:.5px;text-transform:uppercase;
+}
+.reel-marks{
+  margin-left:auto;
+  background:#f59e0b;color:#000;
+  font-size:.65rem;font-weight:900;
+  padding:4px 10px;border-radius:20px;
+}
+
+/* ── PROGRESS DOTS ── */
+.step-dots{
+  position:absolute;top:54px;left:0;right:0;
+  display:flex;justify-content:center;gap:5px;
+  z-index:10;padding:0 16px;
+}
+.dot{
+  flex:1;max-width:40px;height:3px;
+  background:rgba(255,255,255,.25);
+  border-radius:3px;overflow:hidden;
+}
+.dot-fill{height:100%;width:0%;background:#f59e0b;transition:width .3s ease;}
+.dot.done .dot-fill{width:100%;}
+.dot.active .dot-fill{width:100%;background:#fff;}
+
+/* ── MAIN CONTENT AREA ── */
+.reel-body{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:74px 16px 90px;
+  z-index:5;
+  position:relative;
+}
+
+/* ── VISUAL / ANIMATION AREA ── */
+.reel-visual{
+  position:absolute;
+  top:0;left:0;right:0;bottom:0;
+  display:flex;align-items:center;justify-content:center;
+  z-index:1;
+  pointer-events:none;
+}
+.reel-visual svg{width:100%;height:100%;max-height:60vh;}
+
+/* ── STEP SLIDES ── */
+.rslide{
+  display:none;
+  animation:slideUp .35s cubic-bezier(.25,.46,.45,.94);
+}
+.rslide.on{display:flex;flex-direction:column;gap:10px;}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── STEP NUMBER + TOPIC ── */
+.step-meta{display:flex;align-items:center;gap:8px;}
+.step-pill{
+  background:linear-gradient(135deg,#f59e0b,#f97316);
+  color:#000;font-size:.7rem;font-weight:900;
+  padding:3px 12px;border-radius:20px;
+}
+.step-topic{color:rgba(255,255,255,.6);font-size:.72rem;font-weight:700;}
+
+/* ── MAIN HEADING ── */
+.reel-h{
+  font-size:1.45rem;
+  font-weight:900;
+  color:#fff;
+  line-height:1.3;
+  text-shadow:0 2px 12px rgba(0,0,0,.8);
+}
+.reel-h .hi{color:#f59e0b;}
+.reel-h .hi2{color:#22c55e;}
+.reel-h .hi3{color:#a78bfa;}
+
+/* ── EQUATION BOX ── */
+.eq-reel{
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.15);
+  border-left:4px solid #a78bfa;
+  border-radius:0 12px 12px 0;
+  padding:12px 16px;
+  font-family:'Courier New',monospace;
+  font-size:1.1rem;
+  color:#ddd6fe;
+  line-height:1.8;
+  animation:eqPop .4s .1s both ease;
+}
+@keyframes eqPop{from{opacity:0;transform:scaleX(.7);transform-origin:left;}to{opacity:1;transform:scaleX(1);}}
+.eq-reel.golden{
+  border-left-color:#f59e0b;
+  color:#fde68a;
+  background:rgba(245,158,11,.1);
+  font-size:1.2rem;
+  font-weight:700;
+  box-shadow:0 0 20px rgba(245,158,11,.3);
+}
+
+/* ── SUB TEXT ── */
+.reel-sub{
+  font-size:.88rem;
+  color:rgba(255,255,255,.75);
+  line-height:1.65;
+}
+.reel-sub strong{color:#93c5fd;}
+
+/* ── REAL LIFE EXAMPLE BOX ── */
+.example-box{
+  background:linear-gradient(135deg,rgba(34,197,94,.12),rgba(34,197,94,.05));
+  border:1px solid rgba(34,197,94,.4);
+  border-radius:14px;
+  padding:12px 14px;
+  animation:exIn .5s ease;
+}
+@keyframes exIn{from{opacity:0;transform:scale(.95);}to{opacity:1;transform:scale(1);}}
+.example-box .ex-label{
+  font-size:.65rem;font-weight:900;
+  color:#22c55e;letter-spacing:1.5px;
+  text-transform:uppercase;margin-bottom:6px;
+}
+.example-box .ex-text{font-size:.9rem;color:#d1fae5;line-height:1.6;}
+.example-box .ex-emoji{font-size:1.6rem;margin-bottom:4px;}
+
+/* ── NUMERIC RESULT ── */
+.result-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,#f59e0b,#f97316);
+  color:#000;border-radius:12px;
+  padding:10px 18px;font-size:.95rem;font-weight:900;
+  box-shadow:0 4px 20px rgba(245,158,11,.4);
+  animation:badgePop .4s .2s both ease;
+}
+@keyframes badgePop{from{transform:scale(0)rotate(-10deg);}to{transform:scale(1)rotate(0);}}
+
+/* ── SWIPE HINT ── */
+.swipe-hint{
+  position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+  color:rgba(255,255,255,.35);font-size:.7rem;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  z-index:10;pointer-events:none;
+  animation:fadeHint 3s 2s forwards;
+}
+@keyframes fadeHint{to{opacity:0;}}
+.swipe-arrow{font-size:1.2rem;animation:bounce .8s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+/* ── BOTTOM CONTROLS ── */
+.reel-ctrl{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:10px 16px 20px;
+  background:linear-gradient(to top,rgba(0,0,0,.8) 0%,transparent 100%);
+  display:flex;align-items:center;gap:10px;
+  z-index:10;
+}
+.ctrl-btn{
+  border:none;border-radius:50%;
+  width:44px;height:44px;
+  font-size:1.1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:.15s;
+}
+.ctrl-btn:active{transform:scale(.9);}
+.btn-prev{background:rgba(255,255,255,.12);color:#fff;}
+.btn-next{background:#1565c0;color:#fff;width:52px;height:52px;font-size:1.2rem;}
+.btn-auto{background:linear-gradient(135deg,#f59e0b,#f97316);color:#000;}
+.btn-auto.on{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;}
+.step-counter{
+  margin-left:auto;
+  font-size:.78rem;font-weight:900;
+  color:rgba(255,255,255,.5);
+}
+
+/* ── RIGHT SIDE ACTIONS ── */
+.reel-actions{
+  position:absolute;right:12px;
+  bottom:90px;
+  display:flex;flex-direction:column;gap:14px;
+  z-index:10;align-items:center;
+}
+.action-btn{
+  width:44px;height:44px;
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(6px);
+  border-radius:50%;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;color:#fff;
+  transition:.2s;
+}
+.action-btn:active{transform:scale(.85);}
+.action-label{font-size:.6rem;color:rgba(255,255,255,.5);text-align:center;}
+
+/* ── TOPIC REEL CARD (home screen) ── */
+.topic-card{
+  height:100vh;
+  scroll-snap-align:start;
+  background:linear-gradient(160deg,#0a0a1a,#0d47a1,#4a148c);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:30px 20px;
+  text-align:center;
+}
+.topic-card h1{font-size:1.6rem;font-weight:900;color:#fff;margin-bottom:8px;}
+.topic-card p{font-size:.9rem;color:rgba(255,255,255,.7);margin-bottom:24px;line-height:1.6;}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:340px;}
+.topic-pill{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:12px 10px;
+  color:#fff;font-size:.78rem;font-weight:700;
+  cursor:pointer;transition:.2s;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+}
+.topic-pill:active{transform:scale(.95);}
+.topic-pill .emoji{font-size:1.4rem;}
+.swipe-start{
+  margin-top:28px;
+  color:rgba(255,255,255,.5);font-size:.78rem;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  animation:bounce2 1s infinite;
+}
+@keyframes bounce2{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+
+/* ── DONE REEL ── */
+.done-reel{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,#052e16,#14532d);
+  display:none;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:30px;z-index:20;
+}
+.done-reel.show{display:flex;animation:doneIn .6s ease;}
+@keyframes doneIn{from{opacity:0;transform:scale(.8);}to{opacity:1;transform:scale(1);}}
+.done-emoji{font-size:4rem;margin-bottom:12px;animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+.done-reel h2{font-size:1.5rem;font-weight:900;color:#22c55e;margin-bottom:8px;}
+.done-reel .final-eq{
+  background:rgba(0,0,0,.3);border:2px solid #f59e0b;
+  border-radius:14px;padding:14px 20px;
+  font-family:monospace;font-size:1rem;color:#fde68a;
+  margin:12px 0;width:100%;
+}
+.done-btn{
+  background:#22c55e;color:#000;
+  border:none;border-radius:20px;
+  padding:12px 28px;font-size:.9rem;font-weight:900;
+  cursor:pointer;margin-top:12px;
+}
+
+/* ── CHAPTER DIVIDER ── */
+.ch-divider{
+  height:100vh;scroll-snap-align:start;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:30px;
+}
+.ch-divider.ch1{background:linear-gradient(160deg,#000,#0d47a1);}
+.ch-divider.ch3{background:linear-gradient(160deg,#000,#7c2d12);}
+.ch-divider.ch4{background:linear-gradient(160deg,#000,#831843);}
+.ch-divider.ch5{background:linear-gradient(160deg,#000,#14532d);}
+.ch-divider.ch7{background:linear-gradient(160deg,#000,#1e1b4b);}
+.ch-divider.ch15{background:linear-gradient(160deg,#000,#3b0764);}
+.ch-num{font-size:5rem;font-weight:900;color:rgba(255,255,255,.1);line-height:1;}
+.ch-name{font-size:1.4rem;font-weight:900;color:#fff;margin:8px 0;}
+.ch-sub{font-size:.82rem;color:rgba(255,255,255,.55);}
+.swipe-down-hint{margin-top:20px;color:rgba(255,255,255,.4);font-size:.75rem;display:flex;flex-direction:column;align-items:center;gap:2px;}
+
+/* ── FORMULA CARD (inside reel) ── */
+.formula-card{
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;padding:14px;
+}
+.formula-card .fc-title{font-size:.7rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+
+/* ── FULLSCREEN SVG ANIMATIONS ── */
+.bg-anim{
+  position:absolute;inset:0;
+  opacity:.15;pointer-events:none;
+  z-index:0;
+}
+</style>
+</head>
+<body>
+
+<div id="reels">
+
+<!-- ════════════════════════════════
+  HOME / INTRO CARD
+════════════════════════════════ -->
+<div class="topic-card">
+  <a href="class12-physics-animated-derivations.html" style="position:absolute;top:16px;left:16px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;padding:6px 14px;border-radius:20px;font-size:.75rem;font-weight:700;">← Back</a>
+  <div style="font-size:3rem;margin-bottom:12px;">⚡</div>
+  <div style="background:#f59e0b;color:#000;border-radius:20px;padding:4px 14px;font-size:.65rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Visions Classes · Class 12 Physics</div>
+  <h1>Derivation<br/>Reels 🎬</h1>
+  <p>Swipe up to learn each derivation like a reel — step by step, with real-life examples</p>
+  <div class="topic-grid">
+    <div class="topic-pill" onclick="scrollToReel('r-angular')"><span class="emoji">⚙️</span>Angular Momentum</div>
+    <div class="topic-pill" onclick="scrollToReel('r-parallel')"><span class="emoji">📐</span>Parallel Axis</div>
+    <div class="topic-pill" onclick="scrollToReel('r-terminal')"><span class="emoji">💧</span>Terminal Velocity</div>
+    <div class="topic-pill" onclick="scrollToReel('r-ydse')"><span class="emoji">🌈</span>YDSE Fringe Width</div>
+    <div class="topic-pill" onclick="scrollToReel('r-radioactive')"><span class="emoji">⚛️</span>Radioactive Decay</div>
+    <div class="topic-pill" onclick="scrollToReel('r-brewster')"><span class="emoji">🔮</span>Brewster's Law</div>
+    <div class="topic-pill" onclick="scrollToReel('r-shm')"><span class="emoji">📈</span>SHM Equation</div>
+    <div class="topic-pill" onclick="scrollToReel('r-isothermal')"><span class="emoji">🌡️</span>Isothermal Work</div>
+    <div class="topic-pill" onclick="scrollToReel('r-gcg')"><span class="emoji">🌍</span>G and g Relation</div>
+    <div class="topic-pill" onclick="scrollToReel('r-vertical')"><span class="emoji">🔄</span>Vertical Circle</div>
+  </div>
+  <div class="swipe-start"><div style="font-size:1.5rem;">👆</div>Swipe Up to Start</div>
+</div>
+
+<!-- ════════════════════════════════════════
+  D1 — CONSERVATION OF ANGULAR MOMENTUM
+════════════════════════════════════════ -->
+<div class="ch-divider ch1">
+  <div class="ch-num">Ch.1</div>
+  <div class="ch-name">Rotational Dynamics</div>
+  <div class="ch-sub">Torque · Angular Momentum · MOI</div>
+  <div class="swipe-down-hint"><div style="font-size:1.2rem;">👆</div>Swipe Up</div>
+</div>
+
+<!-- Reel 1 of 5: Angular Momentum Step 1 -->
+<div class="reel mechanics" id="r-angular" data-id="angular" data-step="0" data-total="5">
+  <svg class="bg-anim" viewBox="0 0 400 700"><circle cx="200" cy="350" r="180" fill="none" stroke="#3b82f6" stroke-width="60" opacity=".3" style="animation:rotateSpin 8s linear infinite;transform-origin:200px 350px;"/></svg>
+  <a href="index.html" class="reel-back" style="position:absolute;top:14px;left:14px;z-index:10;background:rgba(0,0,0,.4);color:#fff;text-decoration:none;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:.9rem;">🏠</a>
+  <div class="reel-top" style="padding-left:56px;">
+    <span class="reel-chip">⚙️ Angular Momentum</span>
+    <span class="reel-marks">3–4M ⭐</span>
+  </div>
+  <div class="step-dots" id="dots-angular"></div>
+  <!-- Visual -->
+  <div class="reel-visual">
+    <svg viewBox="0 0 360 300" style="max-height:55vh;">
+      <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f59e0b"/></marker></defs>
+      <circle cx="180" cy="150" r="80" fill="none" stroke="#334155" stroke-width="2"/>
+      <circle cx="180" cy="150" r="4" fill="#64748b"/>
+      <circle cx="260" cy="150" r="14" fill="#3b82f6" style="animation:pulse 1.2s infinite;"/>
+      <text x="260" y="155" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">m</text>
+      <line x1="180" y1="150" x2="258" y2="150" stroke="#64748b" stroke-width="2"/>
+      <text x="218" y="143" fill="#94a3b8" font-size="10">r</text>
+      <!-- omega arrow arc -->
+      <path d="M250,80 Q290,150 250,220" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6,3" marker-end="url(#arr)"/>
+      <text x="298" y="155" fill="#f59e0b" font-size="13" font-weight="bold">ω</text>
+      <!-- L arrow -->
+      <line x1="180" y1="150" x2="180" y2="60" stroke="#22c55e" stroke-width="3" marker-end="url(#arr)"/>
+      <text x="188" y="80" fill="#22c55e" font-size="12" font-weight="bold">L</text>
+      <text x="180" y="270" fill="#94a3b8" font-size="10" text-anchor="middle">L = Iω (Angular Momentum)</text>
+    </svg>
+  </div>
+  <!-- Steps -->
+  <div class="reel-body">
+    <div class="rslide on" id="s-angular-0">
+      <div class="step-meta"><span class="step-pill">Step 1 / 5</span><span class="step-topic">Statement</span></div>
+      <div class="reel-h">Law of Conservation of <span class="hi">Angular Momentum</span></div>
+      <div class="reel-sub">If net external <strong>torque = 0</strong>, total angular momentum <strong>stays constant</strong>.</div>
+      <div class="example-box">
+        <div class="ex-emoji">🩰</div>
+        <div class="ex-label">Real Life Example</div>
+        <div class="ex-text">A <strong>ballet dancer</strong> spins slowly with arms out — pulls arms in — spins <em>much faster!</em><br/>Same angular momentum, less I → more ω.</div>
+      </div>
+    </div>
+    <div class="rslide" id="s-angular-1">
+      <div class="step-meta"><span class="step-pill">Step 2 / 5</span><span class="step-topic">Torque = Rate of change of L</span></div>
+      <div class="reel-h">Torque is rate of change of <span class="hi">angular momentum</span></div>
+      <div class="eq-reel">τ = dL/dt</div>
+      <div class="reel-sub">Just like Force = rate of change of linear momentum (F = dp/dt), torque = rate of change of angular momentum.</div>
+    </div>
+    <div class="rslide" id="s-angular-2">
+      <div class="step-meta"><span class="step-pill">Step 3 / 5</span><span class="step-topic">If τ = 0</span></div>
+      <div class="reel-h">When <span class="hi">no external torque</span> acts…</div>
+      <div class="eq-reel">τ = 0 &nbsp;→&nbsp; dL/dt = 0</div>
+      <div class="reel-sub">dL/dt = 0 means <strong>L is not changing</strong> — it's <strong>constant</strong>!</div>
+    </div>
+    <div class="rslide" id="s-angular-3">
+      <div class="step-meta"><span class="step-pill">Step 4 / 5</span><span class="step-topic">Final Result</span></div>
+      <div class="reel-h">Angular Momentum is <span class="hi2">Conserved!</span></div>
+      <div class="eq-reel golden">L = Iω = constant &nbsp; (when τ_ext = 0)</div>
+      <div class="reel-sub">If moment of inertia changes:</div>
+      <div class="eq-reel golden">I₁ω₁ = I₂ω₂</div>
+    </div>
+    <div class="rslide" id="s-angular-4">
+      <div class="step-meta"><span class="step-pill">Step 5 / 5</span><span class="step-topic">More Examples</span></div>
+      <div class="reel-h">Where do we see this <span class="hi">in nature?</span></div>
+      <div class="example-box">
+        <div class="ex-label">🌍 3 Real Life Examples</div>
+        <div class="ex-text">
+          🤸 <strong>Diver</strong> — tucks body → I↓ → spins faster in air<br/>
+          🌍 <strong>Earth's orbit</strong> — closer to sun → moves faster<br/>
+          🪀 <strong>Spinning top</strong> — stays upright due to conserved L
+        </div>
+      </div>
+      <div class="result-badge">✅ L = Iω = constant Proved!</div>
+    </div>
+  </div>
+  <div class="reel-ctrl">
+    <button class="ctrl-btn btn-prev" onclick="prevStep(this)">◀</button>
+    <button class="ctrl-btn btn-next" onclick="nextStep(this)">▶</button>
+    <button class="ctrl-btn btn-auto" onclick="autoReel(this)">▷</button>
+    <span class="step-counter" id="sc-angular">1/5</span>
+  </div>
+  <div class="reel-actions">
+    <button class="action-btn" onclick="toggleBookmark(this)">🔖</button>
+    <div class="action-label">Save</div>
+  </div>
+  <div class="done-reel" id="done-angular">
+    <div class="done-emoji">🎉</div>
+    <h2>Nailed it!</h2>
+    <div style="color:rgba(255,255,255,.7);font-size:.85rem;">Conservation of Angular Momentum</div>
+    <div class="final-eq">L = Iω = constant<br/>(when τ_ext = 0)</div>
+    <div style="color:#86efac;font-size:.82rem;margin-top:8px;">Swipe up for next derivation 👆</div>
+    <button class="done-btn" onclick="closeDone('done-angular')">Continue →</button>
+  </div>
+  <div class="swipe-hint"><div class="swipe-arrow">👆</div>Swipe for next</div>
+</div>
+
+<!-- ════════════ TERMINAL VELOCITY ════════════ -->
+<div class="reel mechanics" id="r-terminal" data-id="terminal" data-step="0" data-total="5">
+  <svg class="bg-anim" viewBox="0 0 400 700"><circle cx="200" cy="100" r="30" fill="#3b82f6" style="animation:moveDown 3s ease-in-out infinite;"/><line x1="200" y1="130" x2="200" y2="600" stroke="#475569" stroke-width="1" stroke-dasharray="8,6"/></svg>
+  <div class="reel-top">
+    <span class="reel-chip">💧 Terminal Velocity</span>
+    <span class="reel-marks">3M ⭐</span>
+  </div>
+  <div class="step-dots" id="dots-terminal"></div>
+  <div class="reel-visual">
+    <svg viewBox="0 0 360 280">
+      <circle cx="180" cy="80" r="30" fill="#3b82f6" style="animation:moveDown 2.5s ease-in-out infinite alternate;"/>
+      <text x="180" y="85" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">Ball</text>
+      <line x1="180" y1="110" x2="180" y2="250" stroke="#475569" stroke-width="1" stroke-dasharray="6,5"/>
+      <line x1="180" y1="120" x2="180" y2="160" stroke="#f87171" stroke-width="3" marker-end="url(#dnarr)"/>
+      <text x="192" y="148" fill="#f87171" font-size="10">W (↓)</text>
+      <line x1="180" y1="120" x2="180" y2="88" stroke="#22c55e" stroke-width="2.5" marker-end="url(#uparr)"/>
+      <text x="192" y="100" fill="#22c55e" font-size="10">F_v + F_b (↑)</text>
+      <defs>
+        <marker id="dnarr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f87171"/></marker>
+        <marker id="uparr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,6 L6,3 L0,0 Z" fill="#22c55e"/></marker>
+      </defs>
+      <text x="180" y="270" fill="#94a3b8" font-size="10" text-anchor="middle">Forces balance → Terminal Velocity</text>
+    </svg>
+  </div>
+  <div class="reel-body">
+    <div class="rslide on" id="s-terminal-0">
+      <div class="step-meta"><span class="step-pill">Step 1 / 5</span><span class="step-topic">What is it?</span></div>
+      <div class="reel-h">Terminal Velocity — when <span class="hi">falling stops accelerating</span></div>
+      <div class="reel-sub">When a ball falls through honey/water, it slows down and reaches a <strong>constant speed</strong> = Terminal Velocity.</div>
+      <div class="example-box">
+        <div class="ex-emoji">🪂</div>
+        <div class="ex-label">Real Life Example</div>
+        <div class="ex-text"><strong>Skydiver</strong> — falls fast at first, then air resistance balances gravity → <em>constant speed</em> (≈55 m/s). Parachute increases drag → lower terminal velocity.</div>
+      </div>
+    </div>
+    <div class="rslide" id="s-terminal-1">
+      <div class="step-meta"><span class="step-pill">Step 2 / 5</span><span class="step-topic">Three Forces</span></div>
+      <div class="reel-h">Three forces on the <span class="hi">falling sphere</span></div>
+      <div class="eq-reel">↓ Weight: W = (4/3)πr³ρg</div>
+      <div class="eq-reel">↑ Buoyancy: F_b = (4/3)πr³σg</div>
+      <div class="eq-reel">↑ Viscous drag: F_v = 6πηrv</div>
+      <div class="reel-sub"><strong>ρ</strong> = sphere density | <strong>σ</strong> = fluid density | <strong>η</strong> = viscosity</div>
+    </div>
+    <div class="rslide" id="s-terminal-2">
+      <div class="step-meta"><span class="step-pill">Step 3 / 5</span><span class="step-topic">At Terminal Velocity</span></div>
+      <div class="reel-h">At <span class="hi2">terminal velocity</span>, net force = 0</div>
+      <div class="eq-reel">W = F_b + F_v</div>
+      <div class="eq-reel">(4/3)πr³ρg = (4/3)πr³σg + 6πηrv_t</div>
+      <div class="reel-sub">Acceleration = 0 → forces balanced → <strong>constant velocity!</strong></div>
+    </div>
+    <div class="rslide" id="s-terminal-3">
+      <div class="step-meta"><span class="step-pill">Step 4 / 5</span><span class="step-topic">Solve for v_t</span></div>
+      <div class="reel-h">Simplify and <span class="hi">solve for v_t</span></div>
+      <div class="eq-reel">(4/3)πr³(ρ−σ)g = 6πηrv_t</div>
+      <div class="eq-reel golden">v_t = 2r²(ρ−σ)g / 9η</div>
+    </div>
+    <div class="rslide" id="s-terminal-4">
+      <div class="step-meta"><span class="step-pill">Step 5 / 5</span><span class="step-topic">Key Relations</span></div>
+      <div class="reel-h">What affects <span class="hi">terminal velocity?</span></div>
+      <div class="example-box">
+        <div class="ex-label">📊 Proportionalities</div>
+        <div class="ex-text">
+          📈 v_t ∝ r² → <strong>bigger ball falls faster</strong><br/>
+          📉 v_t ∝ 1/η → <strong>honey (high η) → slow</strong><br/>
+          📈 v_t ∝ (ρ−σ) → <strong>denser ball → faster</strong><br/>
+          If ρ &lt; σ → ball floats <strong>upward!</strong>
+        </div>
+      </div>
+      <div class="result-badge">✅ v_t = 2r²(ρ−σ)g/9η</div>
+    </div>
+  </div>
+  <div class="reel-ctrl">
+    <button class="ctrl-btn btn-prev" onclick="prevStep(this)">◀</button>
+    <button class="ctrl-btn btn-next" onclick="nextStep(this)">▶</button>
+    <button class="ctrl-btn btn-auto" onclick="autoReel(this)">▷</button>
+    <span class="step-counter" id="sc-terminal">1/5</span>
+  </div>
+  <div class="done-reel" id="done-terminal">
+    <div class="done-emoji">🪂</div><h2>Done!</h2>
+    <div class="final-eq">v_t = 2r²(ρ−σ)g / 9η</div>
+    <div style="color:#86efac;font-size:.82rem;margin-top:8px;">Swipe up for next 👆</div>
+    <button class="done-btn" onclick="closeDone('done-terminal')">Continue →</button>
+  </div>
+  <div class="swipe-hint"><div class="swipe-arrow">👆</div>Swipe for next</div>
+</div>
+
+<!-- ════════════ YDSE FRINGE WIDTH ════════════ -->
+<div class="reel optics" id="r-ydse" data-id="ydse" data-step="0" data-total="5">
+  <svg class="bg-anim" viewBox="0 0 400 700"><line x1="50" y1="0" x2="50" y2="700" stroke="#7c3aed" stroke-width="40" opacity=".3"/><line x1="150" y1="0" x2="350" y2="700" stroke="#f59e0b" stroke-width="2" opacity=".5" stroke-dasharray="20,10"/></svg>
+  <div class="reel-top">
+    <span class="reel-chip">🌈 YDSE — Fringe Width</span>
+    <span class="reel-marks">4M ⭐⭐</span>
+  </div>
+  <div class="step-dots" id="dots-ydse"></div>
+  <div class="reel-visual">
+    <svg viewBox="0 0 360 240">
+      <rect x="55" y="30" width="8" height="80" fill="#475569" rx="2"/>
+      <rect x="55" y="130" width="8" height="80" fill="#475569" rx="2"/>
+      <circle cx="59" cy="115" r="5" fill="#f59e0b"/>
+      <circle cx="59" cy="130" r="5" fill="#f59e0b"/>
+      <text x="30" y="120" fill="#f59e0b" font-size="9">S₁</text>
+      <text x="30" y="135" fill="#f59e0b" font-size="9">S₂</text>
+      <line x1="64" y1="115" x2="295" y2="60" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="5,3" opacity=".8"/>
+      <line x1="64" y1="130" x2="295" y2="60" stroke="#22c55e" stroke-width="1.2" stroke-dasharray="5,3" opacity=".8"/>
+      <rect x="295" y="30" width="5" height="180" fill="#334155" rx="2"/>
+      <circle cx="297" cy="60" r="5" fill="#f59e0b"/>
+      <text x="308" y="64" fill="#f59e0b" font-size="9">P(y)</text>
+      <circle cx="297" cy="120" r="3" fill="#94a3b8"/>
+      <text x="308" y="124" fill="#94a3b8" font-size="9">O (centre)</text>
+      <line x1="308" y1="60" x2="308" y2="120" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="316" y="96" fill="#f59e0b" font-size="9">y</text>
+      <line x1="64" y1="210" x2="295" y2="210" stroke="#60a5fa" stroke-width="1.5"/>
+      <text x="175" y="222" fill="#60a5fa" font-size="9" text-anchor="middle">D (Screen distance)</text>
+      <text x="20" y="125" fill="#fbbf24" font-size="8">d</text>
+    </svg>
+  </div>
+  <div class="reel-body">
+    <div class="rslide on" id="s-ydse-0">
+      <div class="step-meta"><span class="step-pill">Step 1 / 5</span><span class="step-topic">Setup</span></div>
+      <div class="reel-h">Young's Double Slit — <span class="hi">Fringe Width</span></div>
+      <div class="reel-sub">Two slits <strong>S₁, S₂</strong> separated by <strong>d</strong>, screen at distance <strong>D</strong>, wavelength <strong>λ</strong>. Point P is at height <strong>y</strong> from centre O.</div>
+      <div class="example-box">
+        <div class="ex-emoji">🌈</div>
+        <div class="ex-label">Real Life Example</div>
+        <div class="ex-text">Those colourful patterns when sunlight passes through net curtains? That's <strong>interference!</strong> Same physics as YDSE.</div>
+      </div>
+    </div>
+    <div class="rslide" id="s-ydse-1">
+      <div class="step-meta"><span class="step-pill">Step 2 / 5</span><span class="step-topic">Path Difference</span></div>
+      <div class="reel-h">Calculate <span class="hi">path difference</span> at point P</div>
+      <div class="eq-reel">Δ = S₂P − S₁P = yd/D</div>
+      <div class="reel-sub">This is valid when <strong>D &gt;&gt; d</strong> (screen is far from slits). y = height of P from centre.</div>
+    </div>
+    <div class="rslide" id="s-ydse-2">
+      <div class="step-meta"><span class="step-pill">Step 3 / 5</span><span class="step-topic">Bright Fringe Condition</span></div>
+      <div class="reel-h">Condition for <span class="hi2">bright fringe</span> (constructive)</div>
+      <div class="eq-reel">Δ = nλ</div>
+      <div class="eq-reel">yd/D = nλ</div>
+      <div class="eq-reel">y_n = nλD/d &nbsp;&nbsp; (n = 0, ±1, ±2...)</div>
+    </div>
+    <div class="rslide" id="s-ydse-3">
+      <div class="step-meta"><span class="step-pill">Step 4 / 5</span><span class="step-topic">Fringe Width β</span></div>
+      <div class="reel-h">Fringe width = gap between <span class="hi">two bright fringes</span></div>
+      <div class="eq-reel">β = y_{n+1} − y_n</div>
+      <div class="eq-reel">= (n+1)λD/d − nλD/d</div>
+      <div class="eq-reel golden">β = λD/d ✨</div>
+    </div>
+    <div class="rslide" id="s-ydse-4">
+      <div class="step-meta"><span class="step-pill">Step 5 / 5</span><span class="step-topic">Key Effects</span></div>
+      <div class="reel-h">How to change <span class="hi">fringe width?</span></div>
+      <div class="example-box">
+        <div class="ex-label">📊 Effect on β = λD/d</div>
+        <div class="ex-text">
+          📈 More λ (red &gt; violet) → <strong>wider fringes</strong><br/>
+          📈 More D (farther screen) → <strong>wider fringes</strong><br/>
+          📉 More d (closer slits) → <strong>narrower fringes</strong><br/>
+          🌊 In water: λ→λ/n → <strong>β decreases</strong>
+        </div>
+      </div>
+      <div class="result-badge">✅ β = λD/d</div>
+    </div>
+  </div>
+  <div class="reel-ctrl">
+    <button class="ctrl-btn btn-prev" onclick="prevStep(this)">◀</button>
+    <button class="ctrl-btn btn-next" onclick="nextStep(this)">▶</button>
+    <button class="ctrl-btn btn-auto" onclick="autoReel(this)">▷</button>
+    <span class="step-counter" id="sc-ydse">1/5</span>
+  </div>
+  <div class="done-reel" id="done-ydse">
+    <div class="done-emoji">🌈</div><h2>Brilliant!</h2>
+    <div class="final-eq">β = λD / d</div>
+    <div style="color:#86efac;font-size:.82rem;margin-top:8px;">Swipe up for next 👆</div>
+    <button class="done-btn" onclick="closeDone('done-ydse')">Continue →</button>
+  </div>
+  <div class="swipe-hint"><div class="swipe-arrow">👆</div>Swipe for next</div>
+</div>
+
+<!-- ════════════ BREWSTER'S LAW ════════════ -->
+<div class="reel optics" id="r-brewster" data-id="brewster" data-step="0" data-total="4">
+  <div class="reel-top">
+    <span class="reel-chip">🔮 Brewster's Law</span>
+    <span class="reel-marks">3M ⭐</span>
+  </div>
+  <div class="step-dots" id="dots-brewster"></div>
+  <div class="reel-visual">
+    <svg viewBox="0 0 360 240">
+      <line x1="0" y1="180" x2="360" y2="180" stroke="#475569" stroke-width="3"/>
+      <line x1="180" y1="60" x2="180" y2="180" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5"/>
+      <text x="188" y="115" fill="#f59e0b" font-size="9">Normal</text>
+      <line x1="80" y1="60" x2="180" y2="180" stroke="#3b82f6" stroke-width="2.5"/>
+      <text x="60" y="55" fill="#3b82f6" font-size="10" font-weight="bold">Incident</text>
+      <line x1="180" y1="180" x2="310" y2="60" stroke="#22c55e" stroke-width="2.5"/>
+      <text x="275" y="55" fill="#22c55e" font-size="10" font-weight="bold">Reflected</text>
+      <text x="275" y="67" fill="#22c55e" font-size="9">(Polarised)</text>
+      <line x1="180" y1="180" x2="310" y2="270" stroke="#a78bfa" stroke-width="2"/>
+      <text x="285" y="265" fill="#a78bfa" font-size="9">Refracted</text>
+      <text x="148" y="170" fill="#f87171" font-size="9">i_B</text>
+      <text x="188" y="170" fill="#86efac" font-size="9">r</text>
+      <text x="130" y="195" fill="#60a5fa" font-size="9">n = tan(i_B)</text>
+      <!-- Right angle symbol between reflected and refracted -->
+      <rect x="298" y="175" width="10" height="10" fill="none" stroke="#ffffff" stroke-width="1" opacity=".4"/>
+      <text x="265" y="185" fill="rgba(255,255,255,.4)" font-size="8">90°</text>
+    </svg>
+  </div>
+  <div class="reel-body">
+    <div class="rslide on" id="s-brewster-0">
+      <div class="step-meta"><span class="step-pill">Step 1 / 4</span><span class="step-topic">Statement</span></div>
+      <div class="reel-h">Brewster's Law — <span class="hi">Perfect Polarisation</span></div>
+      <div class="reel-sub">At Brewster's angle <strong>i_B</strong>, the reflected light is <strong>completely polarised</strong>. The reflected and refracted rays are <strong>perpendicular</strong> to each other.</div>
+      <div class="example-box">
+        <div class="ex-emoji">😎</div>
+        <div class="ex-label">Real Life Example</div>
+        <div class="ex-text"><strong>Polaroid sunglasses</strong> use Brewster's law! They block polarised glare from roads/water, reducing eyestrain. Photographers use polarising filters for the same reason.</div>
+      </div>
+    </div>
+    <div class="rslide" id="s-brewster-1">
+      <div class="step-meta"><span class="step-pill">Step 2 / 4</span><span class="step-topic">Key Condition</span></div>
+      <div class="reel-h">At Brewster's angle — <span class="hi">reflected ⊥ refracted</span></div>
+      <div class="eq-reel">i_B + r = 90°</div>
+      <div class="eq-reel">∴ r = (90° − i_B)</div>
+    </div>
+    <div class="rslide" id="s-brewster-2">
+      <div class="step-meta"><span class="step-pill">Step 3 / 4</span><span class="step-topic">Apply Snell's Law</span></div>
+      <div class="reel-h">Apply <span class="hi">Snell's Law</span> at the surface</div>
+      <div class="eq-reel">n = sin(i_B) / sin(r)</div>
+      <div class="eq-reel">= sin(i_B) / sin(90°−i_B)</div>
+      <div class="eq-reel">= sin(i_B) / cos(i_B)</div>
+    </div>
+    <div class="rslide" id="s-brewster-3">
+      <div class="step-meta"><span class="step-pill">Step 4 / 4</span><span class="step-topic">Final Formula</span></div>
+      <div class="reel-h">Brewster's Law <span class="hi2">Formula</span></div>
+      <div class="eq-reel golden">n = tan(i_B)</div>
+      <div class="eq-reel golden">i_B = tan⁻¹(n)</div>
+      <div class="example-box">
+        <div class="ex-label">🔢 Calculation</div>
+        <div class="ex-text">For glass (n = 1.5):<br/>i_B = tan⁻¹(1.5) = <strong>56.3°</strong><br/>At this angle → reflected ray is 100% polarised!</div>
+      </div>
+      <div class="result-badge">✅ n = tan(i_B)</div>
+    </div>
+  </div>
+  <div class="reel-ctrl">
+    <button class="ctrl-btn btn-prev" onclick="prevStep(this)">◀</button>
+    <button class="ctrl-btn btn-next" onclick="nextStep(this)">▶</button>
+    <button class="ctrl-btn btn-auto" onclick="autoReel(this)">▷</button>
+    <span class="step-counter" id="sc-brewster">1/4</span>
+  </div>
+  <div class="done-reel" id="done-brewster">
+    <div class="done-emoji">🔮</div><h2>Polarised! 😎</h2>
+    <div class="final-eq">n = tan(i_B)</div>
+    <div style="color:#86efac;font-size:.82rem;margin-top:8px;">Swipe up for next 👆</div>
+    <button class="done-btn" onclick="closeDone('done-brewster')">Continue →</button>
+  </div>
+  <div class="swipe-hint"><div class="swipe-arrow">👆</div>Swipe for next</div>
+</div>
+
+<!-- ════════════ G and g ════════════ -->
+<div class="reel mechanics" id="r-gcg" data-id="gcg" data-step="0" data-total="4">
+  <div class="reel-top">
+    <span class="reel-chip">🌍 G and g Relation</span>
+    <span class="reel-marks">3M ⭐</span>
+  </div>
+  <div class="step-dots" id="dots-gcg"></div>
+  <div class="reel-visual">
+    <svg viewBox="0 0 360 260">
+      <circle cx="180" cy="160" r="90" fill="none" stroke="#3b82f6" stroke-width="3"/>
+      <circle cx="180" cy="160" r="5" fill="#3b82f6"/>
+      <text x="180" y="165" fill="#60a5fd" font-size="10" text-anchor="middle" font-weight="bold">Earth (M)</text>
+      <text x="180" y="178" fill="#94a3b8" font-size="9" text-anchor="middle">Radius = R</text>
+      <circle cx="180" cy="64" r="12" fill="#f59e0b" style="animation:pulse 1.5s infinite;"/>
+      <text x="180" y="68" fill="#000" font-size="9" text-anchor="middle" font-weight="bold">m</text>
+      <line x1="180" y1="76" x2="180" y2="88" stroke="#f87171" stroke-width="2.5" marker-end="url(#dnarr2)"/>
+      <text x="192" y="84" fill="#f87171" font-size="9">g (↓)</text>
+      <line x1="148" y1="64" x2="148" y2="160" stroke="#475569" stroke-width="1" stroke-dasharray="4"/>
+      <text x="122" y="115" fill="#94a3b8" font-size="9">R</text>
+      <defs><marker id="dnarr2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f87171"/></marker></defs>
+    </svg>
+  </div>
+  <div class="reel-body">
+    <div class="rslide on" id="s-gcg-0">
+      <div class="step-meta"><span class="step-pill">Step 1 / 4</span><span class="step-topic">Two Forces</span></div>
+      <div class="reel-h">Two ways to write the <span class="hi">same force</span> on an object</div>
+      <div class="eq-reel">Gravity: F = GMm/R²</div>
+      <div class="eq-reel">Weight: F = mg</div>
+      <div class="example-box">
+        <div class="ex-emoji">🍎</div>
+        <div class="ex-label">Real Life — Newton's Apple</div>
+        <div class="ex-text">When an apple falls, both gravity (GMm/R²) and weight (mg) describe the <strong>same pull</strong>. That's the link between G and g!</div>
+      </div>
+    </div>
+    <div class="rslide" id="s-gcg-1">
+      <div class="step-meta"><span class="step-pill">Step 2 / 4</span><span class="step-topic">Equate Both</span></div>
+      <div class="reel-h">Since both forces are the <span class="hi">same force</span> — equate!</div>
+      <div class="eq-reel">mg = GMm/R²</div>
+    </div>
+    <div class="rslide" id="s-gcg-2">
+      <div class="step-meta"><span class="step-pill">Step 3 / 4</span><span class="step-topic">Cancel m</span></div>
+      <div class="reel-h">Cancel <span class="hi">m</span> from both sides</div>
+      <div class="eq-reel">g = GM/R²</div>
+      <div class="reel-sub">Notice: <strong>g doesn't depend on the object's mass m!</strong> A feather and a rock fall with the same g (in vacuum).</div>
+    </div>
+    <div class="rslide" id="s-gcg-3">
+      <div class="step-meta"><span class="step-pill">Step 4 / 4</span><span class="step-topic">Result + Values</span></div>
+      <div class="reel-h">Final formula + <span class="hi2">real values</span></div>
+      <div class="eq-reel golden">g = GM/R² &nbsp;&nbsp; G = gR²/M</div>
+      <div class="example-box">
+        <div class="ex-label">🔢 Verify with numbers</div>
+        <div class="ex-text">
+          G = 6.67×10⁻¹¹ N m²/kg²<br/>
+          M = 6×10²⁴ kg, R = 6.4×10⁶ m<br/>
+          g = (6.67×10⁻¹¹ × 6×10²⁴) / (6.4×10⁶)²<br/>
+          g = <strong>9.8 m/s²</strong> ✅
+        </div>
+      </div>
+      <div class="result-badge">✅ g = GM/R²</div>
+    </div>
+  </div>
+  <div class="reel-ctrl">
+    <button class="ctrl-btn btn-prev" onclick="prevStep(this)">◀</button>
+    <button class="ctrl-btn btn-next" onclick="nextStep(this)">▶</button>
+    <button class="ctrl-btn btn-auto" onclick="autoReel(this)">▷</button>
+    <span class="step-counter" id="sc-gcg">1/4</span>
+  </div>
+  <div class="done-reel" id="done-gcg">
+    <div class="done-emoji">🌍</div><h2>Gravity Cracked!</h2>
+    <div class="final-eq">g = GM / R²</div>
+    <div style="color:#86efac;font-size:.82rem;margin-top:8px;">Swipe up for next 👆</div>
+    <button class="done-btn" onclick="closeDone('done-gcg')">Continue →</button>
+  </div>
+  <div class="swipe-hint"><div class="swipe-arrow">👆</div>Swipe for next</div>
+</div>
+
+<!-- ════════════ SHM ════════════ -->
+<div class="reel mechanics" id="r-shm" data-id="shm" data-step="0" data-total="5">
+  <svg class="bg-anim" viewBox="0 0 400 700"><path d="M0,350 Q100,200 200,350 Q300,500 400,350" fill="none" stroke="#22c55e" stroke-width="30" style="animation:pulse 2s infinite;"/></svg>
+  <div class="reel-top">
+    <span class="reel-chip">📈 SHM Equation</span>
+    <span class="reel-marks">3M ⭐</span>
+  </div>
+  <div class="step-dots" id="dots-shm"></div>
+  <div class="reel-visual">
+    <svg viewBox="0 0 360 200">
+      <line x1="30" y1="100" x2="330" y2="100" stroke="#475569" stroke-width="2"/>
+      <circle cx="180" cy="100" r="5" fill="#f59e0b"/>
+      <text x="180" y="115" fill="#f59e0b" font-size="9" text-anchor="middle">O (mean)</text>
+      <circle cx="270" cy="100" r="14" fill="#3b82f6" style="animation:bounceX 2s ease-in-out infinite;"/>
+      <text x="270" y="104" fill="#fff" font-size="9" text-anchor="middle" font-weight="bold">m</text>
+      <line x1="180" y1="88" x2="268" y2="88" stroke="#22c55e" stroke-width="2.5" marker-end="url(#garr)"/>
+      <text x="224" y="82" fill="#22c55e" font-size="9">+x (displacement)</text>
+      <line x1="265" y1="112" x2="192" y2="112" stroke="#f87171" stroke-width="2.5" marker-end="url(#garr2)"/>
+      <text x="224" y="124" fill="#f87171" font-size="9">F = −kx (restoring)</text>
+      <text x="55" y="60" fill="#94a3b8" font-size="9">F ∝ −x (always towards O)</text>
+      <defs>
+        <marker id="garr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#22c55e"/></marker>
+        <marker id="garr2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f87171"/></marker>
+      </defs>
+    </svg>
+  </div>
+  <div class="reel-body">
+    <div class="rslide on" id="s-shm-0">
+      <div class="step-meta"><span class="step-pill">Step 1 / 5</span><span class="step-topic">Definition</span></div>
+      <div class="reel-h">SHM — <span class="hi">to and fro motion</span></div>
+      <div class="reel-sub">Motion where restoring force <strong>∝ displacement</strong>, always directed towards the <strong>mean position</strong>.</div>
+      <div class="example-box">
+        <div class="ex-emoji">🎵</div>
+        <div class="ex-label">Real Life Examples</div>
+        <div class="ex-text">
+          🎸 <strong>Guitar string</strong> vibrating<br/>
+          🕰️ <strong>Pendulum</strong> of a clock<br/>
+          🫁 <strong>Human heart</strong> beating<br/>
+          🌊 <strong>Sound waves</strong> — air particles doing SHM!
+        </div>
+      </div>
+    </div>
+    <div class="rslide" id="s-shm-1">
+      <div class="step-meta"><span class="step-pill">Step 2 / 5</span><span class="step-topic">Restoring Force</span></div>
+      <div class="reel-h">Restoring force is <span class="hi">proportional</span> to displacement</div>
+      <div class="eq-reel">F = −kx</div>
+      <div class="reel-sub"><strong>k</strong> = force constant (spring constant), negative sign = force is <strong>opposite</strong> to displacement x.</div>
+    </div>
+    <div class="rslide" id="s-shm-2">
+      <div class="step-meta"><span class="step-pill">Step 3 / 5</span><span class="step-topic">Newton's 2nd Law</span></div>
+      <div class="reel-h">Apply <span class="hi">F = ma</span> to get differential equation</div>
+      <div class="eq-reel">m(d²x/dt²) = −kx</div>
+      <div class="eq-reel">d²x/dt² = −(k/m)x = −ω²x</div>
+      <div class="reel-sub">where <strong>ω² = k/m</strong> (ω = angular frequency)</div>
+    </div>
+    <div class="rslide" id="s-shm-3">
+      <div class="step-meta"><span class="step-pill">Step 4 / 5</span><span class="step-topic">Differential Equation</span></div>
+      <div class="reel-h">The <span class="hi2">Differential Equation</span> of SHM</div>
+      <div class="eq-reel golden">d²x/dt² + ω²x = 0</div>
+      <div class="reel-sub">Any body satisfying this equation performs <strong>Simple Harmonic Motion</strong>.</div>
+    </div>
+    <div class="rslide" id="s-shm-4">
+      <div class="step-meta"><span class="step-pill">Step 5 / 5</span><span class="step-topic">Solution + Formulae</span></div>
+      <div class="reel-h">Solution of SHM equation</div>
+      <div class="eq-reel golden">x = A sin(ωt + φ)</div>
+      <div class="example-box">
+        <div class="ex-label">📊 Key Formulae</div>
+        <div class="ex-text">
+          ω = √(k/m) &nbsp;|&nbsp; T = 2π√(m/k)<br/>
+          v = ω√(A²−x²) &nbsp;|&nbsp; v_max = Aω<br/>
+          a = −ω²x &nbsp;|&nbsp; a_max = Aω²
+        </div>
+      </div>
+      <div class="result-badge">✅ d²x/dt² + ω²x = 0</div>
+    </div>
+  </div>
+  <div class="reel-ctrl">
+    <button class="ctrl-btn btn-prev" onclick="prevStep(this)">◀</button>
+    <button class="ctrl-btn btn-next" onclick="nextStep(this)">▶</button>
+    <button class="ctrl-btn btn-auto" onclick="autoReel(this)">▷</button>
+    <span class="step-counter" id="sc-shm">1/5</span>
+  </div>
+  <div class="done-reel" id="done-shm">
+    <div class="done-emoji">🎵</div><h2>Oscillating! 🎸</h2>
+    <div class="final-eq">d²x/dt² + ω²x = 0</div>
+    <div style="color:#86efac;font-size:.82rem;margin-top:8px;">Swipe up for next 👆</div>
+    <button class="done-btn" onclick="closeDone('done-shm')">Continue →</button>
+  </div>
+  <div class="swipe-hint"><div class="swipe-arrow">👆</div>Swipe for next</div>
+</div>
+
+<!-- ════════════ ISOTHERMAL WORK ════════════ -->
+<div class="reel thermo" id="r-isothermal" data-id="isothermal" data-step="0" data-total="4">
+  <div class="reel-top">
+    <span class="reel-chip">🌡️ Isothermal Work Done</span>
+    <span class="reel-marks">3M ⭐</span>
+  </div>
+  <div class="step-dots" id="dots-isothermal"></div>
+  <div class="reel-visual">
+    <svg viewBox="0 0 360 220">
+      <line x1="40" y1="190" x2="320" y2="190" stroke="#475569" stroke-width="2"/>
+      <line x1="40" y1="20" x2="40" y2="190" stroke="#475569" stroke-width="2"/>
+      <text x="330" y="194" fill="#94a3b8" font-size="11">V</text>
+      <text x="28" y="18" fill="#94a3b8" font-size="11">P</text>
+      <path d="M60,25 Q100,50 150,80 Q200,105 250,125 Q290,140 310,150" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+      <text x="220" y="100" fill="#f59e0b" font-size="9">PV = nRT</text>
+      <text x="220" y="112" fill="#f59e0b" font-size="9">T = const</text>
+      <line x1="130" y1="68" x2="130" y2="190" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4"/>
+      <line x1="265" y1="130" x2="265" y2="190" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4"/>
+      <text x="122" y="200" fill="#3b82f6" font-size="9">V₁</text>
+      <text x="258" y="200" fill="#22c55e" font-size="9">V₂</text>
+      <path d="M130,68 Q200,105 265,130 L265,190 L130,190 Z" fill="rgba(245,158,11,.18)"/>
+      <text x="185" y="168" fill="#f59e0b" font-size="9" text-anchor="middle">W = Area</text>
+    </svg>
+  </div>
+  <div class="reel-body">
+    <div class="rslide on" id="s-isothermal-0">
+      <div class="step-meta"><span class="step-pill">Step 1 / 4</span><span class="step-topic">Isothermal Process</span></div>
+      <div class="reel-h">Isothermal — <span class="hi">T stays constant</span></div>
+      <div class="reel-sub">Temperature is constant throughout. For ideal gas: <strong>PV = nRT = constant</strong></div>
+      <div class="example-box">
+        <div class="ex-emoji">🫁</div>
+        <div class="ex-label">Real Life Example</div>
+        <div class="ex-text"><strong>Slow tyre inflation</strong> — if done slowly enough, the air temperature stays constant = isothermal process. Fast inflation = adiabatic (temperature rises).</div>
+      </div>
+    </div>
+    <div class="rslide" id="s-isothermal-1">
+      <div class="step-meta"><span class="step-pill">Step 2 / 4</span><span class="step-topic">Small Work dW</span></div>
+      <div class="reel-h">Work done in <span class="hi">tiny expansion dV</span></div>
+      <div class="eq-reel">dW = P · dV</div>
+      <div class="eq-reel">P = nRT/V &nbsp;(isothermal)</div>
+      <div class="eq-reel">dW = (nRT/V) · dV</div>
+    </div>
+    <div class="rslide" id="s-isothermal-2">
+      <div class="step-meta"><span class="step-pill">Step 3 / 4</span><span class="step-topic">Integrate</span></div>
+      <div class="reel-h">Integrate from <span class="hi">V₁ to V₂</span></div>
+      <div class="eq-reel">W = ∫nRT/V · dV</div>
+      <div class="eq-reel">W = nRT · ∫dV/V</div>
+      <div class="eq-reel">W = nRT · [ln V]</div>
+    </div>
+    <div class="rslide" id="s-isothermal-3">
+      <div class="step-meta"><span class="step-pill">Step 4 / 4</span><span class="step-topic">Final Answer</span></div>
+      <div class="reel-h">Final formula for <span class="hi2">isothermal work</span></div>
+      <div class="eq-reel golden">W = 2.303 nRT log(V₂/V₁)</div>
+      <div class="eq-reel golden">W = 2.303 nRT log(P₁/P₂)</div>
+      <div class="example-box">
+        <div class="ex-label">📊 Key Points</div>
+        <div class="ex-text">
+          V₂ &gt; V₁ → W &gt; 0 (gas does work)<br/>
+          ΔU = 0 (T constant) → Q = W<br/>
+          Heat absorbed = Work done by gas
+        </div>
+      </div>
+      <div class="result-badge">✅ W = 2.303 nRT log(V₂/V₁)</div>
+    </div>
+  </div>
+  <div class="reel-ctrl">
+    <button class="ctrl-btn btn-prev" onclick="prevStep(this)">◀</button>
+    <button class="ctrl-btn btn-next" onclick="nextStep(this)">▶</button>
+    <button class="ctrl-btn btn-auto" onclick="autoReel(this)">▷</button>
+    <span class="step-counter" id="sc-isothermal">1/4</span>
+  </div>
+  <div class="done-reel" id="done-isothermal">
+    <div class="done-emoji">🌡️</div><h2>Thermodynamics!</h2>
+    <div class="final-eq">W = 2.303 nRT log(V₂/V₁)</div>
+    <div style="color:#86efac;font-size:.82rem;margin-top:8px;">Swipe up for next 👆</div>
+    <button class="done-btn" onclick="closeDone('done-isothermal')">Continue →</button>
+  </div>
+  <div class="swipe-hint"><div class="swipe-arrow">👆</div>Swipe for next</div>
+</div>
+
+<!-- ════════════ VERTICAL CIRCLE ════════════ -->
+<div class="reel mechanics" id="r-vertical" data-id="vertical" data-step="0" data-total="5">
+  <svg class="bg-anim" viewBox="0 0 400 700"><circle cx="200" cy="350" r="150" fill="none" stroke="#f59e0b" stroke-width="20" opacity=".2" style="animation:rotateSpin 6s linear infinite;transform-origin:200px 350px;"/></svg>
+  <div class="reel-top">
+    <span class="reel-chip">🔄 Vertical Circle</span>
+    <span class="reel-marks">4M ⭐⭐</span>
+  </div>
+  <div class="step-dots" id="dots-vertical"></div>
+  <div class="reel-visual">
+    <svg viewBox="0 0 360 260">
+      <circle cx="180" cy="140" r="90" fill="none" stroke="#334155" stroke-width="2"/>
+      <circle cx="180" cy="140" r="5" fill="#64748b"/>
+      <circle cx="180" cy="50" r="12" fill="#f59e0b" style="animation:pulse 1s infinite;"/>
+      <text x="180" y="54" fill="#000" font-size="9" text-anchor="middle" font-weight="bold">m</text>
+      <text x="196" y="42" fill="#fde68a" font-size="9">C (Top) v₃=√gr</text>
+      <circle cx="180" cy="230" r="12" fill="#3b82f6"/>
+      <text x="180" y="234" fill="#fff" font-size="9" text-anchor="middle" font-weight="bold">m</text>
+      <text x="196" y="248" fill="#60a5fd" font-size="9">A (Bottom) v₁=√5gr</text>
+      <circle cx="270" cy="140" r="10" fill="#22c55e"/>
+      <text x="285" y="144" fill="#86efac" font-size="9">B v₂=√3gr</text>
+      <line x1="180" y1="140" x2="180" y2="230" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="152" y="188" fill="#94a3b8" font-size="9">r</text>
+      <!-- Height labels -->
+      <line x1="55" y1="50" x2="55" y2="230" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="30" y="148" fill="#f59e0b" font-size="9">2r</text>
+    </svg>
+  </div>
+  <div class="reel-body">
+    <div class="rslide on" id="s-vertical-0">
+      <div class="step-meta"><span class="step-pill">Step 1 / 5</span><span class="step-topic">Setup</span></div>
+      <div class="reel-h">Motion in <span class="hi">Vertical Circle</span></div>
+      <div class="reel-sub">Ball of mass m, string length r. Find minimum speeds at <strong>bottom (A)</strong>, <strong>middle (B)</strong>, and <strong>top (C)</strong>.</div>
+      <div class="example-box">
+        <div class="ex-emoji">🎡</div>
+        <div class="ex-label">Real Life Example</div>
+        <div class="ex-text"><strong>Roller coasters</strong> — need minimum speed at the top loop or you fall out! Engineers use v_min = √(gr) to design safe loops.</div>
+      </div>
+    </div>
+    <div class="rslide" id="s-vertical-1">
+      <div class="step-meta"><span class="step-pill">Step 2 / 5</span><span class="step-topic">Min Speed at Top</span></div>
+      <div class="reel-h">At <span class="hi">top (C)</span> — minimum speed</div>
+      <div class="eq-reel">T = 0 at minimum condition</div>
+      <div class="eq-reel">mg = mv₃²/r</div>
+      <div class="eq-reel golden">v₃(min) = √(gr)</div>
+      <div class="reel-sub">If speed &lt; √(gr) at top → string goes <strong>slack</strong> → circular motion fails!</div>
+    </div>
+    <div class="rslide" id="s-vertical-2">
+      <div class="step-meta"><span class="step-pill">Step 3 / 5</span><span class="step-topic">Min Speed at Bottom</span></div>
+      <div class="reel-h">At <span class="hi">bottom (A)</span> — use energy conservation</div>
+      <div class="eq-reel">½mv₁² = ½mv₃² + mg(2r)</div>
+      <div class="eq-reel">v₁² = gr + 4gr = 5gr</div>
+      <div class="eq-reel golden">v₁(min) = √(5gr)</div>
+    </div>
+    <div class="rslide" id="s-vertical-3">
+      <div class="step-meta"><span class="step-pill">Step 4 / 5</span><span class="step-topic">Min Speed at Middle</span></div>
+      <div class="reel-h">At <span class="hi">middle (B)</span> — height = r from bottom</div>
+      <div class="eq-reel">v₂² = v₁² − 2gr = 5gr − 2gr = 3gr</div>
+      <div class="eq-reel golden">v₂(min) = √(3gr)</div>
+    </div>
+    <div class="rslide" id="s-vertical-4">
+      <div class="step-meta"><span class="step-pill">Step 5 / 5</span><span class="step-topic">Tensions</span></div>
+      <div class="reel-h">Tensions at each <span class="hi2">position</span></div>
+      <div class="eq-reel">T₁ (bottom) = 6mg</div>
+      <div class="eq-reel">T₂ (middle) = 3mg</div>
+      <div class="eq-reel">T₃ (top) = 0</div>
+      <div class="eq-reel golden">T₁ − T₃ = 6mg</div>
+      <div class="result-badge">✅ v₁=√5gr | v₂=√3gr | v₃=√gr</div>
+    </div>
+  </div>
+  <div class="reel-ctrl">
+    <button class="ctrl-btn btn-prev" onclick="prevStep(this)">◀</button>
+    <button class="ctrl-btn btn-next" onclick="nextStep(this)">▶</button>
+    <button class="ctrl-btn btn-auto" onclick="autoReel(this)">▷</button>
+    <span class="step-counter" id="sc-vertical">1/5</span>
+  </div>
+  <div class="done-reel" id="done-vertical">
+    <div class="done-emoji">🎡</div><h2>Loop Completed!</h2>
+    <div class="final-eq">v₁=√5gr | v₂=√3gr | v₃=√gr</div>
+    <div style="color:#86efac;font-size:.82rem;margin-top:8px;">Swipe up 👆</div>
+    <button class="done-btn" onclick="closeDone('done-vertical')">Continue →</button>
+  </div>
+  <div class="swipe-hint"><div class="swipe-arrow">👆</div>Swipe for next</div>
+</div>
+
+<!-- ════════════ RADIOACTIVE DECAY ════════════ -->
+<div class="reel modern" id="r-radioactive" data-id="radioactive" data-step="0" data-total="4">
+  <div class="reel-top">
+    <span class="reel-chip">⚛️ Radioactive Decay</span>
+    <span class="reel-marks">3M ⭐</span>
+  </div>
+  <div class="step-dots" id="dots-radioactive"></div>
+  <div class="reel-visual">
+    <svg viewBox="0 0 360 200">
+      <line x1="40" y1="30" x2="320" y2="30" stroke="#475569" stroke-width="1.5"/>
+      <line x1="40" y1="30" x2="40" y2="180" stroke="#475569" stroke-width="1.5"/>
+      <text x="330" y="34" fill="#94a3b8" font-size="10">t</text>
+      <text x="22" y="28" fill="#94a3b8" font-size="10">N</text>
+      <path d="M40,35 Q80,60 130,90 Q190,125 250,145 Q300,158 315,162" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+      <circle cx="40" cy="35" r="5" fill="#22c55e"/>
+      <text x="48" y="32" fill="#22c55e" font-size="9">N₀</text>
+      <line x1="40" y1="100" x2="180" y2="100" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4"/>
+      <line x1="180" y1="100" x2="180" y2="180" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4"/>
+      <text x="185" y="175" fill="#3b82f6" font-size="9">t₁/₂</text>
+      <text x="48" y="98" fill="#3b82f6" font-size="9">N₀/2</text>
+      <text x="180" y="22" fill="#f59e0b" font-size="9" text-anchor="middle">N = N₀e⁻λt</text>
+    </svg>
+  </div>
+  <div class="reel-body">
+    <div class="rslide on" id="s-radioactive-0">
+      <div class="step-meta"><span class="step-pill">Step 1 / 4</span><span class="step-topic">Law Statement</span></div>
+      <div class="reel-h">Radioactive Decay — <span class="hi">atoms disintegrate</span> spontaneously</div>
+      <div class="reel-sub">Rate of decay ∝ number of undecayed nuclei N present at that instant.</div>
+      <div class="example-box">
+        <div class="ex-emoji">☢️</div>
+        <div class="ex-label">Real Life — Carbon Dating</div>
+        <div class="ex-text">Scientists use <strong>C-14 decay</strong> (t₁/₂ = 5730 years) to find the age of fossils and ancient artefacts. The less C-14 remaining, the older the object!</div>
+      </div>
+    </div>
+    <div class="rslide" id="s-radioactive-1">
+      <div class="step-meta"><span class="step-pill">Step 2 / 4</span><span class="step-topic">Rate Equation</span></div>
+      <div class="reel-h">Rate of decay <span class="hi">proportional to N</span></div>
+      <div class="eq-reel">dN/dt = −λN</div>
+      <div class="reel-sub"><strong>λ</strong> = decay constant, negative sign = N is <strong>decreasing</strong> with time.</div>
+    </div>
+    <div class="rslide" id="s-radioactive-2">
+      <div class="step-meta"><span class="step-pill">Step 3 / 4</span><span class="step-topic">Integrate</span></div>
+      <div class="reel-h">Separate variables and <span class="hi">integrate</span></div>
+      <div class="eq-reel">dN/N = −λ dt</div>
+      <div class="eq-reel">ln N − ln N₀ = −λt</div>
+      <div class="eq-reel">ln(N/N₀) = −λt</div>
+    </div>
+    <div class="rslide" id="s-radioactive-3">
+      <div class="step-meta"><span class="step-pill">Step 4 / 4</span><span class="step-topic">Final Law</span></div>
+      <div class="reel-h">Law of <span class="hi2">Radioactive Decay</span></div>
+      <div class="eq-reel golden">N = N₀e⁻λt</div>
+      <div class="example-box">
+        <div class="ex-label">📊 Half Life</div>
+        <div class="ex-text">
+          When t = t₁/₂: N = N₀/2<br/>
+          N₀/2 = N₀e⁻λt₁/₂<br/>
+          <strong>t₁/₂ = ln2/λ = 0.693/λ</strong>
+        </div>
+      </div>
+      <div class="result-badge">✅ N = N₀e⁻λt</div>
+    </div>
+  </div>
+  <div class="reel-ctrl">
+    <button class="ctrl-btn btn-prev" onclick="prevStep(this)">◀</button>
+    <button class="ctrl-btn btn-next" onclick="nextStep(this)">▶</button>
+    <button class="ctrl-btn btn-auto" onclick="autoReel(this)">▷</button>
+    <span class="step-counter" id="sc-radioactive">1/4</span>
+  </div>
+  <div class="done-reel" id="done-radioactive">
+    <div class="done-emoji">⚛️</div><h2>Atom Cracked!</h2>
+    <div class="final-eq">N = N₀e⁻λt</div>
+    <div style="color:#86efac;font-size:.82rem;margin-top:8px;">Swipe up 👆</div>
+    <button class="done-btn" onclick="closeDone('done-radioactive')">Continue →</button>
+  </div>
+  <div class="swipe-hint"><div class="swipe-arrow">👆</div>Swipe for next</div>
+</div>
+
+<!-- ════════════ END CARD ════════════ -->
+<div class="topic-card" style="background:linear-gradient(160deg,#052e16,#14532d);">
+  <div style="font-size:3.5rem;margin-bottom:14px;animation:pulse 1.5s infinite;">🏆</div>
+  <div style="background:#22c55e;color:#000;padding:5px 16px;border-radius:20px;font-size:.7rem;font-weight:900;margin-bottom:12px;">ALL DERIVATIONS DONE!</div>
+  <h1 style="color:#22c55e;">You're a<br/>Physics Hero! 🎓</h1>
+  <p style="color:rgba(255,255,255,.7);margin:12px 0;">You've learned all key Class 12 Physics derivations with real-life examples.</p>
+  <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:280px;margin-top:16px;">
+    <a href="class12-physics-animated-derivations.html" style="background:#1565c0;color:#fff;text-decoration:none;padding:13px 24px;border-radius:14px;font-weight:800;text-align:center;font-size:.9rem;">📚 Step-by-Step Version</a>
+    <a href="class12-physics-board-qbank.html" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;padding:13px 24px;border-radius:14px;font-weight:800;text-align:center;font-size:.9rem;">📝 Practice Questions</a>
+    <a href="index.html" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);text-decoration:none;padding:11px 24px;border-radius:14px;font-weight:700;text-align:center;font-size:.85rem;">🏠 Visions Classes Home</a>
+  </div>
+</div>
+
+</div><!-- #reels -->
+
+<script>
+// ═══ Initialise dots for each reel ═══
+document.querySelectorAll('.reel').forEach(reel=>{
+  const id=reel.dataset.id;
+  const tot=parseInt(reel.dataset.total);
+  const dotsEl=document.getElementById('dots-'+id);
+  if(!dotsEl)return;
+  for(let i=0;i<tot;i++){
+    const d=document.createElement('div');
+    d.className='dot'+(i===0?' active':'');
+    d.innerHTML='<div class="dot-fill"></div>';
+    dotsEl.appendChild(d);
+  }
+});
+
+// ═══ Update dots ═══
+function updateDots(id,step,total){
+  const dotsEl=document.getElementById('dots-'+id);
+  if(!dotsEl)return;
+  const dots=dotsEl.querySelectorAll('.dot');
+  dots.forEach((d,i)=>{
+    d.className='dot'+(i<step?'done':i===step?' active':'');
+    d.querySelector('.dot-fill').style.width=(i<step||i===step)?'100%':'0%';
+  });
+}
+
+// ═══ Update step counter ═══
+function updateCounter(id,step,total){
+  const sc=document.getElementById('sc-'+id);
+  if(sc)sc.textContent=(step+1)+'/'+total;
+}
+
+// ═══ Go to step ═══
+function goToStep(reel,step){
+  const id=reel.dataset.id;
+  const total=parseInt(reel.dataset.total);
+  const prev=parseInt(reel.dataset.step);
+  // hide previous
+  const prevSlide=document.getElementById('s-'+id+'-'+prev);
+  if(prevSlide)prevSlide.classList.remove('on');
+  // set new step
+  const clampedStep=Math.max(0,Math.min(total-1,step));
+  reel.dataset.step=clampedStep;
+  const newSlide=document.getElementById('s-'+id+'-'+clampedStep);
+  if(newSlide)newSlide.classList.add('on');
+  updateDots(id,clampedStep,total);
+  updateCounter(id,clampedStep,total);
+  // show done if last step
+  if(clampedStep===total-1){
+    setTimeout(()=>{
+      const done=document.getElementById('done-'+id);
+      if(done)done.classList.add('show');
+    },1200);
+  }
+}
+
+// ═══ Next / Prev ═══
+function nextStep(btn){
+  const reel=btn.closest('.reel');
+  const step=parseInt(reel.dataset.step);
+  goToStep(reel,step+1);
+}
+function prevStep(btn){
+  const reel=btn.closest('.reel');
+  const step=parseInt(reel.dataset.step);
+  goToStep(reel,step-1);
+}
+
+// ═══ Auto play ═══
+const autoTimers={};
+function autoReel(btn){
+  const reel=btn.closest('.reel');
+  const id=reel.dataset.id;
+  if(autoTimers[id]){
+    clearInterval(autoTimers[id]);
+    delete autoTimers[id];
+    btn.classList.remove('on');
+    btn.textContent='▷';
+    return;
+  }
+  btn.classList.add('on');
+  btn.textContent='⏸';
+  autoTimers[id]=setInterval(()=>{
+    const step=parseInt(reel.dataset.step);
+    const total=parseInt(reel.dataset.total);
+    if(step<total-1){
+      goToStep(reel,step+1);
+    }else{
+      clearInterval(autoTimers[id]);
+      delete autoTimers[id];
+      btn.classList.remove('on');
+      btn.textContent='▷';
+    }
+  },3000);
+}
+
+// ═══ Tap to advance ═══
+document.querySelectorAll('.reel').forEach(reel=>{
+  reel.addEventListener('click',e=>{
+    // Only advance if not clicking a button
+    if(e.target.closest('button')||e.target.closest('.done-reel')||e.target.closest('.reel-actions'))return;
+    const step=parseInt(reel.dataset.step);
+    const total=parseInt(reel.dataset.total);
+    if(step<total-1) goToStep(reel,step+1);
+  });
+});
+
+// ═══ Close done overlay ═══
+function closeDone(id){
+  const done=document.getElementById(id);
+  if(done)done.classList.remove('show');
+}
+
+// ═══ Bookmark ═══
+function toggleBookmark(btn){
+  btn.textContent=btn.textContent==='🔖'?'✅':'🔖';
+}
+
+// ═══ Scroll to reel by ID ═══
+function scrollToReel(id){
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth'});
+}
+
+// ═══ Keyboard navigation ═══
+document.addEventListener('keydown',e=>{
+  const visible=Array.from(document.querySelectorAll('.reel')).find(r=>{
+    const rect=r.getBoundingClientRect();
+    return rect.top>=-50&&rect.top<=50;
+  });
+  if(!visible)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'){
+    const step=parseInt(visible.dataset.step);
+    goToStep(visible,step+1);
+  }
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp'){
+    const step=parseInt(visible.dataset.step);
+    goToStep(visible,step-1);
+  }
+});
+
+// CSS keyframes needed in JS context
+const styleEl=document.createElement('style');
+styleEl.textContent=`
+@keyframes rotateSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes moveDown{0%{transform:translateY(0);}50%{transform:translateY(80px);}100%{transform:translateY(0);}}
+@keyframes bounceX{0%,100%{transform:translateX(0);}50%{transform:translateX(50px);}}
+`;
+document.head.appendChild(styleEl);
+</script>
+</body>
+</html>
