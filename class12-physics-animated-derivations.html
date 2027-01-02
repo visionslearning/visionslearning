@@ -204,114 +204,196 @@ body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-heig
  <div class="prog-wrap"><div class="prog-bar" id="p0" style="width:14%"></div></div>
 
  <div class="stage">
-  <svg id="svg-0" viewBox="0 0 500 230" style="width:100%;max-width:500px;">
-   <rect width="500" height="230" fill="#060f1a"/>
-
-   <!-- ── STAGE FLOOR ── -->
-   <ellipse cx="250" cy="215" rx="120" ry="12" fill="#1a0a2e" opacity=".7"/>
-   <line x1="100" y1="215" x2="400" y2="215" stroke="#4a1d96" stroke-width="1.5" opacity=".5"/>
-
-   <!-- ── SPOTLIGHT ── -->
+  <svg id="svg-0" viewBox="0 0 500 240" style="width:100%;max-width:500px;">
    <defs>
-    <radialGradient id="spot" cx="50%" cy="0%" r="80%">
-     <stop offset="0%" stop-color="#f59e0b" stop-opacity=".18"/>
-     <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    <!-- Soft spotlight glow -->
+    <radialGradient id="glow0" cx="50%" cy="60%" r="55%">
+     <stop offset="0%" stop-color="#7c3aed" stop-opacity=".22"/>
+     <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Dancer body gradient -->
+    <radialGradient id="skin" cx="40%" cy="35%" r="60%">
+     <stop offset="0%" stop-color="#fde68a"/>
+     <stop offset="100%" stop-color="#fbbf24"/>
+    </radialGradient>
+    <radialGradient id="dress" cx="40%" cy="30%" r="65%">
+     <stop offset="0%" stop-color="#f472b6"/>
+     <stop offset="100%" stop-color="#db2777"/>
     </radialGradient>
    </defs>
-   <ellipse cx="250" cy="110" rx="130" ry="115" fill="url(#spot)"/>
 
-   <!-- ════════ STEP 0: DANCER BODY (always visible) ════════ -->
+   <!-- BG -->
+   <rect width="500" height="240" rx="12" fill="#0d1117"/>
+   <!-- Stage curtain hint -->
+   <rect x="0" y="0" width="500" height="240" rx="12" fill="url(#glow0)"/>
+   <!-- Floor -->
+   <rect x="0" y="208" width="500" height="32" rx="0" fill="#1a0a2e"/>
+   <ellipse cx="250" cy="208" rx="180" ry="8" fill="#2d1b69" opacity=".6"/>
+
+   <!-- ─────────────────────────────
+        STEP 0 — Cartoon Dancer Base
+   ───────────────────────────────── -->
    <g class="delem" data-from-step="0">
-    <!-- Tutu skirt -->
-    <ellipse cx="250" cy="148" rx="32" ry="12" fill="#ec4899" opacity=".9"/>
-    <!-- Dress ruffles -->
-    <ellipse cx="250" cy="148" rx="42" ry="8" fill="none" stroke="#f9a8d4" stroke-width="2" opacity=".7"/>
-    <ellipse cx="250" cy="144" rx="36" ry="7" fill="none" stroke="#f9a8d4" stroke-width="1.5" opacity=".5"/>
-    <!-- Body -->
-    <rect x="238" y="112" width="24" height="40" rx="10" fill="#ec4899"/>
+    <!-- Shadow under dancer -->
+    <ellipse cx="250" cy="213" rx="38" ry="7" fill="#000" opacity=".3"/>
+
+    <!-- Legs (cartoon stumpy) -->
+    <rect x="232" y="178" width="14" height="32" rx="7" fill="#fbbf24"/>
+    <rect x="254" y="178" width="14" height="32" rx="7" fill="#fbbf24"/>
+    <!-- Shoes (big cartoon) -->
+    <ellipse cx="239" cy="212" rx="16" ry="8" fill="#ec4899"/>
+    <ellipse cx="261" cy="212" rx="16" ry="8" fill="#ec4899"/>
+    <!-- Shoe highlights -->
+    <ellipse cx="235" cy="208" rx="7" ry="3" fill="#fff" opacity=".3"/>
+    <ellipse cx="257" cy="208" rx="7" ry="3" fill="#fff" opacity=".3"/>
+
+    <!-- Dress / body — big puffy cartoon skirt -->
+    <ellipse cx="250" cy="185" rx="42" ry="16" fill="#f472b6" opacity=".9"/>
+    <!-- Skirt ruffles -->
+    <ellipse cx="250" cy="182" rx="52" ry="10" fill="none" stroke="#f9a8d4" stroke-width="3" opacity=".7"/>
+    <ellipse cx="250" cy="178" rx="46" ry="8" fill="none" stroke="#fce7f3" stroke-width="2" opacity=".5"/>
+    <!-- Body torso -->
+    <rect x="232" y="148" width="36" height="38" rx="14" fill="url(#dress)"/>
+    <!-- Belt / waist -->
+    <rect x="228" y="172" width="44" height="8" rx="4" fill="#be185d"/>
+    <!-- Star on dress -->
+    <text x="250" y="165" fill="#fce7f3" font-size="14" text-anchor="middle">⭐</text>
+
     <!-- Neck -->
-    <line x1="250" y1="112" x2="250" y2="104" stroke="#fca5a5" stroke-width="5" stroke-linecap="round"/>
-    <!-- Head -->
-    <circle cx="250" cy="92" r="18" fill="#fca5a5" stroke="#f9a8d4" stroke-width="2"/>
-    <!-- Face — eyes -->
-    <circle cx="244" cy="90" r="2.5" fill="#1e1b4b"/>
-    <circle cx="256" cy="90" r="2.5" fill="#1e1b4b"/>
-    <!-- Smile -->
-    <path d="M244,97 Q250,103 256,97" fill="none" stroke="#be185d" stroke-width="1.5" stroke-linecap="round"/>
-    <!-- Hair bun -->
-    <circle cx="250" cy="76" r="9" fill="#92400e"/>
-    <circle cx="258" cy="71" r="5" fill="#92400e"/>
-    <!-- Legs -->
-    <line x1="244" y1="158" x2="236" y2="200" stroke="#fca5a5" stroke-width="5" stroke-linecap="round"/>
-    <line x1="256" y1="158" x2="264" y2="200" stroke="#fca5a5" stroke-width="5" stroke-linecap="round"/>
-    <!-- Ballet shoes -->
-    <ellipse cx="233" cy="203" rx="10" ry="5" fill="#f9a8d4"/>
-    <ellipse cx="267" cy="203" rx="10" ry="5" fill="#f9a8d4"/>
-    <!-- L = Iω label chip -->
-    <rect x="52" y="15" width="115" height="30" rx="10" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.5"/>
-    <text x="109" y="35" fill="#c4b5fd" font-size="14" text-anchor="middle" font-family="monospace" font-weight="bold">L = Iω</text>
+    <rect x="243" y="138" width="14" height="16" rx="7" fill="#fbbf24"/>
+
+    <!-- HEAD (big round cartoon) -->
+    <circle cx="250" cy="120" r="28" fill="url(#skin)" stroke="#fbbf24" stroke-width="2"/>
+    <!-- Head shine -->
+    <ellipse cx="240" cy="108" rx="9" ry="6" fill="#fff" opacity=".25"/>
+
+    <!-- HAIR — big cute bun + bangs -->
+    <circle cx="250" cy="95"  r="20" fill="#92400e"/>
+    <circle cx="265" cy="90"  r="13" fill="#78350f"/>
+    <circle cx="236" cy="90"  r="13" fill="#78350f"/>
+    <!-- Hair band -->
+    <circle cx="270" cy="87"  r="6"  fill="#f472b6"/>
+    <!-- Bangs -->
+    <path d="M228,108 Q235,100 242,106" fill="#92400e"/>
+    <path d="M272,108 Q265,100 258,106" fill="#78350f"/>
+
+    <!-- FACE — big cartoon eyes -->
+    <circle cx="240" cy="120" r="7"  fill="#fff"/>
+    <circle cx="260" cy="120" r="7"  fill="#fff"/>
+    <circle cx="242" cy="121" r="4.5" fill="#1c1917"/>
+    <circle cx="262" cy="121" r="4.5" fill="#1c1917"/>
+    <!-- Eye shine -->
+    <circle cx="244" cy="119" r="1.8" fill="#fff"/>
+    <circle cx="264" cy="119" r="1.8" fill="#fff"/>
+    <!-- Rosy cheeks -->
+    <ellipse cx="231" cy="127" rx="7" ry="5" fill="#fda4af" opacity=".6"/>
+    <ellipse cx="269" cy="127" rx="7" ry="5" fill="#fda4af" opacity=".6"/>
+    <!-- Big smile -->
+    <path d="M237,130 Q250,142 263,130" fill="none" stroke="#be185d" stroke-width="3" stroke-linecap="round"/>
+    <!-- Eyelashes (cartoon) -->
+    <line x1="235" y1="113" x2="233" y2="109" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="240" y1="112" x2="240" y2="108" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="245" y1="113" x2="247" y2="109" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="255" y1="113" x2="253" y2="109" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="260" y1="112" x2="260" y2="108" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="265" y1="113" x2="267" y2="109" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round"/>
    </g>
 
-   <!-- ════════ STEP 2: ARMS OUT — SLOW SPIN (yellow) ════════ -->
+   <!-- ─────────────────────────────
+        STEP 1 — L = Iω speech bubble
+   ───────────────────────────────── -->
+   <g class="delem" data-from-step="1">
+    <!-- Speech bubble -->
+    <rect x="285" y="78" width="130" height="42" rx="14" fill="#fff" stroke="#7c3aed" stroke-width="2.5"/>
+    <polygon points="285,100 270,108 285,112" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/>
+    <text x="350" y="96" fill="#7c3aed" font-size="13" text-anchor="middle" font-family="monospace" font-weight="900">L = Iω</text>
+    <text x="350" y="112" fill="#6d28d9" font-size="9" text-anchor="middle">Angular Momentum!</text>
+   </g>
+
+   <!-- ─────────────────────────────
+        STEP 2 — Arms OUT (slow spin)
+   ───────────────────────────────── -->
    <g class="delem" data-from-step="2">
-    <!-- Left arm extended -->
-    <line x1="238" y1="122" x2="172" y2="108" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-    <!-- Right arm extended -->
-    <line x1="262" y1="122" x2="328" y2="108" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-    <!-- Hands -->
-    <circle cx="168" cy="107" r="8" fill="#f59e0b" style="animation:pulse 1.4s infinite;"/>
-    <circle cx="332" cy="107" r="8" fill="#f59e0b" style="animation:pulse 1.4s .3s infinite;"/>
-    <!-- Slow spin ring -->
-    <circle cx="250" cy="130" r="90" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="14,7"
-     style="animation:rotateSpin 5s linear infinite;transform-origin:250px 130px;transform-box:fill-box;"/>
-    <!-- I large label -->
-    <rect x="52" y="52" width="112" height="24" rx="8" fill="#1e1b4b" stroke="#f59e0b" stroke-width="1.2"/>
-    <text x="108" y="68" fill="#fde68a" font-size="11" text-anchor="middle" font-family="monospace">I = LARGE → ω slow</text>
+    <!-- Left arm OUT — cartoon thick rounded -->
+    <line x1="232" y1="158" x2="162" y2="140" stroke="#fbbf24" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="157" cy="138" r="12" fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/>
+    <!-- Right arm OUT -->
+    <line x1="268" y1="158" x2="338" y2="140" stroke="#fbbf24" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="343" cy="138" r="12" fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/>
+
+    <!-- Slow spin ring — big yellow dashed -->
+    <circle cx="250" cy="165" r="100" fill="none" stroke="#f59e0b" stroke-width="3"
+     stroke-dasharray="18,10"
+     style="animation:rotateSpin 5s linear infinite;transform-origin:250px 165px;transform-box:fill-box;"/>
+
+    <!-- "SLOW 🐢" speech bubble from dancer -->
+    <rect x="30" y="48" width="112" height="36" rx="12" fill="#fff" stroke="#f59e0b" stroke-width="2.5"/>
+    <polygon points="112,66 130,72 112,76" fill="#fff" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
+    <text x="86" y="63" fill="#92400e" font-size="11" text-anchor="middle" font-weight="800">Arms OUT 🦅</text>
+    <text x="86" y="78" fill="#d97706" font-size="10" text-anchor="middle">I = BIG → ω slow 🐢</text>
    </g>
 
-   <!-- ════════ STEP 3: τ = 0 badge ════════ -->
+   <!-- ─────────────────────────────
+        STEP 3 — τ = 0 badge
+   ───────────────────────────────── -->
    <g class="delem" data-from-step="3">
-    <rect x="338" y="52" width="88" height="28" rx="9" fill="#1e1b4b" stroke="#ef4444" stroke-width="1.5"/>
-    <text x="382" y="71" fill="#fca5a5" font-size="13" text-anchor="middle" font-family="monospace" font-weight="bold">τ = 0</text>
+    <rect x="30" y="150" width="118" height="36" rx="14" fill="#fef2f2" stroke="#ef4444" stroke-width="2.5"/>
+    <text x="89" y="166" fill="#dc2626" font-size="12" text-anchor="middle" font-weight="900">τ = 0 ✋</text>
+    <text x="89" y="180" fill="#ef4444" font-size="9.5" text-anchor="middle">No external torque</text>
    </g>
 
-   <!-- ════════ STEP 4: ARMS IN — FAST SPIN (green) ════════ -->
+   <!-- ─────────────────────────────
+        STEP 4 — Arms IN (fast spin)
+   ───────────────────────────────── -->
    <g class="delem" data-from-step="4">
-    <!-- Left arm tucked in -->
-    <line x1="238" y1="120" x2="222" y2="115" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/>
-    <!-- Right arm tucked in -->
-    <line x1="262" y1="120" x2="278" y2="115" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/>
-    <!-- Fists close to body -->
-    <circle cx="218" cy="114" r="8" fill="#22c55e" style="animation:pulse 0.6s infinite;"/>
-    <circle cx="282" cy="114" r="8" fill="#22c55e" style="animation:pulse 0.6s .15s infinite;"/>
-    <!-- Fast spin ring (small, tight) -->
-    <circle cx="250" cy="130" r="48" fill="none" stroke="#22c55e" stroke-width="3" stroke-dasharray="8,4"
-     style="animation:rotateSpin 0.9s linear infinite;transform-origin:250px 130px;transform-box:fill-box;"/>
-    <!-- Speed lines -->
-    <line x1="195" y1="85"  x2="180" y2="75"  stroke="#22c55e" stroke-width="1.5" opacity=".6"/>
-    <line x1="305" y1="85"  x2="320" y2="75"  stroke="#22c55e" stroke-width="1.5" opacity=".6"/>
-    <line x1="195" y1="175" x2="180" y2="185" stroke="#22c55e" stroke-width="1.5" opacity=".6"/>
-    <line x1="305" y1="175" x2="320" y2="185" stroke="#22c55e" stroke-width="1.5" opacity=".6"/>
-    <!-- I small label -->
-    <rect x="338" y="85" width="118" height="24" rx="8" fill="#1e1b4b" stroke="#22c55e" stroke-width="1.2"/>
-    <text x="397" y="101" fill="#86efac" font-size="11" text-anchor="middle" font-family="monospace">I = SMALL → ω FAST!</text>
+    <!-- Arms tucked IN — bent inward cartoon -->
+    <line x1="232" y1="158" x2="210" y2="152" stroke="#34d399" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="205" cy="150" r="12" fill="#34d399" stroke="#10b981" stroke-width="2"/>
+    <line x1="268" y1="158" x2="290" y2="152" stroke="#34d399" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="295" cy="150" r="12" fill="#34d399" stroke="#10b981" stroke-width="2"/>
+
+    <!-- FAST spin ring — tight green -->
+    <circle cx="250" cy="165" r="55" fill="none" stroke="#22c55e" stroke-width="3.5"
+     stroke-dasharray="10,5"
+     style="animation:rotateSpin 0.8s linear infinite;transform-origin:250px 165px;transform-box:fill-box;"/>
+
+    <!-- Speed burst lines -->
+    <line x1="188" y1="100" x2="172" y2="88"  stroke="#22c55e" stroke-width="2" stroke-linecap="round" opacity=".8" style="animation:blink .5s infinite;"/>
+    <line x1="185" y1="112" x2="167" y2="106" stroke="#22c55e" stroke-width="2" stroke-linecap="round" opacity=".8" style="animation:blink .5s .1s infinite;"/>
+    <line x1="312" y1="100" x2="328" y2="88"  stroke="#22c55e" stroke-width="2" stroke-linecap="round" opacity=".8" style="animation:blink .5s .2s infinite;"/>
+    <line x1="315" y1="112" x2="333" y2="106" stroke="#22c55e" stroke-width="2" stroke-linecap="round" opacity=".8" style="animation:blink .5s .3s infinite;"/>
+
+    <!-- "FAST 🚀" speech bubble -->
+    <rect x="338" y="150" width="130" height="42" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="2.5"/>
+    <polygon points="338,168 320,172 338,176" fill="#f0fdf4" stroke="#22c55e" stroke-width="2" stroke-linejoin="round"/>
+    <text x="403" y="167" fill="#15803d" font-size="11" text-anchor="middle" font-weight="800">Arms IN 🤗</text>
+    <text x="403" y="182" fill="#16a34a" font-size="10" text-anchor="middle">I = SMALL → ω FAST 🚀</text>
    </g>
 
-   <!-- ════════ STEP 5: Formula bar ════════ -->
+   <!-- ─────────────────────────────
+        STEP 5 — Formula banner
+   ───────────────────────────────── -->
    <g class="delem" data-from-step="5">
-    <rect x="88" y="5" width="324" height="30" rx="10" fill="linear-gradient(#1e1b4b,#0d1b2e)" stroke="#f59e0b" stroke-width="1.8"/>
-    <rect x="88" y="5" width="324" height="30" rx="10" fill="#1e1b4b" stroke="#f59e0b" stroke-width="1.8"/>
-    <text x="250" y="25" fill="#fde68a" font-size="13" text-anchor="middle" font-family="monospace" font-weight="bold">I₁ω₁ = I₂ω₂ = L = constant ✓</text>
+    <rect x="60" y="6" width="380" height="36" rx="14" fill="#1e1b4b" stroke="#f59e0b" stroke-width="2.5"/>
+    <!-- Star decorations -->
+    <text x="80"  y="30" fill="#f59e0b" font-size="14">★</text>
+    <text x="416" y="30" fill="#f59e0b" font-size="14">★</text>
+    <text x="250" y="29" fill="#fde68a" font-size="13" text-anchor="middle" font-family="monospace" font-weight="900">I₁ω₁ = I₂ω₂ = L = constant ✓</text>
    </g>
 
-   <!-- ════════ STEP 6: Solved example box ════════ -->
+   <!-- ─────────────────────────────
+        STEP 6 — Solved example card
+   ───────────────────────────────── -->
    <g class="delem" data-from-step="6">
-    <rect x="10" y="85" width="148" height="70" rx="10" fill="#0a2600" stroke="#22c55e" stroke-width="1.5"/>
-    <text x="84" y="104" fill="#86efac" font-size="10" text-anchor="middle" font-weight="bold">Given: I₁=4, ω₁=3</text>
-    <text x="84" y="119" fill="#86efac" font-size="10" text-anchor="middle">I₂ = 1.5 kg·m²</text>
-    <text x="84" y="136" fill="#f59e0b" font-size="12" text-anchor="middle" font-family="monospace" font-weight="bold">ω₂ = 8 rad/s ✓</text>
-    <text x="84" y="150" fill="#a3e635" font-size="9" text-anchor="middle">2.67× faster! 🩰</text>
+    <rect x="30" y="48" width="148" height="88" rx="14" fill="#0a2600" stroke="#22c55e" stroke-width="2"/>
+    <text x="104" y="70" fill="#86efac" font-size="11" text-anchor="middle" font-weight="800">🩰 Dancer Spin</text>
+    <line x1="42" y1="76" x2="166" y2="76" stroke="#22c55e" stroke-width="1" opacity=".4"/>
+    <text x="104" y="91" fill="#d1fae5" font-size="10" text-anchor="middle">I₁=4, ω₁=3 rad/s</text>
+    <text x="104" y="106" fill="#d1fae5" font-size="10" text-anchor="middle">I₂=1.5 kg·m²</text>
+    <text x="104" y="122" fill="#f59e0b" font-size="13" text-anchor="middle" font-family="monospace" font-weight="900">ω₂ = 8 rad/s ✓</text>
+    <text x="104" y="133" fill="#a3e635" font-size="9"  text-anchor="middle">2.67× faster! 🚀</text>
    </g>
+
   </svg>
  </div>
 
