@@ -204,59 +204,113 @@ body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-heig
  <div class="prog-wrap"><div class="prog-bar" id="p0" style="width:14%"></div></div>
 
  <div class="stage">
-  <svg id="svg-0" viewBox="0 0 500 220" style="width:100%;max-width:500px;">
-   <rect width="500" height="220" fill="#060f1a"/>
-   <!-- Step 0: Dancer body -->
+  <svg id="svg-0" viewBox="0 0 500 230" style="width:100%;max-width:500px;">
+   <rect width="500" height="230" fill="#060f1a"/>
+
+   <!-- ── STAGE FLOOR ── -->
+   <ellipse cx="250" cy="215" rx="120" ry="12" fill="#1a0a2e" opacity=".7"/>
+   <line x1="100" y1="215" x2="400" y2="215" stroke="#4a1d96" stroke-width="1.5" opacity=".5"/>
+
+   <!-- ── SPOTLIGHT ── -->
+   <defs>
+    <radialGradient id="spot" cx="50%" cy="0%" r="80%">
+     <stop offset="0%" stop-color="#f59e0b" stop-opacity=".18"/>
+     <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+   </defs>
+   <ellipse cx="250" cy="110" rx="130" ry="115" fill="url(#spot)"/>
+
+   <!-- ════════ STEP 0: DANCER BODY (always visible) ════════ -->
    <g class="delem" data-from-step="0">
-    <circle cx="250" cy="40" r="18" fill="#1565c0" stroke="#93c5fd" stroke-width="2"/>
-    <text x="250" y="46" fill="#fff" font-size="14" text-anchor="middle" font-weight="bold">🧍</text>
-    <line x1="250" y1="58" x2="250" y2="110" stroke="#1565c0" stroke-width="4"/>
-    <line x1="250" y1="110" x2="230" y2="145" stroke="#1565c0" stroke-width="3"/>
-    <line x1="250" y1="110" x2="270" y2="145" stroke="#1565c0" stroke-width="3"/>
+    <!-- Tutu skirt -->
+    <ellipse cx="250" cy="148" rx="32" ry="12" fill="#ec4899" opacity=".9"/>
+    <!-- Dress ruffles -->
+    <ellipse cx="250" cy="148" rx="42" ry="8" fill="none" stroke="#f9a8d4" stroke-width="2" opacity=".7"/>
+    <ellipse cx="250" cy="144" rx="36" ry="7" fill="none" stroke="#f9a8d4" stroke-width="1.5" opacity=".5"/>
+    <!-- Body -->
+    <rect x="238" y="112" width="24" height="40" rx="10" fill="#ec4899"/>
+    <!-- Neck -->
+    <line x1="250" y1="112" x2="250" y2="104" stroke="#fca5a5" stroke-width="5" stroke-linecap="round"/>
+    <!-- Head -->
+    <circle cx="250" cy="92" r="18" fill="#fca5a5" stroke="#f9a8d4" stroke-width="2"/>
+    <!-- Face — eyes -->
+    <circle cx="244" cy="90" r="2.5" fill="#1e1b4b"/>
+    <circle cx="256" cy="90" r="2.5" fill="#1e1b4b"/>
+    <!-- Smile -->
+    <path d="M244,97 Q250,103 256,97" fill="none" stroke="#be185d" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Hair bun -->
+    <circle cx="250" cy="76" r="9" fill="#92400e"/>
+    <circle cx="258" cy="71" r="5" fill="#92400e"/>
+    <!-- Legs -->
+    <line x1="244" y1="158" x2="236" y2="200" stroke="#fca5a5" stroke-width="5" stroke-linecap="round"/>
+    <line x1="256" y1="158" x2="264" y2="200" stroke="#fca5a5" stroke-width="5" stroke-linecap="round"/>
+    <!-- Ballet shoes -->
+    <ellipse cx="233" cy="203" rx="10" ry="5" fill="#f9a8d4"/>
+    <ellipse cx="267" cy="203" rx="10" ry="5" fill="#f9a8d4"/>
+    <!-- L = Iω label chip -->
+    <rect x="52" y="15" width="115" height="30" rx="10" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="109" y="35" fill="#c4b5fd" font-size="14" text-anchor="middle" font-family="monospace" font-weight="bold">L = Iω</text>
    </g>
-   <!-- Step 1: L = Iω label -->
-   <g class="delem" data-from-step="1">
-    <rect x="310" y="25" width="130" height="28" rx="8" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.5"/>
-    <text x="375" y="43" fill="#c4b5fd" font-size="13" text-anchor="middle" font-family="monospace" font-weight="bold">L = Iω</text>
-   </g>
-   <!-- Step 2: Arms extended OUT (yellow) + τ label -->
+
+   <!-- ════════ STEP 2: ARMS OUT — SLOW SPIN (yellow) ════════ -->
    <g class="delem" data-from-step="2">
-    <line x1="250" y1="78" x2="168" y2="98" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
-    <line x1="250" y1="78" x2="332" y2="98" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="162" cy="100" r="10" fill="#f59e0b" style="animation:pulse 1s infinite;"/>
-    <circle cx="338" cy="100" r="10" fill="#f59e0b" style="animation:pulse 1s infinite;"/>
-    <text x="140" y="120" fill="#f59e0b" font-size="11" text-anchor="middle">I large</text>
-    <text x="360" y="120" fill="#f59e0b" font-size="11" text-anchor="middle">ω small</text>
-    <rect x="58" y="30" width="80" height="22" rx="6" fill="#1e1b4b" stroke="#f59e0b" stroke-width="1"/>
-    <text x="98" y="45" fill="#fde68a" font-size="11" text-anchor="middle" font-family="monospace">τ = dL/dt</text>
+    <!-- Left arm extended -->
+    <line x1="238" y1="122" x2="172" y2="108" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+    <!-- Right arm extended -->
+    <line x1="262" y1="122" x2="328" y2="108" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+    <!-- Hands -->
+    <circle cx="168" cy="107" r="8" fill="#f59e0b" style="animation:pulse 1.4s infinite;"/>
+    <circle cx="332" cy="107" r="8" fill="#f59e0b" style="animation:pulse 1.4s .3s infinite;"/>
+    <!-- Slow spin ring -->
+    <circle cx="250" cy="130" r="90" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="14,7"
+     style="animation:rotateSpin 5s linear infinite;transform-origin:250px 130px;transform-box:fill-box;"/>
+    <!-- I large label -->
+    <rect x="52" y="52" width="112" height="24" rx="8" fill="#1e1b4b" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="108" y="68" fill="#fde68a" font-size="11" text-anchor="middle" font-family="monospace">I = LARGE → ω slow</text>
    </g>
-   <!-- Step 3: Slow rotation circle (yellow dashed) + τ=0 -->
+
+   <!-- ════════ STEP 3: τ = 0 badge ════════ -->
    <g class="delem" data-from-step="3">
-    <circle cx="250" cy="88" r="68" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="10,5" style="animation:rotateSpin 4s linear infinite;transform-origin:250px 88px;transform-box:fill-box;"/>
-    <rect x="58" y="58" width="70" height="22" rx="6" fill="#1e1b4b" stroke="#ef4444" stroke-width="1"/>
-    <text x="93" y="73" fill="#ef4444" font-size="11" text-anchor="middle" font-family="monospace">τ = 0</text>
+    <rect x="338" y="52" width="88" height="28" rx="9" fill="#1e1b4b" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="382" y="71" fill="#fca5a5" font-size="13" text-anchor="middle" font-family="monospace" font-weight="bold">τ = 0</text>
    </g>
-   <!-- Step 4: Arms come IN (green) + fast rotation -->
+
+   <!-- ════════ STEP 4: ARMS IN — FAST SPIN (green) ════════ -->
    <g class="delem" data-from-step="4">
-    <line x1="250" y1="78" x2="218" y2="76" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
-    <line x1="250" y1="78" x2="282" y2="76" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="212" cy="76" r="10" fill="#22c55e"/>
-    <circle cx="288" cy="76" r="10" fill="#22c55e"/>
-    <circle cx="250" cy="88" r="40" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="6,3" style="animation:rotateSpin 1.2s linear infinite;transform-origin:250px 88px;transform-box:fill-box;"/>
-    <text x="140" y="160" fill="#22c55e" font-size="11" text-anchor="middle">I small</text>
-    <text x="360" y="160" fill="#22c55e" font-size="11" text-anchor="middle">ω large!</text>
+    <!-- Left arm tucked in -->
+    <line x1="238" y1="120" x2="222" y2="115" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/>
+    <!-- Right arm tucked in -->
+    <line x1="262" y1="120" x2="278" y2="115" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/>
+    <!-- Fists close to body -->
+    <circle cx="218" cy="114" r="8" fill="#22c55e" style="animation:pulse 0.6s infinite;"/>
+    <circle cx="282" cy="114" r="8" fill="#22c55e" style="animation:pulse 0.6s .15s infinite;"/>
+    <!-- Fast spin ring (small, tight) -->
+    <circle cx="250" cy="130" r="48" fill="none" stroke="#22c55e" stroke-width="3" stroke-dasharray="8,4"
+     style="animation:rotateSpin 0.9s linear infinite;transform-origin:250px 130px;transform-box:fill-box;"/>
+    <!-- Speed lines -->
+    <line x1="195" y1="85"  x2="180" y2="75"  stroke="#22c55e" stroke-width="1.5" opacity=".6"/>
+    <line x1="305" y1="85"  x2="320" y2="75"  stroke="#22c55e" stroke-width="1.5" opacity=".6"/>
+    <line x1="195" y1="175" x2="180" y2="185" stroke="#22c55e" stroke-width="1.5" opacity=".6"/>
+    <line x1="305" y1="175" x2="320" y2="185" stroke="#22c55e" stroke-width="1.5" opacity=".6"/>
+    <!-- I small label -->
+    <rect x="338" y="85" width="118" height="24" rx="8" fill="#1e1b4b" stroke="#22c55e" stroke-width="1.2"/>
+    <text x="397" y="101" fill="#86efac" font-size="11" text-anchor="middle" font-family="monospace">I = SMALL → ω FAST!</text>
    </g>
-   <!-- Step 5: I₁ω₁ = I₂ω₂ formula box -->
+
+   <!-- ════════ STEP 5: Formula bar ════════ -->
    <g class="delem" data-from-step="5">
-    <rect x="130" y="175" width="240" height="28" rx="8" fill="#1e1b4b" stroke="#f59e0b" stroke-width="1.5"/>
-    <text x="250" y="193" fill="#fde68a" font-size="12" text-anchor="middle" font-family="monospace" font-weight="bold">I₁ω₁ = I₂ω₂ = L (constant)</text>
+    <rect x="88" y="5" width="324" height="30" rx="10" fill="linear-gradient(#1e1b4b,#0d1b2e)" stroke="#f59e0b" stroke-width="1.8"/>
+    <rect x="88" y="5" width="324" height="30" rx="10" fill="#1e1b4b" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="250" y="25" fill="#fde68a" font-size="13" text-anchor="middle" font-family="monospace" font-weight="bold">I₁ω₁ = I₂ω₂ = L = constant ✓</text>
    </g>
-   <!-- Step 6: Example numbers box -->
+
+   <!-- ════════ STEP 6: Solved example box ════════ -->
    <g class="delem" data-from-step="6">
-    <rect x="310" y="155" width="175" height="58" rx="8" fill="#0a2600" stroke="#22c55e" stroke-width="1.5"/>
-    <text x="397" y="173" fill="#86efac" font-size="10" text-anchor="middle" font-weight="bold">I₁=4, ω₁=3 rad/s</text>
-    <text x="397" y="188" fill="#86efac" font-size="10" text-anchor="middle">I₂=1.5 kg·m²</text>
-    <text x="397" y="203" fill="#f59e0b" font-size="11" text-anchor="middle" font-family="monospace" font-weight="bold">ω₂ = 8 rad/s ✓</text>
+    <rect x="10" y="85" width="148" height="70" rx="10" fill="#0a2600" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="84" y="104" fill="#86efac" font-size="10" text-anchor="middle" font-weight="bold">Given: I₁=4, ω₁=3</text>
+    <text x="84" y="119" fill="#86efac" font-size="10" text-anchor="middle">I₂ = 1.5 kg·m²</text>
+    <text x="84" y="136" fill="#f59e0b" font-size="12" text-anchor="middle" font-family="monospace" font-weight="bold">ω₂ = 8 rad/s ✓</text>
+    <text x="84" y="150" fill="#a3e635" font-size="9" text-anchor="middle">2.67× faster! 🩰</text>
    </g>
   </svg>
  </div>
@@ -288,18 +342,25 @@ body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-heig
    <div class="eq final">I₁ω₁ = I₂ω₂</div>
   </div>
   <div class="step-slide" id="s0-5">
-   <div class="step-hd"><span class="snum">6</span><span class="stitle">Real Life Example — Ballet Dancer</span></div>
-   <div class="stext">When a dancer pulls her arms in, her moment of inertia <strong>decreases</strong>, so her angular velocity <strong>increases</strong> — she spins faster. When she extends arms, she slows down.</div>
+   <div class="step-hd"><span class="snum">6</span><span class="stitle">🩰 Real Life — Ballet Dancer</span></div>
+   <div class="stext">Watch the dancer above! Arms <strong>out</strong> = large I = spins slowly. Arms <strong>in</strong> = small I = spins <strong>very fast</strong>. Same angular momentum L throughout — only I and ω change.</div>
+   <div class="eq">I↓ &nbsp;&nbsp; → &nbsp;&nbsp; ω↑ &nbsp;&nbsp; (L stays constant)</div>
+   <div class="note-box" style="background:#1a0a2e;border-color:#ec4899;">
+    <strong style="color:#f9a8d4;">🩰 Dancer Examples:</strong><br/>
+    Figure skater pulls arms in → spins 3× faster<br/>
+    Diver tucks body in air → rotates quickly<br/>
+    Earth orbit — closer to Sun → moves faster
+   </div>
   </div>
   <div class="step-slide" id="s0-6">
-   <div class="step-hd"><span class="snum">7</span><span class="stitle">🔢 Solved Example</span></div>
+   <div class="step-hd"><span class="snum">7</span><span class="stitle">🔢 Solved Example — Dancer Spin</span></div>
    <div class="ex-box">
-    <h4>✅ Dancer Spin Calculation</h4>
-    <div class="ex-step">📌 Given: I₁ = 4 kg·m², ω₁ = 3 rad/s, I₂ = 1.5 kg·m². Find ω₂.</div>
+    <h4>🩰 Ballet Dancer Calculation</h4>
+    <div class="ex-step">📌 Given: I₁ = 4 kg·m², ω₁ = 3 rad/s, arms in → I₂ = 1.5 kg·m². Find ω₂.</div>
     <div class="ex-step">Apply conservation: I₁ω₁ = I₂ω₂</div>
     <div class="ex-eq">4 × 3 = 1.5 × ω₂ &nbsp;&nbsp;→&nbsp;&nbsp; 12 = 1.5 × ω₂</div>
-    <div class="ex-step">ω₂ = 12 / 1.5 = 8 rad/s (spins 2.67× faster!)</div>
-    <span class="ex-ans">ω₂ = 8 rad/s ✓</span>
+    <div class="ex-step">ω₂ = 12 ÷ 1.5 = 8 rad/s &nbsp; (spins <strong>2.67× faster!</strong>)</div>
+    <span class="ex-ans">ω₂ = 8 rad/s ✓ 🩰</span>
    </div>
   </div>
  </div>
