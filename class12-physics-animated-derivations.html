@@ -76,6 +76,12 @@ body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-heig
 .eq{background:#0d1b2e;border-left:4px solid #7c3aed;border-radius:0 8px 8px 0;padding:9px 14px;font-family:monospace;font-size:.88rem;color:#c4b5fd;margin:5px 0 5px 38px;line-height:1.9;animation:eqPop .4s .15s both ease;}
 @keyframes eqPop{from{opacity:0;transform:scaleX(.7);transform-origin:left;}to{opacity:1;transform:scaleX(1);}}
 .eq.final{background:linear-gradient(135deg,#1e1b4b,#1e3a5f);border-color:#f59e0b;color:#fde68a;font-size:.92rem;font-weight:700;box-shadow:0 0 16px rgba(245,158,11,.25);}
+/* aliases for new derivation cards */
+.step{display:none;padding:16px 18px;}
+.step.on{display:block;animation:stepIn .35s ease;}
+.eq-final{background:linear-gradient(135deg,#1e1b4b,#1e3a5f)!important;border-left:4px solid #f59e0b!important;border-radius:0 8px 8px 0;padding:9px 14px;font-family:monospace;font-size:.9rem;color:#fde68a!important;font-weight:700;margin:5px 0 5px 38px;line-height:1.9;box-shadow:0 0 16px rgba(245,158,11,.2);}
+.note-box{background:#1a2e1a;border-left:3px solid #22c55e;border-radius:0 7px 7px 0;padding:9px 14px;margin:8px 0 8px 38px;font-size:.83rem;color:#bbf7d0;line-height:1.75;}
+.note-box strong{color:#fff;}
 
 /* EXAMPLE */
 .ex-box{background:linear-gradient(135deg,#0a2600,#14532d);border:1px solid #22c55e;border-radius:12px;padding:14px;margin:10px 0;animation:exIn .4s ease;}
@@ -141,6 +147,11 @@ body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-heig
  <button class="tnav" onclick="show(7,this)">🔮 Brewster's Law</button>
  <button class="tnav" onclick="show(8,this)">🌀 Conical Pendulum</button>
  <button class="tnav" onclick="show(9,this)">⚙️ Rotational KE</button>
+ <button class="tnav" onclick="show(10,this)">🌍 G and g Relation</button>
+ <button class="tnav" onclick="show(11,this)">📈 SHM Equation</button>
+ <button class="tnav" onclick="show(12,this)">🌡️ Isothermal Work</button>
+ <button class="tnav" onclick="show(13,this)">🪞 Laws of Reflection</button>
+ <button class="tnav" onclick="show(14,this)">🔄 Vertical Circle</button>
 </div>
 
 <div class="wrap">
@@ -1257,19 +1268,546 @@ body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-heig
  </div>
 </div>
 
+<!-- ═══════════════════════════════
+ D10 — G and g RELATION (6 steps)
+═══════════════════════════════ -->
+<div class="lcard" id="lcard-10">
+ <div class="lcard-hd">
+  <h2>🌍 Relation Between G and g</h2>
+  <p>Universal gravitation constant G and acceleration due to gravity g</p>
+  <div class="badge-row">
+   <span class="badge topic">Ch 5 · Gravitation</span>
+   <span class="badge marks">3 Marks</span>
+   <span class="badge hindi">🎧 Audio Ready</span>
+  </div>
+ </div>
+ <div class="prog-wrap"><div class="prog-bar" id="p10" style="width:16.6%"></div></div>
+
+ <!-- Step 0 -->
+ <div class="step on" id="s10-0">
+  <div class="step-hd"><span class="snum">1</span><span class="stitle">What We Know (Given)</span></div>
+  <div class="stext">Consider an object of mass <strong>m</strong> placed on the surface of the Earth.</div>
+  <div class="stage">
+   <svg viewBox="0 0 360 160" style="width:100%;max-width:360px;">
+    <rect x="0" y="0" width="360" height="160" fill="#060f1a" rx="8"/>
+    <circle cx="180" cy="100" r="55" fill="none" stroke="#3b82f6" stroke-width="3"/>
+    <text x="180" y="105" fill="#60a5fd" font-size="13" text-anchor="middle" font-weight="bold">Earth</text>
+    <text x="180" y="120" fill="#94a3b8" font-size="10" text-anchor="middle">Mass = M, Radius = R</text>
+    <circle cx="180" cy="42" r="10" fill="#f59e0b"/>
+    <text x="197" y="46" fill="#fde68a" font-size="11">Object (mass = m)</text>
+    <line x1="180" y1="42" x2="180" y2="45" stroke="#f59e0b" stroke-width="2"/>
+    <text x="100" y="148" fill="#94a3b8" font-size="10">g = acceleration due to gravity at surface</text>
+   </svg>
+  </div>
+ </div>
+
+ <!-- Step 1 -->
+ <div class="step" id="s10-1">
+  <div class="step-hd"><span class="snum">2</span><span class="stitle">Newton's Law of Gravitation</span></div>
+  <div class="stext">By Newton's law of gravitation, the force on the object at Earth's surface:</div>
+  <div class="eq">F = GMm / R²</div>
+  <div class="stext">where G = Universal Gravitational Constant, M = mass of Earth, R = radius of Earth.</div>
+ </div>
+
+ <!-- Step 2 -->
+ <div class="step" id="s10-2">
+  <div class="step-hd"><span class="snum">3</span><span class="stitle">Newton's Second Law (Weight)</span></div>
+  <div class="stext">By Newton's second law, the weight of the object is:</div>
+  <div class="eq">F = mg</div>
+  <div class="stext">where g = acceleration due to gravity at the surface of the Earth.</div>
+ </div>
+
+ <!-- Step 3 -->
+ <div class="step" id="s10-3">
+  <div class="step-hd"><span class="snum">4</span><span class="stitle">Equate Both Forces</span></div>
+  <div class="stext">Both expressions give the same force, so we equate them:</div>
+  <div class="eq">mg = GMm / R²</div>
+ </div>
+
+ <!-- Step 4 -->
+ <div class="step" id="s10-4">
+  <div class="step-hd"><span class="snum">5</span><span class="stitle">Cancel m from Both Sides</span></div>
+  <div class="stext">Dividing both sides by m (mass of object cancels out):</div>
+  <div class="eq eq-final">g = GM / R²</div>
+  <div class="stext">This means <strong>g depends on M and R of Earth, not on the object's mass.</strong></div>
+ </div>
+
+ <!-- Step 5 -->
+ <div class="step" id="s10-5">
+  <div class="step-hd"><span class="snum">6</span><span class="stitle">Rearranged Forms + Key Values</span></div>
+  <div class="eq eq-final">g = GM/R² &nbsp;&nbsp;&nbsp; OR &nbsp;&nbsp;&nbsp; G = gR²/M</div>
+  <div class="note-box">
+   <strong>Key Values:</strong> g = 9.8 m/s² | G = 6.67 × 10⁻¹¹ N m² kg⁻² | R = 6.4 × 10⁶ m<br/>
+   Above Earth's surface: g decreases as R increases → g' = GM/(R+h)²<br/>
+   Inside Earth: g decreases as effective M decreases → g' = g(1 − d/R)
+  </div>
+ </div>
+
+ <div class="done-badge" id="done-10"><h3>✅ Proved!</h3><div class="final-formula">g = GM/R²</div></div>
+ <div class="ctrl">
+  <button class="btn b-prev" onclick="prev(10)">◀ Prev</button>
+  <button class="btn b-next" onclick="next(10)">Next ▶</button>
+  <button class="btn b-auto" id="ab10" onclick="autoPlay(10)">▶ Auto Play</button>
+  <button class="btn b-rst" onclick="rst(10)">↺ Reset</button>
+  <span class="sinfo" id="si10">Step 1/6</span>
+ </div>
+</div>
+
+<!-- ═══════════════════════════════
+ D11 — SHM DIFFERENTIAL EQUATION (6 steps)
+═══════════════════════════════ -->
+<div class="lcard" id="lcard-11">
+ <div class="lcard-hd">
+  <h2>📈 Differential Equation of SHM</h2>
+  <p>Define SHM and derive its differential equation</p>
+  <div class="badge-row">
+   <span class="badge topic">Ch 5 · Oscillations</span>
+   <span class="badge marks">3 Marks</span>
+   <span class="badge hindi">🎧 Audio Ready</span>
+  </div>
+ </div>
+ <div class="prog-wrap"><div class="prog-bar" id="p11" style="width:16.6%"></div></div>
+
+ <!-- Step 0 -->
+ <div class="step on" id="s11-0">
+  <div class="step-hd"><span class="snum">1</span><span class="stitle">Definition of SHM</span></div>
+  <div class="stext"><strong>Simple Harmonic Motion (SHM)</strong> is a periodic motion in which the restoring force is directly proportional to the displacement and is always directed towards the mean position.</div>
+  <div class="stage">
+   <svg viewBox="0 0 360 140" style="width:100%;max-width:360px;">
+    <rect x="0" y="0" width="360" height="140" fill="#060f1a" rx="8"/>
+    <!-- Axis -->
+    <line x1="30" y1="70" x2="330" y2="70" stroke="#475569" stroke-width="2"/>
+    <!-- Mean position -->
+    <line x1="180" y1="30" x2="180" y2="110" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4"/>
+    <text x="180" y="125" fill="#f59e0b" font-size="10" text-anchor="middle">Mean (O)</text>
+    <!-- Particle -->
+    <circle cx="250" cy="70" r="10" fill="#3b82f6"/>
+    <text x="250" y="74" fill="#fff" font-size="9" text-anchor="middle">m</text>
+    <!-- Displacement arrow -->
+    <line x1="180" y1="58" x2="248" y2="58" stroke="#22c55e" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="214" y="52" fill="#22c55e" font-size="10">x (displacement)</text>
+    <!-- Force arrow -->
+    <line x1="248" y1="82" x2="192" y2="82" stroke="#f87171" stroke-width="2" marker-end="url(#arr2)"/>
+    <text x="214" y="96" fill="#f87171" font-size="10">F = −kx (restoring)</text>
+    <defs>
+     <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#22c55e"/></marker>
+     <marker id="arr2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f87171"/></marker>
+    </defs>
+   </svg>
+  </div>
+ </div>
+
+ <!-- Step 1 -->
+ <div class="step" id="s11-1">
+  <div class="step-hd"><span class="snum">2</span><span class="stitle">Restoring Force</span></div>
+  <div class="stext">The restoring force F acting on a particle displaced by <strong>x</strong> from the mean position:</div>
+  <div class="eq">F = −kx</div>
+  <div class="stext">Negative sign shows force is <strong>opposite</strong> to displacement (towards mean position). k = force constant (N/m).</div>
+ </div>
+
+ <!-- Step 2 -->
+ <div class="step" id="s11-2">
+  <div class="step-hd"><span class="snum">3</span><span class="stitle">Apply Newton's 2nd Law</span></div>
+  <div class="stext">By Newton's second law: F = ma = m × (d²x/dt²)</div>
+  <div class="eq">m × (d²x/dt²) = −kx</div>
+ </div>
+
+ <!-- Step 3 -->
+ <div class="step" id="s11-3">
+  <div class="step-hd"><span class="snum">4</span><span class="stitle">Divide by m — Introduce ω</span></div>
+  <div class="stext">Dividing both sides by m and substituting <strong>ω² = k/m</strong>:</div>
+  <div class="eq">d²x/dt² = −(k/m) x = −ω²x</div>
+ </div>
+
+ <!-- Step 4 -->
+ <div class="step" id="s11-4">
+  <div class="step-hd"><span class="snum">5</span><span class="stitle">Differential Equation of SHM</span></div>
+  <div class="stext">Rearranging:</div>
+  <div class="eq eq-final">d²x/dt² + ω²x = 0</div>
+  <div class="stext">This is the <strong>differential equation of SHM</strong>. Any body obeying this equation performs SHM.</div>
+ </div>
+
+ <!-- Step 5 -->
+ <div class="step" id="s11-5">
+  <div class="step-hd"><span class="snum">6</span><span class="stitle">Solution and Key Relations</span></div>
+  <div class="stext">Solution of the differential equation:</div>
+  <div class="eq eq-final">x = A sin(ωt + φ)</div>
+  <div class="note-box">
+   <strong>Key Relations:</strong><br/>
+   ω = √(k/m) &nbsp;|&nbsp; T = 2π/ω = 2π√(m/k) &nbsp;|&nbsp; n = 1/T<br/>
+   v_max = Aω (at mean position x = 0)<br/>
+   a_max = Aω² (at extreme position x = ±A)<br/>
+   v = ω√(A² − x²) &nbsp;|&nbsp; a = −ω²x
+  </div>
+ </div>
+
+ <div class="done-badge" id="done-11"><h3>✅ Proved!</h3><div class="final-formula">d²x/dt² + ω²x = 0</div></div>
+ <div class="ctrl">
+  <button class="btn b-prev" onclick="prev(11)">◀ Prev</button>
+  <button class="btn b-next" onclick="next(11)">Next ▶</button>
+  <button class="btn b-auto" id="ab11" onclick="autoPlay(11)">▶ Auto Play</button>
+  <button class="btn b-rst" onclick="rst(11)">↺ Reset</button>
+  <span class="sinfo" id="si11">Step 1/6</span>
+ </div>
+</div>
+
+<!-- ═══════════════════════════════
+ D12 — ISOTHERMAL WORK DONE (6 steps)
+═══════════════════════════════ -->
+<div class="lcard" id="lcard-12">
+ <div class="lcard-hd">
+  <h2>🌡️ Work Done in Isothermal Process</h2>
+  <p>Derive expression for work done during isothermal expansion/compression</p>
+  <div class="badge-row">
+   <span class="badge topic">Ch 4 · Thermodynamics</span>
+   <span class="badge marks">3 Marks</span>
+   <span class="badge hindi">🎧 Audio Ready</span>
+  </div>
+ </div>
+ <div class="prog-wrap"><div class="prog-bar" id="p12" style="width:16.6%"></div></div>
+
+ <!-- Step 0 -->
+ <div class="step on" id="s12-0">
+  <div class="step-hd"><span class="snum">1</span><span class="stitle">Isothermal Process</span></div>
+  <div class="stext"><strong>Isothermal Process:</strong> A process in which the temperature of the system remains <strong>constant</strong> throughout.</div>
+  <div class="stage">
+   <svg viewBox="0 0 360 150" style="width:100%;max-width:360px;">
+    <rect x="0" y="0" width="360" height="150" fill="#060f1a" rx="8"/>
+    <!-- Axes -->
+    <line x1="40" y1="120" x2="320" y2="120" stroke="#475569" stroke-width="2"/>
+    <line x1="40" y1="20" x2="40" y2="120" stroke="#475569" stroke-width="2"/>
+    <text x="340" y="124" fill="#94a3b8" font-size="11">V</text>
+    <text x="28" y="18" fill="#94a3b8" font-size="11">P</text>
+    <!-- Isothermal curve (hyperbola) -->
+    <path d="M60,20 Q90,40 130,60 Q170,78 220,92 Q270,104 310,112" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+    <text x="215" y="80" fill="#f59e0b" font-size="10">PV = nRT = const</text>
+    <text x="215" y="92" fill="#f59e0b" font-size="10">T = Constant</text>
+    <!-- V1, V2 -->
+    <line x1="100" y1="52" x2="100" y2="120" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4"/>
+    <line x1="240" y1="90" x2="240" y2="120" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4"/>
+    <text x="96" y="130" fill="#3b82f6" font-size="10">V₁</text>
+    <text x="236" y="130" fill="#22c55e" font-size="10">V₂</text>
+    <!-- Shaded area -->
+    <path d="M100,52 Q170,78 240,90 L240,120 L100,120 Z" fill="rgba(245,158,11,0.15)"/>
+    <text x="165" y="105" fill="#f59e0b" font-size="9" text-anchor="middle">W = Area under curve</text>
+   </svg>
+  </div>
+ </div>
+
+ <!-- Step 1 -->
+ <div class="step" id="s12-1">
+  <div class="step-hd"><span class="snum">2</span><span class="stitle">Ideal Gas Law at Constant T</span></div>
+  <div class="stext">For an ideal gas at constant temperature T:</div>
+  <div class="eq">PV = nRT &nbsp;&nbsp;→&nbsp;&nbsp; P = nRT / V</div>
+  <div class="stext">Since T is constant, nRT is constant. The pressure P varies inversely with V.</div>
+ </div>
+
+ <!-- Step 2 -->
+ <div class="step" id="s12-2">
+  <div class="step-hd"><span class="snum">3</span><span class="stitle">Small Work Done (dW)</span></div>
+  <div class="stext">For a small expansion dV, the small work done by the gas:</div>
+  <div class="eq">dW = P · dV</div>
+ </div>
+
+ <!-- Step 3 -->
+ <div class="step" id="s12-3">
+  <div class="step-hd"><span class="snum">4</span><span class="stitle">Integrate from V₁ to V₂</span></div>
+  <div class="stext">Total work done from initial volume V₁ to final volume V₂:</div>
+  <div class="eq">W = ∫P dV = ∫(nRT/V) dV &nbsp;&nbsp; (from V₁ to V₂)</div>
+  <div class="stext">Since T is constant, nRT comes out of the integral:</div>
+  <div class="eq">W = nRT · ∫(1/V) dV = nRT · [ln V] from V₁ to V₂</div>
+ </div>
+
+ <!-- Step 4 -->
+ <div class="step" id="s12-4">
+  <div class="step-hd"><span class="snum">5</span><span class="stitle">Apply Limits</span></div>
+  <div class="stext">Applying the limits V₁ and V₂:</div>
+  <div class="eq">W = nRT (ln V₂ − ln V₁) = nRT · ln(V₂/V₁)</div>
+  <div class="eq eq-final">W = 2.303 nRT log₁₀(V₂/V₁)</div>
+ </div>
+
+ <!-- Step 5 -->
+ <div class="step" id="s12-5">
+  <div class="step-hd"><span class="snum">6</span><span class="stitle">Alternative Form + Key Points</span></div>
+  <div class="stext">Since P₁V₁ = P₂V₂ (isothermal) → V₂/V₁ = P₁/P₂:</div>
+  <div class="eq eq-final">W = 2.303 nRT log(P₁/P₂)</div>
+  <div class="note-box">
+   <strong>Key Points:</strong><br/>
+   Expansion (V₂ &gt; V₁): W &gt; 0 → gas does work on surroundings<br/>
+   Compression (V₂ &lt; V₁): W &lt; 0 → work done on the gas<br/>
+   ΔU = 0 (T = constant) → from 1st law: Q = W<br/>
+   Heat absorbed = Work done by gas in isothermal expansion
+  </div>
+ </div>
+
+ <div class="done-badge" id="done-12"><h3>✅ Proved!</h3><div class="final-formula">W = 2.303 nRT log(V₂/V₁)</div></div>
+ <div class="ctrl">
+  <button class="btn b-prev" onclick="prev(12)">◀ Prev</button>
+  <button class="btn b-next" onclick="next(12)">Next ▶</button>
+  <button class="btn b-auto" id="ab12" onclick="autoPlay(12)">▶ Auto Play</button>
+  <button class="btn b-rst" onclick="rst(12)">↺ Reset</button>
+  <span class="sinfo" id="si12">Step 1/6</span>
+ </div>
+</div>
+
+<!-- ═══════════════════════════════
+ D13 — LAWS OF REFLECTION (HUYGENS') (6 steps)
+═══════════════════════════════ -->
+<div class="lcard" id="lcard-13">
+ <div class="lcard-hd">
+  <h2>🪞 Laws of Reflection — Huygens' Principle</h2>
+  <p>Prove the laws of reflection using Huygens' wave theory</p>
+  <div class="badge-row">
+   <span class="badge topic">Ch 7 · Wave Optics</span>
+   <span class="badge marks">3 Marks</span>
+   <span class="badge hindi">🎧 Audio Ready</span>
+  </div>
+ </div>
+ <div class="prog-wrap"><div class="prog-bar" id="p13" style="width:16.6%"></div></div>
+
+ <!-- Step 0 -->
+ <div class="step on" id="s13-0">
+  <div class="step-hd"><span class="snum">1</span><span class="stitle">Huygens' Principle</span></div>
+  <div class="stext"><strong>Huygens' Principle:</strong></div>
+  <div class="stext">① Every point on a wavefront acts as a source of secondary wavelets which travel outward with the speed of light.</div>
+  <div class="stext">② The new wavefront at any later time is the common tangent (envelope) to all these secondary wavelets.</div>
+  <div class="stage">
+   <svg viewBox="0 0 360 140" style="width:100%;max-width:360px;">
+    <rect x="0" y="0" width="360" height="140" fill="#060f1a" rx="8"/>
+    <!-- Original wavefront -->
+    <line x1="40" y1="20" x2="40" y2="120" stroke="#3b82f6" stroke-width="3"/>
+    <text x="10" y="75" fill="#60a5fd" font-size="10" transform="rotate(-90,20,70)">Wavefront</text>
+    <!-- Secondary wavelets -->
+    <circle cx="40" cy="40" r="25" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3"/>
+    <circle cx="40" cy="70" r="25" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3"/>
+    <circle cx="40" cy="100" r="25" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3"/>
+    <!-- New wavefront (tangent) -->
+    <line x1="65" y1="20" x2="65" y2="120" stroke="#22c55e" stroke-width="3"/>
+    <text x="70" y="75" fill="#86efac" font-size="10">New Wavefront</text>
+    <!-- Direction arrows -->
+    <line x1="80" y1="40" x2="130" y2="40" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a1)"/>
+    <line x1="80" y1="70" x2="130" y2="70" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a1)"/>
+    <line x1="80" y1="100" x2="130" y2="100" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a1)"/>
+    <text x="135" y="74" fill="#94a3b8" font-size="9">Direction of propagation</text>
+    <defs><marker id="a1" markerWidth="5" markerHeight="5" refX="3" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#94a3b8"/></marker></defs>
+   </svg>
+  </div>
+ </div>
+
+ <!-- Step 1 -->
+ <div class="step" id="s13-1">
+  <div class="step-hd"><span class="snum">2</span><span class="stitle">Setup — Incident Wavefront AB</span></div>
+  <div class="stext">Let <strong>AB</strong> be an incident plane wavefront hitting a plane mirror. Point <strong>A</strong> hits the mirror first (at point B on mirror), then the wavefront travels so that it hits point <strong>C</strong> on the mirror later.</div>
+  <div class="stext">In time t: Point A travels distance BC = vt (secondary wavelet from A).</div>
+  <div class="stage">
+   <svg viewBox="0 0 360 160" style="width:100%;max-width:360px;">
+    <rect x="0" y="0" width="360" height="160" fill="#060f1a" rx="8"/>
+    <!-- Mirror -->
+    <line x1="10" y1="140" x2="350" y2="140" stroke="#64748b" stroke-width="3"/>
+    <text x="180" y="155" fill="#64748b" font-size="9" text-anchor="middle">Reflecting Surface (Mirror)</text>
+    <!-- Incident wavefront AB -->
+    <line x1="60" y1="20" x2="180" y2="140" stroke="#3b82f6" stroke-width="2.5"/>
+    <circle cx="60" cy="20" r="5" fill="#3b82f6"/>
+    <text x="42" y="18" fill="#60a5fd" font-size="12" font-weight="bold">A</text>
+    <circle cx="180" cy="140" r="5" fill="#3b82f6"/>
+    <text x="172" y="135" fill="#60a5fd" font-size="12" font-weight="bold">B</text>
+    <!-- Secondary wavelet arc from B -->
+    <path d="M180,140 Q193,115 200,90" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4"/>
+    <text x="205" y="112" fill="#fde68a" font-size="9">BD = vt</text>
+    <!-- C on mirror -->
+    <circle cx="300" cy="140" r="5" fill="#22c55e"/>
+    <text x="296" y="135" fill="#86efac" font-size="12" font-weight="bold">C</text>
+    <text x="230" y="152" fill="#94a3b8" font-size="9">BC = vt</text>
+    <!-- Normal at B -->
+    <line x1="180" y1="60" x2="180" y2="140" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3"/>
+    <text x="185" y="95" fill="#f59e0b" font-size="9">Normal</text>
+    <!-- Angle labels -->
+    <text x="162" y="130" fill="#f87171" font-size="9">∠i</text>
+    <text x="190" y="130" fill="#86efac" font-size="9">∠r</text>
+   </svg>
+  </div>
+ </div>
+
+ <!-- Step 2 -->
+ <div class="step" id="s13-2">
+  <div class="step-hd"><span class="snum">3</span><span class="stitle">Construct the Reflected Wavefront</span></div>
+  <div class="stext">In time t, secondary wavelet from B travels: <strong>BD = vt</strong></div>
+  <div class="stext">Also in time t, incident wavefront travels: <strong>BC = vt</strong></div>
+  <div class="stext">Draw an arc of radius vt from B. Draw a tangent from C to this arc — point of tangency is D. <strong>CD is the reflected wavefront.</strong></div>
+  <div class="eq">BD = BC = vt</div>
+ </div>
+
+ <!-- Step 3 -->
+ <div class="step" id="s13-3">
+  <div class="step-hd"><span class="snum">4</span><span class="stitle">Apply Congruence (RHS)</span></div>
+  <div class="stext">In triangles <strong>ABC</strong> and <strong>DBC</strong>:</div>
+  <div class="stext">• BC is <strong>common</strong><br/>• BD = AC = vt (both equal)<br/>• Angles ABC = DCB = 90°</div>
+  <div class="eq">△ABC ≅ △DBC &nbsp;&nbsp; (by RHS)</div>
+ </div>
+
+ <!-- Step 4 -->
+ <div class="step" id="s13-4">
+  <div class="step-hd"><span class="snum">5</span><span class="stitle">Prove 1st Law — ∠i = ∠r</span></div>
+  <div class="stext">Since △ABC ≅ △DBC:</div>
+  <div class="eq eq-final">∠ABC = ∠DCB → ∠i = ∠r ✓</div>
+  <div class="stext"><strong>First Law of Reflection proved:</strong> Angle of incidence = Angle of reflection.</div>
+ </div>
+
+ <!-- Step 5 -->
+ <div class="step" id="s13-5">
+  <div class="step-hd"><span class="snum">6</span><span class="stitle">Prove 2nd Law + Conclusion</span></div>
+  <div class="stext"><strong>Second Law:</strong> The incident ray, reflected ray, and normal all lie in the <strong>same plane</strong> (the plane of the diagram). This is geometrically obvious from the construction.</div>
+  <div class="eq eq-final">∠i = ∠r &nbsp;&nbsp; ✓ Both laws proved by Huygens' Principle</div>
+  <div class="note-box">
+   <strong>Summary:</strong><br/>
+   1st Law: ∠i = ∠r (proved by RHS congruence)<br/>
+   2nd Law: Incident ray, normal, reflected ray are coplanar (proved by construction)<br/>
+   Wave theory gives a satisfying explanation of reflection
+  </div>
+ </div>
+
+ <div class="done-badge" id="done-13"><h3>✅ Proved!</h3><div class="final-formula">∠i = ∠r (Both Laws of Reflection Proved)</div></div>
+ <div class="ctrl">
+  <button class="btn b-prev" onclick="prev(13)">◀ Prev</button>
+  <button class="btn b-next" onclick="next(13)">Next ▶</button>
+  <button class="btn b-auto" id="ab13" onclick="autoPlay(13)">▶ Auto Play</button>
+  <button class="btn b-rst" onclick="rst(13)">↺ Reset</button>
+  <span class="sinfo" id="si13">Step 1/6</span>
+ </div>
+</div>
+
+<!-- ═══════════════════════════════
+ D14 — VERTICAL CIRCULAR MOTION (7 steps)
+═══════════════════════════════ -->
+<div class="lcard" id="lcard-14">
+ <div class="lcard-hd">
+  <h2>🔄 Motion in a Vertical Circle</h2>
+  <p>Derive velocities at lowest, middle and top positions in vertical circular motion</p>
+  <div class="badge-row">
+   <span class="badge topic">Ch 1 · Rotational Dynamics</span>
+   <span class="badge marks">4 Marks</span>
+   <span class="badge hindi">🎧 Audio Ready</span>
+  </div>
+ </div>
+ <div class="prog-wrap"><div class="prog-bar" id="p14" style="width:14.3%"></div></div>
+
+ <!-- Step 0 -->
+ <div class="step on" id="s14-0">
+  <div class="step-hd"><span class="snum">1</span><span class="stitle">Setup — Vertical Circle</span></div>
+  <div class="stext">A particle of mass m is attached to a string of length r and moves in a vertical circle. Let v₁ = speed at <strong>bottom (A)</strong>, v₂ = speed at <strong>middle (B)</strong>, v₃ = speed at <strong>top (C)</strong>.</div>
+  <div class="stage">
+   <svg viewBox="0 0 360 200" style="width:100%;max-width:360px;">
+    <rect x="0" y="0" width="360" height="200" fill="#060f1a" rx="8"/>
+    <!-- Circle -->
+    <circle cx="180" cy="100" r="70" fill="none" stroke="#334155" stroke-width="2"/>
+    <!-- Centre -->
+    <circle cx="180" cy="100" r="4" fill="#64748b"/>
+    <text x="188" y="104" fill="#94a3b8" font-size="9">O</text>
+    <!-- Bottom A -->
+    <circle cx="180" cy="170" r="8" fill="#3b82f6"/>
+    <text x="192" y="174" fill="#60a5fd" font-size="11" font-weight="bold">A (Bottom)</text>
+    <text x="192" y="185" fill="#60a5fd" font-size="10">v₁ = ?</text>
+    <!-- Top C -->
+    <circle cx="180" cy="30" r="8" fill="#f59e0b"/>
+    <text x="192" y="34" fill="#fde68a" font-size="11" font-weight="bold">C (Top)</text>
+    <text x="192" y="45" fill="#fde68a" font-size="10">v₃ = ?</text>
+    <!-- Middle B (right) -->
+    <circle cx="250" cy="100" r="8" fill="#22c55e"/>
+    <text x="263" y="104" fill="#86efac" font-size="11" font-weight="bold">B (Mid)</text>
+    <text x="263" y="115" fill="#86efac" font-size="10">v₂ = ?</text>
+    <!-- Height labels -->
+    <line x1="80" y1="30" x2="80" y2="170" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="55" y="104" fill="#f59e0b" font-size="9">h=2r</text>
+    <line x1="115" y1="100" x2="115" y2="170" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="88" y="140" fill="#86efac" font-size="9">h=r</text>
+    <!-- String -->
+    <line x1="180" y1="100" x2="180" y2="170" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="155" y="140" fill="#94a3b8" font-size="9">r</text>
+   </svg>
+  </div>
+ </div>
+
+ <!-- Step 1 -->
+ <div class="step" id="s14-1">
+  <div class="step-hd"><span class="snum">2</span><span class="stitle">Minimum Speed at Top (v₃)</span></div>
+  <div class="stext">At the top (C), for minimum speed, tension T = 0. The centripetal force is provided only by gravity:</div>
+  <div class="eq">mg = mv₃²/r</div>
+  <div class="eq">v₃² = gr</div>
+  <div class="eq eq-final">v₃(min) = √(gr)</div>
+  <div class="stext">If speed at top is less than √(gr), the string goes slack and circular motion fails.</div>
+ </div>
+
+ <!-- Step 2 -->
+ <div class="step" id="s14-2">
+  <div class="step-hd"><span class="snum">3</span><span class="stitle">Minimum Speed at Bottom (v₁)</span></div>
+  <div class="stext">Using <strong>Law of Conservation of Energy</strong> between bottom A and top C. Height difference = 2r.</div>
+  <div class="eq">½mv₁² = ½mv₃² + mg(2r)</div>
+  <div class="eq">v₁² = v₃² + 4gr = gr + 4gr = 5gr</div>
+  <div class="eq eq-final">v₁(min) = √(5gr)</div>
+ </div>
+
+ <!-- Step 3 -->
+ <div class="step" id="s14-3">
+  <div class="step-hd"><span class="snum">4</span><span class="stitle">Speed at Middle (v₂)</span></div>
+  <div class="stext">Using energy conservation between bottom A and middle B. Height difference = r.</div>
+  <div class="eq">½mv₁² = ½mv₂² + mgr</div>
+  <div class="eq">v₂² = v₁² − 2gr = 5gr − 2gr = 3gr</div>
+  <div class="eq eq-final">v₂(min) = √(3gr)</div>
+ </div>
+
+ <!-- Step 4 -->
+ <div class="step" id="s14-4">
+  <div class="step-hd"><span class="snum">5</span><span class="stitle">Tension at Each Position</span></div>
+  <div class="stext">Applying Newton's 2nd law for circular motion at each point:</div>
+  <div class="eq"><strong>Bottom A:</strong> T₁ − mg = mv₁²/r → T₁ = m(v₁²/r + g) = 6mg</div>
+  <div class="eq"><strong>Middle B:</strong> T₂ = mv₂²/r = m(3gr)/r = 3mg</div>
+  <div class="eq"><strong>Top C:</strong> T₃ + mg = mv₃²/r → T₃ = m(v₃²/r − g) = 0</div>
+ </div>
+
+ <!-- Step 5 -->
+ <div class="step" id="s14-5">
+  <div class="step-hd"><span class="snum">6</span><span class="stitle">Summary of Results</span></div>
+  <div class="eq eq-final">v₁(min) = √(5gr) &nbsp;|&nbsp; v₂(min) = √(3gr) &nbsp;|&nbsp; v₃(min) = √(gr)</div>
+  <div class="eq eq-final">T₁ = 6mg &nbsp;|&nbsp; T₂ = 3mg &nbsp;|&nbsp; T₃ = 0</div>
+ </div>
+
+ <!-- Step 6 -->
+ <div class="step" id="s14-6">
+  <div class="step-hd"><span class="snum">7</span><span class="stitle">Key Differences — Tension</span></div>
+  <div class="stext">The difference in tension between bottom and top:</div>
+  <div class="eq eq-final">T₁ − T₃ = 6mg − 0 = 6mg</div>
+  <div class="note-box">
+   <strong>Summary:</strong><br/>
+   Minimum speed at bottom to complete circle = √(5gr)<br/>
+   Tension is maximum at bottom (T = 6mg) and minimum at top (T = 0)<br/>
+   At height h: v² = v₁² − 2gh &nbsp;|&nbsp; T = m(v²/r) − mg·cosθ<br/>
+   Energy conservation is the key tool for vertical circular motion
+  </div>
+ </div>
+
+ <div class="done-badge" id="done-14"><h3>✅ Proved!</h3><div class="final-formula">v₁=√5gr &nbsp;|&nbsp; v₂=√3gr &nbsp;|&nbsp; v₃=√gr</div></div>
+ <div class="ctrl">
+  <button class="btn b-prev" onclick="prev(14)">◀ Prev</button>
+  <button class="btn b-next" onclick="next(14)">Next ▶</button>
+  <button class="btn b-auto" id="ab14" onclick="autoPlay(14)">▶ Auto Play</button>
+  <button class="btn b-rst" onclick="rst(14)">↺ Reset</button>
+  <span class="sinfo" id="si14">Step 1/7</span>
+ </div>
+</div>
+
 </div><!-- end wrap -->
 
 <script>
 // ═══ STATE ═══
-const TOTAL = [7,6,6,6,6,6,7,5,6,5];
-const cur = new Array(10).fill(0);
-const timers = new Array(10).fill(null);
+const TOTAL = [7,6,6,6,6,6,7,5,6,5,6,6,6,6,7];
+const cur = new Array(15).fill(0);
+const timers = new Array(15).fill(null);
 let voiceEnabled = true;
 let currentAudio = null;
 
 // ═══ AUDIO MAP ═══
 const audioMap = {};
-for(let d=0;d<10;d++){
+for(let d=0;d<15;d++){
   audioMap[d]={};
   for(let s=0;s<TOTAL[d];s++) audioMap[d][s]='audio/d'+d+'_s'+s+'.mp3';
 }
@@ -1338,7 +1876,7 @@ function stopAuto(id){
   if(btn){btn.textContent='▶ Auto Play';btn.classList.remove('on');}
 }
 function show(id,btn){
-  for(let i=0;i<10;i++) stopAuto(i);
+  for(let i=0;i<15;i++) stopAuto(i);
   document.querySelectorAll('.lcard').forEach(c=>c.classList.remove('active'));
   document.querySelectorAll('.tnav').forEach(b=>b.classList.remove('active'));
   document.getElementById('lcard-'+id).classList.add('active');
@@ -1356,7 +1894,7 @@ document.addEventListener('keydown',e=>{
 });
 
 // ═══ INIT ═══
-for(let i=0;i<10;i++) updateUI(i,false);
+for(let i=0;i<15;i++) updateUI(i,false);
 window.addEventListener('load',()=>{
   document.getElementById('voice-status').textContent='✓ Google Hindi Voice';
 });
