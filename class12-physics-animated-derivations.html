@@ -55,7 +55,16 @@ body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-heig
 .stage svg{max-width:100%;display:block;}
 
 /* PROGRESSIVE DIAGRAM REVEAL */
-.delem{opacity:1!important;transform:none!important;}
+/* SVG step-by-step elements — START HIDDEN, revealed by JS */
+.delem{
+  opacity:0;
+  transform:scale(0.7) translateY(6px);
+  transition:opacity .4s ease, transform .4s ease;
+}
+.delem.svg-visible{
+  opacity:1!important;
+  transform:scale(1) translateY(0)!important;
+}
 .diagram-hidden{opacity:1;transform:none;}
 .diagram-visible{opacity:1;transform:none;}
 
@@ -111,45 +120,10 @@ body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-heig
 
 /* SVG ANIMATIONS */
 @keyframes rotateSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
-@keyframes drawPath{from{stroke-dashoffset:500;}to{stroke-dashoffset:0;}}
 @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
 @keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
-@keyframes moveRight{0%{transform:translateX(0);}50%{transform:translateX(60px);}100%{transform:translateX(0);}}
-@keyframes electricity{0%,100%{stroke-dashoffset:0;}50%{stroke-dashoffset:20;}}
 @keyframes moveDown{0%{transform:translateY(0);}100%{transform:translateY(80px);}}
 @keyframes bounceX{0%,100%{transform:translateX(0);}50%{transform:translateX(50px);}}
-
-/* ── SVG STEP-BY-STEP REVEAL ── */
-/* All SVG groups with data-from-step start hidden */
-[data-from-step]{
-  opacity:0;
-  transform:scale(.85);
-  pointer-events:none;
-}
-/* When revealed */
-.svg-visible{
-  opacity:1!important;
-  transform:none!important;
-  pointer-events:all!important;
-}
-.svg-hidden{
-  opacity:0!important;
-  transform:scale(.85)!important;
-  pointer-events:none!important;
-}
-/* Entrance animation for SVG elements */
-@keyframes svgReveal{
-  from{opacity:0;transform:scale(.7) translateY(8px);}
-  60%{opacity:1;transform:scale(1.05) translateY(-2px);}
-  to{opacity:1;transform:scale(1) translateY(0);}
-}
-/* Keep animation-running SVG elements (pulse, spin etc) working after reveal */
-.svg-visible circle[style*="animation"],
-.svg-visible line[style*="animation"],
-.svg-visible path[style*="animation"],
-.svg-visible g[style*="animation"]{
-  animation-play-state:running;
-}
 </style>
 </head>
 <body>
@@ -2189,24 +2163,15 @@ function updateUI(id,doSpeak){
     if(el) el.classList.toggle('on',i===s);
   }
 
-  // 4. Progressive SVG reveal — show elements whose data-from-step <= current step
+  // 4. Progressive SVG reveal — show .delem elements whose data-from-step <= current step
   const card=document.getElementById('lcard-'+id);
   if(card){
-    card.querySelectorAll('[data-from-step]').forEach(el=>{
+    card.querySelectorAll('.delem[data-from-step]').forEach(el=>{
       const fromStep=parseInt(el.getAttribute('data-from-step'));
       if(s>=fromStep){
-        if(!el.classList.contains('svg-visible')){
-          el.classList.add('svg-visible');
-          el.classList.remove('svg-hidden');
-          // trigger entrance animation
-          el.style.animation='none';
-          void el.offsetWidth;
-          el.style.animation='svgReveal .5s ease forwards';
-        }
+        el.classList.add('svg-visible');
       } else {
         el.classList.remove('svg-visible');
-        el.classList.add('svg-hidden');
-        el.style.animation='';
       }
     });
   }
@@ -2234,13 +2199,10 @@ function prev(id){
 }
 function rst(id){
   stopAuto(id);cur[id]=0;
-  // Reset SVG elements — hide all data-from-step elements
   const card=document.getElementById('lcard-'+id);
   if(card){
-    card.querySelectorAll('[data-from-step]').forEach(el=>{
+    card.querySelectorAll('.delem').forEach(el=>{
       el.classList.remove('svg-visible');
-      el.classList.add('svg-hidden');
-      el.style.animation='';
     });
   }
   updateUI(id,false);
